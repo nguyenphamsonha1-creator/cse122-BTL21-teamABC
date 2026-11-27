@@ -29,12 +29,13 @@ Lập trình là môn nền tảng đòi hỏi sinh viên luyện tập viết c
 
 ## 3. Các vai trò & Trách nhiệm chính
 
-| Vai trò                   | Trách nhiệm chính trên hệ thống |
-|                           |
-| **Khách (Guest)**         | Xem tổng quan thư viện bài tập, đọc thử đề bài mẫu, gửi góp ý/đề xuất chủ đề lập trình mới. |
-| **Sinh viên (Student)**   | Duyệt bài tập theo chủ đề/độ khó, viết code trên trình soạn thảo tô màu cú pháp, nộp bài và xem kết quả từng test-case, học giải thích từng dòng/mô phỏng luồng chạy, làm trắc nghiệm thuật toán, theo dõi tiến độ. |
-| **Giảng viên (Teacher)**  | Quản lý bài tập và đáp án mẫu, cấu hình bộ test đầu vào/đầu ra, chấm/điều chỉnh điểm bài nộp, theo dõi dashboard và phân tích năng lực lớp theo chủ đề. |
+| Vai trò | Trách nhiệm chính trên hệ thống |
+| :--- | :--- |
+| **Khách (Guest)** | Xem tổng quan thư viện bài tập, đọc thử đề bài mẫu, gửi góp ý/đề xuất chủ đề lập trình mới. |
+| **Sinh viên (Student)** | Duyệt bài tập theo chủ đề/độ khó, viết code trên trình soạn thảo tô màu cú pháp, nộp bài và xem kết quả từng test-case, học giải thích từng dòng/mô phỏng luồng chạy, làm trắc nghiệm thuật toán, theo dõi tiến độ. |
+| **Giảng viên (Teacher)** | Quản lý bài tập và đáp án mẫu, cấu hình bộ test đầu vào/đầu ra, chấm/điều chỉnh điểm bài nộp, theo dõi dashboard và phân tích năng lực lớp theo chủ đề. |
 | **Quản trị viên (Admin)** | Quản lý tài khoản và phân quyền/vô hiệu hóa người dùng, cấu hình ngôn ngữ lập trình, chủ đề, thang độ khó và quản trị hệ thống CodeSkill. |
+
 
 ## 4. Hành trình người dùng tổng quát
 
