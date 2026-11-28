@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codeskill — LMS Nhập môn Lập trình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --border: #e2e6ec;
+      --ink: #111827;
+      --muted: #5b6472;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: #e6f4f1;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --editor-bg: #1e1e1e;
+      --editor-sidebar: #252526;
+      --editor-border: #333336;
+      --editor-ink: #d4d4d4;
+      --radius: 8px;
+      --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+    button, input, select, textarea { font-family: inherit; font-size: 13.5px; }
+    button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 7px 12px; font-weight: 500; transition: background 0.15s, border-color 0.15s; }
+    button:hover { background: var(--surface-alt); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    button.sm { padding: 4px 9px; font-size: 12px; }
+    input, select, textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; background: var(--surface); color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+    /* Topbar */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 40; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
+    .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-tag { color: var(--muted); font-size: 12px; border-left: 1px solid var(--border); padding-left: 10px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pills { display: flex; background: var(--surface-alt); padding: 3px; border-radius: 7px; border: 1px solid var(--border); gap: 2px; }
+    .role-pill { border: none; background: transparent; padding: 4px 10px; font-size: 12px; border-radius: 5px; color: var(--muted); }
+    .role-pill.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    .banner { background: var(--accent-soft); color: var(--accent); border-bottom: 1px solid #cce7e1; padding: 7px 20px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .streak-badge { background: #fff; border: 1px solid #cce7e1; color: var(--ink); padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+    /* Layout */
+    .shell { max-width: 1360px; margin: 0 auto; padding: 16px 20px 40px; }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { border: none; background: transparent; padding: 9px 14px; border-radius: 6px 6px 0 0; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-sidebar { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent; }
+    .badge.easy { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+    .badge.medium { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .badge.hard { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .badge.neutral { background: var(--surface-alt); color: var(--muted); border-color: var(--border); }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: #99f6e4; }
+
+    .list-item { border: 1px solid var(--border); border-radius: 6px; padding: 11px 12px; margin-bottom: 8px; background: var(--surface); cursor: pointer; transition: border-color 0.15s; }
+    .list-item:hover { border-color: var(--accent); }
+    .list-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* VS Code-inspired Studio */
+    .studio { display: grid; grid-template-columns: 200px 1fr; background: var(--editor-bg); color: var(--editor-ink); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--editor-border); min-height: 520px; }
+    .studio-explorer { background: var(--editor-sidebar); border-right: 1px solid var(--editor-border); padding: 10px 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .explorer-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #8b949e; padding: 4px 12px 8px; font-weight: 600; }
+    .file-row { padding: 6px 12px; font-family: var(--font-mono); font-size: 12.5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: #cccccc; }
+    .file-row:hover { background: #2a2d2e; }
+    .file-row.active { background: #37373d; color: #fff; font-weight: 600; }
+
+    .studio-main { display: flex; flex-direction: column; min-width: 0; }
+    .studio-bar { background: #252526; border-bottom: 1px solid var(--editor-border); padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .studio-meta { font-family: var(--font-mono); font-size: 12px; color: #9cdcfe; display: flex; gap: 12px; align-items: center; }
+
+    /* Syntax Highlight Overlay Editor */
+    .editor-wrap { position: relative; flex: 1; min-height: 270px; display: flex; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; overflow: hidden; }
+    .line-nums { width: 44px; background: #1e1e1e; color: #6e7681; text-align: right; padding: 12px 8px; user-select: none; border-right: 1px solid #2d2d30; font-size: 12.5px; line-height: 1.6; overflow: hidden; }
+    .code-area { position: relative; flex: 1; overflow: auto; }
+    .code-highlight, .code-input {
+      margin: 0; padding: 12px 14px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6;
+      white-space: pre; tab-size: 2; width: 100%; min-height: 100%; border: none; outline: none;
+    }
+    .code-highlight { position: absolute; inset: 0; pointer-events: none; color: #d4d4d4; overflow: hidden; }
+    .code-input { position: relative; background: transparent; color: transparent; caret-color: #fff; resize: none; }
+    .tok-kw { color: #569cd6; font-weight: 500; }
+    .tok-str { color: #ce9178; }
+    .tok-num { color: #b5cea8; }
+    .tok-cmt { color: #6a9955; font-style: italic; }
+    .tok-fn { color: #dcdcaa; }
+
+    .terminal-pane { background: #141414; border-top: 1px solid var(--editor-border); padding: 10px 14px; font-family: var(--font-mono); font-size: 12.5px; min-height: 140px; max-height: 210px; overflow: auto; }
+    .term-head { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: flex; justify-content: space-between; }
+
+    /* Walkthrough mode */
+    .walk-line { display: flex; gap: 10px; padding: 3px 10px; font-family: var(--font-mono); font-size: 13px; border-radius: 4px; }
+    .walk-line.active { background: #264f78; color: #fff; }
+    .walk-explain { background: var(--accent-soft); border: 1px solid #99f6e4; border-radius: 6px; padding: 12px; margin-top: 10px; }
+
+    /* Lesson Themes */
+    .lesson-box.theme-arcade { background: #18181b; color: #f4f4f5; border-color: #3f3f46; }
+    .lesson-box.theme-arcade .muted { color: #a1a1aa; }
+    .lesson-box.theme-hacker { background: #07140d; color: #86efac; border-color: #14532d; font-family: var(--font-mono); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-alt); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.55); display: grid; place-items: center; z-index: 100; padding: 16px; }
+    .modal { background: var(--surface); border-radius: 10px; border: 1px solid var(--border); max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    @media (max-width: 920px) {
+      .grid-sidebar, .grid-2, .studio { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div>
+        <div class="brand-name" id="ui-app-name">Codeskill</div>
+      </div>
+      <div class="brand-tag" id="ui-tagline">LMS Nhập môn Lập trình — Đại học Công nghệ</div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="role-pills" title="Chuyển nhanh vai trò để demo">
+        <button class="role-pill" data-switch="guest">Khách</button>
+        <button class="role-pill" data-switch="student">Sinh viên</button>
+        <button class="role-pill" data-switch="teacher">Giảng viên</button>
+        <button class="role-pill" data-switch="admin">Quản trị</button>
+      </div>
+      <span class="muted" id="ui-user-pill">Chưa đăng nhập</span>
+      <button class="sm" id="btn-open-login">Đăng nhập / Đổi TK</button>
+    </div>
+  </header>
+
+  <!-- Announcement / Duolingo-style Reminder -->
+  <div class="banner" id="ui-banner">
+    <span id="ui-banner-text">Tuần 6: Luyện tập Vòng lặp & Mảng. Hạn nộp Lab 03 vào Chủ nhật 23:59.</span>
+    <span class="streak-badge" id="ui-streak-badge">Chuỗi học: 5 ngày liên tiếp</span>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="shell" id="app-root"></main>
+
+  <!-- Login Modal (Email Lookup + Guest) -->
+  <div class="modal-backdrop hidden" id="login-modal">
+    <div class="modal">
+      <h3 style="margin:0 0 6px;">Đăng nhập Codeskill LMS</h3>
+      <p class="muted" style="margin:0 0 14px;">Nhập email trường cấp để hệ thống tự tra cứu vai trò Sinh viên / Giảng viên / Quản trị.</p>
+      <div class="stack">
+        <div>
+          <label class="muted" style="display:block;margin-bottom:4px;">Email trường cấp</label>
+          <input type="email" id="login-email-input" placeholder="vd: an.nguyen@sv.uni.edu.vn" />
+        </div>
+        <div id="login-error" class="muted" style="color:var(--danger);display:none;"></div>
+        <div class="row">
+          <button class="primary" id="btn-login-submit" style="flex:1;">Tra cứu & Đăng nhập</button>
+          <button id="btn-login-guest">Vào chế độ Khách</button>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+          <div class="muted" style="margin-bottom:6px;">Tài khoản mẫu (nhấn để điền nhanh):</div>
+          <div class="row">
+            <button class="sm quick-email" data-email="an.nguyen@sv.uni.edu.vn">SV: an.nguyen@sv.uni.edu.vn</button>
+            <button class="sm quick-email" data-email="thay.minh@gv.uni.edu.vn">GV: thay.minh@gv.uni.edu.vn</button>
+            <button class="sm quick-email" data-email="admin@uni.edu.vn">Admin: admin@uni.edu.vn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INITIAL MOCK DATABASE (Syncs with LocalStorage + Exportable as db.json)
+    // =========================================================================
+    const DB_KEY = 'codeskill_lms_db_v1';
+    const SEED_DB = {
+      siteConfig: {
+        appName: 'Codeskill',
+        tagline: 'LMS Nhập môn Lập trình — Đại học Công nghệ',
+        bannerText: 'Tuần 6: Luyện tập Vòng lặp & Mảng. Hạn nộp Lab 03 vào Chủ nhật 23:59.',
+        accentColor: '#0f766e',
+        allowGuest: true
+      },
+      users: [
+        { id: 'u_sv1', role: 'student', fullName: 'Nguyễn Văn An', className: 'KTPM-01', email: 'an.nguyen@sv.uni.edu.vn', phone: '0912345678', streak: 5, status: 'active' },
+        { id: 'u_sv2', role: 'student', fullName: 'Trần Thị Bình', className: 'KTPM-01', email: 'binh.tran@sv.uni.edu.vn', phone: '', streak: 2, status: 'active' },
+        { id: 'u_gv1', role: 'teacher', fullName: 'TS. Lê Quang Minh', department: 'Khoa Công nghệ Phần mềm', email: 'thay.minh@gv.uni.edu.vn', bio: 'Giảng viên môn Nhập môn Lập trình & Cấu trúc dữ liệu. Giờ tiếp sinh viên: Thứ 4 (14:00 - 16:00).', status: 'active' },
+        { id: 'u_ad1', role: 'admin', fullName: 'Quản trị Hệ thống', email: 'admin@uni.edu.vn', status: 'active' }
+      ],
+      topics: [
+        { id: 't1', name: 'Biến & Kiểu dữ liệu' },
+        { id: 't2', name: 'Cấu trúc rẽ nhánh' },
+        { id: 't3', name: 'Vòng lặp' },
+        { id: 't4', name: 'Hàm & Mảng' }
+      ],
+      languages: ['JavaScript', 'Python', 'C++'],
+      assignments: [
+        {
+          id: 'a1', title: 'Tính tổng các số chẵn từ 1 đến N', topicId: 't3', language: 'JavaScript', difficulty: 'Dễ', isPublic: true,
+          description: 'Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.',
+          starterCode: 'function solve(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) {\n    if (i % 2 === 0) {\n      sum += i;\n    }\n  }\n  return sum;\n}',
+          testCases: [
+            { id: 'tc1', input: '6', expected: '12' },
+            { id: 'tc2', input: '1', expected: '0' },
+            { id: 'tc3', input: '10', expected: '30' }
+          ]
+        },
+        {
+          id: 'a2', title: 'Kiểm tra số nguyên tố', topicId: 't3', language: 'JavaScript', difficulty: 'Trung bình', isPublic: true,
+          description: 'Viết hàm solve(n) trả về true nếu n là số nguyên tố, ngược lại trả về false.',
+          starterCode: 'function solve(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}',
+          testCases: [
+            { id: 'tc4', input: '7', expected: 'true' },
+            { id: 'tc5', input: '4', expected: 'false' },
+            { id: 'tc6', input: '1', expected: 'false' }
+          ]
+        },
+        {
+          id: 'a3', title: 'Tìm phần tử lớn thứ hai trong mảng', topicId: 't4', language: 'JavaScript', difficulty: 'Khó', isPublic: false,
+          description: 'Viết hàm solve(arr) nhận vào mảng số nguyên và trả về giá trị lớn thứ hai (nếu không có trả về null).',
+          starterCode: 'function solve(arr) {\n  const uniq = [...new Set(arr)].sort((a, b) => b - a);\n  return uniq.length >= 2 ? uniq[1] : null;\n}',
+          testCases: [
+            { id: 'tc7', input: '[3, 5, 1, 5, 2]', expected: '3' },
+            { id: 'tc8', input: '[10, 10]', expected: 'null' }
+          ]
+        }
+      ],
+      lessons: [
+        {
+          id: 'l1', title: 'Bài 3: Vòng lặp For & Tích lũy biến', theme: 'standard', isPublic: true,
+          summary: 'Hiểu cách vòng lặp duyệt qua dãy số và cập nhật biến tích lũy từng bước.',
+          code: 'let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum = sum + i;\n}\nconsole.log(sum);',
+          walkthrough: [
+            { line: 1, vars: 'sum = 0', explain: 'Khởi tạo biến sum bằng 0 để lưu tổng.' },
+            { line: 2, vars: 'sum = 0, i = 1', explain: 'Bắt đầu vòng lặp với i = 1. Kiểm tra 1 <= 3 (Đúng).' },
+            { line: 3, vars: 'sum = 1, i = 1', explain: 'Cộng i (1) vào sum -> sum thành 1.' },
+            { line: 2, vars: 'sum = 1, i = 2', explain: 'Tăng i lên 2. Kiểm tra 2 <= 3 (Đúng).' },
+            { line: 3, vars: 'sum = 3, i = 2', explain: 'Cộng i (2) vào sum -> sum thành 3.' },
+            { line: 2, vars: 'sum = 3, i = 3', explain: 'Tăng i lên 3. Kiểm tra 3 <= 3 (Đúng).' },
+            { line: 3, vars: 'sum = 6, i = 3', explain: 'Cộng i (3) vào sum -> sum thành 6.' },
+            { line: 5, vars: 'sum = 6', explain: 'Vòng lặp kết thúc (i=4 > 3). In ra kết quả 6.' }
+          ],
+          quiz: {
+            question: 'Nếu đổi điều kiện thành i < 3, giá trị sum cuối cùng là bao nhiêu?',
+            options: ['3', '6', '1', '0'],
+            answerIndex: 0
+          }
+        }
+      ],
+      submissions: [
+        { id: 's1', studentId: 'u_sv1', studentName: 'Nguyễn Văn An', assignmentId: 'a1', passed: 3, total: 3, status: 'Đạt', cheatFlag: false, createdAt: '2026-11-28 09:15' },
+        { id: 's2', studentId: 'u_sv2', studentName: 'Trần Thị Bình', assignmentId: 'a2', passed: 1, total: 3, status: 'Chưa đạt', cheatFlag: true, createdAt: '2026-11-28 10:02' }
+      ],
+      notes: {
+        'a1': 'Ghi nhớ: dùng i % 2 === 0 để kiểm tra số chẵn.',
+        'l1': 'Vòng lặp for gồm 3 phần: khởi tạo; điều kiện; bước nhảy.'
+      },
+      roadmap: [
+        { id: 'r1', text: 'Hoàn thành bài giảng Vòng lặp For', done: true },
+        { id: 'r2', text: 'Pass 3/3 test bài Tổng số chẵn', done: true },
+        { id: 'r3', text: 'Tự cài VS Code & Node.js trên máy cá nhân', done: false }
+      ],
+      questions: [
+        { id: 'q1', author: 'Nguyễn Văn An (KTPM-01)', topic: 'Vòng lặp', text: 'Thưa thầy, khi nào nên dùng while thay vì for ạ?', reply: 'Dùng for khi biết trước số lần lặp (vd: duyệt 1..N), dùng while khi chỉ biết điều kiện dừng.' }
+      ],
+      announcements: [
+        { id: 'ann1', title: 'Lịch học bù & Zoom Lab 03', content: 'Lớp KTPM-01 tham gia phòng Zoom lúc 19:30 thứ 5 để chữa bài Mảng.', meetingUrl: 'https://zoom.us/j/987654321', createdAt: '2026-11-27' }
+      ]
+    };
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) { localStorage.setItem(DB_KEY, JSON.stringify(SEED_DB)); return structuredClone(SEED_DB); }
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(SEED_DB);
+      }
+    }
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(state.db)); }
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      db: loadDB(),
+      currentUser: null, // null => guest
+      role: 'student',   // 'guest' | 'student' | 'teacher' | 'admin'
+      adminUnlocked: false,
+      activeTab: 'practice',
+      selectedAssignmentId: 'a1',
+      selectedLessonId: 'l1',
+      activeFile: 'solution.js',
+      editorCode: '',
+      cheatDetectedInSession: false,
+      terminalLogs: ['Codeskill Terminal sẵn sàng. Nhấn "Chạy thử" hoặc "Chấm bài (Test)".'],
+      testResults: null,
+      walkStep: 0,
+      filters: { q: '', difficulty: 'ALL', topicId: 'ALL', lang: 'ALL' }
+    };
+    state.currentUser = state.db.users.find(u => u.role === 'student');
+    state.editorCode = state.db.assignments[0].starterCode;
+
+    // =========================================================================
+    // 3. HELPERS: SYNTAX HIGHLIGHT, SAFE SANDBOX RUNNER, ESCAPING
+    // =========================================================================
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJS(code) {
+      let html = esc(code);
+      html = html.replace(/(\/\/[^\n]*)/g, '<span class="tok-cmt">$1</span>');
+      html = html.replace(/(&quot;.*?&quot;|'.*?'|`.*?`)/g, '<span class="tok-str">$1</span>');
+      html = html.replace(/\b(function|return|let|const|var|for|while|if|else|true|false|null|new|typeof)\b/g, '<span class="tok-kw">$1</span>');
+      html = html.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+      html = html.replace(/\b(solve|console\.log|Set|Array)\b/g, '<span class="tok-fn">$1</span>');
+      return html + '\n';
+    }
+
+    // Security check: prevent user code from accessing DOM / storage / window
+    function checkSandboxSecurity(code) {
+      const forbidden = /\b(document|window|localStorage|sessionStorage|fetch|XMLHttpRequest|eval|Function|parent|top)\b/;
+      const match = code.match(forbidden);
+      if (match) return `Lỗi bảo mật sandbox: Không được phép truy cập '${match[1]}' trong trình chạy bài tập.`;
+      return null;
+    }
+
+    function runCodeSafely(code, testCases = null) {
+      const secErr = checkSandboxSecurity(code);
+      if (secErr) return { error: secErr, logs: [secErr], testResults: null };
+
+      const logs = [];
+      const fakeConsole = { log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')) };
+      try {
+        const fn = new Function('console', 'document', 'window', 'localStorage', `
+          "use strict";
+          ${code}
+          return (typeof solve === 'function') ? solve : null;
+        `);
+        const solveFn = fn(fakeConsole, undefined, undefined, undefined);
+
+        if (!testCases) {
+          return { error: null, logs: logs.length ? logs : ['Đã thực thi xong (không có console.log).'], testResults: null };
+        }
+        if (typeof solveFn !== 'function') {
+          return { error: 'Không tìm thấy hàm solve(...) trong code của bạn.', logs, testResults: null };
+        }
+        const results = testCases.map(tc => {
+          const arg = JSON.parse(tc.input);
+          const t0 = performance.now();
+          const actualVal = solveFn(arg);
+          const ms = (performance.now() - t0).toFixed(2);
+          const actualStr = JSON.stringify(actualVal) ?? String(actualVal);
+          const pass = actualStr === tc.expected;
+          return { ...tc, actual: actualStr, pass, ms };
+        });
+        return { error: null, logs, testResults: results };
+      } catch (err) {
+        return { error: `${err.name}: ${err.message}`, logs: [...logs, `Lỗi thực thi: ${err.message}`], testResults: null };
+      }
+    }
+
+    // =========================================================================
+    // 4. TOPBAR & THEME SYNC
+    // =========================================================================
+    function syncHeader() {
+      const cfg = state.db.siteConfig;
+      document.documentElement.style.setProperty('--accent', cfg.accentColor || '#0f766e');
+      document.getElementById('ui-app-name').textContent = cfg.appName;
+      document.getElementById('ui-tagline').textContent = cfg.tagline;
+      document.getElementById('ui-banner-text').textContent = cfg.bannerText;
+
+      const streakEl = document.getElementById('ui-streak-badge');
+      if (state.role === 'student' && state.currentUser) {
+        streakEl.style.display = 'inline-block';
+        streakEl.textContent = `Chuỗi học: ${state.currentUser.streak || 1} ngày liên tiếp`;
+      } else {
+        streakEl.style.display = 'none';
+      }
+
+      const pill = document.getElementById('ui-user-pill');
+      if (state.role === 'guest' || !state.currentUser) {
+        pill.textContent = 'Khách (Chế độ xem thử)';
+      } else {
+        const extra = state.currentUser.className ? ` • ${state.currentUser.className}` : '';
+        pill.textContent = `${state.currentUser.fullName}${extra}`;
+      }
+
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.switch === state.role);
+      });
+    }
+
+    function switchRole(role) {
+      if (role === 'guest' && !state.db.siteConfig.allowGuest) {
+        alert('Quản trị viên hiện đang tắt chế độ Khách.');
+        return;
+      }
+      state.role = role;
+      if (role === 'guest') {
+        state.currentUser = null;
+        state.activeTab = 'practice';
+        const pubA = state.db.assignments.find(a => a.isPublic);
+        if (pubA) { state.selectedAssignmentId = pubA.id; state.editorCode = pubA.starterCode; }
+      } else {
+        state.currentUser = state.db.users.find(u => u.role === role) || state.db.users[0];
+        state.activeTab = role === 'student' ? 'practice' : role === 'teacher' ? 'lessons_mgr' : 'site_cfg';
+      }
+      state.testResults = null;
+      render();
+    }
+
+    // =========================================================================
+    // 5. RENDERERS BY ROLE
+    // =========================================================================
+    function render() {
+      syncHeader();
+      const root = document.getElementById('app-root');
+      if (state.role === 'student' || state.role === 'guest') {
+        root.innerHTML = renderStudentOrGuest();
+        bindStudentEvents();
+      } else if (state.role === 'teacher') {
+        root.innerHTML = renderTeacher();
+        bindTeacherEvents();
+      } else if (state.role === 'admin') {
+        root.innerHTML = renderAdmin();
+        bindAdminEvents();
+      }
+    }
+
+    // --- STUDENT & GUEST VIEW ---
+    function renderStudentOrGuest() {
+      const isGuest = state.role === 'guest';
+      const tabs = isGuest
+        ? [
+            { id: 'practice', label: 'Bài tập & Editor (Public)' },
+            { id: 'lesson', label: 'Bài giảng trực quan' }
+          ]
+        : [
+            { id: 'practice', label: '1. Luyện tập & VS Code Studio' },
+            { id: 'lesson', label: '2. Bài giảng & Giải thích từng dòng' },
+            { id: 'space', label: '3. Không gian học & Lộ trình' },
+            { id: 'qa', label: '4. Hỏi đáp Giảng viên & Thông báo' }
+          ];
+
+      let body = '';
+      if (state.activeTab === 'practice') body = renderPracticeStudio(isGuest);
+      else if (state.activeTab === 'lesson') body = renderLessonView(isGuest);
+      else if (state.activeTab === 'space') body = renderStudentSpace();
+      else if (state.activeTab === 'qa') body = renderStudentQA();
+
+      return `
+        <div class="tabs">
+          ${tabs.map(t => `<button class="tab-btn ${state.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+        </div>
+        ${isGuest ? `<div class="card" style="margin-bottom:14px;background:var(--warn-soft);border-color:#fde68a;">
+          <strong>Chế độ Khách:</strong> Bạn đang xem thử các nội dung công khai. Đăng nhập bằng email trường để lưu bài nộp, ghi chú và hỏi đáp giảng viên.
+        </div>` : ''}
+        ${body}
+      `;
+    }
+
+    function renderPracticeStudio(isGuest) {
+      const f = state.filters;
+      const visibleAssignments = state.db.assignments.filter(a => {
+        if (isGuest && !a.isPublic) return false;
+        if (f.q && !a.title.toLowerCase().includes(f.q.toLowerCase())) return false;
+        if (f.difficulty !== 'ALL' && a.difficulty !== f.difficulty) return false;
+        if (f.topicId !== 'ALL' && a.topicId !== f.topicId) return false;
+        if (f.lang !== 'ALL' && a.language !== f.lang) return false;
+        return true;
+      });
+
+      const currentA = state.db.assignments.find(a => a.id === state.selectedAssignmentId) || visibleAssignments[0] || state.db.assignments[0];
+      const topicName = state.db.topics.find(t => t.id === currentA?.topicId)?.name || 'Chung';
+      const lineCount = state.editorCode.split('\n').length;
+
+      let mainEditorContent = '';
+      if (state.activeFile === 'solution.js') {
+        mainEditorContent = `
+          <div class="editor-wrap">
+            <div class="line-nums" id="line-nums">${Array.from({ length: lineCount }, (_, i) => i + 1).join('<br>')}</div>
+            <div class="code-area">
+              <pre class="code-highlight" id="code-highlight">${highlightJS(state.editorCode)}</pre>
+              <textarea class="code-input" id="code-input" spellcheck="false">${esc(state.editorCode)}</textarea>
+            </div>
+          </div>
+        `;
+      } else if (state.activeFile === 'notes.md') {
+        const noteVal = state.db.notes[currentA.id] || '';
+        mainEditorContent = `
+          <div style="padding:16px;flex:1;background:#1e1e1e;">
+            <div style="color:#9cdcfe;font-family:var(--font-mono);font-size:12px;margin-bottom:8px;">Ghi chú cá nhân cho bài: ${esc(currentA.title)}</div>
+            <textarea id="inline-note-input" rows="10" style="background:#252526;color:#d4d4d4;border-color:#3c3c3c;font-family:var(--font-mono);">${esc(noteVal)}</textarea>
+            <div class="row" style="margin-top:8px;">
+              <button class="primary sm" id="btn-save-inline-note">Lưu ghi chú</button>
+            </div>
+          </div>
+        `;
+      } else {
+        mainEditorContent = `
+          <div style="padding:18px;flex:1;background:#1e1e1e;color:#d4d4d4;overflow:auto;">
+            <h4 style="margin:0 0 8px;color:#4ec9b0;">Hướng dẫn tự cài đặt VS Code trên máy cá nhân</h4>
+            <p style="color:#9cdcfe;font-size:13px;">Để không phụ thuộc vào trình soạn thảo web sau khi hoàn thành môn học:</p>
+            <ol style="font-size:13px;line-height:1.8;padding-left:18px;">
+              <li>Tải <strong>Visual Studio Code</strong> tại <code>code.visualstudio.com</code> (miễn phí).</li>
+              <li>Cài đặt <strong>Node.js LTS</strong> (cho JavaScript) hoặc <strong>Python 3</strong>.</li>
+              <li>Mở VS Code → bấm <code>Ctrl + Shift + X</code> cài extension: <em>ESLint</em>, <em>Prettier</em>, <em>Code Runner</em>.</li>
+              <li>Mở Terminal tích hợp bằng phím <code>Ctrl + \`</code> và chạy lệnh: <code>node solution.js</code>.</li>
+            </ol>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid-sidebar">
+          <!-- Left Filter & Assignment List -->
+          <div class="card">
+            <div class="card-title">Danh sách bài tập <span class="badge neutral">${visibleAssignments.length}</span></div>
+            <div class="stack" style="margin-bottom:12px;">
+              <input type="text" id="filter-q" placeholder="Tìm kiếm bài tập..." value="${esc(f.q)}" />
+              <div class="row">
+                <select id="filter-diff" style="flex:1;">
+                  <option value="ALL">Mọi độ khó</option>
+                  <option value="Dễ" ${f.difficulty==='Dễ'?'selected':''}>Dễ</option>
+                  <option value="Trung bình" ${f.difficulty==='Trung bình'?'selected':''}>Trung bình</option>
+                  <option value="Khó" ${f.difficulty==='Khó'?'selected':''}>Khó</option>
+                </select>
+                <select id="filter-topic" style="flex:1;">
+                  <option value="ALL">Mọi chủ đề</option>
+                  ${state.db.topics.map(t => `<option value="${t.id}" ${f.topicId===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div>
+              ${visibleAssignments.map(a => {
+                const diffCls = a.difficulty === 'Dễ' ? 'easy' : a.difficulty === 'Trung bình' ? 'medium' : 'hard';
+                const sub = state.db.submissions.find(s => s.assignmentId === a.id && s.studentId === state.currentUser?.id);
+                return `
+                  <div class="list-item ${currentA?.id === a.id ? 'selected' : ''}" data-select-a="${a.id}">
+                    <div style="font-weight:600;margin-bottom:4px;">${esc(a.title)}</div>
+                    <div class="row" style="justify-content:space-between;">
+                      <span class="badge ${diffCls}">${a.difficulty}</span>
+                      <span class="muted">${a.language} ${sub ? `• <strong>${sub.status}</strong>` : ''}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('') || '<div class="muted">Không có bài tập phù hợp bộ lọc.</div>'}
+            </div>
+          </div>
+
+          <!-- Right Coding Studio -->
+          <div class="stack">
+            <div class="card">
+              <div class="card-title">
+                <span>${esc(currentA.title)}</span>
+                <span class="badge accent">${esc(topicName)} • ${esc(currentA.language)}</span>
+              </div>
+              <p style="margin:0 0 8px;">${esc(currentA.description)}</p>
+              <div class="row">
+                <span class="muted">Số test case: <strong>${currentA.testCases.length}</strong></span>
+                <span class="muted">•</span>
+                <span class="muted">Bảo mật Sandbox: Đang bật (chặn truy cập DOM/Storage)</span>
+              </div>
+            </div>
+
+            <div class="studio">
+              <div class="studio-explorer">
+                <div>
+                  <div class="explorer-head">Explorer</div>
+                  <div class="file-row ${state.activeFile==='solution.js'?'active':''}" data-file="solution.js"><span>solution.js</span><span>JS</span></div>
+                  <div class="file-row ${state.activeFile==='notes.md'?'active':''}" data-file="notes.md"><span>notes.md</span><span>MD</span></div>
+                  <div class="file-row ${state.activeFile==='setup-vscode.md'?'active':''}" data-file="setup-vscode.md"><span>setup-vscode.md</span><span>DOC</span></div>
+                </div>
+                <div style="padding:10px 12px;border-top:1px solid #333;font-size:11.5px;color:#8b949e;">
+                  <div>Dòng: <strong id="ui-line-count">${lineCount}</strong></div>
+                  <div>Ký tự: <strong id="ui-char-count">${state.editorCode.length}</strong></div>
+                </div>
+              </div>
+
+              <div class="studio-main">
+                <div class="studio-bar">
+                  <div class="studio-meta">
+                    <span>${state.activeFile}</span>
+                    ${state.cheatDetectedInSession ? '<span style="color:#f59e0b;">Cảnh báo: Dán code khối lượng lớn</span>' : ''}
+                  </div>
+                  <div class="row">
+                    <button class="sm" id="btn-reset-code" style="background:#333;color:#ddd;border-color:#444;">Khôi phục mẫu</button>
+                    <button class="sm" id="btn-run-code" style="background:#0e639c;color:#fff;border-color:#0e639c;">Chạy thử</button>
+                    <button class="sm primary" id="btn-run-tests">Chấm bài (Test)</button>
+                  </div>
+                </div>
+
+                ${mainEditorContent}
+
+                <div class="terminal-pane">
+                  <div class="term-head">
+                    <span>Terminal & Kết quả Test Case</span>
+                    <button class="sm" id="btn-clear-term" style="background:transparent;color:#8b949e;border-color:#333;padding:1px 6px;">Xóa</button>
+                  </div>
+                  ${state.terminalLogs.map(l => `<div style="color:#d4d4d4;">&gt; ${esc(l)}</div>`).join('')}
+                  ${state.testResults ? `
+                    <div style="margin-top:8px;display:grid;gap:6px;">
+                      ${state.testResults.map((r, idx) => `
+                        <div style="padding:6px 10px;border-radius:4px;background:${r.pass ? '#0f291e' : '#2d1616'};border:1px solid ${r.pass ? '#166534' : '#991b1b'};display:flex;justify-content:space-between;align-items:center;">
+                          <span>Test #${idx+1}: input=<code>${esc(r.input)}</code> | kỳ vọng=<code>${esc(r.expected)}</code> | thực tế=<code>${esc(r.actual)}</code></span>
+                          <span style="font-weight:700;color:${r.pass ? '#4ade80' : '#f87171'};">${r.pass ? 'ĐẠT' : 'KHÔNG ĐẠT'} (${r.ms}ms)</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLessonView(isGuest) {
+      const lessons = state.db.lessons.filter(l => !isGuest || l.isPublic);
+      const lesson = lessons.find(l => l.id === state.selectedLessonId) || lessons[0];
+      if (!lesson) return '<div class="card">Chưa có bài giảng công khai.</div>';
+      const lines = lesson.code.split('\n');
+      const step = lesson.walkthrough[state.walkStep] || lesson.walkthrough[0];
+      const themeCls = lesson.theme === 'arcade' ? 'theme-arcade' : lesson.theme === 'hacker' ? 'theme-hacker' : '';
+
+      return `
+        <div class="grid-sidebar">
+          <div class="card">
+            <div class="card-title">Danh sách bài giảng</div>
+            ${lessons.map(l => `
+              <div class="list-item ${l.id === lesson.id ? 'selected' : ''}" data-select-l="${l.id}">
+                <div style="font-weight:600;">${esc(l.title)}</div>
+                <div class="muted">Theme: ${l.theme}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="stack">
+            <div class="card lesson-box ${themeCls}">
+              <div class="card-title">
+                <span>${esc(lesson.title)}</span>
+                <span class="badge accent">Theme: ${esc(lesson.theme)}</span>
+              </div>
+              <p class="muted" style="margin-top:0;">${esc(lesson.summary)}</p>
+
+              <!-- Visual Mode 3: Line-by-Line Walkthrough -->
+              <div style="background:#1e1e1e;color:#d4d4d4;border-radius:6px;padding:12px;margin:12px 0;">
+                <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-family:var(--font-mono);font-size:12px;color:#9cdcfe;">Chế độ 3: Giải thích từng dòng (Bước ${state.walkStep + 1}/${lesson.walkthrough.length})</span>
+                  <div class="row">
+                    <button class="sm" id="btn-walk-prev">Bước trước</button>
+                    <button class="sm primary" id="btn-walk-next">Bước tiếp</button>
+                    <button class="sm" id="btn-run-lesson-code">Chạy code bài giảng</button>
+                  </div>
+                </div>
+                ${lines.map((ln, idx) => `
+                  <div class="walk-line ${step && step.line === idx + 1 ? 'active' : ''}">
+                    <span style="color:#6e7681;width:22px;">${idx + 1}</span>
+                    <span>${esc(ln)}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${step ? `
+                <div class="walk-explain" style="color:var(--ink);">
+                  <div><strong>Dòng ${step.line}:</strong> ${esc(step.explain)}</div>
+                  <div class="muted" style="margin-top:4px;font-family:var(--font-mono);">Trạng thái biến: <strong>${esc(step.vars)}</strong></div>
+                </div>
+              ` : ''}
+              <div id="lesson-run-out" class="muted" style="margin-top:8px;font-family:var(--font-mono);"></div>
+            </div>
+
+            ${lesson.quiz ? `
+              <div class="card">
+                <div class="card-title">Câu đố nhanh trong bài giảng</div>
+                <p style="margin:0 0 10px;font-weight:500;">${esc(lesson.quiz.question)}</p>
+                <div class="row">
+                  ${lesson.quiz.options.map((opt, idx) => `<button class="quiz-opt" data-qidx="${idx}">${esc(opt)}</button>`).join('')}
+                </div>
+                <div id="quiz-feedback" style="margin-top:8px;font-weight:600;"></div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentSpace() {
+      const u = state.currentUser;
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Hồ sơ Sinh viên (Tra cứu từ Email trường)</div>
+            <table>
+              <tr><th>Họ và tên</th><td>${esc(u.fullName)}</td></tr>
+              <tr><th>Lớp chuyên ngành</th><td>${esc(u.className)}</td></tr>
+              <tr><th>Email trường cấp</th><td>${esc(u.email)}</td></tr>
+              <tr><th>Số điện thoại</th><td>${esc(u.phone || '(Không bắt buộc)')}</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Lộ trình học tập cá nhân</div>
+            <div class="stack">
+              ${state.db.roadmap.map(r => `
+                <label class="row" style="cursor:pointer;">
+                  <input type="checkbox" data-road="${r.id}" ${r.done ? 'checked' : ''} style="width:auto;" />
+                  <span style="${r.done ? 'text-decoration:line-through;color:var(--muted);' : ''}">${esc(r.text)}</span>
+                </label>
+              `).join('')}
+              <div class="row" style="margin-top:6px;">
+                <input type="text" id="new-road-text" placeholder="Thêm mục tiêu cá nhân mới..." style="flex:1;" />
+                <button class="primary sm" id="btn-add-road">Thêm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentQA() {
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Hỏi đáp trực tiếp với Giảng viên</div>
+            <div class="stack" style="margin-bottom:14px;">
+              ${state.db.questions.map(q => `
+                <div style="border:1px solid var(--border);border-radius:6px;padding:10px;">
+                  <div class="muted">${esc(q.author)} • Chủ đề: ${esc(q.topic)}</div>
+                  <div style="font-weight:600;margin:4px 0;">${esc(q.text)}</div>
+                  ${q.reply ? `<div style="background:var(--accent-soft);padding:8px;border-radius:5px;font-size:13px;"><strong>GV trả lời:</strong> ${esc(q.reply)}</div>` : '<div class="muted">Đang chờ giảng viên phản hồi...</div>'}
+                </div>
+              `).join('')}
+            </div>
+            <div class="stack">
+              <input type="text" id="qa-topic" placeholder="Chủ đề câu hỏi (vd: Vòng lặp)" />
+              <textarea id="qa-text" rows="2" placeholder="Nhập câu hỏi hoặc góp ý gửi thầy/cô..."></textarea>
+              <button class="primary" id="btn-send-qa">Gửi câu hỏi</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Thông báo & Lịch học Online (Zoom)</div>
+            ${state.db.announcements.map(ann => `
+              <div style="border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:700;">${esc(ann.title)}</div>
+                <p style="margin:4px 0 8px;">${esc(ann.content)}</p>
+                ${ann.meetingUrl ? `<a href="${esc(ann.meetingUrl)}" target="_blank" style="color:var(--accent);font-weight:600;">Tham gia phòng học trực tuyến →</a>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- TEACHER CONSOLE ---
+    function renderTeacher() {
+      const tabs = [
+        { id: 'lessons_mgr', label: '1. Thiết kế Bài giảng' },
+        { id: 'assign_mgr', label: '2. CRUD Bài tập & Test Case' },
+        { id: 'analytics', label: '3. Tiến độ lớp & Chống gian lận' },
+        { id: 'teacher_profile', label: '4. Hồ sơ & Thông báo Zoom' }
+      ];
+
+      let body = '';
+      if (state.activeTab === 'lessons_mgr') {
+        body = `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Tạo bài giảng tương tác (Không chỉ là slide/text)</div>
+              <div class="stack">
+                <div class="row">
+                  <button class="sm" id="btn-tpl-loop">Dùng mẫu nhanh: Vòng lặp</button>
+                  <button class="sm" id="btn-tpl-arr">Dùng mẫu nhanh: Mảng</button>
+                </div>
+                <input type="text" id="new-l-title" placeholder="Tiêu đề bài giảng..." />
+                <div class="row">
+                  <select id="new-l-theme" style="flex:1;">
+                    <option value="standard">Theme: Standard Lab</option>
+                    <option value="arcade">Theme: Retro Arcade (Game)</option>
+                    <option value="hacker">Theme: Terminal Hacker</option>
+                  </select>
+                  <label class="row" style="width:auto;"><input type="checkbox" id="new-l-pub" checked style="width:auto;" /> Công khai cho Khách</label>
+                </div>
+                <input type="text" id="new-l-summary" placeholder="Tóm tắt mục tiêu bài học..." />
+                <textarea id="new-l-code" rows="4" style="font-family:var(--font-mono);" placeholder="Code mẫu chạy trực tiếp trong bài giảng..."></textarea>
+                <button class="primary" id="btn-create-lesson">Xuất bản bài giảng</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Bài giảng hiện có (${state.db.lessons.length})</div>
+              ${state.db.lessons.map(l => `
+                <div class="list-item" style="cursor:default;">
+                  <div class="row" style="justify-content:space-between;">
+                    <strong>${esc(l.title)}</strong>
+                    <span class="badge neutral">${l.theme} • ${l.isPublic ? 'Public' : 'Nội bộ'}</span>
+                  </div>
+                  <div class="muted" style="margin-top:4px;">${esc(l.summary)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'assign_mgr') {
+        body = `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Thêm Bài tập & Bộ Test Case mới</div>
+              <div class="stack">
+                <input type="text" id="new-a-title" placeholder="Tên bài tập..." />
+                <div class="row">
+                  <select id="new-a-diff" style="flex:1;">
+                    <option value="Dễ">Dễ</option><option value="Trung bình">Trung bình</option><option value="Khó">Khó</option>
+                  </select>
+                  <select id="new-a-topic" style="flex:1;">
+                    ${state.db.topics.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <textarea id="new-a-desc" rows="2" placeholder="Đề bài (ví dụ: Viết hàm solve(n)...)"></textarea>
+                <textarea id="new-a-starter" rows="4" style="font-family:var(--font-mono);" placeholder="Code khung ban đầu...">function solve(n) {\n  return n;\n}</textarea>
+                <div class="row">
+                  <input type="text" id="new-a-tc-in" placeholder="Test input (vd: 5)" style="flex:1;" />
+                  <input type="text" id="new-a-tc-out" placeholder="Expected output (vd: 10)" style="flex:1;" />
+                </div>
+                <label class="row"><input type="checkbox" id="new-a-pub" checked style="width:auto;" /> Cho phép Khách xem thử</label>
+                <button class="primary" id="btn-create-assign">Lưu bài tập</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Quản lý Bài tập (${state.db.assignments.length})</div>
+              <table>
+                <thead><tr><th>Bài tập</th><th>Độ khó</th><th>Test</th><th>Hiển thị</th><th></th></tr></thead>
+                <tbody>
+                  ${state.db.assignments.map(a => `
+                    <tr>
+                      <td><strong>${esc(a.title)}</strong></td>
+                      <td>${a.difficulty}</td>
+                      <td>${a.testCases.length}</td>
+                      <td>${a.isPublic ? 'Public' : 'Lớp'}</td>
+                      <td><button class="sm danger" data-del-a="${a.id}">Xóa</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'analytics') {
+        const subs = state.db.submissions;
+        const passCount = subs.filter(s => s.status === 'Đạt').length;
+        const cheatCount = subs.filter(s => s.cheatFlag).length;
+        body = `
+          <div class="kpi-strip">
+            <div class="kpi"><div class="kpi-label">Tổng bài nộp</div><div class="kpi-val">${subs.length}</div></div>
+            <div class="kpi"><div class="kpi-label">Tỷ lệ đạt</div><div class="kpi-val">${subs.length ? Math.round(passCount/subs.length*100) : 0}%</div></div>
+            <div class="kpi"><div class="kpi-label">Chủ đề khó nhất</div><div class="kpi-val" style="font-size:16px;">Kiểm tra số nguyên tố</div></div>
+            <div class="kpi"><div class="kpi-label">Cảnh báo gian lận</div><div class="kpi-val" style="color:var(--danger);">${cheatCount}</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Lịch sử nộp bài & Phát hiện bất thường</div>
+              <table>
+                <thead><tr><th>Sinh viên</th><th>Bài tập</th><th>Kết quả</th><th>Gian lận</th></tr></thead>
+                <tbody>
+                  ${subs.map(s => {
+                    const aTitle = state.db.assignments.find(a => a.id === s.assignmentId)?.title || s.assignmentId;
+                    return `
+                      <tr>
+                        <td>${esc(s.studentName)}</td>
+                        <td>${esc(aTitle)}</td>
+                        <td><span class="badge ${s.status==='Đạt'?'easy':'hard'}">${s.passed}/${s.total} (${s.status})</span></td>
+                        <td>${s.cheatFlag ? '<span class="badge hard">Paste spike</span>' : '<span class="muted">Bình thường</span>'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title">Trả lời câu hỏi Sinh viên</div>
+              <div class="stack">
+                ${state.db.questions.map(q => `
+                  <div style="border:1px solid var(--border);border-radius:6px;padding:10px;">
+                    <div class="muted">${esc(q.author)}</div>
+                    <div style="font-weight:600;margin:4px 0;">${esc(q.text)}</div>
+                    <div class="row">
+                      <input type="text" data-reply-input="${q.id}" value="${esc(q.reply || '')}" placeholder="Nhập câu trả lời..." style="flex:1;" />
+                      <button class="sm primary" data-reply-btn="${q.id}">Gửi</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const gv = state.currentUser;
+        body = `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Hồ sơ Giảng viên</div>
+              <div class="stack">
+                <input type="text" id="gv-name" value="${esc(gv.fullName)}" />
+                <input type="text" id="gv-dept" value="${esc(gv.department || '')}" />
+                <textarea id="gv-bio" rows="3">${esc(gv.bio || '')}</textarea>
+                <button class="primary" id="btn-save-gv">Cập nhật hồ sơ</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Gửi thông báo & Tạo link họp Online</div>
+              <div class="stack">
+                <input type="text" id="ann-title" placeholder="Tiêu đề thông báo..." />
+                <textarea id="ann-content" rows="2" placeholder="Nội dung thông báo gửi cả lớp..."></textarea>
+                <input type="text" id="ann-url" placeholder="Link Zoom / Google Meet (vd: https://zoom.us/j/...)" />
+                <button class="primary" id="btn-add-ann">Đăng thông báo</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="tabs">
+          ${tabs.map(t => `<button class="tab-btn ${state.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+        </div>
+        ${body}
+      `;
+    }
+
+    // --- ADMIN PANEL (PIN PROTECTED + NO-CODE SITE CUSTOMIZER) ---
+    function renderAdmin() {
+      if (!state.adminUnlocked) {
+        return `
+          <div class="card" style="max-width:420px;margin:40px auto;">
+            <div class="card-title">Bảo mật không gian Quản trị viên</div>
+            <p class="muted">Nhập mã PIN quản trị để mở khóa cấu hình hệ thống (PIN demo: <strong>1234</strong>).</p>
+            <div class="row">
+              <input type="password" id="admin-pin-input" placeholder="Nhập mã PIN..." style="flex:1;" />
+              <button class="primary" id="btn-unlock-admin">Mở khóa</button>
+            </div>
+          </div>
+        `;
+      }
+      const cfg = state.db.siteConfig;
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Tùy chỉnh Trang chủ Không cần Code (No-Code CMS)</div>
+            <div class="stack">
+              <div><label class="muted">Tên nền tảng</label><input type="text" id="cfg-name" value="${esc(cfg.appName)}" /></div>
+              <div><label class="muted">Khẩu hiệu (Tagline)</label><input type="text" id="cfg-tag" value="${esc(cfg.tagline)}" /></div>
+              <div><label class="muted">Banner thông báo toàn trường</label><input type="text" id="cfg-banner" value="${esc(cfg.bannerText)}" /></div>
+              <div class="row">
+                <div style="flex:1;"><label class="muted">Màu chủ đạo</label><input type="color" id="cfg-color" value="${cfg.accentColor}" style="height:36px;padding:2px;" /></div>
+                <label class="row" style="flex:1;margin-top:16px;"><input type="checkbox" id="cfg-guest" ${cfg.allowGuest?'checked':''} style="width:auto;" /> Cho phép Khách truy cập</label>
+              </div>
+              <div class="row">
+                <button class="primary" id="btn-save-cfg">Áp dụng ngay</button>
+                <button id="btn-export-db">Xuất db.json</button>
+                <button class="danger" id="btn-reset-db">Reset dữ liệu mẫu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Quản lý Tài khoản & Chống Spam / Tài khoản giả</div>
+            <table>
+              <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr></thead>
+              <tbody>
+                ${state.db.users.map(u => `
+                  <tr>
+                    <td>${esc(u.fullName)}</td>
+                    <td>${esc(u.email)}</td>
+                    <td>${u.role}</td>
+                    <td><span class="badge ${u.status==='active'?'easy':'hard'}">${u.status}</span></td>
+                    <td><button class="sm" data-toggle-user="${u.id}">${u.status==='active'?'Khóa':'Mở'}</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. EVENT BINDINGS
+    // =========================================================================
+    function bindCommonTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; render(); });
+      });
+    }
+
+    function bindStudentEvents() {
+      bindCommonTabs();
+
+      // Filters
+      const fq = document.getElementById('filter-q');
+      if (fq) fq.addEventListener('input', e => { state.filters.q = e.target.value; render(); });
+      const fd = document.getElementById('filter-diff');
+      if (fd) fd.addEventListener('change', e => { state.filters.difficulty = e.target.value; render(); });
+      const ft = document.getElementById('filter-topic');
+      if (ft) ft.addEventListener('change', e => { state.filters.topicId = e.target.value; render(); });
+
+      // Select assignment
+      document.querySelectorAll('[data-select-a]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.selectedAssignmentId = el.dataset.selectA;
+          const a = state.db.assignments.find(x => x.id === state.selectedAssignmentId);
+          state.editorCode = a.starterCode;
+          state.activeFile = 'solution.js';
+          state.testResults = null;
+          state.cheatDetectedInSession = false;
+          render();
+        });
+      });
+
+      // File explorer
+      document.querySelectorAll('[data-file]').forEach(el => {
+        el.addEventListener('click', () => { state.activeFile = el.dataset.file; render(); });
+      });
+
+      // Editor live syntax highlight & line count & anti-cheat paste detector
+      const codeInput = document.getElementById('code-input');
+      const codeHL = document.getElementById('code-highlight');
+      const lineNums = document.getElementById('line-nums');
+      if (codeInput && codeHL) {
+        codeInput.addEventListener('input', () => {
+          state.editorCode = codeInput.value;
+          codeHL.innerHTML = highlightJS(state.editorCode);
+          const lines = state.editorCode.split('\n').length;
+          if (lineNums) lineNums.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+          const lc = document.getElementById('ui-line-count'); if (lc) lc.textContent = lines;
+          const cc = document.getElementById('ui-char-count'); if (cc) cc.textContent = state.editorCode.length;
+        });
+        codeInput.addEventListener('scroll', () => {
+          codeHL.scrollTop = codeInput.scrollTop;
+          codeHL.scrollLeft = codeInput.scrollLeft;
+          if (lineNums) lineNums.scrollTop = codeInput.scrollTop;
+        });
+        codeInput.addEventListener('paste', e => {
+          const text = (e.clipboardData || window.clipboardData).getData('text');
+          if (text && text.length > 120) {
+            state.cheatDetectedInSession = true;
+          }
+        });
+      }
+
+      const btnReset = document.getElementById('btn-reset-code');
+      if (btnReset) btnReset.addEventListener('click', () => {
+        const a = state.db.assignments.find(x => x.id === state.selectedAssignmentId);
+        state.editorCode = a.starterCode;
+        state.testResults = null;
+        render();
+      });
+
+      const btnRun = document.getElementById('btn-run-code');
+      if (btnRun) btnRun.addEventListener('click', () => {
+        const res = runCodeSafely(state.editorCode, null);
+        state.testResults = null;
+        state.terminalLogs = res.error ? [res.error] : res.logs;
+        render();
+      });
+
+      const btnTest = document.getElementById('btn-run-tests');
+      if (btnTest) btnTest.addEventListener('click', () => {
+        const a = state.db.assignments.find(x => x.id === state.selectedAssignmentId);
+        const res = runCodeSafely(state.editorCode, a.testCases);
+        if (res.error) {
+          state.terminalLogs = [res.error];
+          state.testResults = null;
+        } else {
+          state.testResults = res.testResults;
+          const passed = res.testResults.filter(r => r.pass).length;
+          const total = res.testResults.length;
+          state.terminalLogs = [`Hoàn tất chấm tự động: ${passed}/${total} test đạt.`];
+          if (state.role === 'student' && state.currentUser) {
+            state.db.submissions.unshift({
+              id: 's_' + Date.now(),
+              studentId: state.currentUser.id,
+              studentName: state.currentUser.fullName,
+              assignmentId: a.id,
+              passed, total,
+              status: passed === total ? 'Đạt' : 'Chưa đạt',
+              cheatFlag: state.cheatDetectedInSession,
+              createdAt: new Date().toLocaleString('vi-VN')
+            });
+            saveDB();
+          }
+        }
+        render();
+      });
+
+      const btnClearTerm = document.getElementById('btn-clear-term');
+      if (btnClearTerm) btnClearTerm.addEventListener('click', () => { state.terminalLogs = []; state.testResults = null; render(); });
+
+      const btnSaveInlineNote = document.getElementById('btn-save-inline-note');
+      if (btnSaveInlineNote) btnSaveInlineNote.addEventListener('click', () => {
+        state.db.notes[state.selectedAssignmentId] = document.getElementById('inline-note-input').value;
+        saveDB();
+        alert('Đã lưu ghi chú cho bài học này!');
+      });
+
+      // Lesson Walkthrough
+      document.querySelectorAll('[data-select-l]').forEach(el => {
+        el.addEventListener('click', () => { state.selectedLessonId = el.dataset.selectL; state.walkStep = 0; render(); });
+      });
+      const prevW = document.getElementById('btn-walk-prev');
+      if (prevW) prevW.addEventListener('click', () => { state.walkStep = Math.max(0, state.walkStep - 1); render(); });
+      const nextW = document.getElementById('btn-walk-next');
+      if (nextW) nextW.addEventListener('click', () => {
+        const l = state.db.lessons.find(x => x.id === state.selectedLessonId) || state.db.lessons[0];
+        state.walkStep = Math.min(l.walkthrough.length - 1, state.walkStep + 1);
+        render();
+      });
+      const runLC = document.getElementById('btn-run-lesson-code');
+      if (runLC) runLC.addEventListener('click', () => {
+        const l = state.db.lessons.find(x => x.id === state.selectedLessonId) || state.db.lessons[0];
+        const res = runCodeSafely(l.code, null);
+        document.getElementById('lesson-run-out').textContent = 'Output trực tiếp: ' + res.logs.join(' | ');
+      });
+      document.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const l = state.db.lessons.find(x => x.id === state.selectedLessonId) || state.db.lessons[0];
+          const ok = Number(btn.dataset.qidx) === l.quiz.answerIndex;
+          const fb = document.getElementById('quiz-feedback');
+          fb.style.color = ok ? 'var(--ok)' : 'var(--danger)';
+          fb.textContent = ok ? 'Chính xác! Bạn hiểu đúng điều kiện dừng của vòng lặp.' : 'Chưa đúng, hãy thử bước qua từng dòng ở trên để kiểm tra lại.';
+        });
+      });
+
+      // Roadmap & QA
+      document.querySelectorAll('[data-road]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const r = state.db.roadmap.find(x => x.id === cb.dataset.road);
+          if (r) { r.done = cb.checked; saveDB(); render(); }
+        });
+      });
+      const btnAddRoad = document.getElementById('btn-add-road');
+      if (btnAddRoad) btnAddRoad.addEventListener('click', () => {
+        const val = document.getElementById('new-road-text').value.trim();
+        if (!val) return;
+        state.db.roadmap.push({ id: 'r_' + Date.now(), text: val, done: false });
+        saveDB(); render();
+      });
+      const btnSendQA = document.getElementById('btn-send-qa');
+      if (btnSendQA) btnSendQA.addEventListener('click', () => {
+        const topic = document.getElementById('qa-topic').value.trim() || 'Chung';
+        const text = document.getElementById('qa-text').value.trim();
+        if (!text) return;
+        state.db.questions.unshift({ id: 'q_' + Date.now(), author: `${state.currentUser.fullName} (${state.currentUser.className})`, topic, text, reply: '' });
+        saveDB(); render();
+      });
+    }
+
+    function bindTeacherEvents() {
+      bindCommonTabs();
+
+      const tplLoop = document.getElementById('btn-tpl-loop');
+      if (tplLoop) tplLoop.addEventListener('click', () => {
+        document.getElementById('new-l-title').value = 'Mẫu nhanh: Vòng lặp While & Điều kiện dừng';
+        document.getElementById('new-l-summary').value = 'Minh họa đếm ngược bằng while.';
+        document.getElementById('new-l-code').value = 'let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}';
+      });
+      const tplArr = document.getElementById('btn-tpl-arr');
+      if (tplArr) tplArr.addEventListener('click', () => {
+        document.getElementById('new-l-title').value = 'Mẫu nhanh: Duyệt mảng cơ bản';
+        document.getElementById('new-l-summary').value = 'Tính tổng các phần tử trong mảng.';
+        document.getElementById('new-l-code').value = 'const arr = [2, 4, 6];\nconsole.log(arr.reduce((a, b) => a + b, 0));';
+      });
+
+      const btnCreateL = document.getElementById('btn-create-lesson');
+      if (btnCreateL) btnCreateL.addEventListener('click', () => {
+        const title = document.getElementById('new-l-title').value.trim();
+        const code = document.getElementById('new-l-code').value;
+        if (!title) return alert('Vui lòng nhập tiêu đề bài giảng.');
+        state.db.lessons.push({
+          id: 'l_' + Date.now(),
+          title,
+          theme: document.getElementById('new-l-theme').value,
+          isPublic: document.getElementById('new-l-pub').checked,
+          summary: document.getElementById('new-l-summary').value,
+          code: code || 'console.log("Hello Codeskill");',
+          walkthrough: [{ line: 1, vars: '(trống)', explain: 'Thực thi dòng đầu tiên của bài giảng.' }],
+          quiz: null
+        });
+        saveDB(); render();
+      });
+
+      const btnCreateA = document.getElementById('btn-create-assign');
+      if (btnCreateA) btnCreateA.addEventListener('click', () => {
+        const title = document.getElementById('new-a-title').value.trim();
+        if (!title) return alert('Vui lòng nhập tên bài tập.');
+        state.db.assignments.push({
+          id: 'a_' + Date.now(),
+          title,
+          difficulty: document.getElementById('new-a-diff').value,
+          topicId: document.getElementById('new-a-topic').value,
+          language: 'JavaScript',
+          isPublic: document.getElementById('new-a-pub').checked,
+          description: document.getElementById('new-a-desc').value || 'Hoàn thành hàm solve().',
+          starterCode: document.getElementById('new-a-starter').value,
+          testCases: [{ id: 'tc_' + Date.now(), input: document.getElementById('new-a-tc-in').value || '1', expected: document.getElementById('new-a-tc-out').value || '1' }]
+        });
+        saveDB(); render();
+      });
+
+      document.querySelectorAll('[data-del-a]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.db.assignments = state.db.assignments.filter(a => a.id !== btn.dataset.delA);
+          saveDB(); render();
+        });
+      });
+
+      document.querySelectorAll('[data-reply-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = state.db.questions.find(x => x.id === btn.dataset.replyBtn);
+          const inp = document.querySelector(`[data-reply-input="${btn.dataset.replyBtn}"]`);
+          if (q && inp) { q.reply = inp.value; saveDB(); alert('Đã gửi phản hồi cho sinh viên.'); render(); }
+        });
+      });
+
+      const btnSaveGV = document.getElementById('btn-save-gv');
+      if (btnSaveGV) btnSaveGV.addEventListener('click', () => {
+        state.currentUser.fullName = document.getElementById('gv-name').value;
+        state.currentUser.department = document.getElementById('gv-dept').value;
+        state.currentUser.bio = document.getElementById('gv-bio').value;
+        saveDB(); alert('Đã cập nhật hồ sơ giảng viên.'); render();
+      });
+
+      const btnAddAnn = document.getElementById('btn-add-ann');
+      if (btnAddAnn) btnAddAnn.addEventListener('click', () => {
+        const title = document.getElementById('ann-title').value.trim();
+        if (!title) return;
+        state.db.announcements.unshift({
+          id: 'ann_' + Date.now(), title,
+          content: document.getElementById('ann-content').value,
+          meetingUrl: document.getElementById('ann-url').value,
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        saveDB(); alert('Đã đăng thông báo tới lớp.'); render();
+      });
+    }
+
+    function bindAdminEvents() {
+      const btnUnlock = document.getElementById('btn-unlock-admin');
+      if (btnUnlock) btnUnlock.addEventListener('click', () => {
+        if (document.getElementById('admin-pin-input').value === '1234') {
+          state.adminUnlocked = true; render();
+        } else { alert('Sai mã PIN quản trị (Gợi ý demo: 1234).'); }
+      });
+
+      const btnSaveCfg = document.getElementById('btn-save-cfg');
+      if (btnSaveCfg) btnSaveCfg.addEventListener('click', () => {
+        state.db.siteConfig = {
+          appName: document.getElementById('cfg-name').value,
+          tagline: document.getElementById('cfg-tag').value,
+          bannerText: document.getElementById('cfg-banner').value,
+          accentColor: document.getElementById('cfg-color').value,
+          allowGuest: document.getElementById('cfg-guest').checked
+        };
+        saveDB(); render();
+      });
+
+      const btnExport = document.getElementById('btn-export-db');
+      if (btnExport) btnExport.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.db, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'db.json';
+        a.click();
+      });
+
+      const btnResetDB = document.getElementById('btn-reset-db');
+      if (btnResetDB) btnResetDB.addEventListener('click', () => {
+        localStorage.removeItem(DB_KEY);
+        state.db = loadDB();
+        render();
+      });
+
+      document.querySelectorAll('[data-toggle-user]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = state.db.users.find(x => x.id === btn.dataset.toggleUser);
+          if (u) { u.status = u.status === 'active' ? 'suspended' : 'active'; saveDB(); render(); }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. GLOBAL HEADER & LOGIN MODAL EVENTS
+    // =========================================================================
+    document.querySelectorAll('.role-pill').forEach(btn => {
+      btn.addEventListener('click', () => switchRole(btn.dataset.switch));
+    });
+
+    const loginModal = document.getElementById('login-modal');
+    document.getElementById('btn-open-login').addEventListener('click', () => loginModal.classList.remove('hidden'));
+    document.querySelectorAll('.quick-email').forEach(btn => {
+      btn.addEventListener('click', () => { document.getElementById('login-email-input').value = btn.dataset.email; });
+    });
+    document.getElementById('btn-login-guest').addEventListener('click', () => {
+      loginModal.classList.add('hidden');
+      switchRole('guest');
+    });
+    document.getElementById('btn-login-submit').addEventListener('click', () => {
+      const email = document.getElementById('login-email-input').value.trim().toLowerCase();
+      const errEl = document.getElementById('login-error');
+      const user = state.db.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Không tìm thấy email trong hệ thống trường. Hãy thử tài khoản mẫu bên dưới.';
+        return;
+      }
+      if (user.status !== 'active') {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Tài khoản này đang bị tạm khóa bởi Quản trị viên.';
+        return;
+      }
+      errEl.style.display = 'none';
+      loginModal.classList.add('hidden');
+      state.role = user.role;
+      state.currentUser = user;
+      state.activeTab = user.role === 'student' ? 'practice' : user.role === 'teacher' ? 'lessons_mgr' : 'site_cfg';
+      render();
+    });
+
+    // Initial boot
+    render();
+  </script>
+</body>
+</html>
