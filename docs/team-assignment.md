@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **SV1** | *[Doãn Khánh Hà]* | *[2551261019]* | - **Khách:** `visitor-problem-overview.html`, `visitor-problem-statements.html`, `visitor-topic-feedback.html`<br>- **Sinh viên:** `student-problem-list.html`, `student-code-editor.html`, `student-test-result.html` | Một phần giao diện dùng chung, tô màu cú pháp trên editor, responsive. |
 | **SV2** | *[Điền họ tên SV2]* | *[MSSV]* | - **Sinh viên:** `student-code-explain.html`, `student-dashboard.html` (và module trắc nghiệm thuật toán nếu tách/tích hợp)<br>- **Quản trị viên:** `admin-dashboard.html`, `admin-user-management.html`, `admin-problem-config.html` | JavaScript / dữ liệu / mock API (`db.json`, LocalStorage/JSON Server); review Pull Request. |
-| **SV3** | *[Điền họ tên SV3]* | *[MSSV]* | - **Giảng viên:** `teacher-dashboard.html`, `teacher-problem-manage.html`, `teacher-test-case-build.html`, `teacher-grading.html`, `teacher-analysis.html` | Tích hợp bố cục, điều hướng xuyên suốt, dashboard, tính nhất quán toàn dự án và phát hành. |
+| **SV3** | *[Nguyễn Phạm Sơn Hà]* | *[2551261020]* | - **Giảng viên:** `teacher-dashboard.html`, `teacher-problem-manage.html`, `teacher-test-case-build.html`, `teacher-grading.html`, `teacher-analysis.html` | Tích hợp bố cục, điều hướng xuyên suốt, dashboard, tính nhất quán toàn dự án và phát hành. |
 
 ---
 
