@@ -10,9 +10,9 @@
 
 | STT | Mã màn hình | Tên màn hình | Tệp giao diện | CRUD / Trạng thái | Chức năng chính | Người phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 1 | `SCR-G-01` | Tổng quan bài tập | `visitor-problem-overview.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem tổng quan thư viện bài tập lập trình, giới thiệu khóa/môn học. | SV1 |
-| 2 | `SCR-G-02` | Đề bài mẫu | `visitor-problem-statements.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem thử đề bài mẫu, mô tả đầu vào/đầu ra và yêu cầu bài toán. | SV1 |
-| 3 | `SCR-G-03` | Góp ý chủ đề | `visitor-topic-feedback.html` | `C/R` (Đang chờ / Thành công / Lỗi) | Gửi đề xuất/góp ý chủ đề lập trình cần bổ sung. | SV1 |
+| 1 | `SCR-G-01` | Tổng quan bài tập | `visitor-problem-overview.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem tổng quan thư viện bài tập lập trình, giới thiệu khóa/môn học. | Doãn Khánh Hà |
+| 2 | `SCR-G-02` | Đề bài mẫu | `visitor-problem-statements.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem thử đề bài mẫu, mô tả đầu vào/đầu ra và yêu cầu bài toán. | Doãn Khánh Hà |
+| 3 | `SCR-G-03` | Góp ý chủ đề | `visitor-topic-feedback.html` | `C/R` (Đang chờ / Thành công / Lỗi) | Gửi đề xuất/góp ý chủ đề lập trình cần bổ sung. | Doãn Khánh Hà |
 
 ---
 
@@ -21,9 +21,9 @@
 | STT | Mã màn hình | Tên màn hình | Tệp giao diện | CRUD / Trạng thái | Chức năng chính | Người phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
 | 4 | `SCR-S-01` | Bảng điều khiển | `student-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Hoàn thành) | Theo dõi tiến độ học tập, điểm số, số bài đã làm và kết quả nộp bài. | SV2 |
-| 5 | `SCR-S-02` | Danh sách bài tập | `student-problem-list.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Duyệt, tìm kiếm và chọn bài tập theo chủ đề và mức độ khó. | SV1 |
-| 6 | `SCR-S-03` | Trình soạn thảo & nộp bài | `student-code-editor.html` | `C/R/U` (Đang chờ / Thành công / Lỗi) | Viết code với trình soạn thảo tô màu cú pháp, đếm dòng, kiểm tra hợp lệ và nộp bài. | SV1 |
-| 7 | `SCR-S-04` | Kết quả test | `student-test-result.html` | `R` (Thành công / Lỗi / Đang chờ) | Xem kết quả chạy test từng ca đạt/không đạt, input, expected/actual output và thông báo lỗi. | SV1 |
+| 5 | `SCR-S-02` | Danh sách bài tập | `student-problem-list.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Duyệt, tìm kiếm và chọn bài tập theo chủ đề và mức độ khó. | Doãn Khánh Hà |
+| 6 | `SCR-S-03` | Trình soạn thảo & nộp bài | `student-code-editor.html` | `C/R/U` (Đang chờ / Thành công / Lỗi) | Viết code với trình soạn thảo tô màu cú pháp, đếm dòng, kiểm tra hợp lệ và nộp bài. | Doãn Khánh Hà |
+| 7 | `SCR-S-04` | Kết quả test | `student-test-result.html` | `R` (Thành công / Lỗi / Đang chờ) | Xem kết quả chạy test từng ca đạt/không đạt, input, expected/actual output và thông báo lỗi. | Doãn Khánh Hà |
 | 8 | `SCR-S-05` | Học giải thích code | `student-code-explain.html` | `R` (Đang tải / Rỗng / Lỗi / Hoàn thành) | Xem giải thích từng dòng code, độ phức tạp thuật toán, mẹo cải thiện và mô phỏng luồng chạy (tracing). | SV2 |
 
 ---
