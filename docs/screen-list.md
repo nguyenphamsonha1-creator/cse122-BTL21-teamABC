@@ -32,11 +32,11 @@
 
 | STT | Mã màn hình | Tên màn hình | Tệp giao diện | CRUD / Trạng thái | Chức năng chính | Người phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 9 | `SCR-T-01` | Bảng điều khiển | `teacher-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem tổng quan lớp học, danh sách bài tập và tỷ lệ hoàn thành/đạt. | SV3 |
-| 10 | `SCR-T-02` | Quản lý bài tập | `teacher-problem-manage.html` | `C/R/U/D (Lưu trữ)` | Tạo, xem, sửa, lưu trữ bài tập, đáp án mẫu và mức độ khó. | SV3 |
-| 11 | `SCR-T-03` | Cấu hình bộ test | `teacher-test-case-build.html` | `C/R/U` (Đang chờ / Thành công / Lỗi) | Tạo và cấu hình các test-case so khớp đầu vào/đầu ra cho từng bài tập. | SV3 |
-| 12 | `SCR-T-04` | Chấm bài | `teacher-grading.html` | `C/R/U` (Đang chờ / Bị từ chối / Hoàn thành) | Xem bài nộp của sinh viên, chấm điểm hoặc điều chỉnh điểm và nhận xét. | SV3 |
-| 13 | `SCR-T-05` | Phân tích năng lực | `teacher-analysis.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem báo cáo phân tích năng lực làm bài của lớp theo từng chủ đề. | SV3 |
+| 9 | `SCR-T-01` | Bảng điều khiển | `teacher-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem tổng quan lớp học, danh sách bài tập và tỷ lệ hoàn thành/đạt. | Nguyễn Phạm Sơn Hà |
+| 10 | `SCR-T-02` | Quản lý bài tập | `teacher-problem-manage.html` | `C/R/U/D (Lưu trữ)` | Tạo, xem, sửa, lưu trữ bài tập, đáp án mẫu và mức độ khó. | Nguyễn Phạm Sơn Hà |
+| 11 | `SCR-T-03` | Cấu hình bộ test | `teacher-test-case-build.html` | `C/R/U` (Đang chờ / Thành công / Lỗi) | Tạo và cấu hình các test-case so khớp đầu vào/đầu ra cho từng bài tập. | Nguyễn Phạm Sơn Hà |
+| 12 | `SCR-T-04` | Chấm bài | `teacher-grading.html` | `C/R/U` (Đang chờ / Bị từ chối / Hoàn thành) | Xem bài nộp của sinh viên, chấm điểm hoặc điều chỉnh điểm và nhận xét. | Nguyễn Phạm Sơn Hà |
+| 13 | `SCR-T-05` | Phân tích năng lực | `teacher-analysis.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Xem báo cáo phân tích năng lực làm bài của lớp theo từng chủ đề. | Nguyễn Phạm Sơn Hà |
 
 ---
 
