@@ -20,11 +20,11 @@
 
 | STT | Mã màn hình | Tên màn hình | Tệp giao diện | CRUD / Trạng thái | Chức năng chính | Người phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 4 | `SCR-S-01` | Bảng điều khiển | `student-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Hoàn thành) | Theo dõi tiến độ học tập, điểm số, số bài đã làm và kết quả nộp bài. | SV2 |
+| 4 | `SCR-S-01` | Bảng điều khiển | `student-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Hoàn thành) | Theo dõi tiến độ học tập, điểm số, số bài đã làm và kết quả nộp bài. | Nguyễn Ngọc Tuấn |
 | 5 | `SCR-S-02` | Danh sách bài tập | `student-problem-list.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Duyệt, tìm kiếm và chọn bài tập theo chủ đề và mức độ khó. | Doãn Khánh Hà |
 | 6 | `SCR-S-03` | Trình soạn thảo & nộp bài | `student-code-editor.html` | `C/R/U` (Đang chờ / Thành công / Lỗi) | Viết code với trình soạn thảo tô màu cú pháp, đếm dòng, kiểm tra hợp lệ và nộp bài. | Doãn Khánh Hà |
 | 7 | `SCR-S-04` | Kết quả test | `student-test-result.html` | `R` (Thành công / Lỗi / Đang chờ) | Xem kết quả chạy test từng ca đạt/không đạt, input, expected/actual output và thông báo lỗi. | Doãn Khánh Hà |
-| 8 | `SCR-S-05` | Học giải thích code | `student-code-explain.html` | `R` (Đang tải / Rỗng / Lỗi / Hoàn thành) | Xem giải thích từng dòng code, độ phức tạp thuật toán, mẹo cải thiện và mô phỏng luồng chạy (tracing). | SV2 |
+| 8 | `SCR-S-05` | Học giải thích code | `student-code-explain.html` | `R` (Đang tải / Rỗng / Lỗi / Hoàn thành) | Xem giải thích từng dòng code, độ phức tạp thuật toán, mẹo cải thiện và mô phỏng luồng chạy (tracing). | Nguyễn Ngọc Tuấn |
 
 ---
 
@@ -44,6 +44,6 @@
 
 | STT | Mã màn hình | Tên màn hình | Tệp giao diện | CRUD / Trạng thái | Chức năng chính | Người phụ trách |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 14 | `SCR-A-01` | Bảng điều khiển | `admin-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Tổng quan quản trị hệ thống CodeSkill và các chỉ số vận hành. | SV2 |
-| 15 | `SCR-A-02` | Quản lý người dùng | `admin-user-management.html` | `C/R/U/D (Vô hiệu hóa)` | Thêm/cấp/sửa tài khoản, phân quyền và vô hiệu hóa/kích hoạt người dùng. | SV2 |
-| 16 | `SCR-A-03` | Cấu hình hệ thống | `admin-problem-config.html` | `C/R/U` (Đã hủy / Lưu trữ / Thành công) | Cấu hình danh mục ngôn ngữ lập trình, chủ đề và mức độ khó toàn hệ thống. | SV2 |
+| 14 | `SCR-A-01` | Bảng điều khiển | `admin-dashboard.html` | `R` (Tải / Rỗng / Lỗi / Thành công) | Tổng quan quản trị hệ thống CodeSkill và các chỉ số vận hành. | Nguyễn Ngọc Tuấn |
+| 15 | `SCR-A-02` | Quản lý người dùng | `admin-user-management.html` | `C/R/U/D (Vô hiệu hóa)` | Thêm/cấp/sửa tài khoản, phân quyền và vô hiệu hóa/kích hoạt người dùng. | Nguyễn Ngọc Tuấn |
+| 16 | `SCR-A-03` | Cấu hình hệ thống | `admin-problem-config.html` | `C/R/U` (Đã hủy / Lưu trữ / Thành công) | Cấu hình danh mục ngôn ngữ lập trình, chủ đề và mức độ khó toàn hệ thống. | Nguyễn Ngọc Tuấn |
