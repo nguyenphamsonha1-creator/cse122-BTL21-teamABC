@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
+    .tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .dark-scroll::-webkit-scrollbar-thumb { background: #475569; }
+
+/* Shared layout helpers */
+.page-shell { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem; }
+.page-error { max-width: 42rem; margin: 4rem auto; padding: 2rem; text-align: center; }
+.nav-links a { text-decoration: none; }
+.code-editor { tab-size: 4; }
