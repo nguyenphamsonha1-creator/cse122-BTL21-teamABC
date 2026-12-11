@@ -1,2 +1,12 @@
 __pycache__/
 *.py[cod]
+
+# Reproduciable
+node_modules/
+dist/
+
+# secrets
+.env/
+
+# Mac stuff
+.DS_Store
