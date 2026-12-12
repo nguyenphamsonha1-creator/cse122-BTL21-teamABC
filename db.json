@@ -1,0 +1,222 @@
+{
+  "siteConfig": {
+    "heroTitle": "Làm chủ Tư duy Lập trình ngay trên Trình duyệt",
+    "heroSubtitle": "Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.",
+    "announcement": "📢 Tuần 6: Mở bài tập thực hành Vòng lặp & Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.",
+    "primaryColor": "#2563eb"
+  },
+  "users": [
+    {
+      "id": "sv01",
+      "name": "Nguyễn Minh Khoa",
+      "email": "khoa.nm24@sv.edu.vn",
+      "majorClass": "KTPM-K19A",
+      "phone": "0912345678",
+      "role": "student",
+      "streak": 12,
+      "xp": 1450
+    },
+    {
+      "id": "gv01",
+      "name": "TS. Trần Hoàng Nam",
+      "email": "nam.th@gv.edu.vn",
+      "department": "Bộ môn Kỹ thuật Phần mềm",
+      "bio": "10 năm giảng dạy Nhập môn Lập trình, Cấu trúc dữ liệu & Giải thuật.",
+      "role": "lecturer"
+    },
+    {
+      "id": "ad01",
+      "name": "Quản trị Hệ thống",
+      "email": "admin@edu.vn",
+      "role": "admin"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-1",
+      "title": "Bài 1: Vòng lặp for & Tư duy tích lũy",
+      "topic": "Cấu trúc lặp",
+      "theme": "rpg",
+      "isPublic": true,
+      "summary": "Khám phá cách sử dụng vòng lặp for để tính tổng, đếm phần tử và giải cứu Vương quốc Thuật toán.",
+      "theory": "Vòng lặp for gồm 3 thành phần: Khởi tạo biến đếm, Điều kiện dừng và Bước nhảy. Khi điều kiện còn đúng, khối lệnh bên trong tiếp tục thực thi.",
+      "exampleCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 4; i++) {\n        sum += i;\n    }\n    cout << \"Tong = \" << sum;\n    return 0;\n}",
+      "exampleOutput": "Tong = 10",
+      "lineByLine": [
+        {
+          "line": 5,
+          "code": "int sum = 0;",
+          "explain": "Khởi tạo biến tích lũy sum = 0 trước khi vào vòng lặp.",
+          "state": "sum = 0"
+        },
+        {
+          "line": 6,
+          "code": "for (int i = 1; i <= 4; i++)",
+          "explain": "Bắt đầu vòng lặp với i = 1, kiểm tra i <= 4 (Đúng).",
+          "state": "i = 1, sum = 0"
+        },
+        {
+          "line": 7,
+          "code": "sum += i;",
+          "explain": "Cộng dồn giá trị i vào sum. Lặp lại cho i = 2, 3, 4.",
+          "state": "i = 4 -> sum = 10"
+        },
+        {
+          "line": 9,
+          "code": "cout << \"Tong = \" << sum;",
+          "explain": "Sau khi i tăng lên 5 (Sai điều kiện), in kết quả cuối cùng.",
+          "state": "Output: Tong = 10"
+        }
+      ],
+      "quiz": {
+        "question": "Nếu đổi điều kiện thành i < 4 trong ví dụ trên, giá trị sum in ra là bao nhiêu?",
+        "options": ["6", "10", "4", "15"],
+        "answerIndex": 0
+      }
+    },
+    {
+      "id": "les-2",
+      "title": "Bài 2: Hàm (Function) & Tham trị / Tham chiếu",
+      "topic": "Hàm",
+      "theme": "standard",
+      "isPublic": false,
+      "summary": "Chia nhỏ chương trình thành các module độc lập, dễ bảo trì và tái sử dụng.",
+      "theory": "Hàm giúp đóng gói một khối chức năng. Truyền tham chiếu (& trong C++) cho phép hàm thay đổi trực tiếp giá trị biến gốc.",
+      "exampleCode": "def tinh_giai_thua(n):\n    kq = 1\n    for i in range(1, n + 1):\n        kq *= i\n    return kq\n\nprint(tinh_giai_thua(5))",
+      "exampleOutput": "120",
+      "lineByLine": [
+        {
+          "line": 1,
+          "code": "def tinh_giai_thua(n):",
+          "explain": "Định nghĩa hàm nhận tham số nguyên n.",
+          "state": "n = 5"
+        },
+        {
+          "line": 2,
+          "code": "kq = 1",
+          "explain": "Khởi tạo kết quả bằng 1 (phần tử trung hòa phép nhân).",
+          "state": "kq = 1"
+        },
+        {
+          "line": 3,
+          "code": "for i in range(1, n + 1):",
+          "explain": "Duyệt i từ 1 đến 5.",
+          "state": "i = 1..5"
+        },
+        {
+          "line": 5,
+          "code": "return kq",
+          "explain": "Trả về giá trị 120 cho lời gọi hàm.",
+          "state": "Return: 120"
+        }
+      ],
+      "quiz": {
+        "question": "Từ khóa nào dùng để trả về giá trị từ một hàm trong C++ và Python?",
+        "options": ["break", "return", "output", "yields"],
+        "answerIndex": 1
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ass-1",
+      "title": "Tính tổng các số chẵn từ 1 đến N",
+      "topic": "Cấu trúc lặp",
+      "difficulty": "Dễ",
+      "language": "python",
+      "isPublic": true,
+      "description": "Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.",
+      "starterCode": "def solve(n):\n    # Viết code của bạn tại đây\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nprint(solve(10))",
+      "testCases": [
+        { "input": "n = 10", "expected": "30", "rule": "even_sum" },
+        { "input": "n = 5", "expected": "6", "rule": "even_sum_5" },
+        { "input": "n = 1", "expected": "0", "rule": "zero" }
+      ],
+      "struggleRate": 18
+    },
+    {
+      "id": "ass-2",
+      "title": "Kiểm tra số nguyên tố",
+      "topic": "Hàm",
+      "difficulty": "Trung bình",
+      "language": "cpp",
+      "isPublic": true,
+      "description": "Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\nint main() {\n    cout << isPrime(17);\n    return 0;\n}",
+      "testCases": [
+        { "input": "n = 17", "expected": "true", "rule": "prime_17" },
+        { "input": "n = 1", "expected": "false", "rule": "prime_1" },
+        { "input": "n = 9", "expected": "false", "rule": "prime_9" }
+      ],
+      "struggleRate": 46
+    },
+    {
+      "id": "ass-3",
+      "title": "Tìm phần tử lớn thứ hai trong mảng",
+      "topic": "Mảng 1 chiều",
+      "difficulty": "Khó",
+      "language": "cpp",
+      "isPublic": false,
+      "description": "Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nint secondMax(int a[], int n) {\n    // Xử lý tìm số lớn thứ 2\n    return -1;\n}",
+      "testCases": [
+        { "input": "[5, 9, 2, 9, 7]", "expected": "7", "rule": "second_max" },
+        { "input": "[3, 3, 3]", "expected": "-1", "rule": "all_same" }
+      ],
+      "struggleRate": 68
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "studentName": "Nguyễn Minh Khoa",
+      "studentEmail": "khoa.nm24@sv.edu.vn",
+      "assignmentTitle": "Tính tổng các số chẵn từ 1 đến N",
+      "status": "PASS (3/3)",
+      "time": "10 phút trước",
+      "pasteAlert": false
+    },
+    {
+      "id": "sub-2",
+      "studentName": "Lê Thu Hà",
+      "studentEmail": "ha.lt24@sv.edu.vn",
+      "assignmentTitle": "Kiểm tra số nguyên tố",
+      "status": "FAIL (1/3)",
+      "time": "25 phút trước",
+      "pasteAlert": false
+    },
+    {
+      "id": "sub-3",
+      "studentName": "Phạm Quốc Anh",
+      "studentEmail": "anh.pq24@sv.edu.vn",
+      "assignmentTitle": "Tìm phần tử lớn thứ hai trong mảng",
+      "status": "PASS (2/2)",
+      "time": "1 giờ trước",
+      "pasteAlert": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1",
+      "author": "Nguyễn Minh Khoa",
+      "lesson": "Bài 1: Vòng lặp for",
+      "text": "Thưa thầy, khi nào nên dùng vòng lặp while thay vì for ạ?",
+      "reply": "Khi chưa biết trước chính xác số lần lặp (ví dụ đọc dữ liệu đến khi gặp số 0), em nên dùng while nhé!"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "sch-1",
+      "title": "Thực hành Lab 03: Vòng lặp & Mảng",
+      "date": "Thứ 4, 14:00 - 16:30",
+      "room": "Phòng máy B204 / Zoom ID: 892 110 442"
+    },
+    {
+      "id": "sch-2",
+      "title": "Tư vấn đồ án & Giải đáp thắc mắc",
+      "date": "Thứ 6, 20:00 - 21:00",
+      "room": "Online Google Meet"
+    }
+  ],
+  "notes": "Ghi chú cá nhân:\n- Nhớ kiểm tra điều kiện biên n < 2 khi làm bài số nguyên tố.\n- C++ dùng i * i <= n để tránh tràn số khi dùng sqrt(n)."
+}
