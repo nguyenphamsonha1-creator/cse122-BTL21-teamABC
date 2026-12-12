@@ -1,4 +1,4 @@
 export const ROUTES = {
-  dashboard: '/teacher-dashboard.html',
+  dashboard: '/student-dashboard.html',
   login: '/login.html'
 }

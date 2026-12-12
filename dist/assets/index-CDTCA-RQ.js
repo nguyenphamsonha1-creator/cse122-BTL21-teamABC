@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";/* empty css              */var e=()=>localStorage.getItem(`codeskill_active_role`),t={dashboard:`/teacher-dashboard.html`,login:`/login.html`};window.location.replace(e()?t.dashboard:t.login);

@@ -18,7 +18,6 @@
 //   database.js (saveDb, loadDb)
 // ============================================================================
 
-import { saveDb } from "./db.js";
 
 // Application state — single source of truth for UI data
 export const state = {

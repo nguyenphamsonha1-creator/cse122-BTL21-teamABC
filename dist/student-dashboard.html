@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Học sinh — CodeSkill</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" crossorigin src="/assets/student_dashboard-DEV0b0eE.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/toast-D97ABJyE.js">
+  <link rel="modulepreload" crossorigin href="/assets/db-Dpnr9pK-.js">
+  <link rel="modulepreload" crossorigin href="/assets/studentLayout-D2A1YX61.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-QO3jLEW5.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header id="student-navbar"></header>
+
+  <main id="main-content" class="container-fluid px-3 px-lg-4 py-4 flex-grow-1" style="max-width: 1320px;">
+    <!-- Welcome Banner -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1" id="welcome-title">Xin chào!</h1>
+        <p class="text-muted small mb-0">Theo dõi tiến độ học tập, bài giảng đang đọc dở và các lớp học gợi ý.</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
+          <i class="bi bi-fire me-1"></i> <span id="stat-streak">12</span> ngày streak
+        </span>
+        <span class="badge text-bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
+          <i class="bi bi-star-fill me-1"></i> <span id="stat-xp">1450</span> XP
+        </span>
+      </div>
+    </div>
+
+    <!-- Stats + Companion Row -->
+    <div class="row g-4 mb-4">
+      <!-- Biểu đồ thông số -->
+      <div class="col-lg-8">
+        <div class="card cs-theme-card border shadow-sm rounded-4 h-100">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-0"><i class="bi bi-bar-chart-line text-primary me-2"></i>Thông số &amp; Kết quả học tập</h2>
+                <small class="text-muted">Thời gian đọc bài &amp; tỷ lệ hoàn thành bài tập trước hạn</small>
+              </div>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Chọn khoảng thời gian">
+                <button type="button" class="btn btn-primary active" id="btn-range-week">1 tuần</button>
+                <button type="button" class="btn btn-outline-primary" id="btn-range-month">1 tháng</button>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="small fw-semibold text-muted">Thời gian đọc bài</span>
+                    <span class="badge text-bg-primary" id="reading-total-badge">0 phút</span>
+                  </div>
+                  <div class="progress mb-2" style="height: 10px;">
+                    <div class="progress-bar bg-primary" id="reading-progress-bar" style="width: 75%"></div>
+                  </div>
+                  <small class="text-muted" id="reading-goal-text">Đạt 75% mục tiêu</small>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 border bg-body-tertiary">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="small fw-semibold text-muted">Bài tập xong trước hạn</span>
+                    <span class="badge text-bg-success" id="assignment-ratio-badge">4/5 bài</span>
+                  </div>
+                  <div class="progress mb-2" style="height: 10px;">
+                    <div class="progress-bar bg-success" id="assignment-progress-bar" style="width: 80%"></div>
+                  </div>
+                  <small class="text-muted" id="assignment-goal-text">Tỷ lệ đúng hạn: 80%</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="pt-2">
+              <div class="small fw-semibold text-muted mb-2" id="chart-subtitle">Biểu đồ phút đọc bài theo ngày (Tuần này)</div>
+              <div id="reading-bar-chart" class="d-flex align-items-end justify-content-between gap-2 px-2 pt-3 pb-1 border rounded-3 bg-body-tertiary" style="height: 150px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Companion Tree / Pet -->
+      <div class="col-lg-4">
+        <div class="card cs-theme-card border shadow-sm rounded-4 h-100">
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h2 class="h6 fw-bold mb-0"><i class="bi bi-heart-pulse text-success me-1"></i>Bạn đồng hành học tập</h2>
+              <select id="companion-type-select" class="form-select form-select-sm w-auto" aria-label="Chọn cây hoặc thú cưng">
+                <option value="plant">Cây xanh</option>
+                <option value="pet">Thú cưng</option>
+              </select>
+            </div>
+
+            <div class="cs-companion-stage my-2">
+              <div id="companion-emoji" class="cs-companion-emoji">🌳</div>
+              <div class="fw-bold mt-2" id="companion-status-title">Đang phát triển khỏe mạnh!</div>
+              <p class="small text-muted mb-0" id="companion-status-desc">Bạn học rất đều đặn trong tuần qua.</p>
+            </div>
+
+            <div class="mt-2">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Mức độ chăm chỉ (Demo điều chỉnh):</span>
+                <strong id="study-score-label">82%</strong>
+              </div>
+              <input type="range" class="form-range" min="0" max="100" id="study-score-slider" value="82">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-progress Lessons -->
+    <section class="mb-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-book-half text-primary me-2"></i>Bài giảng đang đọc dở</h2>
+        <span class="small text-muted">Sắp xếp theo lần đọc gần nhất (Xác thực qua MSW)</span>
+      </div>
+      <div id="inprogress-lessons" class="row g-3"></div>
+    </section>
+
+    <!-- Recommended Public Classes -->
+    <section class="mb-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0"><i class="bi bi-stars text-warning me-2"></i>Các lớp học gợi ý (Public)</h2>
+        <a href="/student-classes.html" class="btn btn-sm btn-outline-primary">Xem tất cả lớp</a>
+      </div>
+      <div id="recommended-classes" class="row g-3"></div>
+    </section>
+  </main>
+</body>
+</html>

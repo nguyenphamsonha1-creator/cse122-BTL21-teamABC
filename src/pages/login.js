@@ -1,6 +1,9 @@
-import { enableMocking } from "../mocks/enableMocking";
+import { enableMocking } from "../mocks/enableMocking.js";
+import { showToast } from "../lib/toast.js";
+import { isRateLimited, recordAttempt } from "../lib/rateLimiter.js";
 
-await enableMocking();
+enableMocking().catch((err) => console.warn("MSW init warning:", err));
+localStorage.setItem("codeskill_active_role", "");
 
 /* ---------- CSRF token ---------- */
 function generateCsrfToken() {
@@ -216,13 +219,27 @@ async function handleForgotStep2(e) {
 
 /* ---------- Quick demo roles (dev only) ---------- */
 function quickSwitchRole(role) {
-  const btn = document.getElementById('login-btn');
-  if (!btn) return;
-  
-  btn.disabled = true;
-  showToast(`Demo role: ${role} (chỉ môi trường phát triển)`);
-  setTimeout(() => { btn.disabled = false; }, 1500);
+  localStorage.setItem('codeskill_active_role', role);
+  showToast(`Đang vào với vai trò: ${role}...`, 'success');
+  setTimeout(() => {
+    if (role === 'student') {
+      window.location.href = '/student-dashboard.html';
+    } else if (role === 'lecturer') {
+      window.location.href = '/teacher-dashboard.html';
+    } else {
+      window.location.href = '/student-dashboard.html';
+    }
+  }, 400);
 }
+
+window.showLogin = showLogin;
+window.showForgotStep1 = showForgotStep1;
+window.showForgotStep2 = showForgotStep2;
+window.loginAsGuest = loginAsGuest;
+window.logout = logout;
+window.handleForgotStep1 = handleForgotStep1;
+window.handleForgotStep2 = handleForgotStep2;
+window.quickSwitchRole = quickSwitchRole;
 
 /* ---------- Init ---------- */
 document.addEventListener('DOMContentLoaded', () => {

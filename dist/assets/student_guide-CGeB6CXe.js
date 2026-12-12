@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";/* empty css              */import{t as e}from"./studentLayout-D2A1YX61.js";await e(``);
