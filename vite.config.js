@@ -24,7 +24,7 @@ export default defineConfig({
         student_code_explain: page("student-code-explain.html"),
         // TODO: student_program_quiz: page("student-program-quiz.html"),
         teacher_problem_manage: page("teacher-problem-manage.html"),
-
+        teacher_dashboard: page("teacher-dashboard.html"),
         teacher_test_case_build: page("teacher-test-case-build.html"),
         teacher_grading: page("teacher-grading.html"),
         teacher_analysis: page("teacher-analysis.html"),
