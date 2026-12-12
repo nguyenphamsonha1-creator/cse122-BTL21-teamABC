@@ -28,6 +28,8 @@ function evaluateTestRule(rule, code) {
   return "OK";
 }
 
+export { DEFAULT_DB, db, saveDB };
+
 let db;
 try {
   const saved = localStorage.getItem("codeskill_db_v1");
@@ -1473,7 +1475,6 @@ const PAGE_ROLE = {
   "visitor-problem-overview": "guest",
   "visitor-problem-statements": "guest",
   "visitor-topic-feedback": "guest",
-  "student-dashboard": "student",
   "student-problem-list": "student",
   "student-code-editor": "student",
   "student-test-result": "student",
@@ -1523,7 +1524,6 @@ const TITLES = {
   "visitor-problem-overview": "Tổng quan bài tập",
   "visitor-problem-statements": "Đề bài mẫu",
   "visitor-topic-feedback": "Góp ý chủ đề",
-  "student-dashboard": "Bảng điều khiển sinh viên",
   "student-problem-list": "Danh sách bài tập",
   "student-code-editor": "Trình soạn thảo & nộp bài",
   "student-test-result": "Kết quả test",
@@ -1613,7 +1613,6 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
-    case "student-dashboard":
     case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
@@ -1817,7 +1816,9 @@ function renderNotificationsPage() {
 function renderErrorPage(code, message) {
   return `<div class="page-error bg-white rounded-2xl border"><p class="text-5xl font-black text-blue-600">${code}</p><h1 class="text-2xl font-bold mt-2">${code === "403" ? "Truy cập bị từ chối" : "Không tìm thấy trang"}</h1><p class="text-slate-600 my-4">${message}</p><a href="index.html" class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg">Về trang chủ</a></div>`;
 }
+const STATIC_BASE_SCREENS = new Set(["student-dashboard", "teacher-dashboard"]);
 function boot() {
+  if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
   bootPage();
   render();
 }
