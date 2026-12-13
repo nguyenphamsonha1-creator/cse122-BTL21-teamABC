@@ -1534,7 +1534,6 @@ const TITLES = {
   "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
-  "forgot-password": "Khôi phục mật khẩu",
   profile: "Hồ sơ",
   settings: "Cài đặt",
   notifications: "Thông báo",
@@ -1773,9 +1772,6 @@ function addConfigItem(e, key) {
   saveDB();
   render();
 }
-function renderForgotPasswordPage() {
-  return `<div class="min-h-screen bg-slate-100 flex items-center justify-center p-4"><form onsubmit="event.preventDefault(); showToast('Nếu email tồn tại, hướng dẫn khôi phục sẽ được gửi.');" class="w-full max-w-md bg-white rounded-2xl shadow p-7 space-y-4"><h1 class="text-2xl font-extrabold">Khôi phục tài khoản</h1><p class="text-sm text-slate-600">Nhập email trường để nhận hướng dẫn hỗ trợ.</p><input required type="email" class="w-full border rounded-lg p-2" placeholder="Email trường"><button class="w-full bg-blue-600 text-white rounded-lg py-2">Gửi hướng dẫn</button><a class="block text-center text-sm text-blue-700" href="login.html">Quay lại đăng nhập</a></form></div>`;
-}
 function renderSettingsPage() {
   return `<div class="max-w-3xl mx-auto px-4 py-6"><div class="bg-white border rounded-xl p-6 space-y-4"><h1 class="text-2xl font-extrabold">Cài đặt</h1><p class="text-sm text-slate-600">Tùy chọn demo được lưu trên trình duyệt này.</p><label class="block text-sm">Vai trò demo<select onchange="quickSwitchRole(this.value)" class="mt-1 border rounded-lg p-2"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="guest">Khách</option><option value="admin">Quản trị viên</option></select></label><button onclick="resetDemoData()" class="px-4 py-2 border border-rose-300 text-rose-700 rounded-lg">Khôi phục dữ liệu demo</button></div></div>`;
 }
@@ -1796,6 +1792,7 @@ const STATIC_BASE_SCREENS = new Set([
   "index",
   "login",
   "register",
+  "forgot-password",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
