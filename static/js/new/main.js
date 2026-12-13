@@ -1479,7 +1479,6 @@ const PAGE_ROLE = {
   "student-code-editor": "student",
   "student-test-result": "student",
   "student-code-explain": "student",
-  "teacher-dashboard": "lecturer",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
@@ -1528,7 +1527,6 @@ const TITLES = {
   "student-code-editor": "Trình soạn thảo & nộp bài",
   "student-test-result": "Kết quả test",
   "student-code-explain": "Học giải thích code",
-  "teacher-dashboard": "Bảng điều khiển giảng viên",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
@@ -1613,7 +1611,6 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
-    case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
