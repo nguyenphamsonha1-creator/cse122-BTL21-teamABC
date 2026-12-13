@@ -1536,7 +1536,6 @@ const TITLES = {
   "admin-problem-config": "Cấu hình hệ thống",
   profile: "Hồ sơ",
   settings: "Cài đặt",
-  notifications: "Thông báo",
 };
 function currentScreenRole() {
   return (
@@ -1635,8 +1634,6 @@ function renderScreen(screen) {
       return renderProfileView();
     case "settings":
       return renderSettingsPage();
-    case "notifications":
-      return renderNotificationsPage();
     default:
       return renderHomeDashboard();
   }
@@ -1775,15 +1772,6 @@ function addConfigItem(e, key) {
 function renderSettingsPage() {
   return `<div class="max-w-3xl mx-auto px-4 py-6"><div class="bg-white border rounded-xl p-6 space-y-4"><h1 class="text-2xl font-extrabold">Cài đặt</h1><p class="text-sm text-slate-600">Tùy chọn demo được lưu trên trình duyệt này.</p><label class="block text-sm">Vai trò demo<select onchange="quickSwitchRole(this.value)" class="mt-1 border rounded-lg p-2"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="guest">Khách</option><option value="admin">Quản trị viên</option></select></label><button onclick="resetDemoData()" class="px-4 py-2 border border-rose-300 text-rose-700 rounded-lg">Khôi phục dữ liệu demo</button></div></div>`;
 }
-function renderNotificationsPage() {
-  return `<div class="max-w-4xl mx-auto px-4 py-6 space-y-4"><h1 class="text-2xl font-extrabold">Thông báo</h1><article class="bg-blue-50 border border-blue-200 rounded-xl p-4"><p class="text-sm font-semibold">${escapeHtml(db.siteConfig.announcement)}</p><time class="text-xs text-slate-500">Thông báo toàn trường</time></article>${db.submissions
-    .slice(0, 3)
-    .map(
-      (s) =>
-        `<article class="bg-white border rounded-xl p-4 text-sm"><strong>${escapeHtml(s.assignmentTitle)}</strong><p class="text-slate-600 mt-1">${escapeHtml(s.studentName)} · ${escapeHtml(s.status)} · ${escapeHtml(s.time)}</p></article>`,
-    )
-    .join("")}</div>`;
-}
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1793,6 +1781,7 @@ const STATIC_BASE_SCREENS = new Set([
   "login",
   "register",
   "forgot-password",
+  "notifications",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
