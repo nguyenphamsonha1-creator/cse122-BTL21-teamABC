@@ -1534,7 +1534,6 @@ const TITLES = {
   "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
-  profile: "Hồ sơ",
   settings: "Cài đặt",
 };
 function currentScreenRole() {
@@ -1630,8 +1629,6 @@ function renderScreen(screen) {
       return renderAdminUsers();
     case "admin-problem-config":
       return renderAdminConfig();
-    case "profile":
-      return renderProfileView();
     case "settings":
       return renderSettingsPage();
     default:
@@ -1782,6 +1779,7 @@ const STATIC_BASE_SCREENS = new Set([
   "register",
   "forgot-password",
   "notifications",
+  "profile",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
