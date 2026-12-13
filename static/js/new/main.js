@@ -1483,7 +1483,6 @@ const PAGE_ROLE = {
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
   "teacher-analysis": "lecturer",
-  "admin-dashboard": "admin",
   "admin-user-management": "admin",
   "admin-problem-config": "admin",
 };
@@ -1531,7 +1530,6 @@ const TITLES = {
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
   "teacher-analysis": "Phân tích năng lực",
-  "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
 };
@@ -1602,7 +1600,6 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
-    case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
       return renderVisitorProblemStatements();
@@ -1775,6 +1772,7 @@ const STATIC_BASE_SCREENS = new Set([
   "notifications",
   "profile",
   "settings",
+  "admin-dashboard",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
