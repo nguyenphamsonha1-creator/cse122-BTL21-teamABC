@@ -1534,7 +1534,6 @@ const TITLES = {
   "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
-  register: "Đăng ký",
   "forgot-password": "Khôi phục mật khẩu",
   profile: "Hồ sơ",
   settings: "Cài đặt",
@@ -1774,27 +1773,6 @@ function addConfigItem(e, key) {
   saveDB();
   render();
 }
-function submitRegistration(e) {
-  e.preventDefault();
-  const name = document.getElementById("register-name").value.trim();
-  const email = document
-    .getElementById("register-email")
-    .value.trim()
-    .toLowerCase();
-  const role = document.getElementById("register-role").value;
-  if (db.users.some((u) => u.email.toLowerCase() === email)) {
-    showToast("Email đã được sử dụng.");
-    return;
-  }
-  const user = { id: "usr-" + Date.now(), name, email, role };
-  db.users.push(user);
-  saveDB();
-  localStorage.setItem("codeskill_active_role", role);
-  window.location.href = DASHBOARD_ROUTES[role] || "student-dashboard.html";
-}
-function renderRegisterPage() {
-  return `<div class="min-h-screen bg-slate-100 flex items-center justify-center p-4"><form onsubmit="submitRegistration(event)" class="w-full max-w-md bg-white rounded-2xl shadow p-7 space-y-4"><h1 class="text-2xl font-extrabold">Tạo tài khoản CodeSkill</h1><label class="block text-sm">Họ và tên<input id="register-name" required class="mt-1 w-full border rounded-lg p-2"></label><label class="block text-sm">Email trường<input id="register-email" required type="email" class="mt-1 w-full border rounded-lg p-2"></label><label class="block text-sm">Vai trò<select id="register-role" class="mt-1 w-full border rounded-lg p-2"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option></select></label><button class="w-full bg-blue-600 text-white rounded-lg py-2">Đăng ký</button><a class="block text-center text-sm text-blue-700" href="login.html">Quay lại đăng nhập</a></form></div>`;
-}
 function renderForgotPasswordPage() {
   return `<div class="min-h-screen bg-slate-100 flex items-center justify-center p-4"><form onsubmit="event.preventDefault(); showToast('Nếu email tồn tại, hướng dẫn khôi phục sẽ được gửi.');" class="w-full max-w-md bg-white rounded-2xl shadow p-7 space-y-4"><h1 class="text-2xl font-extrabold">Khôi phục tài khoản</h1><p class="text-sm text-slate-600">Nhập email trường để nhận hướng dẫn hỗ trợ.</p><input required type="email" class="w-full border rounded-lg p-2" placeholder="Email trường"><button class="w-full bg-blue-600 text-white rounded-lg py-2">Gửi hướng dẫn</button><a class="block text-center text-sm text-blue-700" href="login.html">Quay lại đăng nhập</a></form></div>`;
 }
@@ -1817,6 +1795,7 @@ const STATIC_BASE_SCREENS = new Set([
   "404",
   "index",
   "login",
+  "register",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
