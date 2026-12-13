@@ -1477,7 +1477,6 @@ const PAGE_ROLE = {
   "visitor-topic-feedback": "guest",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
-  "teacher-grading": "lecturer",
 };
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
@@ -1517,7 +1516,6 @@ const TITLES = {
   "visitor-topic-feedback": "Góp ý chủ đề",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
-  "teacher-grading": "Chấm bài",
 };
 function currentScreenRole() {
   return (
@@ -1595,8 +1593,6 @@ function renderScreen(screen) {
       return renderLecturerStudio();
     case "teacher-test-case-build":
       return renderTeacherTestCaseBuild();
-    case "teacher-grading":
-      return renderTeacherGrading();
     default:
       return renderHomeDashboard();
   }
@@ -1648,18 +1644,6 @@ function addTestCase(e) {
   showToast("Đã thêm test case.");
   render();
 }
-function renderTeacherGrading() {
-  return `<div class="max-w-6xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Chấm bài sinh viên</h1><p class="text-sm text-slate-600 mt-1">Xem trạng thái bài nộp, điều chỉnh kết quả và lưu nhận xét.</p></header><div class="overflow-x-auto bg-white border rounded-xl"><table class="w-full text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Sinh viên</th><th class="p-3">Bài tập</th><th class="p-3">Kết quả</th><th class="p-3">Nhận xét</th><th class="p-3">Cập nhật</th></tr></thead><tbody>${db.submissions.map((s) => `<tr class="border-t"><td class="p-3">${escapeHtml(s.studentName)}</td><td class="p-3">${escapeHtml(s.assignmentTitle)}</td><td class="p-3"><select id="grade-${s.id}" class="border rounded p-1"><option ${s.status.startsWith("PASS") ? "selected" : ""}>${s.status}</option><option>PASS (đã duyệt)</option><option>FAIL (cần sửa)</option><option>Đang chờ</option></select></td><td class="p-3"><input id="comment-${s.id}" class="border rounded p-1" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td><td class="p-3"><button onclick="saveGrade('${s.id}')" class="text-blue-700 font-semibold">Lưu</button></td></tr>`).join("")}</tbody></table></div></div>`;
-}
-function saveGrade(id) {
-  const s = db.submissions.find((x) => x.id === id);
-  if (!s) return;
-  s.status = document.getElementById("grade-" + id).value;
-  s.feedback = document.getElementById("comment-" + id).value;
-  saveDB();
-  showToast("Đã lưu kết quả chấm.");
-  render();
-}
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1680,6 +1664,7 @@ const STATIC_BASE_SCREENS = new Set([
   "student-problem-list",
   "student-test-result",
   "teacher-analysis",
+  "teacher-grading",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
