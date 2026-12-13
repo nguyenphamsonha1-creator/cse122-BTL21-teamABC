@@ -1475,7 +1475,6 @@ const PAGE_ROLE = {
   "visitor-problem-overview": "guest",
   "visitor-problem-statements": "guest",
   "visitor-topic-feedback": "guest",
-  "student-test-result": "student",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
@@ -1517,7 +1516,6 @@ const TITLES = {
   "visitor-problem-overview": "Tổng quan bài tập",
   "visitor-problem-statements": "Đề bài mẫu",
   "visitor-topic-feedback": "Góp ý chủ đề",
-  "student-test-result": "Kết quả test",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
@@ -1595,8 +1593,6 @@ function renderScreen(screen) {
       return renderVisitorProblemStatements();
     case "visitor-topic-feedback":
       return renderVisitorTopicFeedback();
-    case "student-test-result":
-      return renderStudentTestResult();
     case "teacher-problem-manage":
       return renderLecturerStudio();
     case "teacher-test-case-build":
@@ -1616,20 +1612,6 @@ function goToScreen(file) {
 function renderVisitorProblemStatements() {
   const items = db.assignments.filter((a) => a.isPublic);
   return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><p class="text-xs uppercase font-bold text-blue-600">Khu vực khách</p><h1 class="text-2xl font-extrabold">Đề bài mẫu</h1><p class="text-sm text-slate-600 mt-2">Xem mô tả, chủ đề và bộ kiểm thử mẫu của các bài tập công khai.</p></header><div class="grid gap-4">${items.map((a) => `<article class="bg-white rounded-xl border border-slate-200 p-5"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-bold">${escapeHtml(a.title)}</h2><span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">${escapeHtml(a.topic)} · ${escapeHtml(a.difficulty)}</span></div><p class="text-sm text-slate-600 mt-2">${escapeHtml(a.description)}</p><h3 class="text-xs font-bold mt-4">Test case mẫu</h3><ul class="text-xs mt-2 space-y-1">${a.testCases.map((tc, i) => `<li class="bg-slate-50 rounded p-2">#${i + 1}: ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`).join("")}</ul></article>`).join("")}</div></div>`;
-}
-function renderStudentTestResult() {
-  const ass =
-    db.assignments.find((a) => a.id === state.selectedAssignmentId) ||
-    db.assignments[0];
-  const results = state.ideTestResults || [];
-  return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><p class="text-xs uppercase font-bold text-blue-600">Kết quả nộp bài</p><h1 class="text-2xl font-extrabold">${escapeHtml(ass.title)}</h1><p class="text-sm text-slate-600 mt-2">${escapeHtml(state.ideOutput)}</p></header><div class="bg-white border rounded-xl overflow-hidden"><table class="w-full text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Test</th><th class="p-3">Input</th><th class="p-3">Expected</th><th class="p-3">Actual</th><th class="p-3">Kết quả</th></tr></thead><tbody>${ass.testCases
-    .map((tc, i) => {
-      const r = results[i];
-      return `<tr class="border-t"><td class="p-3">#${i + 1}</td><td class="p-3"><code>${escapeHtml(tc.input)}</code></td><td class="p-3"><code>${escapeHtml(tc.expected)}</code></td><td class="p-3"><code>${escapeHtml(r?.actual ?? "—")}</code></td><td class="p-3 font-bold ${r ? (r.passed ? "text-emerald-700" : "text-rose-700") : "text-slate-400"}">${r ? (r.passed ? "PASS" : "FAIL") : "Chưa chạy"}</td></tr>`;
-    })
-    .join(
-      "",
-    )}</tbody></table></div><a class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg text-sm" href="student-code-editor.html">Quay lại IDE</a></div>`;
 }
 function renderVisitorTopicFeedback() {
   return `<div class="max-w-2xl mx-auto px-4 py-8"><div class="bg-white border rounded-2xl p-6"><p class="text-xs uppercase font-bold text-blue-600">Cộng đồng CodeSkill</p><h1 class="text-2xl font-extrabold mt-1">Góp ý chủ đề</h1><p class="text-sm text-slate-600 mt-2 mb-5">Đề xuất chủ đề lập trình bạn muốn được bổ sung.</p><form onsubmit="submitFeedback(event)" class="space-y-4"><label class="block text-sm font-semibold">Chủ đề đề xuất<input id="feedback-topic" required class="mt-1 w-full rounded-lg border px-3 py-2" placeholder="Ví dụ: Đệ quy"></label><label class="block text-sm font-semibold">Lý do / mô tả<textarea id="feedback-detail" rows="4" class="mt-1 w-full rounded-lg border px-3 py-2" placeholder="Bạn muốn học nội dung gì?"></textarea></label><button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Gửi góp ý</button></form><div class="mt-6 space-y-2">${(db.feedbacks || []).map((f) => `<div class="bg-slate-50 p-3 rounded-lg text-sm"><strong>${escapeHtml(f.topic)}</strong> — ${escapeHtml(f.detail || "Chưa có mô tả")}</div>`).join("")}</div></div></div>`;
@@ -1700,6 +1682,7 @@ const STATIC_BASE_SCREENS = new Set([
   "student-code-editor",
   "student-code-explain",
   "student-problem-list",
+  "student-test-result",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
