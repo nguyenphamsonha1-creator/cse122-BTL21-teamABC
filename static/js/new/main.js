@@ -1579,6 +1579,7 @@ function goToScreen(file) {
   saveSession();
   window.location.href = file;
 }
+// For legacy purpose: In the Restruture phase, some html might have became static, some might not. For html that haven't, main.js render them
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
