@@ -1479,7 +1479,6 @@ const PAGE_ROLE = {
   "student-code-editor": "student",
   "student-test-result": "student",
   "student-code-explain": "student",
-  "teacher-dashboard": "lecturer",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
@@ -1528,7 +1527,6 @@ const TITLES = {
   "student-code-editor": "Trình soạn thảo & nộp bài",
   "student-test-result": "Kết quả test",
   "student-code-explain": "Học giải thích code",
-  "teacher-dashboard": "Bảng điều khiển giảng viên",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
@@ -1613,7 +1611,6 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
-    case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
@@ -1706,7 +1703,11 @@ function renderTeacherTestCaseBuild() {
   const ass =
     db.assignments.find((a) => a.id === state.selectedAssignmentId) ||
     db.assignments[0];
-  return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Cấu hình bộ test</h1><p class="text-sm text-slate-600 mt-1">Thêm test case cho bài tập đang chọn: ${escapeHtml(ass.title)}</p></header><div class="bg-white border rounded-xl p-5"><label class="block text-sm font-semibold">Bài tập<select class="mt-1 w-full border rounded-lg p-2" onchange="state.selectedAssignmentId=this.value; saveSession(); render()">${db.assignments.map((a) => `<option value="${a.id}" ${a.id === ass.id ? "selected" : ""}>${escapeHtml(a.title)}</option>`).join("")}</select></label><form onsubmit="addTestCase(event)" class="grid md:grid-cols-3 gap-3 mt-4"><label class="text-sm">Input<textarea id="tc-input" required class="mt-1 w-full border rounded-lg p-2" rows="2"></textarea></label><label class="text-sm">Expected output<textarea id="tc-expected" required class="mt-1 w-full border rounded-lg p-2" rows="2"></textarea></label><label class="text-sm">Rule (tùy chọn)<input id="tc-rule" class="mt-1 w-full border rounded-lg p-2" value="custom"></label><button class="md:col-span-3 justify-self-start px-4 py-2 bg-blue-600 text-white rounded-lg">Thêm test case</button></form></div><div class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-3">Test case hiện có (${ass.testCases.length})</h2><ul class="space-y-2">${ass.testCases.map((tc, i) => `<li class="p-3 bg-slate-50 rounded-lg text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`).join("")}</ul></div></div>`;
+  if (!ass) {
+    return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Cấu hình bộ test</h1><p class="text-sm text-slate-600 mt-1">Chưa có bài tập nào trong hệ thống.</p></header><div class="bg-white border rounded-xl p-6 text-sm text-slate-600 space-y-3"><p>Hãy tạo ít nhất một bài tập trước khi thêm test case.</p><a href="teacher-problem-manage.html" class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg font-medium">Đến Quản lý bài tập</a></div></div>`;
+  }
+  const testCases = ass.testCases || [];
+  return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Cấu hình bộ test</h1><p class="text-sm text-slate-600 mt-1">Thêm test case cho bài tập đang chọn: ${escapeHtml(ass.title)}</p></header><div class="bg-white border rounded-xl p-5"><label class="block text-sm font-semibold">Bài tập<select class="mt-1 w-full border rounded-lg p-2" onchange="state.selectedAssignmentId=this.value; saveSession(); render()">${db.assignments.map((a) => `<option value="${a.id}" ${a.id === ass.id ? "selected" : ""}>${escapeHtml(a.title)}</option>`).join("")}</select></label><form onsubmit="addTestCase(event)" class="grid md:grid-cols-3 gap-3 mt-4"><label class="text-sm">Input<textarea id="tc-input" required class="mt-1 w-full border rounded-lg p-2" rows="2"></textarea></label><label class="text-sm">Expected output<textarea id="tc-expected" required class="mt-1 w-full border rounded-lg p-2" rows="2"></textarea></label><label class="text-sm">Rule (tùy chọn)<input id="tc-rule" class="mt-1 w-full border rounded-lg p-2" value="custom"></label><button class="md:col-span-3 justify-self-start px-4 py-2 bg-blue-600 text-white rounded-lg">Thêm test case</button></form></div><div class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-3">Test case hiện có (${testCases.length})</h2><ul class="space-y-2">${testCases.map((tc, i) => `<li class="p-3 bg-slate-50 rounded-lg text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`).join("")}</ul></div></div>`;
 }
 function addTestCase(e) {
   e.preventDefault();
