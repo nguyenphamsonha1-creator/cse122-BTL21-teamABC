@@ -8,25 +8,78 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="static/css/style.css">
-  <script defer src="static/js/main.js"></script>
+  <script type="module" src="static/js/new/main.js"></script>
+  <script type="module" src="src/pages/admin-problem-config.js"></script>
 </head>
 <body data-screen="admin-problem-config" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="hidden bg-white border-b border-slate-200 sticky top-0 z-40">
+  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
         <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
         <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600"></nav>
+      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600">
+        <a href="admin-dashboard.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
+        </a>
+        <a href="admin-user-management.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="users" class="w-4 h-4"></i><span>Người dùng</span>
+        </a>
+        <a href="admin-problem-config.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors tab-active">
+          <i data-lucide="settings" class="w-4 h-4"></i><span>Cấu hình</span>
+        </a>
+      </nav>
       <div class="flex items-center gap-2">
-        <select id="role-switcher" onchange="quickSwitchRole(this.value)" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option><option value="lecturer">Vai trò: Giảng viên</option><option value="guest">Vai trò: Khách</option><option value="admin">Vai trò: Quản trị viên</option>
+        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
+          <option value="student">Vai trò: Sinh viên</option>
+          <option value="lecturer">Vai trò: Giảng viên</option>
+          <option value="guest">Vai trò: Khách</option>
+          <option value="admin" selected>Vai trò: Quản trị viên</option>
         </select>
-        <button onclick="logout()" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
+        <button id="logout-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
       </div>
     </div>
   </header>
-  <main id="app-root" class="flex-1"></main>
+
+  <main id="app-root" class="flex-1">
+    <div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+      <header>
+        <h1 class="text-2xl font-extrabold">Cấu hình hệ thống</h1>
+        <p class="text-sm text-slate-600 mt-1">Quản lý danh mục chủ đề, ngôn ngữ và mức độ khó.</p>
+      </header>
+      <div class="grid md:grid-cols-2 gap-4">
+        <section class="bg-white border rounded-xl p-5">
+          <h2 class="font-bold mb-3">Chủ đề</h2>
+          <form data-config-form="topics" class="flex gap-2">
+            <input id="config-topics" required class="min-w-0 flex-1 border rounded-lg p-2" placeholder="Thêm chủ đề">
+            <button type="submit" class="bg-blue-600 text-white px-3 rounded-lg">Thêm</button>
+          </form>
+          <ul id="list-topics" class="mt-3 flex flex-wrap gap-2">
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">Biến</li>
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">Vòng lặp</li>
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">Hàm</li>
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">Mảng 1 chiều</li>
+          </ul>
+        </section>
+
+        <section class="bg-white border rounded-xl p-5">
+          <h2 class="font-bold mb-3">Ngôn ngữ</h2>
+          <form data-config-form="languages" class="flex gap-2">
+            <input id="config-languages" required class="min-w-0 flex-1 border rounded-lg p-2" placeholder="Thêm ngôn ngữ">
+            <button type="submit" class="bg-blue-600 text-white px-3 rounded-lg">Thêm</button>
+          </form>
+          <ul id="list-languages" class="mt-3 flex flex-wrap gap-2">
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">C++</li>
+            <li class="bg-slate-100 rounded-full px-3 py-1 text-sm">Python</li>
+          </ul>
+        </section>
+      </div>
+      <div class="bg-white border rounded-xl p-5">
+        <h2 class="font-bold mb-2">Mức độ khó</h2>
+        <p class="text-sm text-slate-600">Dễ · Trung bình · Khó</p>
+      </div>
+    </div>
+  </main>
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>

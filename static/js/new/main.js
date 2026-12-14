@@ -1483,9 +1483,6 @@ const PAGE_ROLE = {
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
   "teacher-analysis": "lecturer",
-  "admin-dashboard": "admin",
-  "admin-user-management": "admin",
-  "admin-problem-config": "admin",
 };
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
@@ -1531,10 +1528,8 @@ const TITLES = {
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
   "teacher-analysis": "Phân tích năng lực",
-  "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
-  settings: "Cài đặt",
 };
 function currentScreenRole() {
   return (
@@ -1603,8 +1598,6 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
-    case "teacher-dashboard":
-    case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
       return renderVisitorProblemStatements();
@@ -1630,8 +1623,6 @@ function renderScreen(screen) {
       return renderAdminUsers();
     case "admin-problem-config":
       return renderAdminConfig();
-    case "settings":
-      return renderSettingsPage();
     default:
       return renderHomeDashboard();
   }
@@ -1767,9 +1758,6 @@ function addConfigItem(e, key) {
   saveDB();
   render();
 }
-function renderSettingsPage() {
-  return `<div class="max-w-3xl mx-auto px-4 py-6"><div class="bg-white border rounded-xl p-6 space-y-4"><h1 class="text-2xl font-extrabold">Cài đặt</h1><p class="text-sm text-slate-600">Tùy chọn demo được lưu trên trình duyệt này.</p><label class="block text-sm">Vai trò demo<select onchange="quickSwitchRole(this.value)" class="mt-1 border rounded-lg p-2"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="guest">Khách</option><option value="admin">Quản trị viên</option></select></label><button onclick="resetDemoData()" class="px-4 py-2 border border-rose-300 text-rose-700 rounded-lg">Khôi phục dữ liệu demo</button></div></div>`;
-}
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1781,6 +1769,8 @@ const STATIC_BASE_SCREENS = new Set([
   "forgot-password",
   "notifications",
   "profile",
+  "settings",
+  "admin-dashboard",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
