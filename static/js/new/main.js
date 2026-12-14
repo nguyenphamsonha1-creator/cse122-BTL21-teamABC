@@ -1477,7 +1477,6 @@ const PAGE_ROLE = {
   "visitor-topic-feedback": "guest",
   "student-problem-list": "student",
   "student-test-result": "student",
-  "student-code-explain": "student",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
@@ -1521,7 +1520,6 @@ const TITLES = {
   "visitor-topic-feedback": "Góp ý chủ đề",
   "student-problem-list": "Danh sách bài tập",
   "student-test-result": "Kết quả test",
-  "student-code-explain": "Học giải thích code",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
@@ -1605,8 +1603,6 @@ function renderScreen(screen) {
       return renderStudentProblemList();
     case "student-test-result":
       return renderStudentTestResult();
-    case "student-code-explain":
-      return renderLessonsView();
     case "teacher-problem-manage":
       return renderLecturerStudio();
     case "teacher-test-case-build":
