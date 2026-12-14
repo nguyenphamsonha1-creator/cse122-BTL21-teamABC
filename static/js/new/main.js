@@ -1483,7 +1483,6 @@ const PAGE_ROLE = {
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
   "teacher-analysis": "lecturer",
-  "admin-user-management": "admin",
 };
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
