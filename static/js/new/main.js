@@ -1524,6 +1524,8 @@ const TITLES = {
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
   "teacher-analysis": "Phân tích năng lực",
+  "admin-user-management": "Quản lý người dùng",
+  "admin-problem-config": "Cấu hình hệ thống",
 };
 function currentScreenRole() {
   return (
@@ -1609,6 +1611,10 @@ function renderScreen(screen) {
       return renderTeacherGrading();
     case "teacher-analysis":
       return renderLecturerAnalytics();
+    case "admin-user-management":
+      return renderAdminUsers();
+    case "admin-problem-config":
+      return renderAdminConfig();
     default:
       return renderHomeDashboard();
   }
@@ -1700,6 +1706,50 @@ function saveGrade(id) {
   showToast("Đã lưu kết quả chấm.");
   render();
 }
+function renderAdminUsers() {
+  return `<div class="max-w-6xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Quản lý người dùng</h1><p class="text-sm text-slate-600 mt-1">Thêm tài khoản demo và kích hoạt / vô hiệu hóa tài khoản.</p></header><form onsubmit="addAdminUser(event)" class="bg-white border rounded-xl p-4 grid md:grid-cols-4 gap-3"><input id="user-name" required class="border rounded-lg p-2" placeholder="Họ tên"><input id="user-email" required type="email" class="border rounded-lg p-2" placeholder="Email"><select id="user-role" class="border rounded-lg p-2"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="admin">Quản trị viên</option></select><button class="bg-blue-600 text-white rounded-lg p-2">Thêm người dùng</button></form><div class="bg-white border rounded-xl overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Họ tên</th><th class="p-3">Email</th><th class="p-3">Vai trò</th><th class="p-3">Trạng thái</th><th class="p-3">Thao tác</th></tr></thead><tbody>${db.users.map((u) => `<tr class="border-t"><td class="p-3">${escapeHtml(u.name)}</td><td class="p-3">${escapeHtml(u.email)}</td><td class="p-3">${getRoleLabel(u.role)}</td><td class="p-3">${u.disabled ? "Vô hiệu hóa" : "Hoạt động"}</td><td class="p-3"><button onclick="toggleUserStatus('${u.id}')" class="text-blue-700">${u.disabled ? "Kích hoạt" : "Vô hiệu hóa"}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function addAdminUser(e) {
+  e.preventDefault();
+  db.users.push({
+    id: "usr-" + Date.now(),
+    name: document.getElementById("user-name").value.trim(),
+    email: document.getElementById("user-email").value.trim().toLowerCase(),
+    role: document.getElementById("user-role").value,
+    disabled: false,
+  });
+  saveDB();
+  showToast("Đã thêm người dùng.");
+  render();
+}
+function toggleUserStatus(id) {
+  const u = db.users.find((x) => x.id === id);
+  if (u) u.disabled = !u.disabled;
+  saveDB();
+  render();
+}
+function renderAdminConfig() {
+  const topics = db.siteConfig.topics || [
+    "Biến",
+    "Vòng lặp",
+    "Hàm",
+    "Mảng 1 chiều",
+  ];
+  const languages = db.siteConfig.languages || ["C++", "Python"];
+  return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Cấu hình hệ thống</h1><p class="text-sm text-slate-600 mt-1">Quản lý danh mục chủ đề, ngôn ngữ và mức độ khó.</p></header><div class="grid md:grid-cols-2 gap-4">${renderConfigList("Chủ đề", "topics", topics)}${renderConfigList("Ngôn ngữ", "languages", languages)}</div><div class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-2">Mức độ khó</h2><p class="text-sm text-slate-600">Dễ · Trung bình · Khó</p></div></div>`;
+}
+function renderConfigList(label, key, items) {
+  return `<section class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-3">${label}</h2><form onsubmit="addConfigItem(event,'${key}')" class="flex gap-2"><input id="config-${key}" required class="min-w-0 flex-1 border rounded-lg p-2" placeholder="Thêm ${label.toLowerCase()}"><button class="bg-blue-600 text-white px-3 rounded-lg">Thêm</button></form><ul class="mt-3 flex flex-wrap gap-2">${items.map((item) => `<li class="bg-slate-100 rounded-full px-3 py-1 text-sm">${escapeHtml(item)}</li>`).join("")}</ul></section>`;
+}
+function addConfigItem(e, key) {
+  e.preventDefault();
+  db.siteConfig[key] = db.siteConfig[key] || [];
+  const value = document.getElementById("config-" + key).value.trim();
+  if (value && !db.siteConfig[key].includes(value))
+    db.siteConfig[key].push(value);
+  saveDB();
+  render();
+}
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1713,10 +1763,6 @@ const STATIC_BASE_SCREENS = new Set([
   "profile",
   "settings",
   "admin-dashboard",
-  "admin-problem-config",
-  "admin-user-management",
-  "student-code-editor",
-  "student-code-explain",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
