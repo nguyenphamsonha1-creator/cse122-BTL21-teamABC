@@ -1,6 +1,5 @@
-import DEFAULT_DB from "/db.json" with { type: "json" };
+import { db } from "../../static/js/new/main.js";
 
-const DB_STORAGE_KEY = "codeskill_db_v1";
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -12,7 +11,7 @@ const DASHBOARD_ROUTES = {
 };
 
 const DIFFICULTY_BADGE_CLASSES = {
-  Dễ: "bg-emerald-50 text-emerald-700",
+  "Dễ": "bg-emerald-50 text-emerald-700",
   "Trung bình": "bg-amber-50 text-amber-700",
 };
 
@@ -34,26 +33,6 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-/**
- * Load the mock database from localStorage, falling back to db.json.
- */
-function loadDB() {
-  try {
-    const saved = localStorage.getItem(DB_STORAGE_KEY);
-    const parsed = saved
-      ? JSON.parse(saved)
-      : JSON.parse(JSON.stringify(DEFAULT_DB));
-    if (
-      parsed &&
-      Array.isArray(parsed.lessons) &&
-      Array.isArray(parsed.assignments)
-    ) {
-      return parsed;
-    }
-  } catch (e) {}
-  return JSON.parse(JSON.stringify(DEFAULT_DB));
 }
 
 /**
@@ -305,7 +284,6 @@ function bindEvents(db) {
 }
 
 function boot() {
-  const db = loadDB();
   hydrateStudentDashboard(db);
   bindEvents(db);
   safeCreateIcons();
