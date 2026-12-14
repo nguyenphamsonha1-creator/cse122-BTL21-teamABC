@@ -1530,6 +1530,7 @@ const TITLES = {
   "teacher-grading": "Chấm bài",
   "teacher-analysis": "Phân tích năng lực",
   "admin-user-management": "Quản lý người dùng",
+  "admin-problem-config": "Cấu hình hệ thống",
 };
 function currentScreenRole() {
   return (
@@ -1621,6 +1622,8 @@ function renderScreen(screen) {
       return renderLecturerAnalytics();
     case "admin-user-management":
       return renderAdminUsers();
+    case "admin-problem-config":
+      return renderAdminConfig();
     default:
       return renderHomeDashboard();
   }
@@ -1734,6 +1737,28 @@ function toggleUserStatus(id) {
   saveDB();
   render();
 }
+function renderAdminConfig() {
+  const topics = db.siteConfig.topics || [
+    "Biến",
+    "Vòng lặp",
+    "Hàm",
+    "Mảng 1 chiều",
+  ];
+  const languages = db.siteConfig.languages || ["C++", "Python"];
+  return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Cấu hình hệ thống</h1><p class="text-sm text-slate-600 mt-1">Quản lý danh mục chủ đề, ngôn ngữ và mức độ khó.</p></header><div class="grid md:grid-cols-2 gap-4">${renderConfigList("Chủ đề", "topics", topics)}${renderConfigList("Ngôn ngữ", "languages", languages)}</div><div class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-2">Mức độ khó</h2><p class="text-sm text-slate-600">Dễ · Trung bình · Khó</p></div></div>`;
+}
+function renderConfigList(label, key, items) {
+  return `<section class="bg-white border rounded-xl p-5"><h2 class="font-bold mb-3">${label}</h2><form onsubmit="addConfigItem(event,'${key}')" class="flex gap-2"><input id="config-${key}" required class="min-w-0 flex-1 border rounded-lg p-2" placeholder="Thêm ${label.toLowerCase()}"><button class="bg-blue-600 text-white px-3 rounded-lg">Thêm</button></form><ul class="mt-3 flex flex-wrap gap-2">${items.map((item) => `<li class="bg-slate-100 rounded-full px-3 py-1 text-sm">${escapeHtml(item)}</li>`).join("")}</ul></section>`;
+}
+function addConfigItem(e, key) {
+  e.preventDefault();
+  db.siteConfig[key] = db.siteConfig[key] || [];
+  const value = document.getElementById("config-" + key).value.trim();
+  if (value && !db.siteConfig[key].includes(value))
+    db.siteConfig[key].push(value);
+  saveDB();
+  render();
+}
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1747,7 +1772,6 @@ const STATIC_BASE_SCREENS = new Set([
   "profile",
   "settings",
   "admin-dashboard",
-  "admin-problem-config",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
