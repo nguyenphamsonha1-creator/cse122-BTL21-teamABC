@@ -1609,6 +1609,7 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
+    case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
