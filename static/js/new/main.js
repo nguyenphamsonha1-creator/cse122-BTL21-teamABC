@@ -1541,7 +1541,6 @@ const TITLES = {
   profile: "Hồ sơ",
   settings: "Cài đặt",
   notifications: "Thông báo",
-  403: "Không có quyền truy cập",
   404: "Không tìm thấy trang",
 };
 function currentScreenRole() {
@@ -1611,6 +1610,7 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
+    case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
