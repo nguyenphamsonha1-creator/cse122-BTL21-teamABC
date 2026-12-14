@@ -1534,7 +1534,6 @@ const TITLES = {
   "admin-dashboard": "Bảng điều khiển quản trị",
   "admin-user-management": "Quản lý người dùng",
   "admin-problem-config": "Cấu hình hệ thống",
-  index: "CodeSkill LMS",
   login: "Đăng nhập",
   register: "Đăng ký",
   "forgot-password": "Khôi phục mật khẩu",
@@ -1818,6 +1817,7 @@ const STATIC_BASE_SCREENS = new Set([
   "teacher-dashboard",
   "403",
   "404",
+  "index",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
