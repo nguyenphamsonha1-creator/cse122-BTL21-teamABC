@@ -1484,7 +1484,6 @@ const PAGE_ROLE = {
   "teacher-grading": "lecturer",
   "teacher-analysis": "lecturer",
   "admin-user-management": "admin",
-  "admin-problem-config": "admin",
 };
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
