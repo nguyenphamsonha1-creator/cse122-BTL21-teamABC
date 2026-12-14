@@ -1610,6 +1610,7 @@ function bootPage() {
 function renderScreen(screen) {
   switch (screen) {
     case "visitor-problem-overview":
+    case "teacher-dashboard":
     case "admin-dashboard":
       return renderHomeDashboard();
     case "visitor-problem-statements":
@@ -1816,11 +1817,7 @@ function renderNotificationsPage() {
 function renderErrorPage(code, message) {
   return `<div class="page-error bg-white rounded-2xl border"><p class="text-5xl font-black text-blue-600">${code}</p><h1 class="text-2xl font-bold mt-2">${code === "403" ? "Truy cập bị từ chối" : "Không tìm thấy trang"}</h1><p class="text-slate-600 my-4">${message}</p><a href="index.html" class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg">Về trang chủ</a></div>`;
 }
-const STATIC_BASE_SCREENS = new Set([
-  "student-dashboard",
-  "teacher-dashboard",
-  "403",
-]);
+const STATIC_BASE_SCREENS = new Set(["student-dashboard", "teacher-dashboard"]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
   bootPage();
