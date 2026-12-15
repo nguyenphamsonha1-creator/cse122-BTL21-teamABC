@@ -34,3 +34,33 @@ export function renderLessonCard(les) {
     </div>
   `;
 }
+
+export const DIFFICULTY_BADGE_CLASSES = {
+  "Dễ": "bg-emerald-50 text-emerald-700",
+  "Trung bình": "bg-amber-50 text-amber-700",
+};
+
+/**
+ * Render an assignment row for dashboard lists.
+ * @param {{ id: string, title: string, difficulty: string, language: string, description: string }} ass
+ * @returns {string}
+ */
+export function renderAssignmentRow(ass) {
+  const diffClass =
+    DIFFICULTY_BADGE_CLASSES[ass.difficulty] || "bg-rose-50 text-rose-700";
+  return `
+    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-sm text-slate-900">${escapeHtml(ass.title)}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded font-medium ${diffClass}">${escapeHtml(ass.difficulty)}</span>
+          <span class="text-[11px] uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono">${escapeHtml(ass.language)}</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">${escapeHtml(ass.description)}</p>
+      </div>
+      <button type="button" data-assignment-id="${escapeHtml(ass.id)}" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg">
+        Giải trên IDE
+      </button>
+    </div>
+  `;
+}
