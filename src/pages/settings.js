@@ -1,3 +1,5 @@
+import { showToast } from "../components/toast.js";
+
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 const DB_STORAGE_KEY = "codeskill_db_v1";
 
@@ -41,16 +43,6 @@ function safeCreateIcons() {
   }
 }
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
 
 function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);

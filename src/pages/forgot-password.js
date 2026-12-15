@@ -1,3 +1,5 @@
+import { showToast } from "../components/toast.js";
+
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
@@ -7,19 +9,6 @@ function safeCreateIcons() {
   }
 }
 
-/**
- * Show a temporary toast message in the bottom-right corner.
- */
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
 
 function boot() {
   const form = document.getElementById("forgot-password-form");

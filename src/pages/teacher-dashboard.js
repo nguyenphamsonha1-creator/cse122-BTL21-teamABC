@@ -1,4 +1,5 @@
 import { db } from "../../static/js/new/main.js";
+import { showToast } from "../components/toast.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
@@ -15,60 +16,6 @@ const DIFFICULTY_BADGE_CLASSES = {
   "Trung bình": "bg-amber-50 text-amber-700",
 };
 
-/**
- * Safely render Lucide icons if the global library is loaded.
- */
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
-/**
- * Escape special HTML characters to prevent XSS when hydrating DOM strings.
- */
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-/**
- * Read persisted session state from localStorage.
- */
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
-/**
- * Merge and persist session fields to localStorage.
- */
-function saveSession(patch) {
-  try {
-    const next = { ...loadSession(), ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
-}
-
-/**
- * Show a temporary toast message in the bottom-right corner.
- */
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
 
 /**
  * Switch the active demo role and navigate to that role's dashboard.
