@@ -1,6 +1,6 @@
 import { db } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
-import { renderLessonCard, renderAssignmentRow } from "../components/dashboard-cards.js";
+import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
@@ -57,19 +57,6 @@ function openAssignmentInIDE(id) {
 
 
 
-function renderScheduleItem(s) {
-  return `
-    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-      <div class="font-semibold text-sm text-slate-900">${escapeHtml(s.title)}</div>
-      <div class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
-        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${escapeHtml(s.date)}
-      </div>
-      <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-        <i data-lucide="video" class="w-3.5 h-3.5"></i> ${escapeHtml(s.room)}
-      </div>
-    </div>
-  `;
-}
 
 /**
  * Sync the static dashboard DOM with live database values from static/js/new/main.js.

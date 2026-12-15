@@ -64,3 +64,22 @@ export function renderAssignmentRow(ass) {
     </div>
   `;
 }
+
+/**
+ * Render a schedule item card for dashboard sidebars.
+ * @param {{ title: string, date: string, room: string }} s
+ * @returns {string}
+ */
+export function renderScheduleItem(s) {
+  return `
+    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+      <div class="font-semibold text-sm text-slate-900">${escapeHtml(s.title)}</div>
+      <div class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${escapeHtml(s.date)}
+      </div>
+      <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+        <i data-lucide="video" class="w-3.5 h-3.5"></i> ${escapeHtml(s.room)}
+      </div>
+    </div>
+  `;
+}
