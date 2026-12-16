@@ -12,7 +12,46 @@ const DASHBOARD_ROUTES = {
   admin: "admin-dashboard.html",
 };
 
+/**
+ * Safely render Lucide icons if the global library is loaded.
+ */
+function safeCreateIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+}
 
+/**
+ * Escape special HTML characters to prevent XSS when hydrating DOM strings.
+ */
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Read persisted session state from localStorage.
+ */
+function loadSession() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+/**
+ * Merge and persist session fields to localStorage.
+ */
+function saveSession(patch) {
+  try {
+    const next = { ...loadSession(), ...patch };
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
+  } catch (e) {}
+}
 
 /**
  * Switch the active demo role and navigate to that role's dashboard.

@@ -10,6 +10,14 @@ const DASHBOARD_ROUTES = {
   admin: "admin-dashboard.html",
 };
 
+/**
+ * Safely render Lucide icons if the global library is loaded.
+ */
+function safeCreateIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+}
 
 /**
  * Switch the active demo role and navigate to that role's dashboard.
