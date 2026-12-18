@@ -1,6 +1,6 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const DEFAULT_TOPICS = ["Biến", "Vòng lặp", "Hàm", "Mảng 1 chiều"];
 const DEFAULT_LANGUAGES = ["C++", "Python"];
@@ -48,18 +48,7 @@ function addConfigItem(e, key) {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "admin";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents("admin");
 
   document.querySelectorAll("[data-config-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {

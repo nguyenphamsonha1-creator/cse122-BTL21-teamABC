@@ -1,7 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, logout, getRoleLabel } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
 
 function resolveUser(role) {
   if (role === "guest") {
@@ -48,18 +48,7 @@ function hydrateProfile(role) {
 }
 
 function bindEvents(role) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents(role);
 
   const notesEl = document.getElementById("profile-notes");
   if (notesEl) {

@@ -1,7 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 let state = {
@@ -169,16 +169,7 @@ function hydrateLesson() {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents();
 
   const sidebar = document.getElementById("lesson-sidebar");
   if (sidebar) {

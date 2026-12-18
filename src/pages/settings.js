@@ -1,7 +1,7 @@
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, quickSwitchRole, bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const DB_STORAGE_KEY = "codeskill_db_v1";
 
@@ -13,13 +13,7 @@ function resetDemoData() {
 }
 
 function bindEvents(role) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
+  bindRoleAndLogoutEvents(role);
 
   const settingsRoleSelect = document.getElementById("settings-role-select");
   if (settingsRoleSelect) {
@@ -27,11 +21,6 @@ function bindEvents(role) {
     settingsRoleSelect.addEventListener("change", (e) =>
       quickSwitchRole(e.target.value),
     );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
   }
 
   const resetBtn = document.getElementById("btn-reset-demo");

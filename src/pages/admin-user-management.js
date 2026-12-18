@@ -1,7 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { quickSwitchRole, logout, getRoleLabel } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
 
 function renderUsersTable() {
   const tbody = document.getElementById("users-table-body");
@@ -48,18 +48,7 @@ function toggleUserStatus(id) {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "admin";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents("admin");
 
   const form = document.getElementById("add-user-form");
   if (form) {

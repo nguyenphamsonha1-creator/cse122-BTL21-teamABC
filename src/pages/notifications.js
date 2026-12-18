@@ -1,7 +1,7 @@
 import { db } from "../../static/js/new/main.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function hydrateNotifications() {
   const announcement = document.getElementById("site-announcement");
@@ -26,18 +26,7 @@ function hydrateNotifications() {
 }
 
 function bindEvents(role) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents(role);
 }
 
 function boot() {

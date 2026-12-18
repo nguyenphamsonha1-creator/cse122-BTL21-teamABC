@@ -2,7 +2,7 @@ import { db } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 /**
@@ -129,18 +129,7 @@ function hydrateStudentDashboard(db) {
  * Attach all interactive event listeners for the student dashboard.
  */
 function bindEvents(db) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents("student");
 
   const lessonsBtn = document.getElementById("btn-interactive-lessons");
   if (lessonsBtn) {

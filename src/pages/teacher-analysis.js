@@ -1,6 +1,6 @@
 import { db } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function hydrateAnalytics() {
   const struggleList = document.getElementById("struggle-list");
@@ -55,16 +55,7 @@ function hydrateAnalytics() {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "lecturer";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents("lecturer");
 }
 
 function boot() {

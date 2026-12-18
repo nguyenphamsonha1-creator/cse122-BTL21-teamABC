@@ -1,7 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function renderAssignmentsTable() {
   const tbody = document.getElementById("manage-assignments-body");
@@ -129,16 +129,7 @@ function deleteAssignment(id) {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "lecturer";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents("lecturer");
 
   const fillBtn = document.getElementById("btn-fill-template");
   if (fillBtn) fillBtn.addEventListener("click", fillLessonTemplate);

@@ -1,6 +1,6 @@
 import { db } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 let state = {
@@ -78,16 +78,7 @@ function renderProblems() {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents();
 
   const searchInput = document.getElementById("problem-search");
   if (searchInput) {
