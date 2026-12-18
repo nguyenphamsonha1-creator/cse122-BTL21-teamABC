@@ -1471,9 +1471,7 @@ function escapeHtml(str) {
 
 // ===== Multi-page routing and screen-specific views =====
 const PAGE_SCREEN = document.body.dataset.screen || "index";
-const PAGE_ROLE = {
-  "visitor-topic-feedback": "guest",
-};
+const PAGE_ROLE = {};
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
   student: "student-dashboard.html",
@@ -1506,9 +1504,7 @@ const NAV_ROUTES = {
     ["admin-problem-config.html", "Cấu hình", "settings"],
   ],
 };
-const TITLES = {
-  "visitor-topic-feedback": "Góp ý chủ đề",
-};
+const TITLES = {};
 function currentScreenRole() {
   return (
     PAGE_ROLE[PAGE_SCREEN] ||
@@ -1575,8 +1571,6 @@ function bootPage() {
 }
 function renderScreen(screen) {
   switch (screen) {
-    case "visitor-topic-feedback":
-      return renderVisitorTopicFeedback();
     default:
       return renderHomeDashboard();
   }
@@ -1585,22 +1579,7 @@ function goToScreen(file) {
   saveSession();
   window.location.href = file;
 }
-function renderVisitorTopicFeedback() {
-  return `<div class="max-w-2xl mx-auto px-4 py-8"><div class="bg-white border rounded-2xl p-6"><p class="text-xs uppercase font-bold text-blue-600">Cộng đồng CodeSkill</p><h1 class="text-2xl font-extrabold mt-1">Góp ý chủ đề</h1><p class="text-sm text-slate-600 mt-2 mb-5">Đề xuất chủ đề lập trình bạn muốn được bổ sung.</p><form onsubmit="submitFeedback(event)" class="space-y-4"><label class="block text-sm font-semibold">Chủ đề đề xuất<input id="feedback-topic" required class="mt-1 w-full rounded-lg border px-3 py-2" placeholder="Ví dụ: Đệ quy"></label><label class="block text-sm font-semibold">Lý do / mô tả<textarea id="feedback-detail" rows="4" class="mt-1 w-full rounded-lg border px-3 py-2" placeholder="Bạn muốn học nội dung gì?"></textarea></label><button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Gửi góp ý</button></form><div class="mt-6 space-y-2">${(db.feedbacks || []).map((f) => `<div class="bg-slate-50 p-3 rounded-lg text-sm"><strong>${escapeHtml(f.topic)}</strong> — ${escapeHtml(f.detail || "Chưa có mô tả")}</div>`).join("")}</div></div></div>`;
-}
-function submitFeedback(e) {
-  e.preventDefault();
-  db.feedbacks = db.feedbacks || [];
-  db.feedbacks.unshift({
-    id: "fb-" + Date.now(),
-    topic: document.getElementById("feedback-topic").value.trim(),
-    detail: document.getElementById("feedback-detail").value.trim(),
-    status: "Đang chờ",
-  });
-  saveDB();
-  showToast("Đã gửi góp ý chủ đề!");
-  render();
-}
+// For legacy purpose: In the Restruture phase, some html might have became static, some might not. For html that haven't, main.js render them
 const STATIC_BASE_SCREENS = new Set([
   "student-dashboard",
   "teacher-dashboard",
@@ -1626,6 +1605,7 @@ const STATIC_BASE_SCREENS = new Set([
   "teacher-test-case-build",
   "visitor-problem-overview",
   "visitor-problem-statements",
+  "visitor-topic-feedback",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
