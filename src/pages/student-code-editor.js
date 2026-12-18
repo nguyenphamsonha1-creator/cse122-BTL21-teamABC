@@ -2,8 +2,8 @@ import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const THEME_CLASSES = {
   dark: "bg-[#1e1e1e] text-[#d4d4d4]",
   monokai: "bg-[#272822] text-[#f8f8f2]",
@@ -25,19 +25,8 @@ let state = {
   difficultyFilter: "Tất cả",
 };
 
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
 function saveSession(patch = {}) {
-  try {
-    const next = { ...loadSession(), ...state, ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
+  persistSession({ ...state, ...patch });
 }
 
 function restoreSession() {

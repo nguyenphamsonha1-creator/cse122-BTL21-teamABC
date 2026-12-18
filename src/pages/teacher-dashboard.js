@@ -3,8 +3,8 @@ import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { saveSession } from "../lib/session.js";
 
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
@@ -14,24 +14,9 @@ const SESSION_STORAGE_KEY = "codeskill_session_v1";
 /**
  * Read persisted session state from localStorage.
  */
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
 /**
  * Merge and persist session fields to localStorage.
  */
-function saveSession(patch) {
-  try {
-    const next = { ...loadSession(), ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
-}
-
 /**
  * Switch the active demo role and navigate to that role's dashboard.
  */
