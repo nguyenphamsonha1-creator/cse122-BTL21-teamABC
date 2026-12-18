@@ -1,5 +1,6 @@
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
+import { safeCreateIcons } from "../lib/ui.js";
 
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 const DB_STORAGE_KEY = "codeskill_db_v1";
@@ -10,13 +11,6 @@ const DASHBOARD_ROUTES = {
   lecturer: "teacher-dashboard.html",
   admin: "admin-dashboard.html",
 };
-
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
 
 function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);

@@ -1,4 +1,5 @@
 import { db, saveDB } from "../../static/js/new/main.js";
+import { safeCreateIcons } from "../lib/ui.js";
 
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -11,12 +12,6 @@ const DASHBOARD_ROUTES = {
 
 const DEFAULT_TOPICS = ["Biến", "Vòng lặp", "Hàm", "Mảng 1 chiều"];
 const DEFAULT_LANGUAGES = ["C++", "Python"];
-
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
 
 function escapeHtml(str) {
   return String(str ?? "")

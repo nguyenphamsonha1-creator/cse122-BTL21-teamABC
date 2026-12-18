@@ -1,5 +1,6 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
+import { safeCreateIcons } from "../lib/ui.js";
 
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -13,12 +14,6 @@ const DASHBOARD_ROUTES = {
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
 /**
  * Switch the active demo role and navigate to that role's dashboard.
  */

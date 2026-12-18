@@ -1,4 +1,5 @@
 import { db } from "../../static/js/new/main.js";
+import { safeCreateIcons } from "../lib/ui.js";
 
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -8,12 +9,6 @@ const DASHBOARD_ROUTES = {
   lecturer: "teacher-dashboard.html",
   admin: "admin-dashboard.html",
 };
-
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
 
 function escapeHtml(str) {
   return String(str ?? "")

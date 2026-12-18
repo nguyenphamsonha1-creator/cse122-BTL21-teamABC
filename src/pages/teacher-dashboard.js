@@ -1,6 +1,7 @@
 import { db } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
+import { safeCreateIcons } from "../lib/ui.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
@@ -15,12 +16,6 @@ const DASHBOARD_ROUTES = {
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
 /**
  * Escape special HTML characters to prevent XSS when hydrating DOM strings.
  */
