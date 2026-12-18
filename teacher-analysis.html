@@ -8,25 +8,130 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="static/css/style.css">
-  <script defer src="static/js/main.js"></script>
+  <script type="module" src="static/js/new/main.js"></script>
+  <script type="module" src="src/pages/teacher-analysis.js"></script>
 </head>
 <body data-screen="teacher-analysis" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="hidden bg-white border-b border-slate-200 sticky top-0 z-40">
+  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
         <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
         <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600"></nav>
+      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600">
+        <a href="teacher-dashboard.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
+        </a>
+        <a href="teacher-problem-manage.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span>
+        </a>
+        <a href="teacher-test-case-build.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span>
+        </a>
+        <a href="teacher-grading.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span>
+        </a>
+        <a href="teacher-analysis.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors tab-active">
+          <i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span>
+        </a>
+      </nav>
       <div class="flex items-center gap-2">
-        <select id="role-switcher" onchange="quickSwitchRole(this.value)" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option><option value="lecturer">Vai trò: Giảng viên</option><option value="guest">Vai trò: Khách</option><option value="admin">Vai trò: Quản trị viên</option>
+        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
+          <option value="student">Vai trò: Sinh viên</option>
+          <option value="lecturer" selected>Vai trò: Giảng viên</option>
+          <option value="guest">Vai trò: Khách</option>
+          <option value="admin">Vai trò: Quản trị viên</option>
         </select>
-        <button onclick="logout()" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
+        <button id="logout-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
       </div>
     </div>
   </header>
-  <main id="app-root" class="flex-1"></main>
+
+  <main id="app-root" class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Phân tích Tiến độ Lớp &amp; Kiểm soát Gian lận</h1>
+        <p class="text-xs text-slate-500">Xác định chủ đề sinh viên gặp khó khăn nhất để điều chỉnh bài giảng kịp thời</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="font-bold text-base text-slate-900 mb-4">Điểm nghẽn kiến thức (Tỷ lệ sinh viên gặp khó khăn)</h2>
+        <div id="struggle-list" class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Tính tổng các số chẵn từ 1 đến N (Cấu trúc lặp)</span>
+              <span class="text-slate-600">18% sinh viên cần hỗ trợ</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500" style="width: 18%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Kiểm tra số nguyên tố (Hàm)</span>
+              <span class="text-slate-600">46% sinh viên cần hỗ trợ</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500" style="width: 46%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Tìm phần tử lớn thứ hai trong mảng (Mảng 1 chiều)</span>
+              <span class="text-rose-600">68% sinh viên cần hỗ trợ</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full bg-rose-500" style="width: 68%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="font-bold text-base text-slate-900 mb-4">Nhật ký Nộp bài &amp; Cảnh báo Dán mã nguồn / AI</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">Sinh viên</th>
+                <th class="p-3">Email trường</th>
+                <th class="p-3">Bài tập</th>
+                <th class="p-3">Kết quả chấm</th>
+                <th class="p-3">Giám sát gian lận</th>
+                <th class="p-3">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-log-body" class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-3 font-semibold">Nguyễn Minh Khoa</td>
+                <td class="p-3 text-slate-500">khoa.nm24@sv.edu.vn</td>
+                <td class="p-3">Tính tổng các số chẵn từ 1 đến N</td>
+                <td class="p-3 font-bold text-emerald-600">PASS (3/3)</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Bình thường</span></td>
+                <td class="p-3 text-slate-400">10 phút trước</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Lê Thu Hà</td>
+                <td class="p-3 text-slate-500">ha.lt24@sv.edu.vn</td>
+                <td class="p-3">Kiểm tra số nguyên tố</td>
+                <td class="p-3 font-bold text-rose-600">FAIL (1/3)</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Bình thường</span></td>
+                <td class="p-3 text-slate-400">25 phút trước</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Phạm Quốc Anh</td>
+                <td class="p-3 text-slate-500">anh.pq24@sv.edu.vn</td>
+                <td class="p-3">Tìm phần tử lớn thứ hai trong mảng</td>
+                <td class="p-3 font-bold text-emerald-600">PASS (2/2)</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">⚠️ Cảnh báo Paste lớn</span></td>
+                <td class="p-3 text-slate-400">1 giờ trước</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>

@@ -1478,7 +1478,6 @@ const PAGE_ROLE = {
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
   "teacher-grading": "lecturer",
-  "teacher-analysis": "lecturer",
 };
 const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
@@ -1519,9 +1518,6 @@ const TITLES = {
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
   "teacher-grading": "Chấm bài",
-  "teacher-analysis": "Phân tích năng lực",
-  "admin-user-management": "Quản lý người dùng",
-  "admin-problem-config": "Cấu hình hệ thống",
 };
 function currentScreenRole() {
   return (
@@ -1601,12 +1597,6 @@ function renderScreen(screen) {
       return renderTeacherTestCaseBuild();
     case "teacher-grading":
       return renderTeacherGrading();
-    case "teacher-analysis":
-      return renderLecturerAnalytics();
-    case "admin-user-management":
-      return renderAdminUsers();
-    case "admin-problem-config":
-      return renderAdminConfig();
     default:
       return renderHomeDashboard();
   }
@@ -1733,6 +1723,7 @@ const STATIC_BASE_SCREENS = new Set([
   "student-code-explain",
   "student-problem-list",
   "student-test-result",
+  "teacher-analysis",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
