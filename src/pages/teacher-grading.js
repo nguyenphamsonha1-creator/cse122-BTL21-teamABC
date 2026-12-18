@@ -1,6 +1,6 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
-import { safeCreateIcons } from "../lib/ui.js";
+import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -10,15 +10,6 @@ const DASHBOARD_ROUTES = {
   lecturer: "teacher-dashboard.html",
   admin: "admin-dashboard.html",
 };
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 
 function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);

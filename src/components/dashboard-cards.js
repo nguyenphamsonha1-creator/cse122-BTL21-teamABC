@@ -1,10 +1,4 @@
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+import { escapeHtml } from "../lib/ui.js";
 
 /**
  * Render a lesson card for dashboard grids.

@@ -1,6 +1,6 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
-import { safeCreateIcons } from "../lib/ui.js";
+import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
@@ -32,14 +32,6 @@ let state = {
   searchQuery: "",
   difficultyFilter: "Tất cả",
 };
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function loadSession() {
   try {
