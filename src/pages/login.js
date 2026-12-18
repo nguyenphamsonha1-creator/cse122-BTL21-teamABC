@@ -4,12 +4,6 @@ import { safeCreateIcons } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, quickSwitchRole } from "../lib/auth.js";
 
 /**
- * Safely render Lucide icons if the global library is loaded.
- */
-/**
- * Switch the active demo role and navigate to that role's dashboard.
- */
-/**
  * Handle school email login and redirect to the matched role dashboard.
  */
 function handleEmailLogin(e) {
