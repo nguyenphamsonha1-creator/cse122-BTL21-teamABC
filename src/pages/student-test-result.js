@@ -1,32 +1,14 @@
 import { db } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
 function loadSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
   } catch (e) {
     return {};
   }
-}
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
 }
 
 function hydrateTestResult() {

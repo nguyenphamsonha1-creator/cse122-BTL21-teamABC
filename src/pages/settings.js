@@ -1,26 +1,9 @@
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
+import { ACTIVE_ROLE_KEY, quickSwitchRole, logout } from "../lib/auth.js";
 
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
 const DB_STORAGE_KEY = "codeskill_db_v1";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
-}
 
 function resetDemoData() {
   try {
