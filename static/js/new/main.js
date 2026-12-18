@@ -1472,7 +1472,6 @@ function escapeHtml(str) {
 // ===== Multi-page routing and screen-specific views =====
 const PAGE_SCREEN = document.body.dataset.screen || "index";
 const PAGE_ROLE = {
-  "visitor-problem-overview": "guest",
   "visitor-problem-statements": "guest",
   "visitor-topic-feedback": "guest",
 };
@@ -1509,7 +1508,6 @@ const NAV_ROUTES = {
   ],
 };
 const TITLES = {
-  "visitor-problem-overview": "Tổng quan bài tập",
   "visitor-problem-statements": "Đề bài mẫu",
   "visitor-topic-feedback": "Góp ý chủ đề",
 };
@@ -1579,8 +1577,6 @@ function bootPage() {
 }
 function renderScreen(screen) {
   switch (screen) {
-    case "visitor-problem-overview":
-      return renderHomeDashboard();
     case "visitor-problem-statements":
       return renderVisitorProblemStatements();
     case "visitor-topic-feedback":
@@ -1636,6 +1632,7 @@ const STATIC_BASE_SCREENS = new Set([
   "teacher-grading",
   "teacher-problem-manage",
   "teacher-test-case-build",
+  "visitor-problem-overview",
 ]);
 function boot() {
   if (STATIC_BASE_SCREENS.has(PAGE_SCREEN)) return;
