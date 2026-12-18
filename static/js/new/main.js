@@ -1475,7 +1475,6 @@ const PAGE_ROLE = {
   "visitor-problem-overview": "guest",
   "visitor-problem-statements": "guest",
   "visitor-topic-feedback": "guest",
-  "student-problem-list": "student",
   "student-test-result": "student",
   "teacher-problem-manage": "lecturer",
   "teacher-test-case-build": "lecturer",
@@ -1518,7 +1517,6 @@ const TITLES = {
   "visitor-problem-overview": "Tổng quan bài tập",
   "visitor-problem-statements": "Đề bài mẫu",
   "visitor-topic-feedback": "Góp ý chủ đề",
-  "student-problem-list": "Danh sách bài tập",
   "student-test-result": "Kết quả test",
   "teacher-problem-manage": "Quản lý bài tập",
   "teacher-test-case-build": "Cấu hình bộ test",
@@ -1599,8 +1597,6 @@ function renderScreen(screen) {
       return renderVisitorProblemStatements();
     case "visitor-topic-feedback":
       return renderVisitorTopicFeedback();
-    case "student-problem-list":
-      return renderStudentProblemList();
     case "student-test-result":
       return renderStudentTestResult();
     case "teacher-problem-manage":
@@ -1626,20 +1622,6 @@ function goToScreen(file) {
 function renderVisitorProblemStatements() {
   const items = db.assignments.filter((a) => a.isPublic);
   return `<div class="max-w-5xl mx-auto px-4 py-6 space-y-5"><header><p class="text-xs uppercase font-bold text-blue-600">Khu vực khách</p><h1 class="text-2xl font-extrabold">Đề bài mẫu</h1><p class="text-sm text-slate-600 mt-2">Xem mô tả, chủ đề và bộ kiểm thử mẫu của các bài tập công khai.</p></header><div class="grid gap-4">${items.map((a) => `<article class="bg-white rounded-xl border border-slate-200 p-5"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-bold">${escapeHtml(a.title)}</h2><span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">${escapeHtml(a.topic)} · ${escapeHtml(a.difficulty)}</span></div><p class="text-sm text-slate-600 mt-2">${escapeHtml(a.description)}</p><h3 class="text-xs font-bold mt-4">Test case mẫu</h3><ul class="text-xs mt-2 space-y-1">${a.testCases.map((tc, i) => `<li class="bg-slate-50 rounded p-2">#${i + 1}: ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`).join("")}</ul></article>`).join("")}</div></div>`;
-}
-function renderStudentProblemList() {
-  const q = state.searchQuery.toLowerCase();
-  const filtered = db.assignments
-    .filter(
-      (a) =>
-        a.title.toLowerCase().includes(q) || a.topic.toLowerCase().includes(q),
-    )
-    .filter(
-      (a) =>
-        state.difficultyFilter === "Tất cả" ||
-        a.difficulty === state.difficultyFilter,
-    );
-  return `<div class="max-w-6xl mx-auto px-4 py-6 space-y-5"><header><h1 class="text-2xl font-extrabold">Danh sách bài tập</h1><p class="text-sm text-slate-600 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó.</p></header><div class="flex flex-wrap gap-3"><input class="px-3 py-2 border rounded-lg text-sm" placeholder="Tìm bài tập..." value="${escapeHtml(state.searchQuery)}" oninput="state.searchQuery=this.value; saveSession(); render()"><select class="px-3 py-2 border rounded-lg text-sm" onchange="state.difficultyFilter=this.value; saveSession(); render()"><option>Tất cả</option><option ${state.difficultyFilter === "Dễ" ? "selected" : ""}>Dễ</option><option ${state.difficultyFilter === "Trung bình" ? "selected" : ""}>Trung bình</option><option ${state.difficultyFilter === "Khó" ? "selected" : ""}>Khó</option></select></div><div class="grid md:grid-cols-2 gap-4">${filtered.map((a) => `<article class="bg-white border rounded-xl p-5"><div class="flex justify-between"><span class="text-xs text-blue-700 font-semibold">${escapeHtml(a.topic)}</span><span class="text-xs text-slate-500">${escapeHtml(a.difficulty)}</span></div><h2 class="font-bold mt-2">${escapeHtml(a.title)}</h2><p class="text-sm text-slate-600 mt-2">${escapeHtml(a.description)}</p><button onclick="openAssignmentInIDE('${a.id}')" class="mt-4 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm">Mở trên IDE</button></article>`).join("") || `<p class="text-sm text-slate-500">Không tìm thấy bài tập.</p>`}</div></div>`;
 }
 function renderStudentTestResult() {
   const ass =
