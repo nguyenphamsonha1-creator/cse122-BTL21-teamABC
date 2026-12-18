@@ -8,6 +8,17 @@ export function safeCreateIcons() {
 }
 
 /**
+ * Initialize Lucide icons once the DOM is ready.
+ */
+export function initIconsOnReady() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", safeCreateIcons);
+  } else {
+    safeCreateIcons();
+  }
+}
+
+/**
  * Escape HTML special characters in a string to prevent XSS when interpolating into templates.
  * @param {unknown} str
  * @returns {string}
