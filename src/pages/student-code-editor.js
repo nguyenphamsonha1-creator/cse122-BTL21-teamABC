@@ -1,14 +1,8 @@
 import { db, saveDB } from "../../static/js/new/main.js";
-
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
+import { showToast } from "../components/toast.js";
+import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
 const THEME_CLASSES = {
   dark: "bg-[#1e1e1e] text-[#d4d4d4]",
@@ -31,33 +25,8 @@ let state = {
   difficultyFilter: "Tất cả",
 };
 
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
 function saveSession(patch = {}) {
-  try {
-    const next = { ...loadSession(), ...state, ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
+  persistSession({ ...state, ...patch });
 }
 
 function restoreSession() {
@@ -74,26 +43,6 @@ function restoreSession() {
   }
 }
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
-}
 
 function evaluateTestRule(rule, code) {
   if (rule === "even_sum")
@@ -363,16 +312,7 @@ function runCodeAndTests() {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents();
 
   const searchInput = document.getElementById("ide-search");
   if (searchInput) {

@@ -1,37 +1,11 @@
 import { db, saveDB } from "../../static/js/new/main.js";
-
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
+import { showToast } from "../components/toast.js";
+import { safeCreateIcons } from "../lib/ui.js";
+import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES } from "../lib/auth.js";
 
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
-/**
- * Show a temporary toast message in the bottom-right corner.
- */
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
-
 /**
  * Handle new user registration and redirect to their role dashboard.
  */
