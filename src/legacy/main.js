@@ -7,7 +7,10 @@ import schoolDb from '../../database/db.json';
 import { createGmailVerification, verifyGmailCode } from '../lib/emailVerification.js';
 import { runCheck50 } from '../lib/check50.js';
 import { showToast } from '../components/toast.js';
+import { renderRoleSubnav } from '../components/navbar.js';
+import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from '../components/dashboard-cards.js';
 import { escapeHtml as esc } from '../lib/ui.js';
+import { loadSession, saveSession } from '../lib/session.js';
 
 (function () {
   'use strict';
@@ -18,8 +21,18 @@ import { escapeHtml as esc } from '../lib/ui.js';
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  var SESSION_FIELDS = {
+    codeskill_selected_lesson: 'selectedLessonId',
+    codeskill_selected_assignment: 'selectedAssignmentId',
+    codeskill_ide_theme: 'ideTheme'
+  };
+
   function loadLS(key, fallback) {
     try {
+      if (SESSION_FIELDS[key]) {
+        var session = loadSession();
+        if (session && session[SESSION_FIELDS[key]] !== undefined) return session[SESSION_FIELDS[key]];
+      }
       var raw = localStorage.getItem(key);
       return raw === null ? fallback : JSON.parse(raw);
     } catch (e) {
@@ -28,7 +41,14 @@ import { escapeHtml as esc } from '../lib/ui.js';
   }
 
   function saveLS(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+    try {
+      if (SESSION_FIELDS[key]) {
+        var patch = {};
+        patch[SESSION_FIELDS[key]] = value;
+        saveSession(patch);
+      }
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) { /* ignore */ }
   }
 
   function getCookie(name) {
@@ -664,17 +684,19 @@ import { escapeHtml as esc } from '../lib/ui.js';
     }
   }
 
+  var savedSession = loadSession();
+
   var state = {
     role: loadLS('codeskill_demo_role', 'student'), // Bỏ đăng nhập bắt buộc: chọn nhanh vai trò demo
     schoolSession: loadLS('codeskill_school_session', null),
-    selectedLessonId: loadLS('codeskill_selected_lesson', 'les-3'),
-    activeDebugStep: 0,
-    selectedAssignmentId: loadLS('codeskill_selected_assignment', 'py2'),
-    ideTheme: loadLS('codeskill_ide_theme', 'dark'),
-    ideActiveFile: 'solution',
-    ideCode: '',
-    ideOutput: 'Sẵn sàng thực thi Python 3. Nhấn "Chạy Code & Test" để kiểm tra.',
-    ideTestResults: [],
+    selectedLessonId: loadLS('codeskill_selected_lesson', savedSession.selectedLessonId || 'les-3'),
+    activeDebugStep: typeof savedSession.activeDebugStep === 'number' ? savedSession.activeDebugStep : 0,
+    selectedAssignmentId: loadLS('codeskill_selected_assignment', savedSession.selectedAssignmentId || 'py2'),
+    ideTheme: loadLS('codeskill_ide_theme', savedSession.ideTheme || 'dark'),
+    ideActiveFile: savedSession.ideActiveFile || 'solution',
+    ideCode: savedSession.ideCode || '',
+    ideOutput: savedSession.ideOutput || 'Sẵn sàng thực thi Python 3. Nhấn "Chạy Code & Test" để kiểm tra.',
+    ideTestResults: Array.isArray(savedSession.ideTestResults) ? savedSession.ideTestResults : [],
     idePasteWarning: false,
     searchQuery: '',
     diffFilter: 'Tất cả',
@@ -1456,76 +1478,6 @@ import { escapeHtml as esc } from '../lib/ui.js';
   /* =========================================================
      4. Shell chung: Topbar, Subnav theo vai trò & Footer
      ========================================================= */
-  var PAGE_NAV_GROUPS = {
-    visitor: [
-      { href: 'visitor-problem-overview.html', page: 'visitor-overview', label: 'Tổng quan bài tập' },
-      { href: 'visitor-problem-statements.html', page: 'visitor-statements', label: 'Đề bài mẫu' },
-      { href: 'visitor-topic-feedback.html', page: 'visitor-feedback', label: 'Góp ý chủ đề' }
-    ],
-    student: [
-      { href: 'student-today.html', page: 'student-today', label: 'Hôm nay' },
-      { href: 'student-learning-path.html', page: 'student-learning-path', label: 'Bài giảng' },
-      { href: 'student-problem-list.html', page: 'student-problems', label: 'Luyện tập', group: 'practice' },
-      { href: 'student-game.html', page: 'student-game', label: 'Trò chơi ôn luyện' },
-      { href: 'student-attendance.html', page: 'student-attendance', label: 'Điểm danh' }
-    ],
-    teacher: [
-      { href: 'teacher-problem-manage.html', page: 'teacher-problems', label: 'Bài tập & nội dung', group: 'content' },
-      { href: 'teacher-attendance.html', page: 'teacher-attendance', label: 'Điểm danh' },
-      { href: 'teacher-grading.html', page: 'teacher-grading', label: 'Chấm bài' },
-      { href: 'teacher-dashboard.html', page: 'teacher-dashboard', label: 'Bảng điều khiển & phân tích' }
-    ],
-    admin: [
-      { href: 'admin-dashboard.html', page: 'admin-dashboard', label: 'Bảng điều khiển Admin' },
-      { href: 'admin-user-management.html', page: 'admin-users', label: 'Quản lý người dùng' },
-      { href: 'admin-problem-config.html', page: 'admin-config', label: 'Cấu hình hệ thống' }
-    ]
-  };
-
-    // Nhóm trang con của sinh viên: các nút liên quan được gom vào cùng một chỗ.
-  var STUDENT_TAB_GROUPS = {
-    practice: {
-      label: 'Luyện tập',
-      pages: ['student-problems', 'student-editor', 'student-results'],
-      items: [
-        { href: 'student-problem-list.html', page: 'student-problems', label: '📋 Danh sách bài tập' },
-        { href: 'student-test-result.html', page: 'student-results', label: '🧪 Kết quả test' }
-      ]
-    }
-  };
-
-  var TEACHER_TAB_GROUPS = {
-    content: {
-      label: 'Bài tập & nội dung',
-      pages: ['teacher-problems', 'teacher-tests', 'teacher-quiz-bank'],
-      items: [
-        { href: 'teacher-problem-manage.html', page: 'teacher-problems', label: '📋 Quản lý bài tập' },
-        { href: 'teacher-test-case-build.html', page: 'teacher-tests', label: '🧪 Cấu hình bộ test' },
-        { href: 'teacher-quiz-bank.html', page: 'teacher-quiz-bank', label: '📝 Ngân hàng câu hỏi' }
-      ]
-    }
-  };
-
-  function groupForPage(groups, pageId) {
-    var found = null;
-    Object.keys(groups).some(function (key) {
-      if (groups[key].pages.indexOf(pageId) !== -1) {
-        found = key;
-        return true;
-      }
-      return false;
-    });
-    return found;
-  }
-
-  function studentGroupForPage(pageId) {
-    return groupForPage(STUDENT_TAB_GROUPS, pageId);
-  }
-
-  function teacherGroupForPage(pageId) {
-    return groupForPage(TEACHER_TAB_GROUPS, pageId);
-  }
-
   function getActiveRoleGroup(pageId) {
     if (pageId.indexOf('visitor-') === 0) return 'visitor';
     if (pageId.indexOf('student-') === 0) return 'student';
@@ -1603,37 +1555,7 @@ import { escapeHtml as esc } from '../lib/ui.js';
     }
 
     if (subnav) {
-      var groupItems = PAGE_NAV_GROUPS[roleGroup] || PAGE_NAV_GROUPS.student;
-      var groupLabel = roleGroup === 'visitor' ? 'Khách'
-        : roleGroup === 'teacher' ? 'Giảng viên'
-        : roleGroup === 'admin' ? 'Quản trị'
-        : 'Sinh viên';
-      subnav.innerHTML =
-        '<div class="subnav-inner">' +
-          '<span class="subnav-label">' + esc(groupLabel) + ':</span>' +
-          groupItems.map(function (item) {
-            var active = pageId === item.page || (item.group && (studentGroupForPage(pageId) === item.group || teacherGroupForPage(pageId) === item.group)) ||
-              (item.page === 'student-learning-path' && ['student-explain', 'student-quiz'].indexOf(pageId) !== -1);
-            return '<a class="subnav-pill' + (active ? ' is-active' : '') + '" href="' + item.href + '">' + esc(item.label) + '</a>';
-          }).join('') +
-          '<span style="flex:1"></span>' +
-          '<a class="subnav-pill' + (pageId === 'help' ? ' is-active' : '') + '" href="help.html">Hướng dẫn</a>' +
-          '<a class="subnav-pill' + (pageId === 'profile' ? ' is-active' : '') + '" href="profile.html">Hồ sơ</a>' +
-          '<a class="subnav-pill' + (pageId === 'settings' ? ' is-active' : '') + '" href="settings.html">Cài đặt</a>' +
-        '</div>';
-
-      var studentGroup = roleGroup === 'student' ? studentGroupForPage(pageId) : null;
-      var teacherGroup = roleGroup === 'teacher' ? teacherGroupForPage(pageId) : null;
-      var activeGroup = studentGroup ? STUDENT_TAB_GROUPS[studentGroup] : teacherGroup ? TEACHER_TAB_GROUPS[teacherGroup] : null;
-      if (activeGroup) {
-        subnav.innerHTML += '<div class="subnav-inner subnav-secondary">' +
-          '<span class="subnav-label">' + esc(activeGroup.label) + ':</span>' +
-          activeGroup.items.map(function (item) {
-            var childActive = pageId === item.page || (item.page === 'student-problems' && pageId === 'student-editor');
-            return '<a class="subnav-pill subnav-pill-sm' + (childActive ? ' is-active' : '') + '" href="' + item.href + '">' + esc(item.label) + '</a>';
-          }).join('') +
-        '</div>';
-      }
+      subnav.innerHTML = renderRoleSubnav(roleGroup, pageId);
     }
 
     updateThemeDecor();
@@ -1711,17 +1633,7 @@ import { escapeHtml as esc } from '../lib/ui.js';
                 (isGuest ? '<span class="pill warn">Khách chỉ xem bài Public</span>' : '<a class="btn btn-ghost btn-sm" href="student-learning-path.html">Lộ trình học →</a>') +
               '</div>' +
               '<div class="grid-2">' +
-                lessons.map(function (les) {
-                  return '<article class="card card-sm" style="box-shadow:none;background:var(--card-2)">' +
-                    '<div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap">' +
-                      '<span class="pill brand">' + esc(les.topic) + '</span>' +
-                      '<span class="pill ' + (les.theme === 'rpg' ? 'rpg' : '') + '">' + (les.theme === 'rpg' ? '⚔️ RPG Quest' : '📘 Chuẩn') + '</span>' +
-                    '</div>' +
-                    '<h3>' + esc(les.title) + '</h3>' +
-                    '<p class="small muted" style="margin:0 0 12px">' + esc(les.summary) + '</p>' +
-                    '<button type="button" class="btn btn-primary btn-sm" data-open-lesson="' + esc(les.id) + '">Vào học & giải thích từng dòng →</button>' +
-                  '</article>';
-                }).join('') +
+                lessons.map(renderLessonCard).join('') +
               '</div>' +
             '</section>' +
 
@@ -1731,19 +1643,7 @@ import { escapeHtml as esc } from '../lib/ui.js';
                 '<a class="btn btn-ghost btn-sm" href="student-problem-list.html">Xem tất cả →</a>' +
               '</div>' +
               '<div class="stack" style="gap:10px">' +
-                assignments.map(function (ass) {
-                  return '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;flex-wrap:wrap">' +
-                    '<div style="min-width:220px;flex:1">' +
-                      '<div class="btn-row" style="margin-bottom:4px">' +
-                        '<strong>' + esc(ass.title) + '</strong>' +
-                        difficultyBadge(ass.difficulty) +
-                        langBadge(ass.language) +
-                      '</div>' +
-                      '<div class="small muted">' + esc(ass.statement) + '</div>' +
-                    '</div>' +
-                    '<button type="button" class="btn btn-primary btn-sm" data-open-ass="' + esc(ass.id) + '">Giải trên IDE</button>' +
-                  '</div>';
-                }).join('') +
+                assignments.map(renderAssignmentRow).join('') +
               '</div>' +
             '</section>' +
           '</div>' +
@@ -1753,13 +1653,7 @@ import { escapeHtml as esc } from '../lib/ui.js';
               '<div class="kicker">Lịch học</div>' +
               '<h2 style="margin-bottom:12px">Lịch học & Phòng trực tuyến</h2>' +
               '<div class="stack" style="gap:10px">' +
-                db.schedules.map(function (s) {
-                  return '<div style="padding:11px;border-radius:10px;background:var(--card-2);border:1px solid var(--line)">' +
-                    '<strong>' + esc(s.title) + '</strong>' +
-                    '<div class="small" style="color:var(--brand);margin-top:3px">📅 ' + esc(s.date) + '</div>' +
-                    '<div class="xs dim" style="margin-top:2px">🎥 ' + esc(s.room) + '</div>' +
-                  '</div>';
-                }).join('') +
+                db.schedules.map(renderScheduleItem).join('') +
                 '<button type="button" class="btn btn-ok" id="joinMeetBtn">🎥 Tham gia Lớp học Online</button>' +
               '</div>' +
             '</section>' +
@@ -1768,15 +1662,15 @@ import { escapeHtml as esc } from '../lib/ui.js';
         '</div>' +
       '</div>';
 
-    $$('[data-open-lesson]', root).forEach(function (btn) {
+    $$('[data-lesson-id], [data-open-lesson]', root).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        saveLS('codeskill_selected_lesson', btn.getAttribute('data-open-lesson'));
+        saveLS('codeskill_selected_lesson', btn.getAttribute('data-lesson-id') || btn.getAttribute('data-open-lesson'));
         window.location.href = 'student-code-explain.html';
       });
     });
-    $$('[data-open-ass]', root).forEach(function (btn) {
+    $$('[data-assignment-id], [data-open-ass]', root).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        saveLS('codeskill_selected_assignment', btn.getAttribute('data-open-ass'));
+        saveLS('codeskill_selected_assignment', btn.getAttribute('data-assignment-id') || btn.getAttribute('data-open-ass'));
         window.location.href = 'student-code-editor.html';
       });
     });
