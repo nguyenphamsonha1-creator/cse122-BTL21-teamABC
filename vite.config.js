@@ -1,20 +1,38 @@
-import { defineConfig } from "vite";
-import { readdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
 
-const root = import.meta.dirname;
-const input = readdirSync(root)
-  .filter((f) => f.endsWith(".html"))
-  .map((f) => resolve(root, f));
+const htmlPages = readdirSync('.')
+  .filter((file) => file.endsWith('.html'))
+  .sort()
+  .reduce((input, file) => {
+    const key = file === 'index.html' ? 'home' : file.replace(/\.html$/, '');
+    input[key] = resolve(process.cwd(), file);
+    return input;
+  }, {});
 
 export default defineConfig({
+  base: './',
+  publicDir: 'public',
   server: {
+    port: 3000,
+    strictPort: true,
     proxy: {
-      "/api": {
-        target: "http://localhost:3000",
-        rewrite: (path) => path.replace(/^\/api/, ""),
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
   },
-  build: { rolldownOptions: { input } },
+  preview: {
+    port: 4173,
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: htmlPages,
+    },
+  },
 });
