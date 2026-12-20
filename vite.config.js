@@ -1,15 +1,11 @@
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
+import { readdirSync } from "node:fs";
+import { resolve } from "node:path";
 
-const htmlPages = readdirSync('.')
-  .filter((file) => file.endsWith('.html'))
-  .sort()
-  .reduce((input, file) => {
-    const key = file === 'index.html' ? 'home' : file.replace(/\.html$/, '');
-    input[key] = resolve(process.cwd(), file);
-    return input;
-  }, {});
+const root = import.meta.dirname;
+const input = readdirSync(root)
+  .filter((f) => f.endsWith(".html"))
+  .map((f) => resolve(root, f));
 
 export default defineConfig({
   base: './',
@@ -31,8 +27,6 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    rollupOptions: {
-      input: htmlPages,
-    },
+    rollupOptions: { input },
   },
 });

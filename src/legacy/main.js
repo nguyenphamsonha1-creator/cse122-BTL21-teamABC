@@ -6,6 +6,8 @@
 import schoolDb from '../../database/db.json';
 import { createGmailVerification, verifyGmailCode } from '../lib/emailVerification.js';
 import { runCheck50 } from '../lib/check50.js';
+import { showToast } from '../components/toast.js';
+import { escapeHtml as esc } from '../lib/ui.js';
 
 (function () {
   'use strict';
@@ -15,15 +17,6 @@ import { runCheck50 } from '../lib/check50.js';
      ========================================================= */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-
-  function esc(value) {
-    return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
 
   function loadLS(key, fallback) {
     try {
@@ -95,14 +88,8 @@ import { runCheck50 } from '../lib/check50.js';
     });
   }
 
-  var toastTimer = null;
   function toast(msg) {
-    var el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3400);
+    showToast(msg);
   }
 
   /* Hộp thoại xác nhận dùng chung: bắt buộc xác nhận lần nữa trước mọi thao tác thêm/sửa/xóa. */
