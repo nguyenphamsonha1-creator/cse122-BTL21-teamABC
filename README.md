@@ -1,15 +1,27 @@
-# Codeskill — LMS Lập trình Python Cơ bản
+# CodeSkill — CSE122
 
-Giao diện LMS cho môn Nhập môn Lập trình Python, dùng **Vite + Bootstrap + Mock Service Worker + LocalStorage**.
+Hệ thống hỗ trợ giảng dạy và học tập môn Lập trình cơ bản.
 
-## Chạy nhanh
+## Công nghệ sử dụng
+
+- **Build:** Vite
+- **Backend:** Mock API bằng JSON-Server (`db.json`)
+- **Database:** LocalStorage + `db.json`
+- **Style:** Bootstrap CSS, components, script và Bootstrap Icons
+- **JavaScript:** Vanilla JS
+- **Giao diện:** 33 trang HTML (đủ 16 màn hình nghiệp vụ và các màn hình dùng chung)
+
+## Chạy dự án
 
 ```bash
 npm install
 npm run dev
 ```
 
-Mở `http://localhost:3000`.
+Lệnh `npm run dev` chạy đồng thời:
+
+- JSON-Server tại `http://localhost:4000` (API gốc, ví dụ `/courses`, `/users`, `/problems`)
+- Vite tại `http://localhost:3000` (tự chuyển `/api/...` sang JSON-Server)
 
 Build bản tĩnh:
 
@@ -18,78 +30,48 @@ npm run build
 npm run preview
 ```
 
-## Đăng nhập
+## Đăng nhập demo
 
-Không có đăng ký tài khoản. Mở `login.html`, nhập email trường và mật khẩu. Tài khoản demo lấy từ `database/db.json`; mật khẩu mặc định là `Codeskill@123`.
+Mở trang web, hệ thống tự chuyển tới `login.html` nếu chưa có phiên.
 
 | Email | Vai trò |
 |---|---|
-| `ten@gv.edu.vn` | Giảng viên |
-| `ma.so@sv.edu.vn` | Sinh viên |
-| `ten@codeskill.edu.vn` | Quản trị viên |
+| `admin@codeskill.edu.vn` | Quản trị viên |
+| `anhlm@gv.edu.vn` | Giảng viên |
+| `han.ng@sv.edu.vn` | Sinh viên |
 
-Vai trò được suy ra từ tên miền email. Bản demo kiểm tra tên miền ở trình duyệt; bản chạy thật cần SSO/OTP với máy chủ của trường. Thanh trên cùng vẫn có ô **“Xem vai trò”** để xem nhanh các giao diện.
+Mật khẩu chung: `Codeskill@123`.
 
-## Cấu trúc
+Vai trò được xác định theo tên miền email: `@gv.edu.vn` là giảng viên, `@sv.edu.vn` là sinh viên, `@codeskill.edu.vn` là quản trị viên. Không có chức năng đăng ký tài khoản.
+
+## Cấu trúc thư mục
 
 ```text
-codeskill/
-├─ index.html, login.html, ...      # 33 trang HTML
-├─ db.json                          # Dữ liệu mock cho MSW
-├─ vite.config.js                   # Cấu hình multi-page
-├─ public/
-│  ├─ mockServiceWorker.js
-│  ├─ static/img/themes/
-│  ├─ vfxtree/, vfx-merry/, vfx-tuyetroi/, vfx-newyeaar/
-├─ src/
-│  ├─ main.js                       # Entry: Bootstrap, MSW, app dùng chung
-│  ├─ pages/                        # Mỗi trang HTML một module
-│  ├─ legacy/main.js                # Logic giao diện hiện có
-│  ├─ styles/main.css               # Bootstrap + CSS riêng
-│  ├─ api/                          # client.js, auth.js
-│  ├─ lib/auth.js                   # Phiên đăng nhập, vai trò từ email
-│  ├─ mocks/                        # MSW browser + handlers
-│  ├─ components/
-│  └─ assets/themes/                # Ảnh nền chủ đề đã qua Vite
+├─ *.html                 # Các trang theo vai trò và trang dùng chung
+├─ db.json                # Dữ liệu mock cho JSON-Server + LocalStorage
 ├─ database/
-│  ├─ README.md
-│  ├─ sql/01_schema.sql
-│  ├─ sql/02_data.sql
-│  ├─ sql/03_queries.sql
-│  └─ report/                       # Chương 2, Chương 3, sơ đồ ER
-└─ server.mjs                       # Server Node cũ, không bắt buộc cho giao diện
+│  ├─ db.json             # Dữ liệu tài khoản đăng nhập theo email trường
+│  └─ mockApi.js          # Lớp đọc/ghi LocalStorage từ db.json
+├─ src/
+│  ├─ main.js             # Nạp Bootstrap JS và ứng dụng
+│  ├─ api/                # Gọi API
+│  ├─ lib/                # Phiên đăng nhập, kiểm tra dữ liệu
+│  ├─ legacy/main.js      # Logic giao diện Vanilla JS
+│  ├─ pages/              # Điểm vào từng trang
+│  └─ styles/             # main.css (Bootstrap + icons) và base.css
+├─ static/
+│  ├─ css/style.css       # Điểm vào CSS dùng chung
+│  └─ js/main.js          # Điểm vào JS tĩnh dùng chung
+├─ public/                # Tài nguyên tĩnh (ảnh, VFX)
+└─ tests/                 # Kiểm tra cấu trúc trang
 ```
 
-## Công nghệ
+## Dữ liệu `db.json`
 
-- **Vite** — dev server và build nhiều trang.
-- **Bootstrap 5** — CSS/JS nền tảng; giao diện riêng vẫn giữ trong `src/styles`.
-- **Mock Service Worker** — giả lập `/api/auth/csrf`, `/api/courses`, `/api/users`, `/api/topic-feedback`.
-- **LocalStorage + db.json** — dữ liệu demo.
-- **Zod** — đã cài để dùng cho kiểm tra dữ liệu khi mở rộng.
-- **Vanilla JS** — không dùng framework.
+Các thực thể chính: `users`, `problems`, `testCases`, `submissions`, `submissionResults`, `languages`, `topics`, `quizQuestions`. Ngoài ra có dữ liệu giao diện: `courses`, `lessons`, `enrollments`, `reviews`, `topicFeedback`.
 
-## Kiểm tra
+## Kiểm tra cấu trúc trang
 
 ```bash
-node --check src/legacy/main.js
-npm run build
+python -m unittest discover -s tests -v
 ```
-
-## Cơ sở dữ liệu
-
-Phần CSDL tách riêng trong `database/`. Chạy lần lượt:
-
-```bash
-sqlcmd -S ".\SQLEXPRESS" -E -C -b -i database/sql/01_schema.sql
-sqlcmd -S ".\SQLEXPRESS" -E -C -b -i database/sql/02_data.sql
-sqlcmd -S ".\SQLEXPRESS" -E -C -b -i database/sql/03_queries.sql
-```
-
-Xem `database/README.md` để biết kết quả kiểm tra và mô tả báo cáo.
-
-## Ghi chú
-
-- `npm run dev` dùng MSW; nếu trình duyệt chặn service worker, giao diện vẫn chạy bằng LocalStorage.
-- `server.mjs` là backend Node cũ. Giao diện mới không phụ thuộc server này.
-- `dist/` là bản build tĩnh; không commit thư mục này nếu chỉ cần mã nguồn.

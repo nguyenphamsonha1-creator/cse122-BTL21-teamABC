@@ -14,8 +14,6 @@ data/*.db-wal
 *.bak
 *.backup
 *.sqlite
-# Gói CSDL của đồ án được phép commit
-!database/sql/*.sql
 
 # Build & gói tải
 node_modules/

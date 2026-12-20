@@ -15,7 +15,9 @@
       "streak": 12,
       "xp": 1450,
       "progress": 83,
-      "password": "Codeskill@123"
+      "password": "Codeskill@123",
+      "createdAt": "2026-02-01",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     },
     {
       "id": "sv02",
@@ -27,7 +29,9 @@
       "streak": 8,
       "xp": 1120,
       "progress": 67,
-      "password": "Codeskill@123"
+      "password": "Codeskill@123",
+      "createdAt": "2026-02-01",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     },
     {
       "id": "gv01",
@@ -36,7 +40,9 @@
       "role": "teacher",
       "department": "Bộ môn Kỹ thuật Phần mềm",
       "status": "active",
-      "password": "Codeskill@123"
+      "password": "Codeskill@123",
+      "createdAt": "2026-02-01",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     },
     {
       "id": "ad01",
@@ -44,7 +50,33 @@
       "email": "admin@codeskill.edu.vn",
       "role": "admin",
       "status": "active",
-      "password": "Codeskill@123"
+      "password": "Codeskill@123",
+      "createdAt": "2026-02-01",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "gv01",
+      "fullName": "Lê Minh Anh",
+      "email": "anhlm@gv.edu.vn",
+      "role": "instructor",
+      "status": "active",
+      "password": "Codeskill@123",
+      "createdAt": "2026-01-05",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sv02",
+      "fullName": "Trần Quang Huy",
+      "email": "huy.tq@sv.edu.vn",
+      "role": "student",
+      "majorClass": "CNTT-K48A",
+      "status": "active",
+      "streak": 7,
+      "xp": 820,
+      "progress": 61,
+      "password": "Codeskill@123",
+      "createdAt": "2026-02-02",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     }
   ],
   "courses": [
@@ -145,6 +177,50 @@
       "userEmail": "ha.lt24@sv.edu.vn",
       "status": "WRONG_ANSWER",
       "score": 6.5
+    },
+    {
+      "id": "sub-3",
+      "userId": "sv01",
+      "problemId": "prob-1",
+      "languageId": "lang-py",
+      "code": "n=int(input())\nprint(sum(range(1,n+1)))",
+      "status": "ACCEPTED",
+      "score": 10,
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sub-4",
+      "userId": "sv02",
+      "problemId": "prob-2",
+      "languageId": "lang-c",
+      "code": "int n; scanf(\"%d\",&n); printf(\"%s\", n%2==0?\"chan\":\"le\");",
+      "status": "PENDING",
+      "score": null,
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sub-5",
+      "userId": "sv01",
+      "problemId": "prob-3",
+      "languageId": "lang-cpp",
+      "code": "int n,a[100],m=0;",
+      "status": "WRONG_ANSWER",
+      "score": 4,
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sub-6",
+      "userId": "sv02",
+      "problemId": "prob-4",
+      "languageId": "lang-py",
+      "code": "print(input()[::-1])",
+      "status": "ACCEPTED",
+      "score": 10,
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     }
   ],
   "reviews": [
@@ -172,6 +248,454 @@
       "authorName": "Lê Thu Hà",
       "status": "pending",
       "createdAt": "2026-12-02T09:00:00.000Z"
+    }
+  ],
+  "languages": [
+    {
+      "id": "lang-c",
+      "name": "C",
+      "version": "C11",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "lang-cpp",
+      "name": "C++",
+      "version": "C++17",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "lang-py",
+      "name": "Python",
+      "version": "3.12",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "lang-java",
+      "name": "Java",
+      "version": "21",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "lang-js",
+      "name": "JavaScript",
+      "version": "ES2023",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-var",
+      "name": "Biến và kiểu dữ liệu",
+      "description": "Khai báo, gán giá trị và ép kiểu",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "topic-if",
+      "name": "Cấu trúc điều kiện",
+      "description": "if, else, toán tử logic",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "topic-loop",
+      "name": "Vòng lặp",
+      "description": "for, while và điều khiển vòng lặp",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "topic-func",
+      "name": "Hàm",
+      "description": "Định nghĩa hàm, tham số và trả về",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "topic-array",
+      "name": "Mảng và danh sách",
+      "description": "Duyệt, tìm kiếm, sắp xếp",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "topic-algo",
+      "name": "Thuật toán cơ bản",
+      "description": "Tìm kiếm, sắp xếp, đệ quy",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "problems": [
+    {
+      "id": "prob-1",
+      "title": "Tính tổng dãy số",
+      "slug": "tinh-tong-day-so",
+      "statement": "Nhập n, tính tổng 1 + 2 + ... + n.",
+      "difficulty": "easy",
+      "topicId": "topic-loop",
+      "languageId": "lang-py",
+      "sampleInput": "5",
+      "sampleOutput": "15",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "prob-2",
+      "title": "Kiểm tra số chẵn lẻ",
+      "slug": "kiem-tra-chan-le",
+      "statement": "Nhập số nguyên n, in \"chan\" nếu n chẵn, ngược lại in \"le\".",
+      "difficulty": "easy",
+      "topicId": "topic-if",
+      "languageId": "lang-c",
+      "sampleInput": "4",
+      "sampleOutput": "chan",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "prob-3",
+      "title": "Tìm số lớn nhất trong mảng",
+      "slug": "tim-so-lon-nhat",
+      "statement": "Nhập mảng n số nguyên, in ra giá trị lớn nhất.",
+      "difficulty": "medium",
+      "topicId": "topic-array",
+      "languageId": "lang-cpp",
+      "sampleInput": "4 2 9 1",
+      "sampleOutput": "9",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "prob-4",
+      "title": "Đảo ngược chuỗi",
+      "slug": "dao-nguoc-chuoi",
+      "statement": "Nhập một chuỗi, in ra chuỗi đảo ngược.",
+      "difficulty": "medium",
+      "topicId": "topic-array",
+      "languageId": "lang-py",
+      "sampleInput": "codeskill",
+      "sampleOutput": "lliksedoc",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "prob-5",
+      "title": "Giai thừa bằng đệ quy",
+      "slug": "giai-thua-de-quy",
+      "statement": "Nhập n, tính n! bằng hàm đệ quy.",
+      "difficulty": "hard",
+      "topicId": "topic-func",
+      "languageId": "lang-java",
+      "sampleInput": "5",
+      "sampleOutput": "120",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "prob-6",
+      "title": "Số nguyên tố",
+      "slug": "so-nguyen-to",
+      "statement": "Nhập n, kiểm tra n có phải số nguyên tố hay không.",
+      "difficulty": "medium",
+      "topicId": "topic-algo",
+      "languageId": "lang-py",
+      "sampleInput": "7",
+      "sampleOutput": "true",
+      "status": "published",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "testCases": [
+    {
+      "id": "tc-1",
+      "problemId": "prob-1",
+      "input": "5",
+      "expectedOutput": "15",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-2",
+      "problemId": "prob-1",
+      "input": "10",
+      "expectedOutput": "55",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-3",
+      "problemId": "prob-2",
+      "input": "4",
+      "expectedOutput": "chan",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-4",
+      "problemId": "prob-2",
+      "input": "7",
+      "expectedOutput": "le",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-5",
+      "problemId": "prob-3",
+      "input": "4 2 9 1",
+      "expectedOutput": "9",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-6",
+      "problemId": "prob-4",
+      "input": "codeskill",
+      "expectedOutput": "lliksedoc",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-7",
+      "problemId": "prob-5",
+      "input": "5",
+      "expectedOutput": "120",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "tc-8",
+      "problemId": "prob-6",
+      "input": "7",
+      "expectedOutput": "true",
+      "match": "exact",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "submissionResults": [
+    {
+      "id": "sr-1",
+      "submissionId": "sub-1",
+      "testCaseId": "tc-1",
+      "passed": true,
+      "actualOutput": "15",
+      "errorMessage": "",
+      "status": "passed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-2",
+      "submissionId": "sub-1",
+      "testCaseId": "tc-2",
+      "passed": true,
+      "actualOutput": "55",
+      "errorMessage": "",
+      "status": "passed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-3",
+      "submissionId": "sub-5",
+      "testCaseId": "tc-5",
+      "passed": false,
+      "actualOutput": "4",
+      "errorMessage": "Sai đầu ra mong đợi",
+      "status": "failed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-4",
+      "submissionId": "sub-3",
+      "testCaseId": "tc-1",
+      "passed": true,
+      "actualOutput": "15",
+      "errorMessage": "",
+      "status": "passed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-5",
+      "submissionId": "sub-3",
+      "testCaseId": "tc-2",
+      "passed": true,
+      "actualOutput": "55",
+      "errorMessage": "",
+      "status": "passed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-6",
+      "submissionId": "sub-6",
+      "testCaseId": "tc-6",
+      "passed": true,
+      "actualOutput": "lliksedoc",
+      "errorMessage": "",
+      "status": "passed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-7",
+      "submissionId": "sub-4",
+      "testCaseId": "tc-3",
+      "passed": false,
+      "actualOutput": "",
+      "errorMessage": "Đang chờ chấm",
+      "status": "pending",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "sr-8",
+      "submissionId": "sub-5",
+      "testCaseId": "tc-5",
+      "passed": false,
+      "actualOutput": "0",
+      "errorMessage": "Chưa khởi tạo giá trị lớn nhất",
+      "status": "failed",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-1",
+      "topicId": "topic-var",
+      "question": "Kiểu dữ liệu nào lưu số nguyên trong Python?",
+      "options": [
+        "int",
+        "str",
+        "float",
+        "bool"
+      ],
+      "correctAnswer": "int",
+      "explanation": "int dùng cho số nguyên.",
+      "difficulty": "easy",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "q-2",
+      "topicId": "topic-if",
+      "question": "Toán tử nào so sánh bằng?",
+      "options": [
+        "=",
+        "==",
+        "!=",
+        "=>"
+      ],
+      "correctAnswer": "==",
+      "explanation": "Trong Python, == so sánh bằng.",
+      "difficulty": "easy",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "q-3",
+      "topicId": "topic-loop",
+      "question": "Vòng lặp nào lặp theo điều kiện?",
+      "options": [
+        "for",
+        "while",
+        "if",
+        "def"
+      ],
+      "correctAnswer": "while",
+      "explanation": "while lặp khi điều kiện còn đúng.",
+      "difficulty": "easy",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "q-4",
+      "topicId": "topic-func",
+      "question": "Từ khóa nào khai báo hàm trong Python?",
+      "options": [
+        "func",
+        "def",
+        "function",
+        "lambda"
+      ],
+      "correctAnswer": "def",
+      "explanation": "def dùng để định nghĩa hàm.",
+      "difficulty": "easy",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "q-5",
+      "topicId": "topic-array",
+      "question": "Chỉ số đầu tiên của mảng trong Python là?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "correctAnswer": "0",
+      "explanation": "Python đánh chỉ số từ 0.",
+      "difficulty": "medium",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "q-6",
+      "topicId": "topic-algo",
+      "question": "Độ phức tạp của tìm kiếm nhị phân là?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n^2)",
+        "O(1)"
+      ],
+      "correctAnswer": "O(log n)",
+      "explanation": "Mỗi bước chia đôi phạm vi tìm kiếm.",
+      "difficulty": "medium",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-20T08:00:00.000Z"
     }
   ]
 }
