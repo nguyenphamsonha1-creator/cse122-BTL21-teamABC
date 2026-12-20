@@ -1,0 +1,177 @@
+{
+  "site": {
+    "name": "Codeskill",
+    "tagline": "LMS Lập trình Python cơ bản",
+    "supportEmail": "support@codeskill.edu.vn"
+  },
+  "users": [
+    {
+      "id": "sv01",
+      "fullName": "Nguyễn Minh Khoa",
+      "email": "khoa.nm24@sv.edu.vn",
+      "role": "student",
+      "majorClass": "CNTT-K48A",
+      "status": "active",
+      "streak": 12,
+      "xp": 1450,
+      "progress": 83,
+      "password": "Codeskill@123"
+    },
+    {
+      "id": "sv02",
+      "fullName": "Lê Thu Hà",
+      "email": "ha.lt24@sv.edu.vn",
+      "role": "student",
+      "majorClass": "CNTT-K48B",
+      "status": "active",
+      "streak": 8,
+      "xp": 1120,
+      "progress": 67,
+      "password": "Codeskill@123"
+    },
+    {
+      "id": "gv01",
+      "fullName": "TS. Trần Minh Khoa",
+      "email": "khoa.tm@gv.edu.vn",
+      "role": "teacher",
+      "department": "Bộ môn Kỹ thuật Phần mềm",
+      "status": "active",
+      "password": "Codeskill@123"
+    },
+    {
+      "id": "ad01",
+      "fullName": "Quản trị Hệ thống",
+      "email": "admin@codeskill.edu.vn",
+      "role": "admin",
+      "status": "active",
+      "password": "Codeskill@123"
+    }
+  ],
+  "courses": [
+    {
+      "id": "py-basic",
+      "title": "Python cho người mới bắt đầu",
+      "slug": "python-cho-nguoi-moi-bat-dau",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "instructorEmail": "khoa.tm@gv.edu.vn",
+      "description": "Biến, kiểu dữ liệu, print và các bài tập nhập môn."
+    },
+    {
+      "id": "py-loop",
+      "title": "Rẽ nhánh và vòng lặp",
+      "slug": "re-nhanh-va-vong-lap",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "instructorEmail": "khoa.tm@gv.edu.vn",
+      "description": "if, elif, else, for, while và tư duy tích lũy."
+    },
+    {
+      "id": "py-list",
+      "title": "Hàm và danh sách",
+      "slug": "ham-va-danh-sach",
+      "level": "INTERMEDIATE",
+      "status": "PUBLISHED",
+      "instructorEmail": "anh.nl@gv.edu.vn",
+      "description": "Hàm, list, slicing và bài tập xử lý dữ liệu."
+    },
+    {
+      "id": "py-db",
+      "title": "Cơ sở dữ liệu với Python",
+      "slug": "co-so-du-lieu-voi-python",
+      "level": "INTERMEDIATE",
+      "status": "DRAFT",
+      "instructorEmail": "anh.nl@gv.edu.vn",
+      "description": "Kết nối SQLite, truy vấn và mô hình dữ liệu."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-1",
+      "chapter": "Chương 1 · Làm quen Python",
+      "title": "Bài 1 · Biến, kiểu dữ liệu & print()",
+      "topic": "Biến & Kiểu dữ liệu",
+      "isPublic": true
+    },
+    {
+      "id": "les-2",
+      "chapter": "Chương 2 · Rẽ nhánh & Vòng lặp",
+      "title": "Bài 2 · Điều kiện if / elif / else",
+      "topic": "Câu lệnh điều kiện",
+      "isPublic": true
+    },
+    {
+      "id": "les-3",
+      "chapter": "Chương 2 · Rẽ nhánh & Vòng lặp",
+      "title": "Bài 3 · Vòng lặp for, range()",
+      "topic": "Vòng lặp for / while",
+      "isPublic": true
+    },
+    {
+      "id": "les-4",
+      "chapter": "Chương 3 · Hàm & Danh sách",
+      "title": "Bài 4 · Hàm và tham số",
+      "topic": "Hàm (def)",
+      "isPublic": false
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "en-1",
+      "courseId": "py-basic",
+      "userEmail": "khoa.nm24@sv.edu.vn",
+      "type": "STUDENT",
+      "status": "APPROVED"
+    },
+    {
+      "id": "en-2",
+      "courseId": "py-loop",
+      "userEmail": "ha.lt24@sv.edu.vn",
+      "type": "STUDENT",
+      "status": "APPROVED"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "exerciseId": "ex-1",
+      "userEmail": "khoa.nm24@sv.edu.vn",
+      "status": "ACCEPTED",
+      "score": 10
+    },
+    {
+      "id": "sub-2",
+      "exerciseId": "ex-2",
+      "userEmail": "ha.lt24@sv.edu.vn",
+      "status": "WRONG_ANSWER",
+      "score": 6.5
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv-1",
+      "courseId": "py-basic",
+      "userEmail": "khoa.nm24@sv.edu.vn",
+      "rating": 5,
+      "comment": "Nội dung rõ ràng."
+    }
+  ],
+  "topicFeedback": [
+    {
+      "id": "fb-1",
+      "topicName": "Xử lý chuỗi & Slicing trong Python",
+      "description": "Mong muốn có thêm bài tập tách từ, chuẩn hóa họ tên tiếng Việt.",
+      "authorName": "Nguyễn Minh Khoa",
+      "status": "planned",
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "fb-2",
+      "topicName": "Từ điển (Dictionary) đếm tần suất",
+      "description": "Thêm ví dụ ứng dụng dict đếm số lần xuất hiện của từ.",
+      "authorName": "Lê Thu Hà",
+      "status": "pending",
+      "createdAt": "2026-12-02T09:00:00.000Z"
+    }
+  ]
+}
