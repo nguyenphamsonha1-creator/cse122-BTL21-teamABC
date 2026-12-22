@@ -1,4 +1,6 @@
 import { db, saveDB } from "../../static/js/new/main.js";
+import { showToast } from "../components/toast.js";
+import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
 const ACTIVE_ROLE_KEY = "codeskill_active_role";
@@ -11,20 +13,6 @@ const DASHBOARD_ROUTES = {
 };
 
 let selectedAssignmentId = db.assignments[0]?.id || "";
-
-function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function loadSession() {
   try {
@@ -41,16 +29,6 @@ function saveSession(patch) {
   } catch (e) {}
 }
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  const toastMsg = document.getElementById("toast-msg");
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
-  safeCreateIcons();
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
 
 function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);
