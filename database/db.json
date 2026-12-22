@@ -1,0 +1,2536 @@
+{
+  "Users": [
+    {
+      "UserID": 1,
+      "Email": "admin@codeskill.edu.vn",
+      "FullName": "Quản trị Hệ thống",
+      "AccountType": "APP_ADMIN",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-02",
+      "LastLoginAt": "2026-12-12 08:15:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 2,
+      "Email": "admin2@codeskill.edu.vn",
+      "FullName": "Nguyễn Hoàng Anh",
+      "AccountType": "APP_ADMIN",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-03",
+      "LastLoginAt": "2026-12-11 09:20:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 3,
+      "Email": "anhlm@gv.edu.vn",
+      "FullName": "Lê Minh Anh",
+      "AccountType": "INSTRUCTOR",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-05",
+      "LastLoginAt": "2026-12-12 07:45:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 4,
+      "Email": "hapth@gv.edu.vn",
+      "FullName": "Phạm Thu Hà",
+      "AccountType": "INSTRUCTOR",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-06",
+      "LastLoginAt": "2026-12-10 14:10:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 5,
+      "Email": "longhd@gv.edu.vn",
+      "FullName": "Hoàng Đức Long",
+      "AccountType": "INSTRUCTOR",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-07",
+      "LastLoginAt": "2026-12-12 10:05:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 6,
+      "Email": "maivn@gv.edu.vn",
+      "FullName": "Vũ Ngọc Mai",
+      "AccountType": "INSTRUCTOR",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-08",
+      "LastLoginAt": "2026-12-09 16:30:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 7,
+      "Email": "baodq@gv.edu.vn",
+      "FullName": "Đặng Quốc Bảo",
+      "AccountType": "INSTRUCTOR",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-01-09",
+      "LastLoginAt": "2026-12-12 11:25:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 8,
+      "Email": "han.ng@sv.edu.vn",
+      "FullName": "Nguyễn Gia Hân",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-01",
+      "LastLoginAt": "2026-12-12 19:00:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 9,
+      "Email": "huy.tq@sv.edu.vn",
+      "FullName": "Trần Quang Huy",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-02",
+      "LastLoginAt": "2026-12-11 20:15:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 10,
+      "Email": "lan.dt@sv.edu.vn",
+      "FullName": "Đỗ Thị Lan",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-03",
+      "LastLoginAt": "2026-12-12 18:40:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 11,
+      "Email": "khoa.bm@sv.edu.vn",
+      "FullName": "Bùi Minh Khoa",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-04",
+      "LastLoginAt": "2026-12-10 21:05:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 12,
+      "Email": "truc.nt@sv.edu.vn",
+      "FullName": "Ngô Thanh Trúc",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-05",
+      "LastLoginAt": "2026-12-12 13:35:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 13,
+      "Email": "nam.dv@sv.edu.vn",
+      "FullName": "Đinh Văn Nam",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-06",
+      "LastLoginAt": "2026-12-08 22:10:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 14,
+      "Email": "chau.lb@sv.edu.vn",
+      "FullName": "Lý Bảo Châu",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-07",
+      "LastLoginAt": "2026-12-12 09:50:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 15,
+      "Email": "thinh.md@sv.edu.vn",
+      "FullName": "Mai Đức Thịnh",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-08",
+      "LastLoginAt": "2026-12-11 15:45:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 16,
+      "Email": "diep.pn@sv.edu.vn",
+      "FullName": "Phan Ngọc Diệp",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-09",
+      "LastLoginAt": "2026-12-12 17:20:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 17,
+      "Email": "quan.th@sv.edu.vn",
+      "FullName": "Tạ Hồng Quân",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-10",
+      "LastLoginAt": "2026-12-07 20:00:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 18,
+      "Email": "my.ct@sv.edu.vn",
+      "FullName": "Cao Thị Mỹ",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-11",
+      "LastLoginAt": "2026-12-12 12:30:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 19,
+      "Email": "tuan.ha@sv.edu.vn",
+      "FullName": "Huỳnh Anh Tuấn",
+      "AccountType": "LEARNER",
+      "Status": "ACTIVE",
+      "CreatedAt": "2026-02-12",
+      "LastLoginAt": "2026-12-12 08:55:00",
+      "Password": "Codeskill@123"
+    },
+    {
+      "UserID": 20,
+      "Email": "linh.vk@sv.edu.vn",
+      "FullName": "Võ Khánh Linh",
+      "AccountType": "LEARNER",
+      "Status": "UNVERIFIED",
+      "CreatedAt": "2026-02-13",
+      "LastLoginAt": null,
+      "Password": "Codeskill@123"
+    }
+  ],
+  "InstructorGroups": [
+    {
+      "GroupID": 1,
+      "GroupName": "Python nhập môn",
+      "Description": "Nhóm phụ trách các khóa lập trình Python cho sinh viên năm nhất.",
+      "CreatedBy": 3,
+      "CreatedAt": "2026-03-02"
+    },
+    {
+      "GroupID": 2,
+      "GroupName": "Lập trình C",
+      "Description": "Nhóm phụ trách ngôn ngữ C và kỹ năng lập trình hệ thống.",
+      "CreatedBy": 4,
+      "CreatedAt": "2026-03-03"
+    },
+    {
+      "GroupID": 3,
+      "GroupName": "Cấu trúc dữ liệu",
+      "Description": "Nhóm phụ trách học phần cấu trúc dữ liệu và giải thuật.",
+      "CreatedBy": 5,
+      "CreatedAt": "2026-03-04"
+    },
+    {
+      "GroupID": 4,
+      "GroupName": "Cơ sở dữ liệu",
+      "Description": "Nhóm phụ trách học phần cơ sở dữ liệu quan hệ.",
+      "CreatedBy": 6,
+      "CreatedAt": "2026-03-05"
+    },
+    {
+      "GroupID": 5,
+      "GroupName": "Web frontend",
+      "Description": "Nhóm phụ trách HTML, CSS và JavaScript căn bản.",
+      "CreatedBy": 7,
+      "CreatedAt": "2026-03-06"
+    },
+    {
+      "GroupID": 6,
+      "GroupName": "Thuật toán",
+      "Description": "Nhóm phụ trách thuật toán và luyện thi lập trình.",
+      "CreatedBy": 3,
+      "CreatedAt": "2026-03-07"
+    },
+    {
+      "GroupID": 7,
+      "GroupName": "Lập trình hướng đối tượng",
+      "Description": "Nhóm phụ trách học phần lập trình hướng đối tượng.",
+      "CreatedBy": 4,
+      "CreatedAt": "2026-03-08"
+    },
+    {
+      "GroupID": 8,
+      "GroupName": "SQL thực hành",
+      "Description": "Nhóm phụ trách các khóa SQL thực hành.",
+      "CreatedBy": 5,
+      "CreatedAt": "2026-03-09"
+    },
+    {
+      "GroupID": 9,
+      "GroupName": "JavaScript nâng cao",
+      "Description": "Nhóm phụ trách JavaScript nâng cao và ứng dụng web.",
+      "CreatedBy": 6,
+      "CreatedAt": "2026-03-10"
+    },
+    {
+      "GroupID": 10,
+      "GroupName": "Khoa học dữ liệu",
+      "Description": "Nhóm phụ trách nhập môn khoa học dữ liệu.",
+      "CreatedBy": 7,
+      "CreatedAt": "2026-03-11"
+    },
+    {
+      "GroupID": 11,
+      "GroupName": "An toàn thông tin",
+      "Description": "Nhóm phụ trách học phần an toàn thông tin.",
+      "CreatedBy": 3,
+      "CreatedAt": "2026-03-12"
+    },
+    {
+      "GroupID": 12,
+      "GroupName": "Hệ điều hành Linux",
+      "Description": "Nhóm phụ trách hệ điều hành và Linux.",
+      "CreatedBy": 4,
+      "CreatedAt": "2026-03-13"
+    },
+    {
+      "GroupID": 13,
+      "GroupName": "Mạng máy tính",
+      "Description": "Nhóm phụ trách học phần mạng máy tính.",
+      "CreatedBy": 5,
+      "CreatedAt": "2026-03-14"
+    },
+    {
+      "GroupID": 14,
+      "GroupName": "Java Spring Boot",
+      "Description": "Nhóm phụ trách Java và Spring Boot.",
+      "CreatedBy": 6,
+      "CreatedAt": "2026-03-15"
+    },
+    {
+      "GroupID": 15,
+      "GroupName": "Kiểm thử phần mềm",
+      "Description": "Nhóm phụ trách kiểm thử phần mềm.",
+      "CreatedBy": 7,
+      "CreatedAt": "2026-03-16"
+    },
+    {
+      "GroupID": 16,
+      "GroupName": "Trí tuệ nhân tạo nhập môn",
+      "Description": "Nhóm phụ trách nhập môn trí tuệ nhân tạo.",
+      "CreatedBy": 3,
+      "CreatedAt": "2026-03-17"
+    },
+    {
+      "GroupID": 17,
+      "GroupName": "DevOps và Docker",
+      "Description": "Nhóm phụ trách DevOps, Docker và triển khai.",
+      "CreatedBy": 4,
+      "CreatedAt": "2026-03-18"
+    },
+    {
+      "GroupID": 18,
+      "GroupName": "Lập trình di động",
+      "Description": "Nhóm phụ trách lập trình di động.",
+      "CreatedBy": 5,
+      "CreatedAt": "2026-03-19"
+    },
+    {
+      "GroupID": 19,
+      "GroupName": "Phát triển game 2D",
+      "Description": "Nhóm phụ trách phát triển game 2D.",
+      "CreatedBy": 6,
+      "CreatedAt": "2026-03-20"
+    },
+    {
+      "GroupID": 20,
+      "GroupName": "Đồ án tốt nghiệp",
+      "Description": "Nhóm hướng dẫn đồ án tốt nghiệp.",
+      "CreatedBy": 7,
+      "CreatedAt": "2026-03-01"
+    }
+  ],
+  "InstructorGroupMembers": [
+    {
+      "GroupID": 1,
+      "UserID": 3,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-02"
+    },
+    {
+      "GroupID": 1,
+      "UserID": 4,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-03"
+    },
+    {
+      "GroupID": 2,
+      "UserID": 4,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-03"
+    },
+    {
+      "GroupID": 2,
+      "UserID": 5,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-04"
+    },
+    {
+      "GroupID": 3,
+      "UserID": 5,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-04"
+    },
+    {
+      "GroupID": 3,
+      "UserID": 6,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-05"
+    },
+    {
+      "GroupID": 4,
+      "UserID": 6,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-05"
+    },
+    {
+      "GroupID": 4,
+      "UserID": 7,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-06"
+    },
+    {
+      "GroupID": 5,
+      "UserID": 7,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-06"
+    },
+    {
+      "GroupID": 5,
+      "UserID": 3,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-07"
+    },
+    {
+      "GroupID": 6,
+      "UserID": 3,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-07"
+    },
+    {
+      "GroupID": 6,
+      "UserID": 4,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-08"
+    },
+    {
+      "GroupID": 7,
+      "UserID": 4,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-08"
+    },
+    {
+      "GroupID": 7,
+      "UserID": 5,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-09"
+    },
+    {
+      "GroupID": 8,
+      "UserID": 5,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-09"
+    },
+    {
+      "GroupID": 8,
+      "UserID": 6,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-10"
+    },
+    {
+      "GroupID": 9,
+      "UserID": 6,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-10"
+    },
+    {
+      "GroupID": 9,
+      "UserID": 7,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-11"
+    },
+    {
+      "GroupID": 10,
+      "UserID": 7,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-11"
+    },
+    {
+      "GroupID": 10,
+      "UserID": 3,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-12"
+    },
+    {
+      "GroupID": 11,
+      "UserID": 3,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-12"
+    },
+    {
+      "GroupID": 11,
+      "UserID": 4,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-13"
+    },
+    {
+      "GroupID": 12,
+      "UserID": 4,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-13"
+    },
+    {
+      "GroupID": 12,
+      "UserID": 5,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-14"
+    },
+    {
+      "GroupID": 13,
+      "UserID": 5,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-14"
+    },
+    {
+      "GroupID": 13,
+      "UserID": 6,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-15"
+    },
+    {
+      "GroupID": 14,
+      "UserID": 6,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-15"
+    },
+    {
+      "GroupID": 14,
+      "UserID": 7,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-16"
+    },
+    {
+      "GroupID": 15,
+      "UserID": 7,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-16"
+    },
+    {
+      "GroupID": 15,
+      "UserID": 3,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-17"
+    },
+    {
+      "GroupID": 16,
+      "UserID": 3,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-17"
+    },
+    {
+      "GroupID": 16,
+      "UserID": 4,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-18"
+    },
+    {
+      "GroupID": 17,
+      "UserID": 4,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-18"
+    },
+    {
+      "GroupID": 17,
+      "UserID": 5,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-19"
+    },
+    {
+      "GroupID": 18,
+      "UserID": 5,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-19"
+    },
+    {
+      "GroupID": 18,
+      "UserID": 6,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-20"
+    },
+    {
+      "GroupID": 19,
+      "UserID": 6,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-20"
+    },
+    {
+      "GroupID": 19,
+      "UserID": 7,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-21"
+    },
+    {
+      "GroupID": 20,
+      "UserID": 7,
+      "GroupRole": "ADMIN",
+      "JoinedAt": "2026-03-01"
+    },
+    {
+      "GroupID": 20,
+      "UserID": 3,
+      "GroupRole": "MEMBER",
+      "JoinedAt": "2026-03-02"
+    }
+  ],
+  "Courses": [
+    {
+      "CourseID": 1,
+      "InstructorID": 3,
+      "GroupID": 1,
+      "Title": "Python cho người mới bắt đầu",
+      "Slug": "python-cho-nguoi-moi-bat-dau",
+      "Description": "Khóa học python cho người mới bắt đầu dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-02"
+    },
+    {
+      "CourseID": 2,
+      "InstructorID": 4,
+      "GroupID": 2,
+      "Title": "Lập trình C từ số 0",
+      "Slug": "lap-trinh-c-tu-so-0",
+      "Description": "Khóa học lập trình c từ số 0 dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-03"
+    },
+    {
+      "CourseID": 3,
+      "InstructorID": 5,
+      "GroupID": 3,
+      "Title": "Cấu trúc dữ liệu với Python",
+      "Slug": "cau-truc-du-lieu-voi-python",
+      "Description": "Khóa học cấu trúc dữ liệu với python dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-04"
+    },
+    {
+      "CourseID": 4,
+      "InstructorID": 6,
+      "GroupID": 4,
+      "Title": "Cơ sở dữ liệu quan hệ",
+      "Slug": "co-so-du-lieu-quan-he",
+      "Description": "Khóa học cơ sở dữ liệu quan hệ dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-05"
+    },
+    {
+      "CourseID": 5,
+      "InstructorID": 7,
+      "GroupID": 5,
+      "Title": "JavaScript và DOM",
+      "Slug": "javascript-va-dom",
+      "Description": "Khóa học javascript và dom dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-06"
+    },
+    {
+      "CourseID": 6,
+      "InstructorID": 3,
+      "GroupID": 6,
+      "Title": "Thuật toán sắp xếp",
+      "Slug": "thuat-toan-sap-xep",
+      "Description": "Khóa học thuật toán sắp xếp dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-07"
+    },
+    {
+      "CourseID": 7,
+      "InstructorID": 4,
+      "GroupID": 7,
+      "Title": "Lập trình hướng đối tượng",
+      "Slug": "lap-trinh-huong-doi-tuong",
+      "Description": "Khóa học lập trình hướng đối tượng dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-08"
+    },
+    {
+      "CourseID": 8,
+      "InstructorID": 5,
+      "GroupID": 8,
+      "Title": "SQL thực hành",
+      "Slug": "sql-thuc-hanh",
+      "Description": "Khóa học sql thực hành dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-09"
+    },
+    {
+      "CourseID": 9,
+      "InstructorID": 6,
+      "GroupID": 9,
+      "Title": "JavaScript nâng cao",
+      "Slug": "javascript-nang-cao",
+      "Description": "Khóa học javascript nâng cao dành cho sinh viên Codeskill.",
+      "Level": "ADVANCED",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-10"
+    },
+    {
+      "CourseID": 10,
+      "InstructorID": 7,
+      "GroupID": 10,
+      "Title": "Nhập môn khoa học dữ liệu",
+      "Slug": "nhap-mon-khoa-hoc-du-lieu",
+      "Description": "Khóa học nhập môn khoa học dữ liệu dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-11"
+    },
+    {
+      "CourseID": 11,
+      "InstructorID": 3,
+      "GroupID": 11,
+      "Title": "An toàn thông tin cơ bản",
+      "Slug": "an-toan-thong-tin-co-ban",
+      "Description": "Khóa học an toàn thông tin cơ bản dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-12"
+    },
+    {
+      "CourseID": 12,
+      "InstructorID": 4,
+      "GroupID": 12,
+      "Title": "Hệ điều hành Linux",
+      "Slug": "he-dieu-hanh-linux",
+      "Description": "Khóa học hệ điều hành linux dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-13"
+    },
+    {
+      "CourseID": 13,
+      "InstructorID": 5,
+      "GroupID": 13,
+      "Title": "Mạng máy tính",
+      "Slug": "mang-may-tinh",
+      "Description": "Khóa học mạng máy tính dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-14"
+    },
+    {
+      "CourseID": 14,
+      "InstructorID": 6,
+      "GroupID": 14,
+      "Title": "Java Spring Boot",
+      "Slug": "java-spring-boot",
+      "Description": "Khóa học java spring boot dành cho sinh viên Codeskill.",
+      "Level": "ADVANCED",
+      "Status": "DRAFT",
+      "CreatedAt": "2026-04-15"
+    },
+    {
+      "CourseID": 15,
+      "InstructorID": 7,
+      "GroupID": 15,
+      "Title": "Kiểm thử phần mềm",
+      "Slug": "kiem-thu-phan-mem",
+      "Description": "Khóa học kiểm thử phần mềm dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "DRAFT",
+      "CreatedAt": "2026-04-16"
+    },
+    {
+      "CourseID": 16,
+      "InstructorID": 3,
+      "GroupID": 16,
+      "Title": "Trí tuệ nhân tạo nhập môn",
+      "Slug": "tri-tue-nhan-tao-nhap-mon",
+      "Description": "Khóa học trí tuệ nhân tạo nhập môn dành cho sinh viên Codeskill.",
+      "Level": "BEGINNER",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-17"
+    },
+    {
+      "CourseID": 17,
+      "InstructorID": 4,
+      "GroupID": 17,
+      "Title": "DevOps và Docker",
+      "Slug": "devops-va-docker",
+      "Description": "Khóa học devops và docker dành cho sinh viên Codeskill.",
+      "Level": "ADVANCED",
+      "Status": "DRAFT",
+      "CreatedAt": "2026-04-18"
+    },
+    {
+      "CourseID": 18,
+      "InstructorID": 5,
+      "GroupID": 18,
+      "Title": "Lập trình di động Flutter",
+      "Slug": "lap-trinh-di-dong-flutter",
+      "Description": "Khóa học lập trình di động flutter dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "ARCHIVED",
+      "CreatedAt": "2026-04-19"
+    },
+    {
+      "CourseID": 19,
+      "InstructorID": 6,
+      "GroupID": 19,
+      "Title": "Phát triển game 2D",
+      "Slug": "phat-trien-game-2d",
+      "Description": "Khóa học phát triển game 2d dành cho sinh viên Codeskill.",
+      "Level": "INTERMEDIATE",
+      "Status": "PUBLISHED",
+      "CreatedAt": "2026-04-20"
+    },
+    {
+      "CourseID": 20,
+      "InstructorID": 7,
+      "GroupID": null,
+      "Title": "Đồ án tốt nghiệp",
+      "Slug": "do-an-tot-nghiep",
+      "Description": "Khóa học đồ án tốt nghiệp dành cho sinh viên Codeskill.",
+      "Level": "ADVANCED",
+      "Status": "DRAFT",
+      "CreatedAt": "2026-04-21"
+    }
+  ],
+  "Chapters": [
+    {
+      "ChapterID": 1,
+      "CourseID": 1,
+      "Title": "Làm quen Python",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 2,
+      "CourseID": 1,
+      "Title": "Biến, kiểu dữ liệu và nhập xuất",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 3,
+      "CourseID": 2,
+      "Title": "Công cụ và cú pháp C",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 4,
+      "CourseID": 2,
+      "Title": "Mảng, con trỏ và hàm",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 5,
+      "CourseID": 3,
+      "Title": "Danh sách và ngăn xếp",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 6,
+      "CourseID": 3,
+      "Title": "Cây và đồ thị",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 7,
+      "CourseID": 4,
+      "Title": "Mô hình ER",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 8,
+      "CourseID": 4,
+      "Title": "Chuẩn hóa và SQL",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 9,
+      "CourseID": 5,
+      "Title": "HTML và CSS",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 10,
+      "CourseID": 5,
+      "Title": "JavaScript và DOM",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 11,
+      "CourseID": 6,
+      "Title": "Sắp xếp cơ bản",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 12,
+      "CourseID": 6,
+      "Title": "Tìm kiếm và đệ quy",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 13,
+      "CourseID": 7,
+      "Title": "Lớp và đối tượng",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 14,
+      "CourseID": 7,
+      "Title": "Kế thừa và đa hình",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 15,
+      "CourseID": 8,
+      "Title": "Truy vấn SELECT",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 16,
+      "CourseID": 8,
+      "Title": "JOIN và hàm tổng hợp",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 17,
+      "CourseID": 9,
+      "Title": "Xử lý bất đồng bộ",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 18,
+      "CourseID": 9,
+      "Title": "Fetch API và module",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 19,
+      "CourseID": 10,
+      "Title": "NumPy cơ bản",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 20,
+      "CourseID": 10,
+      "Title": "Pandas và trực quan hóa",
+      "OrderIndex": 2
+    },
+    {
+      "ChapterID": 21,
+      "CourseID": 11,
+      "Title": "Mã hóa dữ liệu",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 22,
+      "CourseID": 12,
+      "Title": "Lệnh Linux thiết yếu",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 23,
+      "CourseID": 13,
+      "Title": "TCP/IP và định tuyến",
+      "OrderIndex": 1
+    },
+    {
+      "ChapterID": 24,
+      "CourseID": 14,
+      "Title": "Spring Boot và REST API",
+      "OrderIndex": 1
+    }
+  ],
+  "CoursePages": [
+    {
+      "PageID": 1,
+      "ChapterID": 1,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 2,
+      "ChapterID": 1,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 3,
+      "ChapterID": 2,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 4,
+      "ChapterID": 2,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 5,
+      "ChapterID": 3,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 6,
+      "ChapterID": 3,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 7,
+      "ChapterID": 4,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 8,
+      "ChapterID": 4,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 9,
+      "ChapterID": 5,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 10,
+      "ChapterID": 5,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 11,
+      "ChapterID": 6,
+      "Title": "Giới thiệu",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 12,
+      "ChapterID": 6,
+      "Title": "Thực hành",
+      "OrderIndex": 2,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 13,
+      "ChapterID": 7,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 14,
+      "ChapterID": 8,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 15,
+      "ChapterID": 9,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 16,
+      "ChapterID": 10,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 17,
+      "ChapterID": 11,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 18,
+      "ChapterID": 12,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 19,
+      "ChapterID": 13,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 20,
+      "ChapterID": 14,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 21,
+      "ChapterID": 15,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 22,
+      "ChapterID": 16,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 23,
+      "ChapterID": 17,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 24,
+      "ChapterID": 18,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 25,
+      "ChapterID": 19,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 26,
+      "ChapterID": 20,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 27,
+      "ChapterID": 21,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "PUBLIC"
+    },
+    {
+      "PageID": 28,
+      "ChapterID": 22,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 29,
+      "ChapterID": 23,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    },
+    {
+      "PageID": 30,
+      "ChapterID": 24,
+      "Title": "Nội dung và bài tập",
+      "OrderIndex": 1,
+      "Visibility": "ENROLLED_ONLY"
+    }
+  ],
+  "Enrollments": [
+    {
+      "EnrollmentID": 1,
+      "UserID": 8,
+      "CourseID": 1,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-09-02",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-09-03"
+    },
+    {
+      "EnrollmentID": 2,
+      "UserID": 9,
+      "CourseID": 1,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-03",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-09-04"
+    },
+    {
+      "EnrollmentID": 3,
+      "UserID": 10,
+      "CourseID": 1,
+      "EnrollType": "STUDENT",
+      "Status": "DROPPED",
+      "RequestedAt": "2026-09-04",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-09-05"
+    },
+    {
+      "EnrollmentID": 4,
+      "UserID": 11,
+      "CourseID": 2,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-05",
+      "ReviewedBy": 4,
+      "ReviewedAt": "2026-09-06"
+    },
+    {
+      "EnrollmentID": 5,
+      "UserID": 12,
+      "CourseID": 2,
+      "EnrollType": "STUDENT",
+      "Status": "PENDING",
+      "RequestedAt": "2026-09-06",
+      "ReviewedBy": null,
+      "ReviewedAt": null
+    },
+    {
+      "EnrollmentID": 6,
+      "UserID": 8,
+      "CourseID": 3,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-07",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-09-08"
+    },
+    {
+      "EnrollmentID": 7,
+      "UserID": 13,
+      "CourseID": 3,
+      "EnrollType": "GUEST",
+      "Status": "REJECTED",
+      "RequestedAt": "2026-09-08",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-09-09"
+    },
+    {
+      "EnrollmentID": 8,
+      "UserID": 9,
+      "CourseID": 4,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-09-09",
+      "ReviewedBy": 6,
+      "ReviewedAt": "2026-09-10"
+    },
+    {
+      "EnrollmentID": 9,
+      "UserID": 14,
+      "CourseID": 4,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-10",
+      "ReviewedBy": 6,
+      "ReviewedAt": "2026-09-11"
+    },
+    {
+      "EnrollmentID": 10,
+      "UserID": 10,
+      "CourseID": 5,
+      "EnrollType": "STUDENT",
+      "Status": "EXPIRED",
+      "RequestedAt": "2026-09-11",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-09-12"
+    },
+    {
+      "EnrollmentID": 11,
+      "UserID": 15,
+      "CourseID": 5,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-12",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-09-13"
+    },
+    {
+      "EnrollmentID": 12,
+      "UserID": 16,
+      "CourseID": 6,
+      "EnrollType": "STUDENT",
+      "Status": "PENDING",
+      "RequestedAt": "2026-09-13",
+      "ReviewedBy": null,
+      "ReviewedAt": null
+    },
+    {
+      "EnrollmentID": 13,
+      "UserID": 11,
+      "CourseID": 7,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-09-14",
+      "ReviewedBy": 4,
+      "ReviewedAt": "2026-09-15"
+    },
+    {
+      "EnrollmentID": 14,
+      "UserID": 17,
+      "CourseID": 7,
+      "EnrollType": "GUEST",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-09-15",
+      "ReviewedBy": 4,
+      "ReviewedAt": "2026-09-16"
+    },
+    {
+      "EnrollmentID": 15,
+      "UserID": 12,
+      "CourseID": 8,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-16",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-10-17"
+    },
+    {
+      "EnrollmentID": 16,
+      "UserID": 18,
+      "CourseID": 8,
+      "EnrollType": "STUDENT",
+      "Status": "REJECTED",
+      "RequestedAt": "2026-10-17",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-10-18"
+    },
+    {
+      "EnrollmentID": 17,
+      "UserID": 13,
+      "CourseID": 9,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-18",
+      "ReviewedBy": 6,
+      "ReviewedAt": "2026-10-19"
+    },
+    {
+      "EnrollmentID": 18,
+      "UserID": 19,
+      "CourseID": 9,
+      "EnrollType": "STUDENT",
+      "Status": "PENDING",
+      "RequestedAt": "2026-10-19",
+      "ReviewedBy": null,
+      "ReviewedAt": null
+    },
+    {
+      "EnrollmentID": 19,
+      "UserID": 14,
+      "CourseID": 10,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-10-20",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-10-21"
+    },
+    {
+      "EnrollmentID": 20,
+      "UserID": 20,
+      "CourseID": 10,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-21",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-10-22"
+    },
+    {
+      "EnrollmentID": 21,
+      "UserID": 15,
+      "CourseID": 11,
+      "EnrollType": "GUEST",
+      "Status": "DROPPED",
+      "RequestedAt": "2026-10-22",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-10-23"
+    },
+    {
+      "EnrollmentID": 22,
+      "UserID": 8,
+      "CourseID": 11,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-23",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-10-24"
+    },
+    {
+      "EnrollmentID": 23,
+      "UserID": 16,
+      "CourseID": 12,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-10-24",
+      "ReviewedBy": 4,
+      "ReviewedAt": "2026-10-25"
+    },
+    {
+      "EnrollmentID": 24,
+      "UserID": 9,
+      "CourseID": 12,
+      "EnrollType": "STUDENT",
+      "Status": "PENDING",
+      "RequestedAt": "2026-10-25",
+      "ReviewedBy": null,
+      "ReviewedAt": null
+    },
+    {
+      "EnrollmentID": 25,
+      "UserID": 17,
+      "CourseID": 13,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-26",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-10-27"
+    },
+    {
+      "EnrollmentID": 26,
+      "UserID": 10,
+      "CourseID": 13,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-10-27",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-10-28"
+    },
+    {
+      "EnrollmentID": 27,
+      "UserID": 18,
+      "CourseID": 14,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-10-01",
+      "ReviewedBy": 6,
+      "ReviewedAt": "2026-10-02"
+    },
+    {
+      "EnrollmentID": 28,
+      "UserID": 11,
+      "CourseID": 14,
+      "EnrollType": "GUEST",
+      "Status": "PENDING",
+      "RequestedAt": "2026-10-02",
+      "ReviewedBy": null,
+      "ReviewedAt": null
+    },
+    {
+      "EnrollmentID": 29,
+      "UserID": 19,
+      "CourseID": 15,
+      "EnrollType": "STUDENT",
+      "Status": "REJECTED",
+      "RequestedAt": "2026-10-03",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-10-04"
+    },
+    {
+      "EnrollmentID": 30,
+      "UserID": 20,
+      "CourseID": 16,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-11-04",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-11-05"
+    },
+    {
+      "EnrollmentID": 31,
+      "UserID": 12,
+      "CourseID": 15,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-11-05",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-11-06"
+    },
+    {
+      "EnrollmentID": 32,
+      "UserID": 13,
+      "CourseID": 16,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-11-06",
+      "ReviewedBy": 3,
+      "ReviewedAt": "2026-11-07"
+    },
+    {
+      "EnrollmentID": 33,
+      "UserID": 14,
+      "CourseID": 17,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-11-07",
+      "ReviewedBy": 4,
+      "ReviewedAt": "2026-11-08"
+    },
+    {
+      "EnrollmentID": 34,
+      "UserID": 15,
+      "CourseID": 18,
+      "EnrollType": "STUDENT",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-11-08",
+      "ReviewedBy": 5,
+      "ReviewedAt": "2026-11-09"
+    },
+    {
+      "EnrollmentID": 35,
+      "UserID": 16,
+      "CourseID": 19,
+      "EnrollType": "GUEST",
+      "Status": "APPROVED",
+      "RequestedAt": "2026-11-09",
+      "ReviewedBy": 6,
+      "ReviewedAt": "2026-11-10"
+    },
+    {
+      "EnrollmentID": 36,
+      "UserID": 17,
+      "CourseID": 20,
+      "EnrollType": "STUDENT",
+      "Status": "COMPLETED",
+      "RequestedAt": "2026-11-10",
+      "ReviewedBy": 7,
+      "ReviewedAt": "2026-11-11"
+    }
+  ],
+  "Exercises": [
+    {
+      "ExerciseID": 1,
+      "PageID": 1,
+      "Title": "In lời chào",
+      "Statement": "Viết chương trình in lời chào theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 2,
+      "PageID": 2,
+      "Title": "Tính chu vi hình chữ nhật",
+      "Statement": "Viết chương trình tính chu vi hình chữ nhật theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    },
+    {
+      "ExerciseID": 3,
+      "PageID": 3,
+      "Title": "Tính tổng hai số nguyên",
+      "Statement": "Viết chương trình tính tổng hai số nguyên theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "C",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2500
+    },
+    {
+      "ExerciseID": 4,
+      "PageID": 4,
+      "Title": "Kiểm tra số chẵn",
+      "Statement": "Viết chương trình kiểm tra số chẵn theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "C",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1000
+    },
+    {
+      "ExerciseID": 5,
+      "PageID": 5,
+      "Title": "Tính trung bình cộng",
+      "Statement": "Viết chương trình tính trung bình cộng theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 6,
+      "PageID": 6,
+      "Title": "Đếm số chẵn trong dãy",
+      "Statement": "Viết chương trình đếm số chẵn trong dãy theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    },
+    {
+      "ExerciseID": 7,
+      "PageID": 7,
+      "Title": "Tạo bảng sinh viên",
+      "Statement": "Viết chương trình tạo bảng sinh viên theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "SQL",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2500
+    },
+    {
+      "ExerciseID": 8,
+      "PageID": 8,
+      "Title": "Truy vấn điểm cao",
+      "Statement": "Viết chương trình truy vấn điểm cao theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "SQL",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1000
+    },
+    {
+      "ExerciseID": 9,
+      "PageID": 9,
+      "Title": "Đổi màu tiêu đề",
+      "Statement": "Viết chương trình đổi màu tiêu đề theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "JavaScript",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 10,
+      "PageID": 10,
+      "Title": "Tính tổng mảng",
+      "Statement": "Viết chương trình tính tổng mảng theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "JavaScript",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    },
+    {
+      "ExerciseID": 11,
+      "PageID": 11,
+      "Title": "Sắp xếp nổi bọt",
+      "Statement": "Viết chương trình sắp xếp nổi bọt theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2500
+    },
+    {
+      "ExerciseID": 12,
+      "PageID": 12,
+      "Title": "Tìm số lớn thứ hai",
+      "Statement": "Viết chương trình tìm số lớn thứ hai theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1000
+    },
+    {
+      "ExerciseID": 13,
+      "PageID": 13,
+      "Title": "Khai báo lớp SinhVien",
+      "Statement": "Viết chương trình khai báo lớp sinhvien theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Java",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 14,
+      "PageID": 14,
+      "Title": "Kế thừa lớp ConVat",
+      "Statement": "Viết chương trình kế thừa lớp convat theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Java",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    },
+    {
+      "ExerciseID": 15,
+      "PageID": 15,
+      "Title": "Liệt kê khoa học",
+      "Statement": "Viết chương trình liệt kê khoa học theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "SQL",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2500
+    },
+    {
+      "ExerciseID": 16,
+      "PageID": 16,
+      "Title": "Đếm học viên theo khóa",
+      "Statement": "Viết chương trình đếm học viên theo khóa theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "SQL",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1000
+    },
+    {
+      "ExerciseID": 17,
+      "PageID": 17,
+      "Title": "Gọi API bất đồng bộ",
+      "Statement": "Viết chương trình gọi api bất đồng bộ theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "JavaScript",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 18,
+      "PageID": 18,
+      "Title": "Lọc danh sách theo từ khóa",
+      "Statement": "Viết chương trình lọc danh sách theo từ khóa theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "JavaScript",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    },
+    {
+      "ExerciseID": 19,
+      "PageID": 19,
+      "Title": "Tính trung bình NumPy",
+      "Statement": "Viết chương trình tính trung bình numpy theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2500
+    },
+    {
+      "ExerciseID": 20,
+      "PageID": 20,
+      "Title": "Đọc CSV bằng Pandas",
+      "Statement": "Viết chương trình đọc csv bằng pandas theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1000
+    },
+    {
+      "ExerciseID": 21,
+      "PageID": 21,
+      "Title": "Mã hóa Caesar",
+      "Statement": "Viết chương trình mã hóa caesar theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 1500
+    },
+    {
+      "ExerciseID": 22,
+      "PageID": 22,
+      "Title": "Tự động sao lưu thư mục",
+      "Statement": "Viết chương trình tự động sao lưu thư mục theo yêu cầu trong đề bài và in kết quả ra màn hình.",
+      "LanguageName": "Python",
+      "MaxScore": 10.0,
+      "TimeLimitMs": 2000
+    }
+  ],
+  "TestCases": [
+    {
+      "TestCaseID": 1,
+      "ExerciseID": 1,
+      "InputData": null,
+      "ExpectedOutput": "ket_qua_1_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 2,
+      "ExerciseID": 1,
+      "InputData": null,
+      "ExpectedOutput": "ket_qua_1_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 3,
+      "ExerciseID": 2,
+      "InputData": "bo_du_lieu_2_1",
+      "ExpectedOutput": "ket_qua_2_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 4,
+      "ExerciseID": 2,
+      "InputData": "bo_du_lieu_2_2",
+      "ExpectedOutput": "ket_qua_2_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 5,
+      "ExerciseID": 3,
+      "InputData": "bo_du_lieu_3_1",
+      "ExpectedOutput": "ket_qua_3_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 6,
+      "ExerciseID": 3,
+      "InputData": "bo_du_lieu_3_2",
+      "ExpectedOutput": "ket_qua_3_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 7,
+      "ExerciseID": 4,
+      "InputData": "bo_du_lieu_4_1",
+      "ExpectedOutput": "ket_qua_4_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 8,
+      "ExerciseID": 4,
+      "InputData": "bo_du_lieu_4_2",
+      "ExpectedOutput": "ket_qua_4_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 9,
+      "ExerciseID": 5,
+      "InputData": "bo_du_lieu_5_1",
+      "ExpectedOutput": "ket_qua_5_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 10,
+      "ExerciseID": 5,
+      "InputData": "bo_du_lieu_5_2",
+      "ExpectedOutput": "ket_qua_5_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 11,
+      "ExerciseID": 6,
+      "InputData": "bo_du_lieu_6_1",
+      "ExpectedOutput": "ket_qua_6_1",
+      "IsHidden": 1,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 12,
+      "ExerciseID": 6,
+      "InputData": "bo_du_lieu_6_2",
+      "ExpectedOutput": "ket_qua_6_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 13,
+      "ExerciseID": 7,
+      "InputData": "bo_du_lieu_7_1",
+      "ExpectedOutput": "ket_qua_7_1",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 14,
+      "ExerciseID": 7,
+      "InputData": "bo_du_lieu_7_2",
+      "ExpectedOutput": "ket_qua_7_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 15,
+      "ExerciseID": 8,
+      "InputData": "bo_du_lieu_8_1",
+      "ExpectedOutput": "ket_qua_8_1",
+      "IsHidden": 1,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 16,
+      "ExerciseID": 8,
+      "InputData": "bo_du_lieu_8_2",
+      "ExpectedOutput": "ket_qua_8_2",
+      "IsHidden": 0,
+      "Weight": 0.5
+    },
+    {
+      "TestCaseID": 17,
+      "ExerciseID": 9,
+      "InputData": null,
+      "ExpectedOutput": "ket_qua_9_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 18,
+      "ExerciseID": 10,
+      "InputData": "bo_du_lieu_10_1",
+      "ExpectedOutput": "ket_qua_10_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 19,
+      "ExerciseID": 11,
+      "InputData": "bo_du_lieu_11_1",
+      "ExpectedOutput": "ket_qua_11_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 20,
+      "ExerciseID": 12,
+      "InputData": "bo_du_lieu_12_1",
+      "ExpectedOutput": "ket_qua_12_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 21,
+      "ExerciseID": 13,
+      "InputData": "bo_du_lieu_13_1",
+      "ExpectedOutput": "ket_qua_13_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 22,
+      "ExerciseID": 14,
+      "InputData": "bo_du_lieu_14_1",
+      "ExpectedOutput": "ket_qua_14_1",
+      "IsHidden": 1,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 23,
+      "ExerciseID": 15,
+      "InputData": "bo_du_lieu_15_1",
+      "ExpectedOutput": "ket_qua_15_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 24,
+      "ExerciseID": 16,
+      "InputData": "bo_du_lieu_16_1",
+      "ExpectedOutput": "ket_qua_16_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 25,
+      "ExerciseID": 17,
+      "InputData": null,
+      "ExpectedOutput": "ket_qua_17_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 26,
+      "ExerciseID": 18,
+      "InputData": "bo_du_lieu_18_1",
+      "ExpectedOutput": "ket_qua_18_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 27,
+      "ExerciseID": 19,
+      "InputData": "bo_du_lieu_19_1",
+      "ExpectedOutput": "ket_qua_19_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 28,
+      "ExerciseID": 20,
+      "InputData": "bo_du_lieu_20_1",
+      "ExpectedOutput": "ket_qua_20_1",
+      "IsHidden": 1,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 29,
+      "ExerciseID": 21,
+      "InputData": "bo_du_lieu_21_1",
+      "ExpectedOutput": "ket_qua_21_1",
+      "IsHidden": 0,
+      "Weight": 1.0
+    },
+    {
+      "TestCaseID": 30,
+      "ExerciseID": 22,
+      "InputData": "bo_du_lieu_22_1",
+      "ExpectedOutput": "ket_qua_22_1",
+      "IsHidden": 1,
+      "Weight": 1.0
+    }
+  ],
+  "Submissions": [
+    {
+      "SubmissionID": 1,
+      "ExerciseID": 1,
+      "UserID": 9,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 1: In lời chào\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 4.0,
+      "RuntimeMs": 35,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-02 09:11:00"
+    },
+    {
+      "SubmissionID": 2,
+      "ExerciseID": 1,
+      "UserID": 12,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 2: In lời chào\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 28,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-03 10:12:00"
+    },
+    {
+      "SubmissionID": 3,
+      "ExerciseID": 2,
+      "UserID": 10,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 3: Tính chu vi hình chữ nhật\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 4.0,
+      "RuntimeMs": 35,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-04 11:13:00"
+    },
+    {
+      "SubmissionID": 4,
+      "ExerciseID": 2,
+      "UserID": 13,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 4: Tính chu vi hình chữ nhật\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 28,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-05 12:14:00"
+    },
+    {
+      "SubmissionID": 5,
+      "ExerciseID": 3,
+      "UserID": 11,
+      "LanguageName": "C",
+      "SourceCode": "# Bai nop 5: Tính tổng hai số nguyên\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 4.0,
+      "RuntimeMs": 35,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-06 13:15:00"
+    },
+    {
+      "SubmissionID": 6,
+      "ExerciseID": 3,
+      "UserID": 14,
+      "LanguageName": "C",
+      "SourceCode": "# Bai nop 6: Tính tổng hai số nguyên\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 28,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-07 14:16:00"
+    },
+    {
+      "SubmissionID": 7,
+      "ExerciseID": 4,
+      "UserID": 12,
+      "LanguageName": "C",
+      "SourceCode": "# Bai nop 7: Kiểm tra số chẵn\\nprint('ket_qua')",
+      "Status": "COMPILE_ERROR",
+      "Score": null,
+      "RuntimeMs": null,
+      "ErrorMessage": "SyntaxError: invalid syntax",
+      "SubmittedAt": "2026-12-08 15:17:00"
+    },
+    {
+      "SubmissionID": 8,
+      "ExerciseID": 4,
+      "UserID": 15,
+      "LanguageName": "C",
+      "SourceCode": "# Bai nop 8: Kiểm tra số chẵn\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 42,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-09 16:18:00"
+    },
+    {
+      "SubmissionID": 9,
+      "ExerciseID": 5,
+      "UserID": 13,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 9: Tính trung bình cộng\\nprint('ket_qua')",
+      "Status": "COMPILE_ERROR",
+      "Score": null,
+      "RuntimeMs": null,
+      "ErrorMessage": "SyntaxError: invalid syntax",
+      "SubmittedAt": "2026-12-10 17:19:00"
+    },
+    {
+      "SubmissionID": 10,
+      "ExerciseID": 5,
+      "UserID": 16,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 10: Tính trung bình cộng\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 42,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-11 08:20:00"
+    },
+    {
+      "SubmissionID": 11,
+      "ExerciseID": 6,
+      "UserID": 14,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 11: Đếm số chẵn trong dãy\\nprint('ket_qua')",
+      "Status": "COMPILE_ERROR",
+      "Score": null,
+      "RuntimeMs": null,
+      "ErrorMessage": "SyntaxError: invalid syntax",
+      "SubmittedAt": "2026-12-12 09:21:00"
+    },
+    {
+      "SubmissionID": 12,
+      "ExerciseID": 6,
+      "UserID": 17,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 12: Đếm số chẵn trong dãy\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 42,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-01 10:22:00"
+    },
+    {
+      "SubmissionID": 13,
+      "ExerciseID": 7,
+      "UserID": 15,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 13: Tạo bảng sinh viên\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 7.5,
+      "RuntimeMs": 51,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-02 11:23:00"
+    },
+    {
+      "SubmissionID": 14,
+      "ExerciseID": 7,
+      "UserID": 18,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 14: Tạo bảng sinh viên\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 44,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-03 12:24:00"
+    },
+    {
+      "SubmissionID": 15,
+      "ExerciseID": 8,
+      "UserID": 16,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 15: Truy vấn điểm cao\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 7.5,
+      "RuntimeMs": 51,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-04 13:25:00"
+    },
+    {
+      "SubmissionID": 16,
+      "ExerciseID": 8,
+      "UserID": 19,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 16: Truy vấn điểm cao\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 44,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-05 14:26:00"
+    },
+    {
+      "SubmissionID": 17,
+      "ExerciseID": 9,
+      "UserID": 17,
+      "LanguageName": "JavaScript",
+      "SourceCode": "# Bai nop 17: Đổi màu tiêu đề\\nprint('ket_qua')",
+      "Status": "WRONG_ANSWER",
+      "Score": 7.5,
+      "RuntimeMs": 51,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-06 15:27:00"
+    },
+    {
+      "SubmissionID": 18,
+      "ExerciseID": 9,
+      "UserID": 20,
+      "LanguageName": "JavaScript",
+      "SourceCode": "# Bai nop 18: Đổi màu tiêu đề\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 44,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-07 16:28:00"
+    },
+    {
+      "SubmissionID": 19,
+      "ExerciseID": 10,
+      "UserID": 18,
+      "LanguageName": "JavaScript",
+      "SourceCode": "# Bai nop 19: Tính tổng mảng\\nprint('ket_qua')",
+      "Status": "TIME_LIMIT",
+      "Score": 0.0,
+      "RuntimeMs": 3000,
+      "ErrorMessage": "Time limit exceeded",
+      "SubmittedAt": "2026-12-08 17:29:00"
+    },
+    {
+      "SubmissionID": 20,
+      "ExerciseID": 10,
+      "UserID": 8,
+      "LanguageName": "JavaScript",
+      "SourceCode": "# Bai nop 20: Tính tổng mảng\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 61,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-09 08:30:00"
+    },
+    {
+      "SubmissionID": 21,
+      "ExerciseID": 11,
+      "UserID": 19,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 21: Sắp xếp nổi bọt\\nprint('ket_qua')",
+      "Status": "TIME_LIMIT",
+      "Score": 0.0,
+      "RuntimeMs": 3000,
+      "ErrorMessage": "Time limit exceeded",
+      "SubmittedAt": "2026-12-10 09:31:00"
+    },
+    {
+      "SubmissionID": 22,
+      "ExerciseID": 11,
+      "UserID": 9,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 22: Sắp xếp nổi bọt\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 61,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-11 10:32:00"
+    },
+    {
+      "SubmissionID": 23,
+      "ExerciseID": 12,
+      "UserID": 20,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 23: Tìm số lớn thứ hai\\nprint('ket_qua')",
+      "Status": "TIME_LIMIT",
+      "Score": 0.0,
+      "RuntimeMs": 3000,
+      "ErrorMessage": "Time limit exceeded",
+      "SubmittedAt": "2026-12-12 11:33:00"
+    },
+    {
+      "SubmissionID": 24,
+      "ExerciseID": 12,
+      "UserID": 10,
+      "LanguageName": "Python",
+      "SourceCode": "# Bai nop 24: Tìm số lớn thứ hai\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 61,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-01 12:34:00"
+    },
+    {
+      "SubmissionID": 25,
+      "ExerciseID": 13,
+      "UserID": 8,
+      "LanguageName": "Java",
+      "SourceCode": "# Bai nop 25: Khai báo lớp SinhVien\\nprint('ket_qua')",
+      "Status": "RUNTIME_ERROR",
+      "Score": 0.0,
+      "RuntimeMs": 18,
+      "ErrorMessage": "IndexError: list index out of range",
+      "SubmittedAt": "2026-12-02 13:35:00"
+    },
+    {
+      "SubmissionID": 26,
+      "ExerciseID": 13,
+      "UserID": 11,
+      "LanguageName": "Java",
+      "SourceCode": "# Bai nop 26: Khai báo lớp SinhVien\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 33,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-03 14:36:00"
+    },
+    {
+      "SubmissionID": 27,
+      "ExerciseID": 14,
+      "UserID": 9,
+      "LanguageName": "Java",
+      "SourceCode": "# Bai nop 27: Kế thừa lớp ConVat\\nprint('ket_qua')",
+      "Status": "RUNTIME_ERROR",
+      "Score": 0.0,
+      "RuntimeMs": 18,
+      "ErrorMessage": "IndexError: list index out of range",
+      "SubmittedAt": "2026-12-04 15:37:00"
+    },
+    {
+      "SubmissionID": 28,
+      "ExerciseID": 14,
+      "UserID": 12,
+      "LanguageName": "Java",
+      "SourceCode": "# Bai nop 28: Kế thừa lớp ConVat\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 33,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-05 16:38:00"
+    },
+    {
+      "SubmissionID": 29,
+      "ExerciseID": 15,
+      "UserID": 10,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 29: Liệt kê khoa học\\nprint('ket_qua')",
+      "Status": "RUNTIME_ERROR",
+      "Score": 0.0,
+      "RuntimeMs": 18,
+      "ErrorMessage": "IndexError: list index out of range",
+      "SubmittedAt": "2026-12-06 17:39:00"
+    },
+    {
+      "SubmissionID": 30,
+      "ExerciseID": 15,
+      "UserID": 13,
+      "LanguageName": "SQL",
+      "SourceCode": "# Bai nop 30: Liệt kê khoa học\\nprint('ket_qua')",
+      "Status": "ACCEPTED",
+      "Score": 10.0,
+      "RuntimeMs": 33,
+      "ErrorMessage": null,
+      "SubmittedAt": "2026-12-07 08:40:00"
+    }
+  ],
+  "Reviews": [
+    {
+      "ReviewID": 1,
+      "CourseID": 1,
+      "UserID": 8,
+      "Rating": 5,
+      "Comment": "Nội dung rõ ràng, ví dụ dễ hiểu.",
+      "CreatedAt": "2026-12-02"
+    },
+    {
+      "ReviewID": 2,
+      "CourseID": 1,
+      "UserID": 9,
+      "Rating": 4,
+      "Comment": "Bài tập sát thực tế và có ích.",
+      "CreatedAt": "2026-12-03"
+    },
+    {
+      "ReviewID": 3,
+      "CourseID": 2,
+      "UserID": 11,
+      "Rating": 5,
+      "Comment": "Giảng viên giải thích kỹ.",
+      "CreatedAt": "2026-12-04"
+    },
+    {
+      "ReviewID": 4,
+      "CourseID": 3,
+      "UserID": 8,
+      "Rating": 3,
+      "Comment": "Khóa học phù hợp cho người mới.",
+      "CreatedAt": "2026-12-05"
+    },
+    {
+      "ReviewID": 5,
+      "CourseID": 4,
+      "UserID": 9,
+      "Rating": 4,
+      "Comment": "Phần bài tập cần thêm thời gian.",
+      "CreatedAt": "2026-12-06"
+    },
+    {
+      "ReviewID": 6,
+      "CourseID": 4,
+      "UserID": 14,
+      "Rating": 5,
+      "Comment": "Tài liệu đầy đủ, dễ theo dõi.",
+      "CreatedAt": "2026-12-07"
+    },
+    {
+      "ReviewID": 7,
+      "CourseID": 5,
+      "UserID": 15,
+      "Rating": 4,
+      "Comment": "Mình thích phần thực hành trên trình duyệt.",
+      "CreatedAt": "2026-12-08"
+    },
+    {
+      "ReviewID": 8,
+      "CourseID": 7,
+      "UserID": 11,
+      "Rating": 2,
+      "Comment": "Cần bổ sung thêm ví dụ nâng cao.",
+      "CreatedAt": "2026-12-09"
+    },
+    {
+      "ReviewID": 9,
+      "CourseID": 7,
+      "UserID": 17,
+      "Rating": 5,
+      "Comment": "Khóa học đáng để học.",
+      "CreatedAt": "2026-12-10"
+    },
+    {
+      "ReviewID": 10,
+      "CourseID": 8,
+      "UserID": 12,
+      "Rating": 4,
+      "Comment": "Giải thích từng dòng rất dễ hiểu.",
+      "CreatedAt": "2026-12-11"
+    },
+    {
+      "ReviewID": 11,
+      "CourseID": 9,
+      "UserID": 13,
+      "Rating": 5,
+      "Comment": "Nội dung rõ ràng, ví dụ dễ hiểu.",
+      "CreatedAt": "2026-12-12"
+    },
+    {
+      "ReviewID": 12,
+      "CourseID": 10,
+      "UserID": 14,
+      "Rating": 4,
+      "Comment": "Bài tập sát thực tế và có ích.",
+      "CreatedAt": "2026-12-01"
+    },
+    {
+      "ReviewID": 13,
+      "CourseID": 10,
+      "UserID": 20,
+      "Rating": 5,
+      "Comment": "Giảng viên giải thích kỹ.",
+      "CreatedAt": "2026-12-02"
+    },
+    {
+      "ReviewID": 14,
+      "CourseID": 11,
+      "UserID": 8,
+      "Rating": 3,
+      "Comment": "Khóa học phù hợp cho người mới.",
+      "CreatedAt": "2026-12-03"
+    },
+    {
+      "ReviewID": 15,
+      "CourseID": 12,
+      "UserID": 16,
+      "Rating": 4,
+      "Comment": "Phần bài tập cần thêm thời gian.",
+      "CreatedAt": "2026-12-04"
+    },
+    {
+      "ReviewID": 16,
+      "CourseID": 13,
+      "UserID": 17,
+      "Rating": 5,
+      "Comment": "Tài liệu đầy đủ, dễ theo dõi.",
+      "CreatedAt": "2026-12-05"
+    },
+    {
+      "ReviewID": 17,
+      "CourseID": 13,
+      "UserID": 10,
+      "Rating": 4,
+      "Comment": "Mình thích phần thực hành trên trình duyệt.",
+      "CreatedAt": "2026-12-06"
+    },
+    {
+      "ReviewID": 18,
+      "CourseID": 14,
+      "UserID": 18,
+      "Rating": 2,
+      "Comment": "Cần bổ sung thêm ví dụ nâng cao.",
+      "CreatedAt": "2026-12-07"
+    },
+    {
+      "ReviewID": 19,
+      "CourseID": 16,
+      "UserID": 20,
+      "Rating": 5,
+      "Comment": "Khóa học đáng để học.",
+      "CreatedAt": "2026-12-08"
+    },
+    {
+      "ReviewID": 20,
+      "CourseID": 15,
+      "UserID": 12,
+      "Rating": 4,
+      "Comment": "Giải thích từng dòng rất dễ hiểu.",
+      "CreatedAt": "2026-12-09"
+    },
+    {
+      "ReviewID": 21,
+      "CourseID": 16,
+      "UserID": 13,
+      "Rating": 5,
+      "Comment": "Nội dung rõ ràng, ví dụ dễ hiểu.",
+      "CreatedAt": "2026-12-10"
+    },
+    {
+      "ReviewID": 22,
+      "CourseID": 17,
+      "UserID": 14,
+      "Rating": 4,
+      "Comment": "Bài tập sát thực tế và có ích.",
+      "CreatedAt": "2026-12-11"
+    },
+    {
+      "ReviewID": 23,
+      "CourseID": 18,
+      "UserID": 15,
+      "Rating": 5,
+      "Comment": "Giảng viên giải thích kỹ.",
+      "CreatedAt": "2026-12-12"
+    },
+    {
+      "ReviewID": 24,
+      "CourseID": 19,
+      "UserID": 16,
+      "Rating": 3,
+      "Comment": "Khóa học phù hợp cho người mới.",
+      "CreatedAt": "2026-12-01"
+    },
+    {
+      "ReviewID": 25,
+      "CourseID": 20,
+      "UserID": 17,
+      "Rating": 4,
+      "Comment": "Phần bài tập cần thêm thời gian.",
+      "CreatedAt": "2026-12-02"
+    }
+  ]
+}

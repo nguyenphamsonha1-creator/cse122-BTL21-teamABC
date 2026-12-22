@@ -8,13 +8,25 @@ const input = readdirSync(root)
   .map((f) => resolve(root, f));
 
 export default defineConfig({
+  base: './',
+  publicDir: 'public',
   server: {
+    port: 3000,
+    strictPort: true,
     proxy: {
-      "/api": {
-        target: "http://localhost:3000",
-        rewrite: (path) => path.replace(/^\/api/, ""),
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
   },
-  build: { rolldownOptions: { input } },
+  preview: {
+    port: 4173,
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    rollupOptions: { input },
+  },
 });

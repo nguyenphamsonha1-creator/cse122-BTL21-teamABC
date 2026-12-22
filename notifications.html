@@ -1,71 +1,21 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
-  <title>Thông báo — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codeskill · Thông báo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/style.css">
-  <script type="module" src="static/js/new/main.js"></script>
-  <script type="module" src="src/pages/notifications.js"></script>
 </head>
-<body data-screen="notifications" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
-        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
-      </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600">
-        <a href="student-dashboard.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
-        </a>
-        <a href="student-problem-list.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="list-checks" class="w-4 h-4"></i><span>Bài tập</span>
-        </a>
-        <a href="student-code-editor.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="code-2" class="w-4 h-4"></i><span>IDE</span>
-        </a>
-        <a href="student-code-explain.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="book-open" class="w-4 h-4"></i><span>Giải thích code</span>
-        </a>
-        <a href="profile.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span>
-        </a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option><option value="lecturer">Vai trò: Giảng viên</option><option value="guest">Vai trò: Khách</option><option value="admin">Vai trò: Quản trị viên</option>
-        </select>
-        <button id="logout-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
-      </div>
-    </div>
-  </header>
-  <main id="app-root" class="flex-1">
-    <div class="max-w-4xl mx-auto px-4 py-6 space-y-4">
-      <h1 class="text-2xl font-extrabold">Thông báo</h1>
-      <article class="bg-blue-50 border border-blue-200 rounded-xl p-4">
-        <p id="site-announcement" class="text-sm font-semibold">📢 Tuần 6: Mở bài tập thực hành Vòng lặp &amp; Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.</p>
-        <time class="text-xs text-slate-500">Thông báo toàn trường</time>
-      </article>
-      <div id="notifications-list" class="space-y-4">
-        <article class="bg-white border rounded-xl p-4 text-sm">
-          <strong>Tính tổng các số chẵn từ 1 đến N</strong>
-          <p class="text-slate-600 mt-1">Nguyễn Minh Khoa · PASS (3/3) · 10 phút trước</p>
-        </article>
-        <article class="bg-white border rounded-xl p-4 text-sm">
-          <strong>Kiểm tra số nguyên tố</strong>
-          <p class="text-slate-600 mt-1">Lê Thu Hà · FAIL (1/3) · 25 phút trước</p>
-        </article>
-        <article class="bg-white border rounded-xl p-4 text-sm">
-          <strong>Tìm phần tử lớn thứ hai trong mảng</strong>
-          <p class="text-slate-600 mt-1">Phạm Quốc Anh · PASS (2/2) · 1 giờ trước</p>
-        </article>
-      </div>
-    </div>
-  </main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+<body data-page="notifications" data-screen="notifications">
+  <header id="site-topbar" class="topbar"></header>
+  <nav id="site-subnav" class="subnav" aria-label="Menu vai trò"></nav>
+  <main id="app-root" class="main-wrap"></main>
+  <footer id="site-footer" class="footer"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/pages/notifications.js"></script>
+  <script defer src="static/js/main.js"></script>
 </body>
 </html>
