@@ -1,25 +1,7 @@
 import { db } from "../../static/js/new/main.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
-}
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function hydrateNotifications() {
   const announcement = document.getElementById("site-announcement");
@@ -44,18 +26,7 @@ function hydrateNotifications() {
 }
 
 function bindEvents(role) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents(role);
 }
 
 function boot() {

@@ -1,15 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
-
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
+import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES } from "../lib/auth.js";
 
 /**
  * Safely render Lucide icons if the global library is loaded.

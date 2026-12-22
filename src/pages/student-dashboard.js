@@ -2,17 +2,9 @@ import { db } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
 /**
  * Safely render Lucide icons if the global library is loaded.
  */
@@ -43,19 +35,9 @@ function saveSession(patch) {
 /**
  * Switch the active demo role and navigate to that role's dashboard.
  */
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
 /**
  * Clear the active demo role and return to the login page.
  */
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
-}
-
 /**
  * Persist the selected lesson and navigate to the code-explain screen.
  */
@@ -147,18 +129,7 @@ function hydrateStudentDashboard(db) {
  * Attach all interactive event listeners for the student dashboard.
  */
 function bindEvents(db) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents("student");
 
   const lessonsBtn = document.getElementById("btn-interactive-lessons");
   if (lessonsBtn) {

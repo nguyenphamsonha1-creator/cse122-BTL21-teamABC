@@ -1,16 +1,8 @@
 import { db } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 const SESSION_STORAGE_KEY = "codeskill_session_v1";
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
 let state = {
   searchQuery: "",
   difficultyFilter: "Tất cả",
@@ -38,16 +30,6 @@ function restoreSession() {
   if (typeof saved.difficultyFilter === "string") {
     state.difficultyFilter = saved.difficultyFilter;
   }
-}
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
 }
 
 function openAssignmentInIDE(id) {
@@ -96,16 +78,7 @@ function renderProblems() {
 }
 
 function bindEvents() {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) logoutBtn.addEventListener("click", logout);
+  bindRoleAndLogoutEvents();
 
   const searchInput = document.getElementById("problem-search");
   if (searchInput) {

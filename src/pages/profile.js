@@ -1,32 +1,7 @@
 import { db, saveDB } from "../../static/js/new/main.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
-
-const ACTIVE_ROLE_KEY = "codeskill_active_role";
-
-const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
-  student: "student-dashboard.html",
-  lecturer: "teacher-dashboard.html",
-  admin: "admin-dashboard.html",
-};
-
-function getRoleLabel(role) {
-  if (role === "lecturer") return "Giảng viên";
-  if (role === "admin") return "Quản trị viên";
-  if (role === "guest") return "Khách tham quan";
-  return "Sinh viên";
-}
-
-function quickSwitchRole(role) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
-}
-
-function logout() {
-  localStorage.removeItem(ACTIVE_ROLE_KEY);
-  window.location.href = "login.html";
-}
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
 
 function resolveUser(role) {
   if (role === "guest") {
@@ -73,18 +48,7 @@ function hydrateProfile(role) {
 }
 
 function bindEvents(role) {
-  const roleSwitcher = document.getElementById("role-switcher");
-  if (roleSwitcher) {
-    roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
-  }
-
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", logout);
-  }
+  bindRoleAndLogoutEvents(role);
 
   const notesEl = document.getElementById("profile-notes");
   if (notesEl) {
