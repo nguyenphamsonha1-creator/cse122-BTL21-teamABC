@@ -1,15 +1,7 @@
 import { db } from "../../static/js/new/main.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
-
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
+import { loadSession } from "../lib/session.js";
 
 function hydrateTestResult() {
   const session = loadSession();

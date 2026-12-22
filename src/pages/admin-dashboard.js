@@ -3,23 +3,7 @@ import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
-
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveSession(patch) {
-  try {
-    const next = { ...loadSession(), ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
-}
-
+import { saveSession } from "../lib/session.js";
 
 function openLesson(id) {
   saveSession({ selectedLessonId: id, activeDebugStep: 0 });

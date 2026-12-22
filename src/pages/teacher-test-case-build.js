@@ -2,25 +2,9 @@ import { db, saveDB } from "../../static/js/new/main.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { loadSession, saveSession } from "../lib/session.js";
 
-const SESSION_STORAGE_KEY = "codeskill_session_v1";
 let selectedAssignmentId = db.assignments[0]?.id || "";
-
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveSession(patch) {
-  try {
-    const next = { ...loadSession(), ...patch };
-    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(next));
-  } catch (e) {}
-}
-
 
 function getSelectedAssignment() {
   return (
