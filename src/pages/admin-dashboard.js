@@ -1,4 +1,4 @@
-import { db } from "../../static/js/new/main.js";
+import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";

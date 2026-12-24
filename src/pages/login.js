@@ -1,4 +1,4 @@
-import { db, saveDB } from "../../static/js/new/main.js";
+import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, quickSwitchRole } from "../lib/auth.js";

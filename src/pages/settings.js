@@ -1,9 +1,8 @@
+import { DB_STORAGE_KEY } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, quickSwitchRole, bindRoleAndLogoutEvents } from "../lib/auth.js";
-
-const DB_STORAGE_KEY = "codeskill_db_v1";
 
 function resetDemoData() {
   try {

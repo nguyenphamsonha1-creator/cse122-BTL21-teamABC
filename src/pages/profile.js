@@ -1,4 +1,4 @@
-import { db, saveDB } from "../../static/js/new/main.js";
+import { db, saveDB } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
