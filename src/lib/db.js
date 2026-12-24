@@ -1,0 +1,25 @@
+import DEFAULT_DB from "/db.json" with { type: "json" };
+
+export const DB_STORAGE_KEY = "codeskill_db_v1";
+
+let db;
+try {
+  const saved = localStorage.getItem(DB_STORAGE_KEY);
+  db = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DB));
+  if (!db || !Array.isArray(db.lessons) || !Array.isArray(db.assignments)) {
+    db = JSON.parse(JSON.stringify(DEFAULT_DB));
+  }
+} catch (e) {
+  db = JSON.parse(JSON.stringify(DEFAULT_DB));
+}
+
+/**
+ * Persist the current in-memory mock database to localStorage.
+ */
+export function saveDB() {
+  try {
+    localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
+  } catch (e) {}
+}
+
+export { DEFAULT_DB, db };
