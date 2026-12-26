@@ -1,155 +1,68 @@
+import { renderNavbar } from "../components/navbar.js";
 import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
-import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { safeCreateIcons } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { saveSession } from "../lib/session.js";
 
-/**
- * Safely render Lucide icons if the global library is loaded.
- */
-/**
- * Escape special HTML characters to prevent XSS when hydrating DOM strings.
- */
-/**
- * Read persisted session state from localStorage.
- */
-/**
- * Merge and persist session fields to localStorage.
- */
-/**
- * Switch the active demo role and navigate to that role's dashboard.
- */
-/**
- * Clear the active demo role and return to the login page.
- */
-/**
- * Persist the selected lesson and navigate to the teacher problem management screen.
- */
-function openLesson(id) {
-  saveSession({ selectedLessonId: id, activeDebugStep: 0 });
-  window.location.href = "teacher-problem-manage.html";
-}
 
-/**
- * Persist the selected assignment and navigate to the teacher problem management screen.
- */
-function openAssignmentInIDE(id) {
-  const ass = db.assignments.find((a) => a.id === id);
-  if (ass) {
-    saveSession({
-      selectedAssignmentId: ass.id,
-      ideCode: ass.starterCode,
-      ideActiveFile: "solution",
-      ideTestResults: [],
-      ideOutput: `Đã tải đề bài: ${ass.title}`,
-    });
-  }
-  window.location.href = "teacher-problem-manage.html";
-}
-
-
-
-
-/**
- * Sync the static dashboard DOM with live database values from static/js/new/main.js.
- */
 function hydrateTeacherDashboard() {
-  const user = db.users.find((u) => u.role === "lecturer") || db.users[0];
-
-  const announcement = document.getElementById("site-announcement");
-  if (announcement && db.siteConfig?.announcement) {
-    announcement.textContent = db.siteConfig.announcement;
+  const user = db.users?.find((u) => u.role === "lecturer");
+  if (user) {
+    document.getElementById("welcome-badge").textContent = `Xin chào, ${user.name}`;
   }
 
-  const welcomeBadge = document.getElementById("welcome-badge");
-  if (welcomeBadge && user) {
-    welcomeBadge.textContent = `Xin chào, ${user.name} (Giảng viên)`;
+  if (db.siteConfig?.announcement) {
+    document.getElementById("site-announcement").textContent = db.siteConfig.announcement;
   }
 
-  const heroTitle = document.getElementById("hero-title");
-  if (heroTitle && db.siteConfig?.heroTitle) {
-    heroTitle.textContent = db.siteConfig.heroTitle;
-  }
+  const submissions = db.submissions || [];
+  const passed = submissions.filter((submission) => String(submission.status).startsWith("PASS")).length;
+  document.getElementById("lessons-count").textContent = db.lessons.length;
+  document.getElementById("assignments-count").textContent = db.assignments.length;
+  document.getElementById("submissions-count").textContent = submissions.length;
+  document.getElementById("pass-rate").textContent = submissions.length
+    ? `${Math.round((passed / submissions.length) * 100)}%`
+    : "—";
 
-  const heroSubtitle = document.getElementById("hero-subtitle");
-  if (heroSubtitle && db.siteConfig?.heroSubtitle) {
-    heroSubtitle.textContent = db.siteConfig.heroSubtitle;
-  }
+  document.getElementById("lessons-grid").innerHTML = db.lessons
+    .map((lesson) => renderLessonCard({ ...lesson, actionLabel: "Đến trang soạn bài" }))
+    .join("") || '<p class="text-sm text-slate-600">Chưa có bài giảng.</p>';
 
-  const lessonsCount = document.getElementById("lessons-count");
-  if (lessonsCount) {
-    lessonsCount.textContent = String(db.lessons.length);
-  }
+  document.getElementById("assignments-list").innerHTML = db.assignments
+    .map((assignment) => renderAssignmentRow({ ...assignment, actionLabel: "Cấu hình bộ test" }))
+    .join("") || '<p class="p-4 text-sm text-slate-600">Chưa có bài tập.</p>';
 
-  const lessonsGrid = document.getElementById("lessons-grid");
-  if (lessonsGrid) {
-    lessonsGrid.innerHTML = db.lessons.map(renderLessonCard).join("");
-  }
-
-  const assignmentsCount = document.getElementById("assignments-count");
-  if (assignmentsCount) {
-    assignmentsCount.textContent = String(db.assignments.length);
-  }
-
-  const assignmentsList = document.getElementById("assignments-list");
-  if (assignmentsList) {
-    assignmentsList.innerHTML = db.assignments
-      .map(renderAssignmentRow)
-      .join("");
-  }
-
-  const schedulesList = document.getElementById("schedules-list");
-  if (schedulesList && Array.isArray(db.schedules)) {
-    schedulesList.innerHTML = db.schedules.map(renderScheduleItem).join("");
-  }
+  document.getElementById("schedules-list").innerHTML = (db.schedules || [])
+    .map(renderScheduleItem)
+    .join("") || '<p class="text-sm text-slate-600">Chưa có lịch học.</p>';
 }
 
-/**
- * Attach all interactive event listeners for the teacher dashboard.
- */
 function bindEvents() {
   bindRoleAndLogoutEvents("lecturer");
 
-  const lessonsBtn = document.getElementById("btn-interactive-lessons");
-  if (lessonsBtn) {
-    lessonsBtn.addEventListener("click", () => {
-      window.location.href = "teacher-problem-manage.html";
-    });
-  }
+  document.getElementById("lessons-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-lesson-id]");
+    if (!button) return;
+    saveSession({ selectedLessonId: button.dataset.lessonId, activeDebugStep: 0 });
+    window.location.href = "teacher-problem-manage.html#create-lesson-form";
+  });
 
-  const ideBtn = document.getElementById("btn-open-ide");
-  if (ideBtn) {
-    ideBtn.addEventListener("click", () => {
-      window.location.href = "teacher-problem-manage.html";
-    });
-  }
+  document.getElementById("assignments-list").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-assignment-id]");
+    if (!button) return;
+    saveSession({ selectedAssignmentId: button.dataset.assignmentId });
+    window.location.href = "teacher-test-case-build.html";
+  });
 
-  const lessonsGrid = document.getElementById("lessons-grid");
-  if (lessonsGrid) {
-    lessonsGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-lesson-id]");
-      if (btn) openLesson(btn.dataset.lessonId);
-    });
-  }
-
-  const assignmentsList = document.getElementById("assignments-list");
-  if (assignmentsList) {
-    assignmentsList.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-assignment-id]");
-      if (btn) openAssignmentInIDE(btn.dataset.assignmentId);
-    });
-  }
-
-  const joinClassBtn = document.getElementById("btn-join-online-class");
-  if (joinClassBtn) {
-    joinClassBtn.addEventListener("click", () => {
-      showToast("Đang kết nối phòng họp trực tuyến Codeskill Meet...");
-    });
-  }
+  document.getElementById("btn-join-online-class").addEventListener("click", () => {
+    showToast("Đang kết nối phòng họp trực tuyến Codeskill Meet...");
+  });
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-dashboard.html");
   hydrateTeacherDashboard();
   bindEvents();
   safeCreateIcons();
