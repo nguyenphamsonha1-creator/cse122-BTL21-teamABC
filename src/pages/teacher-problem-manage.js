@@ -1,3 +1,4 @@
+import { initLessonStudio } from "./lesson-studio.js";
 import { renderNavbar } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
@@ -26,61 +27,6 @@ function renderAssignmentsTable() {
       `,
     )
     .join("") || '<tr><td colspan="5" class="p-4 text-sm text-slate-600">Chưa có bài tập.</td></tr>';
-}
-
-function fillLessonTemplate() {
-  const titleEl = document.getElementById("lec-les-title");
-  const topicEl = document.getElementById("lec-les-topic");
-  const themeEl = document.getElementById("lec-les-theme");
-  const theoryEl = document.getElementById("lec-les-theory");
-  if (titleEl) {
-    titleEl.value = "Bài 3: Mảng 1 chiều & Hành trình Truy tìm Kho báu";
-  }
-  if (topicEl) topicEl.value = "Mảng 1 chiều";
-  if (themeEl) themeEl.value = "rpg";
-  if (theoryEl) {
-    theoryEl.value =
-      "Mỗi rương kho báu được đánh chỉ số từ 0 đến N-1. Dùng vòng lặp để mở từng rương và tìm vật phẩm mạnh nhất!";
-  }
-}
-
-function createNewLesson(e) {
-  e.preventDefault();
-  const title = document.getElementById("lec-les-title").value;
-  const topic = document.getElementById("lec-les-topic").value;
-  const theme = document.getElementById("lec-les-theme").value;
-  const theory = document.getElementById("lec-les-theory").value;
-  const code = document.getElementById("lec-les-code").value;
-  const isPublic = document.getElementById("lec-les-public").checked;
-
-  db.lessons.push({
-    id: "les-" + Date.now(),
-    title,
-    topic,
-    theme,
-    isPublic,
-    summary: theory.slice(0, 90) + "...",
-    theory,
-    exampleCode: code,
-    exampleOutput: "20",
-    lineByLine: [
-      {
-        line: 1,
-        code: code.split("\n")[0] || "Khởi tạo",
-        explain: "Khai báo dữ liệu đầu vào cho chương trình.",
-        state: "Init OK",
-      },
-    ],
-    quiz: {
-      question:
-        "Chỉ số phần tử đầu tiên của mảng trong C++/Python bắt đầu từ số mấy?",
-      options: ["0", "1", "-1", "Tùy ý"],
-      answerIndex: 0,
-    },
-  });
-  saveDB();
-  showToast("Đã xuất bản bài giảng mới!");
-  e.target.reset();
 }
 
 function createNewAssignment(e) {
@@ -132,12 +78,6 @@ function deleteAssignment(id) {
 function bindEvents() {
   bindRoleAndLogoutEvents("lecturer");
 
-  const fillBtn = document.getElementById("btn-fill-template");
-  if (fillBtn) fillBtn.addEventListener("click", fillLessonTemplate);
-
-  const lessonForm = document.getElementById("create-lesson-form");
-  if (lessonForm) lessonForm.addEventListener("submit", createNewLesson);
-
   const assForm = document.getElementById("create-assignment-form");
   if (assForm) assForm.addEventListener("submit", createNewAssignment);
 
@@ -158,6 +98,7 @@ function bindEvents() {
 function boot() {
   renderNavbar("lecturer", "teacher-problem-manage.html");
   renderAssignmentsTable();
+  initLessonStudio();
   bindEvents();
   safeCreateIcons();
 }

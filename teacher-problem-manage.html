@@ -40,110 +40,121 @@
         <a href="teacher-test-case-build.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Cấu hình bộ test</a>
       </header>
 
-      <div class="grid gap-6 lg:grid-cols-2">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+      <section aria-labelledby="lesson-studio-title" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 id="lesson-studio-title" class="text-xl font-bold">Studio bài giảng</h2>
+            <p class="mt-1 text-sm text-slate-600">Bài đã xuất bản xuất hiện trong lộ trình học trên trình duyệt này.</p>
+          </div>
+          <button id="btn-fill-template" type="button" class="rounded-lg bg-purple-50 px-3 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-100">Điền mẫu RPG Quest</button>
+        </div>
+        <form id="create-lesson-form" class="lesson-form scroll-mt-20 space-y-5 text-sm">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block font-semibold">Khóa học / ngôn ngữ *
+              <select name="course" required>
+                <option value="python">Python cơ bản (Python 3)</option>
+                <option value="cpp">Lập trình C++ cơ bản</option>
+                <option value="c">Lập trình C căn bản</option>
+                <option value="java">Java hướng đối tượng nhập môn</option>
+                <option value="sql">SQL và truy vấn dữ liệu</option>
+              </select>
+            </label>
+            <label class="block font-semibold">Chương *
+              <input name="chapter" required maxlength="120" placeholder="VD: Chương 1 · Làm quen với biến">
+            </label>
+            <label class="block font-semibold sm:col-span-2">Tiêu đề bài giảng *
+              <input name="title" required maxlength="160" placeholder="VD: Từ điển và truy tìm kho báu">
+            </label>
+            <label class="block font-semibold">Chủ đề
+              <input name="topic" maxlength="100" placeholder="VD: Kiến thức nền tảng">
+            </label>
+            <label class="block font-semibold">Giao diện
+              <select name="theme">
+                <option value="standard">Chuẩn</option>
+                <option value="rpg">RPG Quest</option>
+                <option value="terminal">Hacker Terminal</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <legend class="px-1 font-bold">Lý thuyết bài giảng</legend>
+            <label class="block font-semibold">Nội dung lý thuyết *
+              <textarea name="theory" rows="6" required maxlength="15000" placeholder="Nhập nội dung lý thuyết, giải thích và ví dụ…"></textarea>
+            </label>
+            <label class="block font-semibold">Mã ví dụ (tùy chọn)
+              <textarea name="code" rows="4" maxlength="10000" class="font-mono" placeholder="Nhập mã nguồn minh họa"></textarea>
+            </label>
+          </fieldset>
+
+          <p id="lesson-form-error" role="alert" class="text-red-700" hidden></p>
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-bold text-base text-slate-900">Soạn bài giảng tương tác</h2>
-            <button id="btn-fill-template" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 font-semibold hover:bg-purple-100">
-              ✨ Điền mẫu RPG Quest
+            <label class="flex items-center gap-2 font-medium text-slate-700">
+              <input name="public" type="checkbox" checked class="rounded text-blue-600">
+              Cho phép khách xem thử
+            </label>
+            <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700">Xuất bản bài giảng</button>
+          </div>
+        </form>
+        <div class="mt-6 border-t border-slate-200 pt-5">
+          <h3 class="mb-3 font-bold">Bài giảng đã đăng</h3>
+          <ul id="published-lessons" class="space-y-2"></ul>
+        </div>
+      </section>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+        <h2 class="font-bold text-base text-slate-900">Tạo bài tập lập trình và bộ test</h2>
+        <form id="create-assignment-form" class="space-y-3 text-sm">
+          <div>
+            <label for="lec-ass-title" class="block font-semibold mb-1">Tên bài tập *</label>
+            <input id="lec-ass-title" type="text" required placeholder="VD: Đảo ngược số nguyên"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div>
+              <label for="lec-ass-topic" class="block font-semibold mb-1">Chủ đề</label>
+              <input id="lec-ass-topic" type="text" value="Cấu trúc lặp" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label for="lec-ass-diff" class="block font-semibold mb-1">Độ khó</label>
+              <select id="lec-ass-diff" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="Dễ">Dễ</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Khó">Khó</option>
+              </select>
+            </div>
+            <div>
+              <label for="lec-ass-lang" class="block font-semibold mb-1">Ngôn ngữ</label>
+              <select id="lec-ass-lang" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="python">Python</option>
+                <option value="cpp">C++</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="lec-ass-desc" class="block font-semibold mb-1">Đề bài chi tiết</label>
+            <textarea id="lec-ass-desc" rows="2" required placeholder="Mô tả đầu vào, đầu ra..."
+              class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div>
+              <label for="lec-tc-in" class="block font-semibold mb-1">Test Case 1 (Input)</label>
+              <input id="lec-tc-in" type="text" value="n = 123" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+            </div>
+            <div>
+              <label for="lec-tc-out" class="block font-semibold mb-1">Kết quả kỳ vọng (Output)</label>
+              <input id="lec-tc-out" type="text" value="321" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <label class="flex items-center gap-2 font-medium text-slate-700">
+              <input id="lec-ass-public" type="checkbox" checked /> Public cho Khách
+            </label>
+            <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg">
+              Thêm Bài tập
             </button>
           </div>
-          <form id="create-lesson-form" class="scroll-mt-20 space-y-3 text-sm">
-            <div>
-              <label for="lec-les-title" class="block font-semibold mb-1">Tiêu đề bài giảng *</label>
-              <input id="lec-les-title" type="text" required placeholder="VD: Bài 3: Mảng 1 chiều &amp; Truy tìm Kho báu"
-                class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-            </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label for="lec-les-topic" class="block font-semibold mb-1">Chủ đề</label>
-                <input id="lec-les-topic" type="text" value="Mảng 1 chiều" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-              </div>
-              <div>
-                <label for="lec-les-theme" class="block font-semibold mb-1">Giao diện (Theme)</label>
-                <select id="lec-les-theme" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-                  <option value="rpg">Trò chơi điện tử (RPG Quest)</option>
-                  <option value="standard">Học thuật Chuẩn</option>
-                  <option value="terminal">Hacker Terminal</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label for="lec-les-theory" class="block font-semibold mb-1">Nội dung lý thuyết cốt lõi</label>
-              <textarea id="lec-les-theory" rows="2" required placeholder="Giải thích ngắn gọn trực quan..."
-                class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-            </div>
-            <div>
-              <label for="lec-les-code" class="block font-semibold mb-1">Code ví dụ chạy trực tiếp</label>
-              <textarea id="lec-les-code" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">int a[3] = {10, 20, 30};
-cout &lt;&lt; a[1];</textarea>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="flex items-center gap-2 font-medium text-slate-700">
-                <input id="lec-les-public" type="checkbox" checked class="rounded text-blue-600" />
-                Cho phép Khách xem thử (Public)
-              </label>
-              <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">
-                Xuất bản Bài giảng
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
-          <h2 class="font-bold text-base text-slate-900">Tạo bài tập lập trình và bộ test</h2>
-          <form id="create-assignment-form" class="space-y-3 text-sm">
-            <div>
-              <label for="lec-ass-title" class="block font-semibold mb-1">Tên bài tập *</label>
-              <input id="lec-ass-title" type="text" required placeholder="VD: Đảo ngược số nguyên"
-                class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-            </div>
-            <div class="grid sm:grid-cols-3 gap-2">
-              <div>
-                <label for="lec-ass-topic" class="block font-semibold mb-1">Chủ đề</label>
-                <input id="lec-ass-topic" type="text" value="Cấu trúc lặp" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
-              </div>
-              <div>
-                <label for="lec-ass-diff" class="block font-semibold mb-1">Độ khó</label>
-                <select id="lec-ass-diff" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-                  <option value="Dễ">Dễ</option>
-                  <option value="Trung bình">Trung bình</option>
-                  <option value="Khó">Khó</option>
-                </select>
-              </div>
-              <div>
-                <label for="lec-ass-lang" class="block font-semibold mb-1">Ngôn ngữ</label>
-                <select id="lec-ass-lang" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
-                  <option value="python">Python</option>
-                  <option value="cpp">C++</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label for="lec-ass-desc" class="block font-semibold mb-1">Đề bài chi tiết</label>
-              <textarea id="lec-ass-desc" rows="2" required placeholder="Mô tả đầu vào, đầu ra..."
-                class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-2">
-              <div>
-                <label for="lec-tc-in" class="block font-semibold mb-1">Test Case 1 (Input)</label>
-                <input id="lec-tc-in" type="text" value="n = 123" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
-              </div>
-              <div>
-                <label for="lec-tc-out" class="block font-semibold mb-1">Kết quả kỳ vọng (Output)</label>
-                <input id="lec-tc-out" type="text" value="321" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <label class="flex items-center gap-2 font-medium text-slate-700">
-                <input id="lec-ass-public" type="checkbox" checked /> Public cho Khách
-              </label>
-              <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg">
-                Thêm Bài tập
-              </button>
-            </div>
-          </form>
-        </div>
+        </form>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">

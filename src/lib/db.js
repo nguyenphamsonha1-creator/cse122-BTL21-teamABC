@@ -19,7 +19,10 @@ try {
 export function saveDB() {
   try {
     localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
-  } catch (e) {}
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export { DEFAULT_DB, db };

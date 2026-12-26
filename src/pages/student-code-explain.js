@@ -125,7 +125,7 @@ function hydrateLesson() {
 
   const theoryEl = document.getElementById("lesson-theory");
   if (theoryEl) {
-    theoryEl.className = `text-sm ${isRPG ? "text-purple-200" : "text-slate-600"} leading-relaxed`;
+    theoryEl.className = `text-sm ${isRPG ? "text-purple-200" : "text-slate-600"} leading-relaxed whitespace-pre-wrap`;
     theoryEl.textContent = lesson.theory;
   }
 
@@ -137,6 +137,10 @@ function hydrateLesson() {
     outEl.textContent = 'Nhấn "Chạy trực tiếp" để xem kết quả thực thi...';
   }
 
+  document.getElementById("lesson-example-panel").hidden = !lesson.exampleCode;
+  document.getElementById("btn-run-example").hidden = !lesson.exampleOutput;
+  document.getElementById("debug-panel").hidden = !lesson.lineByLine?.length;
+  document.getElementById("lesson-quiz").hidden = !lesson.quiz;
   renderDebugSteps(lesson);
 
   const quizQ = document.getElementById("quiz-question");
