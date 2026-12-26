@@ -1,6 +1,7 @@
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function hydrateAnalytics() {
   const struggleList = document.getElementById("struggle-list");
@@ -59,6 +60,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-analysis.html");
   hydrateAnalytics();
   bindEvents();
   safeCreateIcons();

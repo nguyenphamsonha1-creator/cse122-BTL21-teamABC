@@ -3,6 +3,7 @@ import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 import { saveSession } from "../lib/session.js";
 
 /**
@@ -52,7 +53,7 @@ function openAssignmentInIDE(id) {
 
 
 /**
- * Sync the static dashboard DOM with live database values from static/js/new/main.js.
+ * Sync the static dashboard DOM with live database values from src/lib/db.js.
  */
 function hydrateTeacherDashboard() {
   const user = db.users.find((u) => u.role === "lecturer") || db.users[0];
@@ -150,6 +151,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-dashboard.html");
   hydrateTeacherDashboard();
   bindEvents();
   safeCreateIcons();

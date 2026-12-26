@@ -3,6 +3,7 @@ import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 import { saveSession } from "../lib/session.js";
 
 function openLesson(id) {
@@ -114,6 +115,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("guest", "visitor-problem-overview.html");
   hydrateVisitorOverview();
   bindEvents();
   safeCreateIcons();
