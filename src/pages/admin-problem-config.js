@@ -1,6 +1,7 @@
 import { db, saveDB } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 const DEFAULT_TOPICS = ["Biến", "Vòng lặp", "Hàm", "Mảng 1 chiều"];
 const DEFAULT_LANGUAGES = ["C++", "Python"];
@@ -58,6 +59,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("admin", "admin-problem-config.html");
   hydrateConfig();
   bindEvents();
   safeCreateIcons();
