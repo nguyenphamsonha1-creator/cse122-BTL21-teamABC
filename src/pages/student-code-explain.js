@@ -1,8 +1,11 @@
+import { initLessonSections } from "./lesson-sections.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+
+let renderLessonSections;
 
 let state = {
   selectedLessonId: db.lessons[0]?.id || "les-1",
@@ -125,7 +128,6 @@ function hydrateLesson() {
 
   const theoryEl = document.getElementById("lesson-theory");
   if (theoryEl) {
-    theoryEl.className = `text-sm ${isRPG ? "text-purple-200" : "text-slate-600"} leading-relaxed whitespace-pre-wrap`;
     theoryEl.textContent = lesson.theory;
   }
 
@@ -142,6 +144,7 @@ function hydrateLesson() {
   document.getElementById("debug-panel").hidden = !lesson.lineByLine?.length;
   document.getElementById("lesson-quiz").hidden = !lesson.quiz;
   renderDebugSteps(lesson);
+  renderLessonSections(lesson);
 
   const quizQ = document.getElementById("quiz-question");
   if (quizQ && lesson.quiz) quizQ.textContent = lesson.quiz.question;
@@ -265,6 +268,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderLessonSections = initLessonSections();
   restoreSession();
   hydrateLesson();
   bindEvents();

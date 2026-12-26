@@ -87,6 +87,54 @@
             </label>
           </fieldset>
 
+          <section class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <label class="flex items-center gap-2 font-bold">
+              <input name="includeImage" type="checkbox" aria-controls="lesson-image-fields"> Ảnh minh họa
+            </label>
+            <fieldset id="lesson-image-fields" disabled hidden class="mt-4 space-y-4">
+              <legend class="sr-only">Nội dung ảnh minh họa</legend>
+              <label class="block font-semibold">Ảnh mẫu
+                <select name="imageSample">
+                  <option value="variables">Biến và các lọ đựng giá trị</option>
+                  <option value="">Chỉ dùng ảnh tải lên</option>
+                </select>
+              </label>
+              <label class="block font-semibold">Ảnh riêng (JPG, PNG hoặc WebP, tối đa 800 KB)
+                <input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <p id="lesson-image-error" role="alert" class="text-red-700" hidden></p>
+              <label class="block font-semibold">Chú thích ảnh
+                <input name="imageCaption" maxlength="300" placeholder="Mô tả nội dung ảnh">
+              </label>
+              <img id="lesson-image-preview" class="max-h-48 max-w-full rounded-lg border border-slate-200 object-contain" alt="Xem trước ảnh minh họa" hidden>
+            </fieldset>
+          </section>
+
+          <section class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <label class="flex items-center gap-2 font-bold">
+              <input name="includeLab" type="checkbox" aria-controls="lesson-lab-fields"> Phòng thí nghiệm kéo thả
+            </label>
+            <fieldset id="lesson-lab-fields" disabled hidden class="mt-4 space-y-4">
+              <legend class="sr-only">Nội dung mô hình</legend>
+              <label class="block font-semibold">Tên mô hình *
+                <input name="labTitle" required maxlength="160" placeholder="VD: Tính điểm trung bình">
+              </label>
+              <label class="block font-semibold">Mục tiêu
+                <input name="labGoal" maxlength="300" placeholder="Mô tả việc sinh viên cần lắp ghép">
+              </label>
+              <label class="block font-semibold">Các bước theo đúng thứ tự (mỗi dòng một bước) *
+                <textarea name="labSteps" rows="5" required maxlength="3000" placeholder="Nhập điểm Toán&#10;Nhập điểm Tin&#10;Tính trung bình cộng"></textarea>
+              </label>
+            </fieldset>
+          </section>
+
+          <section aria-labelledby="lesson-order-title" class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 id="lesson-order-title" class="font-bold">Thứ tự hiển thị</h3>
+            <p class="my-2 text-slate-600">Dùng nút mũi tên để đổi vị trí các phần đang bật.</p>
+            <ol id="lesson-section-order" class="space-y-2"></ol>
+            <p id="lesson-order-status" role="status" class="sr-only"></p>
+          </section>
+
           <p id="lesson-form-error" role="alert" class="text-red-700" hidden></p>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <label class="flex items-center gap-2 font-medium text-slate-700">

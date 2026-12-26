@@ -71,70 +71,94 @@
             <span id="lesson-topic-label" class="text-xs opacity-75">Chủ đề: Cấu trúc lặp</span>
           </div>
           <h1 id="lesson-title" class="text-2xl font-extrabold mb-2">Bài 1: Vòng lặp for &amp; Tư duy tích lũy</h1>
-          <p id="lesson-theory" class="text-sm text-purple-200 leading-relaxed">Vòng lặp for gồm 3 thành phần: Khởi tạo biến đếm, Điều kiện dừng và Bước nhảy. Khi điều kiện còn đúng, khối lệnh bên trong tiếp tục thực thi.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <div id="lesson-example-panel" class="bg-slate-900 text-slate-100 rounded-2xl p-5 flex flex-col justify-between border border-slate-800">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                  <i data-lucide="play" class="w-3.5 h-3.5"></i> 1. CHẠY THỬ CODE VÍ DỤ CỦA GIẢNG VIÊN
-                </span>
-                <button id="btn-run-example" type="button" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg">
-                  Chạy trực tiếp
-                </button>
-              </div>
-              <pre id="lesson-example-code" class="text-xs bg-slate-950 p-4 rounded-xl overflow-x-auto text-blue-300 leading-relaxed border border-slate-800">#include &lt;iostream&gt;
-using namespace std;
-
-int main() {
-    int sum = 0;
-    for (int i = 1; i &lt;= 4; i++) {
-        sum += i;
-    }
-    cout &lt;&lt; "Tong = " &lt;&lt; sum;
-    return 0;
-}</pre>
+        <div id="lesson-content-sections" class="space-y-4">
+          <section data-lesson-section="theory" class="space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+              <h2 class="mb-2 font-bold">Lý thuyết bài giảng</h2>
+              <p id="lesson-theory" class="whitespace-pre-wrap text-sm leading-relaxed text-slate-700"></p>
             </div>
-            <div class="mt-4">
-              <div class="text-[11px] text-slate-400 uppercase font-semibold mb-1">Kết quả Console:</div>
-              <div id="lesson-example-out" class="bg-black/60 text-emerald-400 font-mono text-xs p-3 rounded-lg border border-slate-800">
-                Nhấn "Chạy trực tiếp" để xem kết quả thực thi...
-              </div>
-            </div>
-          </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div id="lesson-example-panel" class="bg-slate-900 text-slate-100 rounded-2xl p-5 flex flex-col justify-between border border-slate-800">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i> 1. CHẠY THỬ CODE VÍ DỤ CỦA GIẢNG VIÊN
+                    </span>
+                    <button id="btn-run-example" type="button" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg">
+                      Chạy trực tiếp
+                    </button>
+                  </div>
+                  <pre id="lesson-example-code" class="text-xs bg-slate-950 p-4 rounded-xl overflow-x-auto text-blue-300 leading-relaxed border border-slate-800">#include &lt;iostream&gt;
+    using namespace std;
 
-          <div id="debug-panel" class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-blue-600 uppercase">2. Giải thích từng dòng &amp; Trạng thái biến</span>
-                <span id="debug-step-counter" class="text-xs font-semibold text-slate-500">Bước 1/4</span>
-              </div>
-
-              <div id="debug-steps-list" class="space-y-2 mb-4">
-                <div data-step-index="0" class="cursor-pointer p-2.5 rounded-lg border text-xs transition bg-blue-50 border-blue-500 font-semibold text-blue-950">
-                  <div class="flex items-center justify-between">
-                    <code class="text-blue-700 font-bold">Dòng 5: int sum = 0;</code>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 font-mono">sum = 0</span>
+    int main() {
+        int sum = 0;
+        for (int i = 1; i &lt;= 4; i++) {
+            sum += i;
+        }
+        cout &lt;&lt; "Tong = " &lt;&lt; sum;
+        return 0;
+    }</pre>
+                </div>
+                <div class="mt-4">
+                  <div class="text-[11px] text-slate-400 uppercase font-semibold mb-1">Kết quả Console:</div>
+                  <div id="lesson-example-out" class="bg-black/60 text-emerald-400 font-mono text-xs p-3 rounded-lg border border-slate-800">
+                    Nhấn "Chạy trực tiếp" để xem kết quả thực thi...
                   </div>
                 </div>
               </div>
 
-              <div id="debug-step-explain" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                <strong>Giải thích chi tiết:</strong> Khởi tạo biến tích lũy sum = 0 trước khi vào vòng lặp.
+              <div id="debug-panel" class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold text-blue-600 uppercase">2. Giải thích từng dòng &amp; Trạng thái biến</span>
+                    <span id="debug-step-counter" class="text-xs font-semibold text-slate-500">Bước 1/4</span>
+                  </div>
+
+                  <div id="debug-steps-list" class="space-y-2 mb-4">
+                    <div data-step-index="0" class="cursor-pointer p-2.5 rounded-lg border text-xs transition bg-blue-50 border-blue-500 font-semibold text-blue-950">
+                      <div class="flex items-center justify-between">
+                        <code class="text-blue-700 font-bold">Dòng 5: int sum = 0;</code>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 font-mono">sum = 0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="debug-step-explain" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                    <strong>Giải thích chi tiết:</strong> Khởi tạo biến tích lũy sum = 0 trước khi vào vòng lặp.
+                  </div>
+                </div>
+
+                <div class="flex justify-between pt-4 mt-4 border-t border-slate-100">
+                  <button id="btn-prev-step" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">
+                    &larr; Bước trước
+                  </button>
+                  <button id="btn-next-step" type="button" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">
+                    Bước tiếp theo &rarr;
+                  </button>
+                </div>
               </div>
             </div>
-
-            <div class="flex justify-between pt-4 mt-4 border-t border-slate-100">
-              <button id="btn-prev-step" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">
-                &larr; Bước trước
-              </button>
-              <button id="btn-next-step" type="button" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">
-                Bước tiếp theo &rarr;
-              </button>
+          </section>
+          <section data-lesson-section="image" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" hidden>
+            <h2 class="mb-3 font-bold">Ảnh minh họa</h2>
+            <figure>
+              <img id="lesson-illustration" class="max-h-96 max-w-full rounded-xl object-contain" alt="">
+              <figcaption id="lesson-illustration-caption" class="mt-2 text-sm text-slate-600"></figcaption>
+            </figure>
+          </section>
+          <section data-lesson-section="lab" aria-labelledby="lesson-lab-title" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" hidden>
+            <h2 id="lesson-lab-title" class="font-bold"></h2>
+            <p id="lesson-lab-goal" class="mt-1 text-sm text-slate-600"></p>
+            <p class="my-3 text-sm text-slate-600">Kéo các bước đến đúng vị trí hoặc dùng nút lên, xuống.</p>
+            <ol id="lesson-lab-steps" class="space-y-2"></ol>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button id="lesson-lab-check" type="button" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Kiểm tra thứ tự</button>
+              <p id="lesson-lab-result" role="status" class="text-sm font-medium"></p>
             </div>
-          </div>
+          </section>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
