@@ -1,8 +1,9 @@
+import { lessonCourseName } from "../lib/lessons.js";
 import { escapeHtml } from "../lib/ui.js";
 
 /**
  * Render a lesson card for dashboard grids.
- * @param {{ id: string, topic: string, theme?: string, title: string, summary: string, actionLabel?: string }} les
+ * @param {{ id: string, topic: string, theme?: string, title: string, summary: string, actionLabel?: string, course?: string, chapter?: string }} les
  * @returns {string}
  */
 export function renderLessonCard(les) {
@@ -20,6 +21,7 @@ export function renderLessonCard(les) {
           </span>
         </div>
         <h3 class="font-bold text-slate-900 mb-1.5">${escapeHtml(les.title)}</h3>
+        ${les.course ? `<p class="mb-2 text-xs font-medium text-slate-600">${escapeHtml([lessonCourseName(les.course), les.chapter].filter(Boolean).join(" · "))}</p>` : ""}
         <p class="text-xs text-slate-600 line-clamp-2 mb-4">${escapeHtml(les.summary)}</p>
       </div>
       <button type="button" data-lesson-id="${escapeHtml(les.id)}" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 text-xs font-semibold transition">
