@@ -52,7 +52,7 @@ function openAssignmentInIDE(id) {
 
 
 /**
- * Sync the static dashboard DOM with live database values from static/js/new/main.js.
+ * Sync the static dashboard DOM with live database values from src/lib/db.js.
  */
 function hydrateTeacherDashboard() {
   const user = db.users.find((u) => u.role === "lecturer") || db.users[0];
