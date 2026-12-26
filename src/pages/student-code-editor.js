@@ -1,14 +1,28 @@
+import { editor as monaco } from "monaco-editor/editor/editor.api";
+import EditorWorker from "monaco-editor/editor/editor.worker?worker";
+import "monaco-editor/editor/contrib/bracketMatching/browser/bracketMatching";
+import "monaco-editor/editor/contrib/comment/browser/comment";
+import "monaco-editor/editor/contrib/find/browser/findController";
+import "monaco-editor/editor/contrib/folding/browser/folding";
+import "monaco-editor/editor/contrib/links/browser/links";
+import "monaco-editor/editor/contrib/suggest/browser/suggestController";
+import "monaco-editor/languages/definitions/cpp/register";
+import "monaco-editor/languages/definitions/markdown/register";
+import "monaco-editor/languages/definitions/python/register";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
-const THEME_CLASSES = {
-  dark: "bg-[#1e1e1e] text-[#d4d4d4]",
-  monokai: "bg-[#272822] text-[#f8f8f2]",
-  light: "bg-white text-slate-900",
+const EDITOR_THEMES = {
+  dark: "vs-dark",
+  monokai: "codeskill-monokai",
+  light: "vs",
 };
+
+const editorModels = new Map();
+let codeEditor;
 
 const README_CONTENT =
   "# HƯỚNG DẪN TỰ CÀI ĐẶT VS CODE TRÊN MÁY CÁ NHÂN\n\nSau khi hoàn thành khóa học, bạn có thể tự lập trình độc lập:\n1. Tải Visual Studio Code tại: https://code.visualstudio.com\n2. Mở tab Extensions (Ctrl+Shift+X), cài đặt:\n   - C/C++ (Microsoft) hoặc Python (Microsoft)\n   - Code Runner (Jun Han) để chạy nhanh bằng 1 nút bấm\n3. Cài đặt trình biên dịch MinGW-w64 (cho C++) hoặc Python 3.12.\n4. Mở Terminal (Ctrl+`) và gõ: g++ main.cpp -o main && ./main";
@@ -37,7 +51,7 @@ function restoreSession() {
     db.assignments[0];
   if (assignment) {
     state.selectedAssignmentId = assignment.id;
-    if (typeof state.ideCode !== "string" || !state.ideCode) {
+    if (saved.selectedAssignmentId !== assignment.id || typeof saved.ideCode !== "string") {
       state.ideCode = assignment.starterCode || "";
     }
   }
@@ -71,17 +85,58 @@ function getCurrentAssignment() {
 }
 
 function updateEditorStats() {
-  const textarea = document.getElementById("code-textarea");
-  const lineNums = document.getElementById("line-numbers");
+  const model = codeEditor.getModel();
   const counter = document.getElementById("line-counter");
-  if (!textarea || !lineNums) return;
-  const lines = textarea.value.split("\n").length;
-  lineNums.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join(
-    "<br/>",
-  );
-  if (counter) {
-    counter.textContent = `Dòng: ${lines} | Ký tự: ${textarea.value.length}`;
-  }
+  counter.textContent = `Dòng: ${model.getLineCount()} | Ký tự: ${model.getValueLength()}`;
+}
+
+function initEditor() {
+  globalThis.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+  monaco.defineTheme(EDITOR_THEMES.monokai, {
+    base: "vs-dark",
+    inherit: true,
+    rules: [
+      { token: "comment", foreground: "9E9B87" },
+      { token: "keyword", foreground: "F92672" },
+      { token: "number", foreground: "AE81FF" },
+      { token: "string", foreground: "E6DB74" },
+    ],
+    colors: {
+      "editor.background": "#272822",
+      "editor.foreground": "#F8F8F2",
+    },
+  });
+  codeEditor = monaco.create(document.getElementById("monaco-editor"), {
+    model: null,
+    ariaLabel: "Trình soạn thảo mã",
+    automaticLayout: true,
+    fontSize: 13,
+    minimap: { enabled: false },
+    scrollBeyondLastLine: false,
+    tabSize: 4,
+  });
+}
+
+function showEditorFile() {
+  const file = state.ideActiveFile;
+  const isSolution = file === "solution";
+  const readOnly = file === "readme";
+  const assignment = getCurrentAssignment();
+  const language = isSolution ? (assignment?.language || "plaintext") : "markdown";
+  const key = isSolution ? assignment?.id : file;
+  const content = isSolution ? state.ideCode : readOnly ? README_CONTENT : (db.notes || "");
+  const previous = editorModels.get(file);
+  const model = previous && previous.key === key
+    ? previous.model
+    : monaco.createModel(content, language);
+
+  if (previous?.model !== model) editorModels.set(file, { key, model });
+  if (model.getValue() !== content) model.setValue(content);
+  if (codeEditor.getModel() !== model) codeEditor.setModel(model);
+  if (previous && previous.model !== model) previous.model.dispose();
+
+  monaco.setTheme(EDITOR_THEMES[state.ideTheme] || EDITOR_THEMES.dark);
+  codeEditor.updateOptions({ readOnly });
 }
 
 function renderAssignmentList() {
@@ -157,20 +212,7 @@ function renderAssignmentDetails() {
 }
 
 function renderEditorArea() {
-  const container = document.getElementById("editor-container");
-  if (container) {
-    const themeClass = THEME_CLASSES[state.ideTheme] || THEME_CLASSES.dark;
-    container.className = `flex flex-1 min-h-[290px] ${themeClass}`;
-  }
-
-  const textarea = document.getElementById("code-textarea");
-  if (textarea) {
-    let content = state.ideCode;
-    if (state.ideActiveFile === "notes") content = db.notes || "";
-    if (state.ideActiveFile === "readme") content = README_CONTENT;
-    textarea.value = content;
-    textarea.readOnly = state.ideActiveFile === "readme";
-  }
+  showEditorFile();
 
   const borderColors = {
     solution: "border-blue-500",
@@ -357,29 +399,27 @@ function bindEvents() {
     });
   });
 
-  const textarea = document.getElementById("code-textarea");
-  if (textarea) {
-    textarea.addEventListener("input", (e) => {
-      if (state.ideActiveFile === "solution") {
-        state.ideCode = e.target.value;
-      } else if (state.ideActiveFile === "notes") {
-        db.notes = e.target.value;
-        saveDB();
-      }
-      saveSession();
-      updateEditorStats();
-    });
+  codeEditor.onDidChangeModelContent(() => {
+    const content = codeEditor.getValue();
+    if (state.ideActiveFile === "solution") {
+      state.ideCode = content;
+    } else if (state.ideActiveFile === "notes") {
+      db.notes = content;
+      saveDB();
+    }
+    saveSession();
+    updateEditorStats();
+  });
 
-    textarea.addEventListener("paste", (e) => {
-      const pasted = (e.clipboardData || window.clipboardData).getData("text");
-      if (pasted && pasted.length > 60 && state.ideActiveFile === "solution") {
-        state.idePasteWarning = true;
-        saveSession();
-        showToast("⚠️ Cảnh báo: Phát hiện dán đoạn code lớn!");
-        renderEditorArea();
-      }
-    });
-  }
+  codeEditor.onDidPaste(({ range }) => {
+    if (state.ideActiveFile !== "solution") return;
+    if (codeEditor.getModel().getValueInRange(range).length <= 60) return;
+
+    state.idePasteWarning = true;
+    saveSession();
+    showToast("⚠️ Cảnh báo: Phát hiện dán đoạn code lớn!");
+    document.getElementById("paste-warning-banner").classList.remove("hidden");
+  });
 
   const hideWarnBtn = document.getElementById("btn-hide-paste-warning");
   if (hideWarnBtn) {
@@ -399,6 +439,7 @@ function bindEvents() {
 
 function boot() {
   restoreSession();
+  initEditor();
   hydrateAll();
   bindEvents();
   safeCreateIcons();
