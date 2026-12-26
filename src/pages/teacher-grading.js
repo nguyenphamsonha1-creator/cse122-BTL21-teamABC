@@ -1,3 +1,4 @@
+import { renderNavbar } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -6,26 +7,26 @@ import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 function renderGradingTable() {
   const tbody = document.getElementById("grading-table-body");
   if (!tbody) return;
-  tbody.innerHTML = db.submissions
+  tbody.innerHTML = (db.submissions || [])
     .map(
       (s) => `
-        <tr class="border-t">
+        <tr>
           <td class="p-3">${escapeHtml(s.studentName)}</td>
           <td class="p-3">${escapeHtml(s.assignmentTitle)}</td>
           <td class="p-3">
-            <select id="grade-${escapeHtml(s.id)}" class="border rounded p-1">
+            <select id="grade-${escapeHtml(s.id)}" aria-label="Kết quả của ${escapeHtml(s.studentName)}" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5">
               <option ${String(s.status || "").startsWith("PASS") ? "selected" : ""}>${escapeHtml(s.status)}</option>
               <option>PASS (đã duyệt)</option>
               <option>FAIL (cần sửa)</option>
               <option>Đang chờ</option>
             </select>
           </td>
-          <td class="p-3"><input id="comment-${escapeHtml(s.id)}" class="border rounded p-1" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
-          <td class="p-3"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="text-blue-700 font-semibold">Lưu</button></td>
+          <td class="p-3"><input id="comment-${escapeHtml(s.id)}" aria-label="Nhận xét cho ${escapeHtml(s.studentName)}" class="rounded-lg border border-slate-300 px-2 py-1.5" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
+          <td class="p-3"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="rounded-lg bg-blue-50 px-3 py-1.5 font-semibold text-blue-700 hover:bg-blue-100">Lưu</button></td>
         </tr>
       `,
     )
-    .join("");
+    .join("") || '<tr><td colspan="5" class="p-4 text-slate-600">Chưa có bài nộp.</td></tr>';
 }
 
 function saveGrade(id) {
@@ -53,6 +54,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-grading.html");
   renderGradingTable();
   bindEvents();
   safeCreateIcons();

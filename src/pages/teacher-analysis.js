@@ -1,3 +1,4 @@
+import { renderNavbar } from "../components/navbar.js";
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
@@ -16,7 +17,7 @@ function hydrateAnalytics() {
               : "bg-emerald-500";
         return `
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
+            <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-xs font-semibold">
               <span>${escapeHtml(a.title)} (${escapeHtml(a.topic)})</span>
               <span class="${rate > 50 ? "text-rose-600" : "text-slate-600"}">${rate}% sinh viên cần hỗ trợ</span>
             </div>
@@ -26,19 +27,19 @@ function hydrateAnalytics() {
           </div>
         `;
       })
-      .join("");
+      .join("") || '<p class="text-sm text-slate-600">Chưa có bài tập để phân tích.</p>';
   }
 
   const tbody = document.getElementById("submissions-log-body");
   if (tbody) {
-    tbody.innerHTML = db.submissions
+    tbody.innerHTML = (db.submissions || [])
       .map(
         (s) => `
           <tr>
             <td class="p-3 font-semibold">${escapeHtml(s.studentName)}</td>
             <td class="p-3 text-slate-500">${escapeHtml(s.studentEmail)}</td>
             <td class="p-3">${escapeHtml(s.assignmentTitle)}</td>
-            <td class="p-3 font-bold ${String(s.status || "").includes("PASS") ? "text-emerald-600" : "text-rose-600"}">${escapeHtml(s.status)}</td>
+            <td class="p-3 font-bold ${String(s.status || "").startsWith("PASS") ? "text-emerald-600" : "text-rose-600"}">${escapeHtml(s.status)}</td>
             <td class="p-3">
               ${
                 s.pasteAlert
@@ -50,7 +51,7 @@ function hydrateAnalytics() {
           </tr>
         `,
       )
-      .join("");
+      .join("") || '<tr><td colspan="6" class="p-4 text-sm text-slate-600">Chưa có bài nộp.</td></tr>';
   }
 }
 
@@ -59,6 +60,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-analysis.html");
   hydrateAnalytics();
   bindEvents();
   safeCreateIcons();
