@@ -1,3 +1,4 @@
+import { renderNavbar } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -97,6 +98,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-test-case-build.html");
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;

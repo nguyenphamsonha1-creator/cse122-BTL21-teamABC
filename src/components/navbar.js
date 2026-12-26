@@ -37,7 +37,7 @@ export function renderNavbar(role, activeUrl = "") {
   nav.innerHTML = routes
     .map(
       ([url, label, icon]) => `
-        <a href="${url}" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors ${url === activeUrl ? "tab-active" : "hover:text-slate-900"}">
+        <a href="${url}" ${url === activeUrl ? 'aria-current="page" ' : ""}class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors ${url === activeUrl ? "tab-active" : "hover:text-slate-900"}">
           <i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span>
         </a>
       `,

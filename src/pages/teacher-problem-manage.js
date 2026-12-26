@@ -1,3 +1,4 @@
+import { renderNavbar } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -24,7 +25,7 @@ function renderAssignmentsTable() {
         </tr>
       `,
     )
-    .join("");
+    .join("") || '<tr><td colspan="5" class="p-4 text-sm text-slate-600">Chưa có bài tập.</td></tr>';
 }
 
 function fillLessonTemplate() {
@@ -155,6 +156,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-problem-manage.html");
   renderAssignmentsTable();
   bindEvents();
   safeCreateIcons();

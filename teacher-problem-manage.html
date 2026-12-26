@@ -11,31 +11,15 @@
   <script type="module" src="src/pages/teacher-problem-manage.js"></script>
 </head>
 <body data-screen="teacher-problem-manage" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
-        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
+  <header id="navbar" class="bg-white border-b border-slate-200 lg:sticky lg:top-0 lg:z-40">
+    <div class="max-w-7xl mx-auto grid sm:grid-cols-[1fr_auto] items-center gap-x-2 px-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-4">
+      <a href="index.html" class="flex min-w-0 items-center gap-2 py-3 text-inherit no-underline sm:gap-3">
+        <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
+        <span><strong class="font-extrabold text-base tracking-tight sm:text-lg">CodeSkill</strong><small class="hidden xl:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600">
-        <a href="teacher-dashboard.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
-        </a>
-        <a href="teacher-problem-manage.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors tab-active">
-          <i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span>
-        </a>
-        <a href="teacher-test-case-build.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span>
-        </a>
-        <a href="teacher-grading.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span>
-        </a>
-        <a href="teacher-analysis.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900">
-          <i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span>
-        </a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
+      <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links col-span-2 row-start-2 flex min-w-0 flex-wrap gap-x-1 border-t border-slate-100 text-sm text-slate-600 lg:col-span-1 lg:row-start-1 lg:flex-nowrap lg:justify-center lg:border-0"></nav>
+      <div class="col-start-2 row-start-1 flex items-center gap-1 sm:gap-2 lg:col-start-3">
+        <select id="role-switcher" aria-label="Vai trò demo" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
           <option value="student">Vai trò: Sinh viên</option>
           <option value="lecturer" selected>Vai trò: Giảng viên</option>
           <option value="guest">Vai trò: Khách</option>
@@ -47,27 +31,30 @@
   </header>
 
   <main id="app-root" class="flex-1">
-    <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-      <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">Studio Thiết kế Bài giảng &amp; Bài tập</h1>
-        <p class="text-xs text-slate-500">Tạo bài giảng theo chủ đề Game RPG, giao bài tập kèm bộ Test Case hoặc quản lý danh sách</p>
-      </div>
+    <div class="page-shell space-y-6">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">Quản lý bài tập</h1>
+          <p class="mt-1 text-sm text-slate-600">Soạn bài giảng tương tác, tạo bài tập và quản lý quyền công khai.</p>
+        </div>
+        <a href="teacher-test-case-build.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Cấu hình bộ test</a>
+      </header>
 
-      <div class="grid lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-bold text-base text-slate-900">1. Soạn Bài giảng Tương tác Nhanh</h2>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-bold text-base text-slate-900">Soạn bài giảng tương tác</h2>
             <button id="btn-fill-template" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 font-semibold hover:bg-purple-100">
               ✨ Điền mẫu RPG Quest
             </button>
           </div>
-          <form id="create-lesson-form" class="space-y-3 text-xs">
+          <form id="create-lesson-form" class="scroll-mt-20 space-y-3 text-sm">
             <div>
               <label for="lec-les-title" class="block font-semibold mb-1">Tiêu đề bài giảng *</label>
               <input id="lec-les-title" type="text" required placeholder="VD: Bài 3: Mảng 1 chiều &amp; Truy tìm Kho báu"
                 class="w-full px-3 py-2 rounded-lg border border-slate-300" />
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid sm:grid-cols-2 gap-3">
               <div>
                 <label for="lec-les-topic" class="block font-semibold mb-1">Chủ đề</label>
                 <input id="lec-les-topic" type="text" value="Mảng 1 chiều" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
@@ -91,7 +78,7 @@
               <textarea id="lec-les-code" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">int a[3] = {10, 20, 30};
 cout &lt;&lt; a[1];</textarea>
             </div>
-            <div class="flex items-center justify-between pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <label class="flex items-center gap-2 font-medium text-slate-700">
                 <input id="lec-les-public" type="checkbox" checked class="rounded text-blue-600" />
                 Cho phép Khách xem thử (Public)
@@ -103,15 +90,15 @@ cout &lt;&lt; a[1];</textarea>
           </form>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-          <h2 class="font-bold text-base text-slate-900">2. Tạo Bài tập Lập trình &amp; Test Case (CRUD)</h2>
-          <form id="create-assignment-form" class="space-y-3 text-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+          <h2 class="font-bold text-base text-slate-900">Tạo bài tập lập trình và bộ test</h2>
+          <form id="create-assignment-form" class="space-y-3 text-sm">
             <div>
               <label for="lec-ass-title" class="block font-semibold mb-1">Tên bài tập *</label>
               <input id="lec-ass-title" type="text" required placeholder="VD: Đảo ngược số nguyên"
                 class="w-full px-3 py-2 rounded-lg border border-slate-300" />
             </div>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid sm:grid-cols-3 gap-2">
               <div>
                 <label for="lec-ass-topic" class="block font-semibold mb-1">Chủ đề</label>
                 <input id="lec-ass-topic" type="text" value="Cấu trúc lặp" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
@@ -137,7 +124,7 @@ cout &lt;&lt; a[1];</textarea>
               <textarea id="lec-ass-desc" rows="2" required placeholder="Mô tả đầu vào, đầu ra..."
                 class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid sm:grid-cols-2 gap-2">
               <div>
                 <label for="lec-tc-in" class="block font-semibold mb-1">Test Case 1 (Input)</label>
                 <input id="lec-tc-in" type="text" value="n = 123" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
@@ -147,7 +134,7 @@ cout &lt;&lt; a[1];</textarea>
                 <input id="lec-tc-out" type="text" value="321" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
               </div>
             </div>
-            <div class="flex items-center justify-between pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
               <label class="flex items-center gap-2 font-medium text-slate-700">
                 <input id="lec-ass-public" type="checkbox" checked /> Public cho Khách
               </label>
@@ -159,17 +146,17 @@ cout &lt;&lt; a[1];</textarea>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h3 class="font-bold text-base text-slate-900 mb-3">Danh sách Bài tập hiện có (Quản lý Public / Xóa)</h3>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
+        <h2 id="assignment-list" class="mb-3 scroll-mt-20 text-base font-bold text-slate-900">Bài tập hiện có</h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table aria-labelledby="assignment-list" class="w-full text-left text-xs">
             <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>
-                <th class="p-3">Tên bài tập</th>
-                <th class="p-3">Chủ đề</th>
-                <th class="p-3">Độ khó</th>
-                <th class="p-3">Chế độ Khách</th>
-                <th class="p-3 text-right">Thao tác</th>
+                <th scope="col" class="p-3">Tên bài tập</th>
+                <th scope="col" class="p-3">Chủ đề</th>
+                <th scope="col" class="p-3">Độ khó</th>
+                <th scope="col" class="p-3">Chế độ Khách</th>
+                <th scope="col" class="p-3 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody id="manage-assignments-body" class="divide-y divide-slate-100">
@@ -186,6 +173,6 @@ cout &lt;&lt; a[1];</textarea>
       </div>
     </div>
   </main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" role="status" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>
