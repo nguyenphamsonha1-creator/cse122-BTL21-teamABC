@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderFeedbackList() {
   const list = document.getElementById("feedback-list");
@@ -40,6 +41,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("guest", "visitor-topic-feedback.html");
   renderFeedbackList();
   bindEvents();
   safeCreateIcons();

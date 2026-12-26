@@ -1,6 +1,7 @@
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function hydrateStatements() {
   const grid = document.getElementById("statements-grid");
@@ -35,6 +36,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("guest", "visitor-problem-statements.html");
   hydrateStatements();
   bindEvents();
   safeCreateIcons();

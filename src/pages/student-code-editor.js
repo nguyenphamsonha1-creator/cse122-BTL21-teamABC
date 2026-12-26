@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
 const THEME_CLASSES = {
@@ -398,6 +399,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("student", "student-code-editor.html");
   restoreSession();
   hydrateAll();
   bindEvents();
