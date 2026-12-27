@@ -9,8 +9,8 @@ export function showToast(msg) {
   const toastMsg = document.getElementById("toast-msg");
   if (!toast || !toastMsg) return;
   toastMsg.textContent = msg;
-  toast.classList.remove("hidden");
+  toast.classList.remove("d-none");
   safeCreateIcons();
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+  window.__toastTimer = setTimeout(() => toast.classList.add("d-none"), 3200);
 }
