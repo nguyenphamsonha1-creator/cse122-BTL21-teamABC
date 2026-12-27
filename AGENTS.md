@@ -103,7 +103,7 @@ Read files in 'docs/'
    - Mô tả PR theo mẫu:
      ```markdown
      ## Chức năng:
- hoặc một nhánh cậntạo (có thể  chung) u được ả
+
      <Mô tả các thay đổi chính trong branch>
 
      ## Kết quả đạt được:
@@ -112,7 +112,6 @@ Read files in 'docs/'
 
      Closes #<issue-number> <!-- nếu có issue liên kết -->
      ```
-
 6. **Xử lý conflict, Merge & Dọn nhánh**:
    - Nếu `Restructure` có cập nhật mới gây conflict trên PR, rebase lên `origin/Restructure`, giải quyết conflict, chạy lại test/build rồi push bằng `git push --force-with-lease`.
    - Sau khi PR được review, sạch conflict và pass kiểm tra, tiến hành merge vào nhánh đích và xóa nhánh đã merge (`git branch -d <branch-name>` và xóa nhánh remote).
