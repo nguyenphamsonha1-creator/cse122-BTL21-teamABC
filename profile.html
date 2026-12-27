@@ -5,37 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Hồ sơ — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/profile.js"></script>
 </head>
-<body data-screen="profile" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40"></header>
-  <main id="app-root" class="flex-1">
-    <div class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div id="profile-avatar" class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl">
+<body data-screen="profile" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
             N
           </div>
           <div>
-            <h1 id="profile-name" class="text-xl font-extrabold text-slate-900">Nguyễn Minh Khoa</h1>
-            <p id="profile-meta" class="text-xs text-slate-500">khoa.nm24@sv.edu.vn • Sinh viên</p>
-            <p id="profile-extra" class="text-xs text-blue-600 font-medium mt-0.5">Lớp chuyên ngành: KTPM-K19A • SĐT: 0912345678</p>
+            <h1 id="profile-name" class="text-xl cs-fw-800 fg-body">Nguyễn Minh Khoa</h1>
+            <p id="profile-meta" class="text-xs fg-4">khoa.nm24@sv.edu.vn • Sinh viên</p>
+            <p id="profile-extra" class="text-xs fg-primary fw-medium mt-1">Lớp chuyên ngành: KTPM-K19A • SĐT: 0912345678</p>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-        <h2 class="font-bold text-base text-slate-900">Sổ tay Ghi chú &amp; Đoạn mã đã lưu</h2>
-        <textarea id="profile-notes" rows="5" class="w-full p-3.5 rounded-xl border border-slate-300 font-mono text-xs">Ghi chú cá nhân:
+      <div class="bg-body rounded-9 border border-subtle p-7 cs-space-y-3">
+        <h2 class="fw-bold text-md fg-body">Sổ tay Ghi chú &amp; Đoạn mã đã lưu</h2>
+        <textarea id="profile-notes" rows="5" class="w-100 p-5 rounded-7 border cs-border-gray-300 font-monospace text-xs">Ghi chú cá nhân:
 - Nhớ kiểm tra điều kiện biên n &lt; 2 khi làm bài số nguyên tố.
 - C++ dùng i * i &lt;= n để tránh tràn số khi dùng sqrt(n).</textarea>
-        <p class="text-[11px] text-slate-400">Tự động đồng bộ với file <code>notes.md</code> bên trong VS Code Web IDE.</p>
+        <p class="cs-fs-11 cs-fg-gray-400">Tự động đồng bộ với file <code>notes.md</code> bên trong VS Code Web IDE.</p>
       </div>
     </div>
   </main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>
