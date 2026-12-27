@@ -6,19 +6,26 @@ Bản demo frontend gồm các trang HTML riêng theo danh sách màn hình tron
 
 ### Chạy thử
 
-Mở `index.html` hoặc chạy máy chủ tĩnh tại thư mục gốc repository:
+Cài đặt phụ thuộc và chạy Vite dev server:
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Sau đó truy cập `http://localhost:8000`.
+Kiểm tra cấu trúc trang và build bản production:
+
+```bash
+npm test
+npm run build
+```
 
 ### Cấu trúc giao diện
 
 - Các trang theo vai trò nằm ở thư mục gốc, dùng đúng tên trong `docs/screen-list.md`.
-- CSS dùng chung: `static/css/style.css`.
-- JavaScript và dữ liệu demo LocalStorage: `static/js/main.js`.
-- Kiểm tra cấu trúc trang: `python -m unittest discover -s tests -v`.
+- CSS dùng chung: `src/styles/style.css`.
+- Dữ liệu demo LocalStorage và lưu trữ: `src/lib/db.js` (cùng các module dùng chung trong `src/lib/` và `src/components/`).
+- Script riêng của từng trang: `src/pages/<tên-trang>.js`.
+- Kiểm tra cấu trúc trang với Vitest: `tests/pages.test.js` (`npm test`).
 
 Đây là frontend demo; đăng nhập, chấm bài và CRUD sử dụng dữ liệu mẫu trong trình duyệt.
