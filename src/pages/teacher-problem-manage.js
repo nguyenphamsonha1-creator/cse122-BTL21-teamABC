@@ -11,16 +11,16 @@ function renderAssignmentsTable() {
     .map(
       (a) => `
         <tr>
-          <td class="p-3 font-semibold">${escapeHtml(a.title)}</td>
-          <td class="p-3">${escapeHtml(a.topic)}</td>
-          <td class="p-3">${escapeHtml(a.difficulty)}</td>
-          <td class="p-3">
-            <button type="button" data-toggle-public="${escapeHtml(a.id)}" class="px-2 py-0.5 rounded font-semibold ${a.isPublic ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}">
+          <td class="p-4 fw-semibold">${escapeHtml(a.title)}</td>
+          <td class="p-4">${escapeHtml(a.topic)}</td>
+          <td class="p-4">${escapeHtml(a.difficulty)}</td>
+          <td class="p-4">
+            <button type="button" data-toggle-public="${escapeHtml(a.id)}" class="px-3 py-1 rounded-3 fw-semibold ${a.isPublic ? "bg-subtle-success fg-emphasis-success" : "cs-bg-gray-100 fg-3"}">
               ${a.isPublic ? "Public" : "Riêng tư"}
             </button>
           </td>
-          <td class="p-3 text-right">
-            <button type="button" data-delete-ass="${escapeHtml(a.id)}" class="text-rose-600 hover:underline font-medium">Xóa</button>
+          <td class="p-4 text-end">
+            <button type="button" data-delete-ass="${escapeHtml(a.id)}" class="fg-danger cs-hover-underline fw-medium">Xóa</button>
           </td>
         </tr>
       `,
