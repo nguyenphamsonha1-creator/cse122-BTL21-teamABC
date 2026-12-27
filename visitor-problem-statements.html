@@ -5,51 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Đề bài mẫu — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/visitor-problem-statements.js"></script>
 </head>
-<body data-screen="visitor-problem-statements" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40"></header>
+<body data-screen="visitor-problem-statements" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
 
-  <main id="app-root" class="flex-1">
-    <div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+  <main id="app-root" class="flex-grow-1">
+    <div class="cs-max-w-5xl mx-auto px-5 py-7 cs-space-y-5">
       <header>
-        <p class="text-xs uppercase font-bold text-blue-600">Khu vực khách</p>
-        <h1 class="text-2xl font-extrabold">Đề bài mẫu</h1>
-        <p class="text-sm text-slate-600 mt-2">Xem mô tả, chủ đề và bộ kiểm thử mẫu của các bài tập công khai.</p>
+        <p class="text-xs text-uppercase fw-bold fg-primary">Khu vực khách</p>
+        <h1 class="text-2xl cs-fw-800">Đề bài mẫu</h1>
+        <p class="text-sm fg-3 mt-3">Xem mô tả, chủ đề và bộ kiểm thử mẫu của các bài tập công khai.</p>
       </header>
-      <div id="statements-grid" class="grid gap-4">
-        <article class="bg-white rounded-xl border border-slate-200 p-5">
-          <div class="flex flex-wrap justify-between gap-2">
-            <h2 class="font-bold">Tính tổng các số chẵn từ 1 đến N</h2>
-            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">Cấu trúc lặp · Dễ</span>
+      <div id="statements-grid" class="d-grid gap-5">
+        <article class="bg-body rounded-7 border border-subtle p-6">
+          <div class="d-flex flex-wrap justify-content-between gap-3">
+            <h2 class="fw-bold">Tính tổng các số chẵn từ 1 đến N</h2>
+            <span class="text-xs bg-subtle-primary fg-emphasis-primary px-3 py-1 rounded-3">Cấu trúc lặp · Dễ</span>
           </div>
-          <p class="text-sm text-slate-600 mt-2">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
-          <h3 class="text-xs font-bold mt-4">Test case mẫu</h3>
-          <ul class="text-xs mt-2 space-y-1">
-            <li class="bg-slate-50 rounded p-2">#1: n = 10 → <code>30</code></li>
-            <li class="bg-slate-50 rounded p-2">#2: n = 5 → <code>6</code></li>
-            <li class="bg-slate-50 rounded p-2">#3: n = 1 → <code>0</code></li>
+          <p class="text-sm fg-3 mt-3">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
+          <h3 class="text-xs fw-bold mt-5">Test case mẫu</h3>
+          <ul class="text-xs mt-3 cs-space-y-1">
+            <li class="cs-bg-gray-050 rounded-3 p-3">#1: n = 10 → <code>30</code></li>
+            <li class="cs-bg-gray-050 rounded-3 p-3">#2: n = 5 → <code>6</code></li>
+            <li class="cs-bg-gray-050 rounded-3 p-3">#3: n = 1 → <code>0</code></li>
           </ul>
         </article>
-        <article class="bg-white rounded-xl border border-slate-200 p-5">
-          <div class="flex flex-wrap justify-between gap-2">
-            <h2 class="font-bold">Kiểm tra số nguyên tố</h2>
-            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">Hàm · Trung bình</span>
+        <article class="bg-body rounded-7 border border-subtle p-6">
+          <div class="d-flex flex-wrap justify-content-between gap-3">
+            <h2 class="fw-bold">Kiểm tra số nguyên tố</h2>
+            <span class="text-xs bg-subtle-primary fg-emphasis-primary px-3 py-1 rounded-3">Hàm · Trung bình</span>
           </div>
-          <p class="text-sm text-slate-600 mt-2">Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.</p>
-          <h3 class="text-xs font-bold mt-4">Test case mẫu</h3>
-          <ul class="text-xs mt-2 space-y-1">
-            <li class="bg-slate-50 rounded p-2">#1: n = 17 → <code>true</code></li>
-            <li class="bg-slate-50 rounded p-2">#2: n = 1 → <code>false</code></li>
-            <li class="bg-slate-50 rounded p-2">#3: n = 9 → <code>false</code></li>
+          <p class="text-sm fg-3 mt-3">Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.</p>
+          <h3 class="text-xs fw-bold mt-5">Test case mẫu</h3>
+          <ul class="text-xs mt-3 cs-space-y-1">
+            <li class="cs-bg-gray-050 rounded-3 p-3">#1: n = 17 → <code>true</code></li>
+            <li class="cs-bg-gray-050 rounded-3 p-3">#2: n = 1 → <code>false</code></li>
+            <li class="cs-bg-gray-050 rounded-3 p-3">#3: n = 9 → <code>false</code></li>
           </ul>
         </article>
       </div>
     </div>
   </main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>
