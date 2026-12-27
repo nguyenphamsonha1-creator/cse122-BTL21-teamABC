@@ -1,4 +1,4 @@
-import DEFAULT_DB from "/db.json" with { type: "json" };
+import DEFAULT_DB from "../../db.json" with { type: "json" };
 
 export const DB_STORAGE_KEY = "codeskill_db_v1";
 
