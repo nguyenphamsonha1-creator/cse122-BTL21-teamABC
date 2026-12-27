@@ -36,33 +36,35 @@ export function renderNavbar(role, activeUrl = "") {
   const linksHtml = routes
     .map(
       ([url, label, icon]) => `
-        <a href="${url}" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors ${url === activeUrl ? "tab-active" : "hover:text-slate-900"}">
-          <i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span>
+        <a href="${url}" class="px-4 py-5 d-flex align-items-center gap-2 text-nowrap cs-transition ${url === activeUrl ? "tab-active" : "cs-hover-fg-gray-900"}">
+          <i data-lucide="${icon}" class="cs-w-4 cs-h-4"></i><span>${label}</span>
         </a>
       `,
     )
     .join("");
 
+  const selected = (value) => (role === value ? " selected" : "");
+
   const navbar = document.getElementById("navbar");
   if (navbar) {
-    navbar.className = "bg-white border-b border-slate-200 sticky top-0 z-40";
+    navbar.className = "bg-body border-bottom border-subtle sticky-top top-0 cs-z-40";
     navbar.innerHTML = `
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
-        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
+    <div class="cs-max-w-7xl mx-auto px-5 cs-h-16 d-flex align-items-center justify-content-between gap-5">
+      <a href="index.html" class="d-flex align-items-center gap-4 cs-fg-inherit text-decoration-none">
+        <span class="cs-w-9 cs-h-9 rounded bg-primary fg-white d-flex align-items-center justify-content-center fw-bold text-lg">&lt;/&gt;</span>
+        <span><strong class="cs-fw-800 text-lg cs-tracking-tight">Codeskill</strong><small class="d-none sm:d-inline-block ms-3 text-xs px-3 py-1 rounded-pill bg-subtle-primary fg-emphasis-primary fw-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600">
+      <nav id="nav-links" class="nav-links d-flex align-items-center gap-1 sm:gap-4 overflow-x-auto text-sm fg-3">
         ${linksHtml}
       </nav>
-      <div class="flex items-center gap-2">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option>
-          <option value="lecturer">Vai trò: Giảng viên</option>
-          <option value="guest">Vai trò: Khách</option>
-          <option value="admin">Vai trò: Quản trị viên</option>
+      <div class="d-flex align-items-center gap-3">
+        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
+          <option value="student"${selected("student")}>Vai trò: Sinh viên</option>
+          <option value="lecturer"${selected("lecturer")}>Vai trò: Giảng viên</option>
+          <option value="guest"${selected("guest")}>Vai trò: Khách</option>
+          <option value="admin"${selected("admin")}>Vai trò: Quản trị viên</option>
         </select>
-        <button id="logout-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
+        <button id="logout-btn" type="button" class="text-xs px-4 py-2 rounded border border-subtle cs-hover-bg-gray-100 fg-3">Thoát</button>
       </div>
     </div>
   `;
