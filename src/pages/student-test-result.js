@@ -32,17 +32,17 @@ function hydrateTestResult() {
         const r = results[i];
         const statusClass = r
           ? r.passed
-            ? "text-emerald-700"
-            : "text-rose-700"
-          : "text-slate-400";
+            ? "fg-emphasis-success"
+            : "fg-emphasis-danger"
+          : "cs-fg-gray-400";
         const statusLabel = r ? (r.passed ? "PASS" : "FAIL") : "Chưa chạy";
         return `
-          <tr class="border-t">
-            <td class="p-3">#${i + 1}</td>
-            <td class="p-3"><code>${escapeHtml(tc.input)}</code></td>
-            <td class="p-3"><code>${escapeHtml(tc.expected)}</code></td>
-            <td class="p-3"><code>${escapeHtml(r?.actual ?? "—")}</code></td>
-            <td class="p-3 font-bold ${statusClass}">${statusLabel}</td>
+          <tr class="border-top">
+            <td class="p-4">#${i + 1}</td>
+            <td class="p-4"><code>${escapeHtml(tc.input)}</code></td>
+            <td class="p-4"><code>${escapeHtml(tc.expected)}</code></td>
+            <td class="p-4"><code>${escapeHtml(r?.actual ?? "—")}</code></td>
+            <td class="p-4 fw-bold ${statusClass}">${statusLabel}</td>
           </tr>
         `;
       })

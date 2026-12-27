@@ -10,18 +10,18 @@ function hydrateAnalytics() {
         const rate = Number(a.struggleRate) || 0;
         const barColor =
           rate > 50
-            ? "bg-rose-500"
+            ? "bg-danger"
             : rate > 30
-              ? "bg-amber-500"
-              : "bg-emerald-500";
+              ? "cs-bg-amber-500"
+              : "bg-success";
         return `
           <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
+            <div class="d-flex justify-content-between text-xs fw-semibold mb-1">
               <span>${escapeHtml(a.title)} (${escapeHtml(a.topic)})</span>
-              <span class="${rate > 50 ? "text-rose-600" : "text-slate-600"}">${rate}% sinh viên cần hỗ trợ</span>
+              <span class="${rate > 50 ? "fg-danger" : "fg-3"}">${rate}% sinh viên cần hỗ trợ</span>
             </div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-              <div class="h-full ${barColor}" style="width: ${rate}%"></div>
+            <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
+              <div class="h-100 ${barColor}" style="width: ${rate}%"></div>
             </div>
           </div>
         `;
@@ -35,18 +35,18 @@ function hydrateAnalytics() {
       .map(
         (s) => `
           <tr>
-            <td class="p-3 font-semibold">${escapeHtml(s.studentName)}</td>
-            <td class="p-3 text-slate-500">${escapeHtml(s.studentEmail)}</td>
-            <td class="p-3">${escapeHtml(s.assignmentTitle)}</td>
-            <td class="p-3 font-bold ${String(s.status || "").includes("PASS") ? "text-emerald-600" : "text-rose-600"}">${escapeHtml(s.status)}</td>
-            <td class="p-3">
+            <td class="p-4 fw-semibold">${escapeHtml(s.studentName)}</td>
+            <td class="p-4 fg-4">${escapeHtml(s.studentEmail)}</td>
+            <td class="p-4">${escapeHtml(s.assignmentTitle)}</td>
+            <td class="p-4 fw-bold ${String(s.status || "").includes("PASS") ? "fg-success" : "fg-danger"}">${escapeHtml(s.status)}</td>
+            <td class="p-4">
               ${
                 s.pasteAlert
-                  ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">⚠️ Cảnh báo Paste lớn</span>`
-                  : `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Bình thường</span>`
+                  ? `<span class="px-3 py-1 rounded-3 bg-subtle-danger fg-emphasis-danger fw-bold">⚠️ Cảnh báo Paste lớn</span>`
+                  : `<span class="px-3 py-1 rounded-3 bg-subtle-success fg-emphasis-success">Bình thường</span>`
               }
             </td>
-            <td class="p-3 text-slate-400">${escapeHtml(s.time)}</td>
+            <td class="p-4 cs-fg-gray-400">${escapeHtml(s.time)}</td>
           </tr>
         `,
       )

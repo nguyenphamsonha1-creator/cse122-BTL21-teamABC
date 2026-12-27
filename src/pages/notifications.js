@@ -15,9 +15,9 @@ function hydrateNotifications() {
       .slice(0, 3)
       .map(
         (s) => `
-          <article class="bg-white border rounded-xl p-4 text-sm">
+          <article class="bg-body border rounded-7 p-5 text-sm">
             <strong>${escapeHtml(s.assignmentTitle)}</strong>
-            <p class="text-slate-600 mt-1">${escapeHtml(s.studentName)} · ${escapeHtml(s.status)} · ${escapeHtml(s.time)}</p>
+            <p class="fg-3 mt-1">${escapeHtml(s.studentName)} · ${escapeHtml(s.status)} · ${escapeHtml(s.time)}</p>
           </article>
         `,
       )

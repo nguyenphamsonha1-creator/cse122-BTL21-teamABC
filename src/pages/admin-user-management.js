@@ -9,12 +9,12 @@ function renderUsersTable() {
   tbody.innerHTML = db.users
     .map(
       (u) => `
-        <tr class="border-t">
-          <td class="p-3">${escapeHtml(u.name)}</td>
-          <td class="p-3">${escapeHtml(u.email)}</td>
-          <td class="p-3">${getRoleLabel(u.role)}</td>
-          <td class="p-3">${u.disabled ? "Vô hiệu hóa" : "Hoạt động"}</td>
-          <td class="p-3"><button type="button" data-toggle-user-id="${escapeHtml(u.id)}" class="text-blue-700">${u.disabled ? "Kích hoạt" : "Vô hiệu hóa"}</button></td>
+        <tr class="border-top">
+          <td class="p-4">${escapeHtml(u.name)}</td>
+          <td class="p-4">${escapeHtml(u.email)}</td>
+          <td class="p-4">${getRoleLabel(u.role)}</td>
+          <td class="p-4">${u.disabled ? "Vô hiệu hóa" : "Hoạt động"}</td>
+          <td class="p-4"><button type="button" data-toggle-user-id="${escapeHtml(u.id)}" class="fg-emphasis-primary">${u.disabled ? "Kích hoạt" : "Vô hiệu hóa"}</button></td>
         </tr>
       `,
     )

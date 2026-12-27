@@ -14,7 +14,7 @@ function hydrateConfig() {
     topicsList.innerHTML = topics
       .map(
         (item) =>
-          `<li class="bg-slate-100 rounded-full px-3 py-1 text-sm">${escapeHtml(item)}</li>`,
+          `<li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">${escapeHtml(item)}</li>`,
       )
       .join("");
   }
@@ -24,7 +24,7 @@ function hydrateConfig() {
     languagesList.innerHTML = languages
       .map(
         (item) =>
-          `<li class="bg-slate-100 rounded-full px-3 py-1 text-sm">${escapeHtml(item)}</li>`,
+          `<li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">${escapeHtml(item)}</li>`,
       )
       .join("");
   }
