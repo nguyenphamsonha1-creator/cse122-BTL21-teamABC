@@ -1,3 +1,5 @@
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+
 export const NAV_ROUTES = {
   guest: [
     ["visitor-problem-overview.html", "Tổng quan", "layout-dashboard"],
@@ -17,6 +19,9 @@ export const NAV_ROUTES = {
     ["teacher-test-case-build.html", "Bộ test", "list-checks"],
     ["teacher-grading.html", "Chấm bài", "clipboard-check"],
     ["teacher-analysis.html", "Phân tích", "chart-no-axes-column"],
+    ["profile.html", "Hồ sơ", "user"],
+    ["notifications.html", "Thông báo", "bell"],
+    ["settings.html", "Cài đặt", "settings"],
   ],
   admin: [
     ["admin-dashboard.html", "Tổng quan", "layout-dashboard"],
@@ -37,10 +42,16 @@ export function renderNavbar(role, activeUrl = "") {
   nav.innerHTML = routes
     .map(
       ([url, label, icon]) => `
-        <a href="${url}" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors ${url === activeUrl ? "tab-active" : "hover:text-slate-900"}">
+        <a href="${url}" ${url === activeUrl ? 'aria-current="page" ' : ""}class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors ${url === activeUrl ? "tab-active" : "hover:text-slate-900"}">
           <i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span>
         </a>
       `,
     )
     .join("");
+}
+
+export function initLecturerNavigation(activeUrl) {
+  localStorage.setItem(ACTIVE_ROLE_KEY, "lecturer");
+  renderNavbar("lecturer", activeUrl);
+  bindRoleAndLogoutEvents("lecturer");
 }
