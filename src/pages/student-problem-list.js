@@ -52,19 +52,19 @@ function renderProblems() {
     filtered
       .map(
         (a) => `
-          <article class="bg-white border rounded-xl p-5">
-            <div class="flex justify-between">
-              <span class="text-xs text-blue-700 font-semibold">${escapeHtml(a.topic)}</span>
-              <span class="text-xs text-slate-500">${escapeHtml(a.difficulty)}</span>
+          <article class="bg-body border rounded-7 p-6">
+            <div class="d-flex justify-content-between">
+              <span class="text-xs fg-emphasis-primary fw-semibold">${escapeHtml(a.topic)}</span>
+              <span class="text-xs fg-4">${escapeHtml(a.difficulty)}</span>
             </div>
-            <h2 class="font-bold mt-2">${escapeHtml(a.title)}</h2>
-            <p class="text-sm text-slate-600 mt-2">${escapeHtml(a.description)}</p>
-            <button type="button" data-assignment-id="${escapeHtml(a.id)}" class="mt-4 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm">Mở trên IDE</button>
+            <h2 class="fw-bold mt-3">${escapeHtml(a.title)}</h2>
+            <p class="text-sm fg-3 mt-3">${escapeHtml(a.description)}</p>
+            <button type="button" data-assignment-id="${escapeHtml(a.id)}" class="mt-5 px-5 py-3 rounded bg-primary fg-white text-sm">Mở trên IDE</button>
           </article>
         `,
       )
       .join("") ||
-    `<p class="text-sm text-slate-500">Không tìm thấy bài tập.</p>`;
+    `<p class="text-sm fg-4">Không tìm thấy bài tập.</p>`;
 }
 
 function bindEvents() {

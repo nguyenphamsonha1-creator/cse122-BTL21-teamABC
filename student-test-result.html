@@ -5,60 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Kết quả test — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/student-test-result.js"></script>
 </head>
-<body data-screen="student-test-result" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-40"></header>
+<body data-screen="student-test-result" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
 
-  <main id="app-root" class="flex-1">
-    <div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+  <main id="app-root" class="flex-grow-1">
+    <div class="cs-max-w-5xl mx-auto px-5 py-7 cs-space-y-5">
       <header>
-        <p class="text-xs uppercase font-bold text-blue-600">Kết quả nộp bài</p>
-        <h1 id="result-title" class="text-2xl font-extrabold">Tính tổng các số chẵn từ 1 đến N</h1>
-        <p id="result-output" class="text-sm text-slate-600 mt-2">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</p>
+        <p class="text-xs text-uppercase fw-bold fg-primary">Kết quả nộp bài</p>
+        <h1 id="result-title" class="text-2xl cs-fw-800">Tính tổng các số chẵn từ 1 đến N</h1>
+        <p id="result-output" class="text-sm fg-3 mt-3">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</p>
       </header>
-      <div class="bg-white border rounded-xl overflow-hidden">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-50">
+      <div class="bg-body border rounded-7 overflow-hidden">
+        <table class="w-100 text-start text-sm">
+          <thead class="cs-bg-gray-050">
             <tr>
-              <th class="p-3">Test</th>
-              <th class="p-3">Input</th>
-              <th class="p-3">Expected</th>
-              <th class="p-3">Actual</th>
-              <th class="p-3">Kết quả</th>
+              <th class="p-4">Test</th>
+              <th class="p-4">Input</th>
+              <th class="p-4">Expected</th>
+              <th class="p-4">Actual</th>
+              <th class="p-4">Kết quả</th>
             </tr>
           </thead>
           <tbody id="result-table-body">
-            <tr class="border-t">
-              <td class="p-3">#1</td>
-              <td class="p-3"><code>n = 10</code></td>
-              <td class="p-3"><code>30</code></td>
-              <td class="p-3"><code>—</code></td>
-              <td class="p-3 font-bold text-slate-400">Chưa chạy</td>
+            <tr class="border-top">
+              <td class="p-4">#1</td>
+              <td class="p-4"><code>n = 10</code></td>
+              <td class="p-4"><code>30</code></td>
+              <td class="p-4"><code>—</code></td>
+              <td class="p-4 fw-bold cs-fg-gray-400">Chưa chạy</td>
             </tr>
-            <tr class="border-t">
-              <td class="p-3">#2</td>
-              <td class="p-3"><code>n = 5</code></td>
-              <td class="p-3"><code>6</code></td>
-              <td class="p-3"><code>—</code></td>
-              <td class="p-3 font-bold text-slate-400">Chưa chạy</td>
+            <tr class="border-top">
+              <td class="p-4">#2</td>
+              <td class="p-4"><code>n = 5</code></td>
+              <td class="p-4"><code>6</code></td>
+              <td class="p-4"><code>—</code></td>
+              <td class="p-4 fw-bold cs-fg-gray-400">Chưa chạy</td>
             </tr>
-            <tr class="border-t">
-              <td class="p-3">#3</td>
-              <td class="p-3"><code>n = 1</code></td>
-              <td class="p-3"><code>0</code></td>
-              <td class="p-3"><code>—</code></td>
-              <td class="p-3 font-bold text-slate-400">Chưa chạy</td>
+            <tr class="border-top">
+              <td class="p-4">#3</td>
+              <td class="p-4"><code>n = 1</code></td>
+              <td class="p-4"><code>0</code></td>
+              <td class="p-4"><code>—</code></td>
+              <td class="p-4 fw-bold cs-fg-gray-400">Chưa chạy</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <a class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg text-sm" href="student-code-editor.html">Quay lại IDE</a>
+      <a class="d-inline-block px-5 py-3 bg-primary fg-white rounded text-sm" href="student-code-editor.html">Quay lại IDE</a>
     </div>
   </main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>
