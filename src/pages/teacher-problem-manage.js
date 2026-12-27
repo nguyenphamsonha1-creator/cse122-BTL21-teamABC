@@ -1,9 +1,8 @@
 import { initLessonStudio } from "./lesson-studio.js";
-import { renderNavbar } from "../components/navbar.js";
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function renderAssignmentsTable() {
   const tbody = document.getElementById("manage-assignments-body");
@@ -76,8 +75,6 @@ function deleteAssignment(id) {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   const assForm = document.getElementById("create-assignment-form");
   if (assForm) assForm.addEventListener("submit", createNewAssignment);
 
@@ -96,7 +93,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("lecturer", "teacher-problem-manage.html");
+  initLecturerNavigation("teacher-problem-manage.html");
   renderAssignmentsTable();
   initLessonStudio();
   bindEvents();

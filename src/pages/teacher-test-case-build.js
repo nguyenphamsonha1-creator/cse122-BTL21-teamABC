@@ -1,8 +1,7 @@
-import { renderNavbar } from "../components/navbar.js";
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession } from "../lib/session.js";
 
 let selectedAssignmentId = db.assignments[0]?.id || "";
@@ -82,8 +81,6 @@ function addTestCase(e) {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   const select = document.getElementById("tc-assignment-select");
   if (select) {
     select.addEventListener("change", (e) => {
@@ -98,7 +95,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("lecturer", "teacher-test-case-build.html");
+  initLecturerNavigation("teacher-test-case-build.html");
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;

@@ -1,9 +1,8 @@
-import { renderNavbar } from "../components/navbar.js";
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { saveSession } from "../lib/session.js";
 
 
@@ -40,8 +39,6 @@ function hydrateTeacherDashboard() {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   document.getElementById("lessons-grid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-lesson-id]");
     if (!button) return;
@@ -62,7 +59,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("lecturer", "teacher-dashboard.html");
+  initLecturerNavigation("teacher-dashboard.html");
   hydrateTeacherDashboard();
   bindEvents();
   safeCreateIcons();

@@ -1,7 +1,6 @@
-import { renderNavbar } from "../components/navbar.js";
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function hydrateAnalytics() {
   const struggleList = document.getElementById("struggle-list");
@@ -55,14 +54,9 @@ function hydrateAnalytics() {
   }
 }
 
-function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-}
-
 function boot() {
-  renderNavbar("lecturer", "teacher-analysis.html");
+  initLecturerNavigation("teacher-analysis.html");
   hydrateAnalytics();
-  bindEvents();
   safeCreateIcons();
 }
 

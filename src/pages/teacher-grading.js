@@ -1,8 +1,7 @@
-import { renderNavbar } from "../components/navbar.js";
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 
 function renderGradingTable() {
   const tbody = document.getElementById("grading-table-body");
@@ -42,8 +41,6 @@ function saveGrade(id) {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   const tbody = document.getElementById("grading-table-body");
   if (tbody) {
     tbody.addEventListener("click", (e) => {
@@ -54,7 +51,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("lecturer", "teacher-grading.html");
+  initLecturerNavigation("teacher-grading.html");
   renderGradingTable();
   bindEvents();
   safeCreateIcons();

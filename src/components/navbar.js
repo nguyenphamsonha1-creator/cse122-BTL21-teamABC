@@ -1,3 +1,5 @@
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+
 export const NAV_ROUTES = {
   guest: [
     ["visitor-problem-overview.html", "Tổng quan", "layout-dashboard"],
@@ -17,6 +19,9 @@ export const NAV_ROUTES = {
     ["teacher-test-case-build.html", "Bộ test", "list-checks"],
     ["teacher-grading.html", "Chấm bài", "clipboard-check"],
     ["teacher-analysis.html", "Phân tích", "chart-no-axes-column"],
+    ["profile.html", "Hồ sơ", "user"],
+    ["notifications.html", "Thông báo", "bell"],
+    ["settings.html", "Cài đặt", "settings"],
   ],
   admin: [
     ["admin-dashboard.html", "Tổng quan", "layout-dashboard"],
@@ -43,4 +48,10 @@ export function renderNavbar(role, activeUrl = "") {
       `,
     )
     .join("");
+}
+
+export function initLecturerNavigation(activeUrl) {
+  localStorage.setItem(ACTIVE_ROLE_KEY, "lecturer");
+  renderNavbar("lecturer", activeUrl);
+  bindRoleAndLogoutEvents("lecturer");
 }
