@@ -6,9 +6,9 @@ import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
 const THEME_CLASSES = {
-  dark: "bg-[#1e1e1e] text-[#d4d4d4]",
-  monokai: "bg-[#272822] text-[#f8f8f2]",
-  light: "bg-white text-slate-900",
+  dark: "cs-bg-1e1e1e cs-fg-d4d4d4",
+  monokai: "cs-bg-272822 cs-fg-f8f8f2",
+  light: "bg-body fg-body",
 };
 
 const README_CONTENT =
@@ -106,9 +106,9 @@ function renderAssignmentList() {
     .map(
       (a) => `
         <button type="button" data-assignment-id="${escapeHtml(a.id)}"
-          class="w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between ${currentAss && a.id === currentAss.id ? "bg-blue-50 text-blue-700 font-bold border border-blue-200" : "hover:bg-slate-50 text-slate-700"}">
-          <span class="truncate">${escapeHtml(a.title)}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100">${escapeHtml(a.difficulty)}</span>
+          class="w-100 text-start px-4 py-3 rounded text-xs d-flex align-items-center justify-content-between ${currentAss && a.id === currentAss.id ? "bg-subtle-primary fg-emphasis-primary fw-bold border cs-border-blue-200" : "cs-hover-bg-gray-050 fg-2"}">
+          <span class="text-truncate">${escapeHtml(a.title)}</span>
+          <span class="cs-fs-10 px-2 py-1 rounded-3 cs-bg-gray-100">${escapeHtml(a.difficulty)}</span>
         </button>
       `,
     )
@@ -145,11 +145,11 @@ function renderAssignmentDetails() {
       .map((tc, i) => {
         const res = state.ideTestResults[i];
         return `
-          <div class="p-2 rounded-lg border text-xs flex items-center justify-between ${res ? (res.passed ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900") : "bg-slate-50 border-slate-200"}">
+          <div class="p-3 rounded border text-xs d-flex align-items-center justify-content-between ${res ? (res.passed ? "bg-subtle-success cs-border-green-300 cs-fg-green-900" : "bg-subtle-danger cs-border-red-300 cs-fg-red-900") : "cs-bg-gray-050 border-subtle"}">
             <div>
-              <span class="font-mono font-semibold">Test #${i + 1}:</span> ${escapeHtml(tc.input)} &rarr; <code>${escapeHtml(tc.expected)}</code>
+              <span class="font-monospace fw-semibold">Test #${i + 1}:</span> ${escapeHtml(tc.input)} &rarr; <code>${escapeHtml(tc.expected)}</code>
             </div>
-            ${res ? `<span class="font-bold text-[11px]">${res.passed ? "PASS" : "FAIL"}</span>` : '<span class="text-[10px] text-slate-400">Chưa chạy</span>'}
+            ${res ? `<span class="fw-bold cs-fs-11">${res.passed ? "PASS" : "FAIL"}</span>` : '<span class="cs-fs-10 cs-fg-gray-400">Chưa chạy</span>'}
           </div>
         `;
       })
@@ -161,7 +161,7 @@ function renderEditorArea() {
   const container = document.getElementById("editor-container");
   if (container) {
     const themeClass = THEME_CLASSES[state.ideTheme] || THEME_CLASSES.dark;
-    container.className = `flex flex-1 min-h-[290px] ${themeClass}`;
+    container.className = `d-flex flex-grow-1 cs-min-h-290 ${themeClass}`;
   }
 
   const textarea = document.getElementById("code-textarea");
@@ -174,23 +174,23 @@ function renderEditorArea() {
   }
 
   const borderColors = {
-    solution: "border-blue-500",
-    notes: "border-amber-500",
-    readme: "border-emerald-500",
+    solution: "border-primary",
+    notes: "cs-border-amber-500",
+    readme: "cs-border-green-500",
   };
   document.querySelectorAll("[data-ide-file]").forEach((btn) => {
     const file = btn.dataset.ideFile;
     const active = file === state.ideActiveFile;
-    btn.className = `px-3 py-2 rounded-t-lg flex items-center gap-1.5 ${
+    btn.className = `px-4 py-3 rounded-top d-flex align-items-center gap-2 ${
       active
-        ? `bg-[#1e1e1e] text-white font-semibold border-t-2 ${borderColors[file]}`
-        : "text-slate-400 hover:text-white"
+        ? `cs-bg-1e1e1e fg-white fw-semibold cs-border-t-2 ${borderColors[file]}`
+        : "cs-fg-gray-400 cs-hover-fg-white"
     }`;
   });
 
   const warningBanner = document.getElementById("paste-warning-banner");
   if (warningBanner) {
-    warningBanner.classList.toggle("hidden", !state.idePasteWarning);
+    warningBanner.classList.toggle("d-none", !state.idePasteWarning);
   }
 
   const terminalOut = document.getElementById("ide-terminal-out");
