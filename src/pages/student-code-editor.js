@@ -1,5 +1,6 @@
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
+import { runCheck50 } from "../lib/check50.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
@@ -270,17 +271,31 @@ function checkSyntaxBeforeRun() {
   renderEditorArea();
 }
 
-function runCodeAndTests() {
+function buildCheckOutput(ass, results) {
+  const passed = results.filter((r) => r.passed).length;
+  const lines = results.map(
+    (r, i) =>
+      `Test #${i + 1}: ${r.passed ? "PASS" : "FAIL"} | Mong đợi: ${r.expected} | Nhận: ${r.actual}`,
+  );
+  lines.push("", `Tổng kết: Đạt ${passed}/${results.length} test.`);
+  const check50 = runCheck50(ass.title, results);
+  lines.push("", "--- check50 (mô phỏng) ---", ...check50.lines);
+  return { output: lines.join("\n"), passed, total: results.length };
+}
+
+function evaluateCode() {
   const ass = getCurrentAssignment();
-  if (!ass) return;
+  if (!ass) return null;
   const code = state.ideCode;
 
   if (code.includes("document.") || code.includes("window.")) {
+    state.ideTestResults = [];
     state.ideOutput =
       "🛑 Mã nguồn bị từ chối do chứa từ khóa thao túng trình duyệt.";
     saveSession();
+    renderAssignmentDetails();
     renderEditorArea();
-    return;
+    return null;
   }
 
   const results = (ass.testCases || []).map((tc) => {
@@ -289,26 +304,52 @@ function runCodeAndTests() {
   });
 
   state.ideTestResults = results;
-  const passed = results.filter((r) => r.passed).length;
-  state.ideOutput = `Kết quả: Đạt ${passed}/${results.length} test cases.`;
+  const built = buildCheckOutput(ass, results);
+  state.ideOutput = built.output;
+  saveSession();
+  renderAssignmentDetails();
+  renderEditorArea();
+  return { ass, results, passed: built.passed, total: built.total };
+}
+
+function runCodeAndTests() {
+  const outcome = evaluateCode();
+  if (!outcome) return;
+  showToast(`Chạy xong: ${outcome.passed}/${outcome.total} test đạt.`);
+}
+
+function submitCode() {
+  const outcome = evaluateCode();
+  if (!outcome) return;
+  const { ass, results, passed, total } = outcome;
 
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role !== "guest") {
     const user = db.users.find((u) => u.role === role) || db.users[0];
     db.submissions.unshift({
       id: "sub-" + Date.now(),
+      assignmentId: ass.id,
+      assignmentTitle: ass.title,
+      language: ass.language,
       studentName: user?.name || "Sinh viên",
       studentEmail: user?.email || "",
-      assignmentTitle: ass.title,
-      status: `${passed === results.length ? "PASS" : "FAIL"} (${passed}/${results.length})`,
+      status: `${passed === total ? "PASS" : "FAIL"} (${passed}/${total})`,
+      score: total ? Math.round((passed / total) * 100) : 0,
+      passed,
+      total,
       time: "Vừa xong",
       pasteAlert: state.idePasteWarning,
       feedback: "",
+      results: results.map((r) => ({
+        passed: r.passed,
+        expected: r.expected,
+        actual: r.actual,
+      })),
     });
     saveDB();
   }
 
-  saveSession();
+  showToast(`Đã nộp bài: ${passed}/${total} test đạt!`);
   window.location.href = "student-test-result.html";
 }
 
@@ -396,6 +437,9 @@ function bindEvents() {
 
   const runBtn = document.getElementById("btn-run-tests");
   if (runBtn) runBtn.addEventListener("click", runCodeAndTests);
+
+  const submitBtn = document.getElementById("btn-submit-code");
+  if (submitBtn) submitBtn.addEventListener("click", submitCode);
 }
 
 function boot() {
