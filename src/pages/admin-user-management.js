@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderUsersTable() {
   const tbody = document.getElementById("users-table-body");
@@ -65,6 +66,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("admin", "admin-user-management.html");
   renderUsersTable();
   bindEvents();
   safeCreateIcons();

@@ -1,6 +1,7 @@
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 import { loadSession } from "../lib/session.js";
 
 function hydrateTestResult() {
@@ -55,6 +56,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("student");
   hydrateTestResult();
   bindEvents();
   safeCreateIcons();

@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderAssignmentsTable() {
   const tbody = document.getElementById("manage-assignments-body");
@@ -155,6 +156,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-problem-manage.html");
   renderAssignmentsTable();
   bindEvents();
   safeCreateIcons();

@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
 let state = {
@@ -261,6 +262,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("student", "student-code-explain.html");
   restoreSession();
   hydrateLesson();
   bindEvents();
