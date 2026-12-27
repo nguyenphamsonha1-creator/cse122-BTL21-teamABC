@@ -218,5 +218,23 @@
       "room": "Online Google Meet"
     }
   ],
+  "feedbacks": [
+    {
+      "id": "fb-1",
+      "author": "Nguyễn Minh Khoa",
+      "topic": "Xử lý chuỗi & Slicing trong Python",
+      "detail": "Mong muốn có thêm bài tập tách từ, chuẩn hóa họ tên tiếng Việt.",
+      "status": "Đã lên kế hoạch",
+      "createdAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "fb-2",
+      "author": "Khách tham quan",
+      "topic": "Đệ quy cơ bản",
+      "detail": "Cần thêm ví dụ minh họa đệ quy kèm sơ đồ gọi hàm.",
+      "status": "Đang chờ",
+      "createdAt": "2026-12-22T09:30:00.000Z"
+    }
+  ],
   "notes": "Ghi chú cá nhân:\n- Nhớ kiểm tra điều kiện biên n < 2 khi làm bài số nguyên tố.\n- C++ dùng i * i <= n để tránh tràn số khi dùng sqrt(n)."
 }
