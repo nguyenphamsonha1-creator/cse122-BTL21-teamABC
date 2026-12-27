@@ -97,4 +97,28 @@ describe("Page structure & Vite assets", () => {
       expect(statSync(fullPath).size, `empty ${relPath}`).toBeGreaterThan(0);
     }
   });
+
+  it("navbar is rendered via component everywhere", () => {
+    const NO_NAVBAR_PAGES = [
+      "index.html",
+      "login.html",
+      "register.html",
+      "forgot-password.html",
+      "403.html",
+      "404.html",
+    ];
+    const NAVBAR_PAGES = ALL_PAGES.filter((p) => !NO_NAVBAR_PAGES.includes(p));
+
+    for (const filename of NAVBAR_PAGES) {
+      const html = readFileSync(resolve(ROOT, filename), "utf8");
+      const stem = basename(filename, ".html");
+      const js = readFileSync(resolve(ROOT, `src/pages/${stem}.js`), "utf8");
+      expect(html, `${filename} should have empty #navbar`).toMatch(
+        /<header id="navbar"[^>]*><\/header>/i,
+      );
+      expect(js, `src/pages/${stem}.js should call renderNavbar`).toMatch(
+        /\brenderNavbar\s*\(/,
+      );
+    }
+  });
 });
