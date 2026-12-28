@@ -4,28 +4,73 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 
+const STATUS_CLASSES = {
+  "Đã lên kế hoạch": "bg-subtle-success fg-emphasis-success",
+  "Đang chờ": "bg-subtle-warning fg-emphasis-warning",
+};
+
+function formatTime(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
 function renderFeedbackList() {
   const list = document.getElementById("feedback-list");
   if (!list) return;
-  list.innerHTML = (db.feedbacks || [])
-    .map(
-      (f) =>
-        `<div class="cs-bg-gray-050 p-4 rounded text-sm"><strong>${escapeHtml(f.topic)}</strong> — ${escapeHtml(f.detail || "Chưa có mô tả")}</div>`,
-    )
+  const items = Array.isArray(db.feedbacks) ? db.feedbacks : [];
+  if (!items.length) {
+    list.innerHTML =
+      '<p class="text-sm fg-4">Chưa có góp ý nào. Hãy gửi góp ý đầu tiên.</p>';
+    return;
+  }
+  list.innerHTML = items
+    .map((f) => {
+      const status = f.status || "Đang chờ";
+      const statusClass = STATUS_CLASSES[status] || "cs-bg-gray-100 fg-3";
+      const author = f.author || "Khách tham quan";
+      const time = formatTime(f.createdAt);
+      return `
+        <div class="cs-bg-gray-050 border border-subtle p-4 rounded-3 text-sm">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <strong>${escapeHtml(f.topic || "")}</strong>
+            <span class="text-xs px-3 py-1 rounded-pill fw-semibold ${statusClass}">${escapeHtml(status)}</span>
+          </div>
+          <p class="fg-3 mt-2">${escapeHtml(f.detail || "Chưa có mô tả")}</p>
+          <p class="text-xs fg-4 mt-2">Bởi ${escapeHtml(author)}${time ? ` · ${escapeHtml(time)}` : ""}</p>
+        </div>
+      `;
+    })
     .join("");
 }
 
 function submitFeedback(e) {
   e.preventDefault();
+  const authorEl = document.getElementById("feedback-author");
   const topicEl = document.getElementById("feedback-topic");
   const detailEl = document.getElementById("feedback-detail");
-  db.feedbacks = db.feedbacks || [];
+  const topic = topicEl.value.trim();
+  if (!topic) return;
+
+  db.feedbacks = Array.isArray(db.feedbacks) ? db.feedbacks : [];
   db.feedbacks.unshift({
     id: "fb-" + Date.now(),
-    topic: topicEl.value.trim(),
+    author: authorEl
+      ? authorEl.value.trim() || "Khách tham quan"
+      : "Khách tham quan",
+    topic,
     detail: detailEl.value.trim(),
     status: "Đang chờ",
+    createdAt: new Date().toISOString(),
   });
+  if (authorEl) authorEl.value = "";
   topicEl.value = "";
   detailEl.value = "";
   saveDB();

@@ -19,11 +19,14 @@
         <h1 class="text-2xl cs-fw-800 mt-1">Góp ý chủ đề</h1>
         <p class="text-sm fg-3 mt-3 mb-6">Đề xuất chủ đề lập trình bạn muốn được bổ sung.</p>
         <form id="feedback-form" class="cs-space-y-4">
+          <label class="d-block text-sm fw-semibold">Tên của bạn
+            <input id="feedback-author" maxlength="60" class="mt-1 w-100 rounded border px-4 py-3" placeholder="Ví dụ: Nguyễn Văn A">
+          </label>
           <label class="d-block text-sm fw-semibold">Chủ đề đề xuất
-            <input id="feedback-topic" required class="mt-1 w-100 rounded border px-4 py-3" placeholder="Ví dụ: Đệ quy">
+            <input id="feedback-topic" required maxlength="100" class="mt-1 w-100 rounded border px-4 py-3" placeholder="Ví dụ: Đệ quy">
           </label>
           <label class="d-block text-sm fw-semibold">Lý do / mô tả
-            <textarea id="feedback-detail" rows="4" class="mt-1 w-100 rounded border px-4 py-3" placeholder="Bạn muốn học nội dung gì?"></textarea>
+            <textarea id="feedback-detail" rows="4" maxlength="600" class="mt-1 w-100 rounded border px-4 py-3" placeholder="Bạn muốn học nội dung gì?"></textarea>
           </label>
           <button type="submit" class="px-5 py-3 bg-primary fg-white rounded">Gửi góp ý</button>
         </form>
