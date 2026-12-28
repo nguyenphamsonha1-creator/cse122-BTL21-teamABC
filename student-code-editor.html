@@ -107,8 +107,11 @@
               <button id="btn-check-syntax" type="button" class="px-4 py-1 rounded-3 cs-bg-gray-700 cs-hover-bg-gray-600 fg-white cs-fs-11 fw-medium">
                 Kiểm tra cú pháp
               </button>
+              <button id="btn-run-code" type="button" class="px-4 py-1 rounded-3 bg-primary cs-hover-bg-blue-700 fg-white cs-fs-11 fw-bold">
+                Chạy thử
+              </button>
               <button id="btn-run-tests" type="button" class="px-4 py-1 rounded-3 bg-success cs-hover-bg-green-500 fg-white cs-fs-11 fw-bold d-flex align-items-center gap-1">
-                <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy Code &amp; Test
+                <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy bộ test
               </button>
             </div>
           </div>
@@ -125,15 +128,19 @@
           <div class="cs-bg-181818 border-top cs-border-gray-700 p-4 text-xs font-monospace">
             <div class="d-flex align-items-center justify-content-between cs-fg-gray-400 cs-fs-11 mb-2">
               <span class="fw-bold text-uppercase cs-tracking-wider cs-fg-gray-300">TERMINAL / OUTPUT</span>
-              <span>Sandbox Safe Mode: Đã chặn truy cập DOM</span>
+              <span>Sandbox WebAssembly · Python / C++</span>
             </div>
-            <pre id="ide-terminal-out" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</pre>
+            <label for="ide-stdin" class="d-block cs-fg-gray-300 mb-1">Đầu vào cho Chạy thử (stdin)</label>
+            <textarea id="ide-stdin" rows="2" class="w-100 rounded border cs-border-gray-700 cs-bg-252526 fg-white p-2 mb-3"
+              placeholder="Để trống nếu chương trình không cần đầu vào."></textarea>
+            <pre id="ide-terminal-out" role="status" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.</pre>
+            <a id="ide-result-link" href="student-test-result.html" class="cs-fg-blue-300 text-decoration-underline" hidden>Xem kết quả từng test</a>
           </div>
 
           <div class="cs-bg-007acc fg-white px-4 py-1 cs-fs-11 d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-4">
               <span>main*</span>
-              <span id="syntax-status">✓ 0 Lỗi cú pháp</span>
+              <span id="syntax-status">✓ Ngoặc khớp</span>
             </div>
             <div class="d-flex align-items-center gap-5">
               <span id="line-counter">Dòng: 1 | Ký tự: 0</span>

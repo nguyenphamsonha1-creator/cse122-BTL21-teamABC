@@ -23,6 +23,14 @@ npm run build
 npm run preview
 ```
 
+
+### Chạy mã trong IDE
+
+- **Chạy thử** chạy mã Python hoặc C++ với dữ liệu trong ô stdin và hiển thị stdout, stderr ở Terminal / Output. **Chạy bộ test** dùng đầu vào của từng test, so sánh stdout với kết quả mong đợi và lưu kết quả chấm.
+- Sandbox dùng WebAssembly/WASI trong Web Worker. Mã chạy với stdin, stdout và stderr, không được cấp thư mục máy chủ hay API trình duyệt. Giới hạn chạy là 4 giây và 8 KiB output mỗi lượt.
+- Python dùng MicroPython WASI, hỗ trợ một phần thư viện chuẩn. Bản dựng và giấy phép đi kèm nằm trong thư mục `src/assets/micropython-wasi/`. Nguồn bản dựng là [micropython-wasm 0.1a2](https://pypi.org/project/micropython-wasm/0.1a2/).
+- C++ dùng [browsercc](https://github.com/BertalanD/browsercc) để biên dịch C++20. Lần chạy đầu tải khoảng 95 MB tài nguyên trình biên dịch từ máy chủ phục vụ web. Trình biên dịch không bật C++ exceptions.
+
 ### Cấu trúc giao diện
 
 - Các trang theo vai trò nằm ở thư mục gốc, dùng đúng tên trong `docs/screen-list.md`.
