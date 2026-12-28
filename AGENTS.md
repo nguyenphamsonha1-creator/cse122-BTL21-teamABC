@@ -1,57 +1,34 @@
 # Codeskill project
 
-## tech stack:
+## Tech stack
 
-- **Build**: Vite
-
-- **Backend**: mock api via JSON-Server
-
-- **Database**: LocalStorage + db.json
-
-- **Style**: Bootstrap css, components, script and icons
-
-- **JS**: Vanilla JS
-
+- **Build & Test**: Vite (`^8.4.2`) + Vitest (`^5.1.2`)
+- **Backend (mock)**: JSON-Server (Vite dev server proxy `/api` -> `http://localhost:3000`)
+- **Database**: `localStorage` (`codeskill_db_v1`, `codeskill_session_v1`) + `db.json`
+- **Style**: Bootstrap CSS (`^6.0.0-alpha.2`), custom utilities & `@layer reboot` trong `src/styles/style.css`, Google Fonts (`Inter`, `Fira Code`), Lucide Icons (CDN)
+- **JS**: Vanilla JS (ES Modules, `"type": "module"`)
 - **Email verification**: Gmail
+- **Code checking**: CS50's check50, docs: https://cs50.readthedocs.io/projects/check50/en/latest/
 
-- **Code checking**: Cs50's check50, docs: https://cs50.readthedocs.io/projects/check50/en/latest/
+## Project structure
 
-## Project structure:
-
-```
-  .git
-  docs
-  src
-    api
-    components
-    lib
-    pages                         # Script riêng của từng trang
-    │ 󰌞 index.js
-    │ 󰌞 login.js
-    │ 󰌞 teacher-dashboard.js
-    │ 󰌞 teacher-grading.js
-    │ ...
-  static                         # Cũ, sẽ bỏ sau khi hoàn tất tái cấu trúc
-    css
-  │ └  style.css
-    js
-      new
-    │ └ 󰌞 main.js
-    └ 󰌞 main.js
-  tests                         # Test cũ, cần cập nhật lại để dùng Vite
-   db.json
-   403.html
-   404.html
-   forgot-password.html
-   index.html
-   login.html
-  ...
-   vite.config.js
-   ★ AGENTS.md
-   .gitignore
-  󰂺 README.md
-   package-lock.json
-   package.json
+```text
+.agents/skills/git-workflow/  # Skill quy trình Git cho AI
+docs/                         # Tài liệu đề xuất, danh sách màn hình, phân công & design
+src/
+  components/                 # Component dùng chung (navbar.js, toast.js, dashboard-cards.js)
+  lib/                        # Tiện ích cốt lõi (auth.js, db.js, session.js, ui.js)
+  pages/                      # Script riêng cho từng trang (25 file tương ứng 25 trang HTML)
+  styles/
+    style.css                 # Bootstrap 6 + fonts + shared layout helpers & reboot layer
+tests/
+  pages.test.js               # Vitest kiểm tra cấu trúc 25 trang HTML và tài nguyên Vite
+*.html                        # 25 trang HTML ở thư mục gốc (16 màn hình vai trò + 9 trang dùng chung)
+db.json                       # Dữ liệu mẫu mặc định
+vite.config.js                # Cấu hình multi-page input & proxy /api -> localhost:3000
+package.json                  # Scripts & dependencies (Vite, Vitest, Bootstrap)
+AGENTS.md                     # Hướng dẫn & quy chuẩn dự án cho AI/contributor
+README.md                     # Hướng dẫn chạy nhanh
 ```
 
 ## Pages design:
