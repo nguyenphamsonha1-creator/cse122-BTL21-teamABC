@@ -15,6 +15,12 @@ npm run dev
 
 Mở http://localhost:5173 trong trình duyệt.
 
+Chạy mock API với JSON-Server (cổng `3000`, được proxy qua `/api` trong `vite.config.js`):
+
+```bash
+npm run api
+```
+
 Kiểm tra cấu trúc trang, build và chạy bản production:
 
 ```bash

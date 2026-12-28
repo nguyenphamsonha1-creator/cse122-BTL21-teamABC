@@ -10,6 +10,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
+    "api": "json-server db.json --port 3000",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -26,6 +27,7 @@
   "homepage": "https://github.com/nguyenphamsonha1-creator/cse122-BTL21-teamABC#readme",
   "type": "module",
   "devDependencies": {
+    "json-server": "^1.0.0-beta.15",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
