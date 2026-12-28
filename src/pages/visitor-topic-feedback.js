@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderFeedbackList() {
   const list = document.getElementById("feedback-list");
@@ -9,7 +10,7 @@ function renderFeedbackList() {
   list.innerHTML = (db.feedbacks || [])
     .map(
       (f) =>
-        `<div class="bg-slate-50 p-3 rounded-lg text-sm"><strong>${escapeHtml(f.topic)}</strong> — ${escapeHtml(f.detail || "Chưa có mô tả")}</div>`,
+        `<div class="cs-bg-gray-050 p-4 rounded text-sm"><strong>${escapeHtml(f.topic)}</strong> — ${escapeHtml(f.detail || "Chưa có mô tả")}</div>`,
     )
     .join("");
 }
@@ -40,6 +41,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("guest", "visitor-topic-feedback.html");
   renderFeedbackList();
   bindEvents();
   safeCreateIcons();

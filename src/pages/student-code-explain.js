@@ -40,17 +40,17 @@ function renderSidebar(currentLesson) {
   const sidebar = document.getElementById("lesson-sidebar");
   const byCourse = Map.groupBy(getVisibleLessons(), (lesson) => lessonCourseName(lesson.course));
   sidebar.innerHTML = Array.from(byCourse, ([course, lessons]) => `
-    <section class="space-y-2">
-      <h3 class="text-sm font-bold text-slate-800">${escapeHtml(course)}</h3>
+    <section class="cs-space-y-2">
+      <h3 class="text-sm fw-bold fg-1">${escapeHtml(course)}</h3>
       ${Array.from(Map.groupBy(lessons, (lesson) => lesson.chapter || ""), ([chapter, chapterLessons]) => `
-        <div class="space-y-2">
-          ${chapter ? `<p class="text-xs font-semibold text-slate-600">${escapeHtml(chapter)}</p>` : ""}
+        <div class="cs-space-y-2">
+          ${chapter ? `<p class="text-xs fw-semibold fg-3">${escapeHtml(chapter)}</p>` : ""}
           ${chapterLessons.map((lesson) => {
             const active = lesson.id === currentLesson?.id;
             return `<button type="button" data-lesson-id="${escapeHtml(lesson.id)}" aria-current="${active ? "true" : "false"}"
-              class="w-full rounded-xl border p-3 text-left transition ${active ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-white text-slate-800 hover:border-blue-300"}">
-              <span class="block text-sm font-bold">${escapeHtml(lesson.title)}</span>
-              ${lesson.topic ? `<span class="mt-1 block text-xs opacity-90">${escapeHtml(lesson.topic)}</span>` : ""}
+              class="w-100 rounded-7 border p-5 text-start cs-transition ${active ? "border-primary bg-primary fg-white" : "border-subtle bg-body fg-1 cs-hover-border-blue-300"}">
+              <span class="d-block text-sm fw-bold">${escapeHtml(lesson.title)}</span>
+              ${lesson.topic ? `<span class="mt-2 d-block text-xs opacity-100">${escapeHtml(lesson.topic)}</span>` : ""}
             </button>`;
           }).join("")}
         </div>
@@ -76,10 +76,10 @@ function renderDebugSteps(lesson) {
     list.innerHTML = steps
       .map(
         (item, idx) => `
-          <div data-step-index="${idx}" class="cursor-pointer p-2.5 rounded-lg border text-xs transition ${idx === state.activeDebugStep ? "bg-blue-50 border-blue-500 font-semibold text-blue-950" : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"}">
-            <div class="flex items-center justify-between">
-              <code class="text-blue-700 font-bold">Dòng ${item.line}: ${escapeHtml(item.code)}</code>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 font-mono">${escapeHtml(item.state)}</span>
+          <div data-step-index="${idx}" class="cs-cursor-pointer p-4 rounded border text-xs cs-transition ${idx === state.activeDebugStep ? "bg-subtle-primary border-primary fw-semibold fg-emphasis-primary" : "cs-bg-gray-050 border-subtle fg-3 cs-hover-bg-gray-100"}">
+            <div class="d-flex align-items-center justify-content-between">
+              <code class="fg-emphasis-primary fw-bold">Dòng ${item.line}: ${escapeHtml(item.code)}</code>
+              <span class="cs-fs-10 px-3 py-1 rounded bg-body border border-subtle font-monospace">${escapeHtml(item.state)}</span>
             </div>
           </div>
         `,
@@ -101,9 +101,9 @@ function renderQuestions() {
   list.innerHTML = (db.questions || [])
     .map(
       (q) => `
-        <div class="p-2.5 rounded-lg bg-slate-50 text-xs space-y-1">
-          <div class="font-bold text-slate-800">${escapeHtml(q.author)}: <span class="font-normal">${escapeHtml(q.text)}</span></div>
-          ${q.reply ? `<div class="text-blue-700 pl-2 border-l-2 border-blue-500"><strong>GV trả lời:</strong> ${escapeHtml(q.reply)}</div>` : `<div class="text-slate-400 italic">Đang chờ giảng viên phản hồi...</div>`}
+        <div class="p-4 rounded cs-bg-gray-050 text-xs cs-space-y-1">
+          <div class="fw-bold fg-1">${escapeHtml(q.author)}: <span class="fw-normal">${escapeHtml(q.text)}</span></div>
+          ${q.reply ? `<div class="fg-emphasis-primary ps-3 cs-border-s-2 border-primary"><strong>GV trả lời:</strong> ${escapeHtml(q.reply)}</div>` : `<div class="fg-4 fst-italic">Đang chờ giảng viên phản hồi...</div>`}
         </div>
       `,
     )
@@ -121,12 +121,12 @@ function hydrateLesson() {
   const isRPG = lesson.theme === "rpg";
   const banner = document.getElementById("lesson-banner");
   if (banner) {
-    banner.className = `rounded-2xl p-6 border ${isRPG ? "bg-gradient-to-r from-indigo-950 via-purple-900 to-slate-900 text-white border-purple-700" : "bg-white text-slate-900 border-slate-200"}`;
+    banner.className = `rounded-9 p-9 border ${isRPG ? "cs-bg-gradient-rpg fg-white cs-border-purple-700" : "bg-body fg-body border-subtle"}`;
   }
 
   const badge = document.getElementById("lesson-theme-badge");
   if (badge) {
-    badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${isRPG ? "bg-amber-400 text-slate-950" : "bg-blue-100 text-blue-700"}`;
+    badge.className = `text-xs fw-bold px-4 py-2 rounded-pill ${isRPG ? "cs-bg-amber-400 cs-fg-gray-950" : "bg-subtle-primary fg-emphasis-primary"}`;
     badge.textContent = isRPG
       ? "⚔️ CHẾ ĐỘ PHIÊU LƯU RPG QUEST"
       : "📘 BÀI GIẢNG TƯƠNG TÁC";
@@ -167,7 +167,7 @@ function hydrateLesson() {
       .map(
         (opt, i) => `
           <button type="button" data-quiz-index="${i}"
-            class="w-full text-left px-3.5 py-2 rounded-lg border border-slate-200 hover:border-purple-500 hover:bg-purple-50 text-xs font-medium transition">
+            class="w-100 text-start px-5 py-3 rounded border border-subtle cs-hover-border-purple-500 cs-hover-bg-purple-050 text-xs fw-medium cs-transition">
             ${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}
           </button>
         `,
@@ -197,7 +197,7 @@ function bindEvents() {
       const lesson = getCurrentLesson();
       const outEl = document.getElementById("lesson-example-out");
       if (outEl && lesson) {
-        outEl.innerHTML = `<span class="text-slate-400">$ ./program</span><br/>${escapeHtml(lesson.exampleOutput)}<br/><span class="text-emerald-500 text-[11px]">[Thực thi thành công trong 0.014s]</span>`;
+        outEl.innerHTML = `<span class="fg-4">$ ./program</span><br/>${escapeHtml(lesson.exampleOutput)}<br/><span class="cs-fg-green-500 cs-fs-11">[Thực thi thành công trong 0.014s]</span>`;
       }
       showToast("Đã chạy mã nguồn ví dụ của giảng viên!");
     });
