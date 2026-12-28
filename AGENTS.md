@@ -44,9 +44,29 @@ npm run preview  # Xem trước bản build production
 - `vite.config.js` tự động gom toàn bộ file `*.html` ở thư mục gốc làm entry points cho `build.rolldownOptions.input`.
 - `npm test` chạy `vitest run` kiểm tra tồn tại và quy chuẩn tài nguyên của cả 25 trang HTML.
 
-## Pages design:
+## Pages design
 
-Read files in 'docs/'
+Đọc chi tiết trong `docs/`:
+- `docs/screen-list.md`: Bảng kiểm kê **16 màn hình cốt lõi** theo 4 vai trò (Khách: 3, Sinh viên: 5, Giảng viên: 5, Quản trị viên: 3) và **9 trang dùng chung** (`index`, `login`, `register`, `forgot-password`, `profile`, `settings`, `notifications`, `403`, `404`).
+- `docs/project-proposal.md`: Ngữ cảnh, hành trình người dùng, dữ liệu giả lập (`db.json`) và checklist MVP.
+- `docs/team-assignment.md`: Phân công màn hình và trách nhiệm chéo giữa các thành viên.
+- `docs/design/`: Tài liệu thiết kế giao diện (Figma link và đặc tả).
+
+## Architecture & Coding Conventions
+
+- **Quy chuẩn trang HTML (được kiểm tra bởi `tests/pages.test.js`)**:
+  - Mỗi trang `<stem>.html` phải có `<body data-screen="<stem>">`.
+  - Nhúng stylesheet dùng chung `<link rel="stylesheet" href="src/styles/style.css">` và module script `<script type="module" src="src/pages/<stem>.js">`.
+  - Không viết inline `<style>` hoặc inline `<script>` trong HTML.
+  - Các trang auth/error (`index`, `login`, `register`, `forgot-password`, `403`, `404`) không được chứa `#navbar` hay handler inline `quickSwitchRole`/`logout`.
+- **Module dùng chung (`src/lib/` & `src/components/`)**:
+  - `src/lib/db.js`: Khởi tạo dữ liệu từ `db.json`, đồng bộ với `localStorage` qua key `codeskill_db_v1` (`db`, `DEFAULT_DB`, `saveDB()`).
+  - `src/lib/auth.js`: Chuyển vai trò demo và đăng xuất (`quickSwitchRole()`, `logout()`, `DASHBOARD_ROUTES`, `ACTIVE_ROLE_KEY`).
+  - `src/lib/session.js`: Lưu/đọc trạng thái phiên làm việc `codeskill_session_v1` (`loadSession()`, `saveSession()`).
+  - `src/lib/ui.js`: `escapeHtml()` để chống XSS khi render template, `safeCreateIcons()` và `initIconsOnReady()` cho Lucide icons.
+  - `src/components/`: `navbar.js` (`NAV_ROUTES`), `toast.js` (`showToast()`), `dashboard-cards.js` (`renderLessonCard()`).
+- **Styling (`src/styles/style.css`)**:
+  - Import Bootstrap 6 (`:root { color-scheme: light; }`), font `Inter` & `Fira Code`, helper layout (`.page-shell`, `.page-error`, `.code-editor`) và reset trong `@layer reboot`.
 
 ## Git workflow
 
