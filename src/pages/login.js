@@ -1,7 +1,7 @@
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, bindRoleAndLogoutEvents, quickSwitchRole } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, quickSwitchRole } from "../lib/auth.js";
 
 /**
  * Handle school email login and redirect to the matched role dashboard.
@@ -79,8 +79,6 @@ function hydratePortal() {
  * Attach all interactive event listeners for the login portal.
  */
 function bindEvents() {
-  bindRoleAndLogoutEvents();
-
   const loginForm = document.getElementById("login-form");
   if (loginForm) {
     loginForm.addEventListener("submit", handleEmailLogin);
