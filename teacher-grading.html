@@ -9,46 +9,61 @@
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/teacher-grading.js"></script>
 </head>
-<body data-screen="teacher-grading" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
-  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+<body data-screen="teacher-grading" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-col">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40">
+    <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links cs-max-w-7xl mx-auto px-5 d-flex flex-wrap align-items-center gap-1 text-sm fg-3">
+      <a href="teacher-dashboard.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span></a>
+      <a href="teacher-problem-manage.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span></a>
+      <a href="teacher-test-case-build.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span></a>
+      <a href="teacher-grading.html" aria-current="page" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition tab-active"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span></a>
+      <a href="teacher-analysis.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span></a>
+      <a href="profile.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span></a>
+      <a href="notifications.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="bell" class="w-4 h-4"></i><span>Thông báo</span></a>
+      <a href="settings.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span></a>
+    </nav>
+  </header>
 
   <main id="app-root" class="flex-grow-1">
-    <div class="cs-max-w-6xl mx-auto px-5 py-7 cs-space-y-5">
-      <header>
-        <h1 class="text-2xl cs-fw-800">Chấm bài sinh viên</h1>
-        <p class="text-sm fg-3 mt-1">Xem trạng thái bài nộp, điều chỉnh kết quả và lưu nhận xét.</p>
+    <div class="page-shell cs-space-y-6">
+      <header class="d-flex flex-wrap align-items-center justify-content-between gap-6">
+        <div>
+          <h1 class="text-2xl cs-fw-800 fg-body cs-sm-text-3xl">Chấm bài sinh viên</h1>
+          <p class="mt-2 text-sm fg-3">Xem bài nộp, cập nhật kết quả và lưu nhận xét.</p>
+        </div>
+        <a href="teacher-analysis.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Xem phân tích lớp</a>
       </header>
-      <div class="overflow-x-auto bg-body border rounded-7">
+      <div class="overflow-x-auto rounded-9 border border-subtle bg-body">
         <table class="w-100 text-start text-sm">
-          <thead class="cs-bg-gray-050">
+          <caption class="visually-hidden">Danh sách bài nộp cần chấm</caption>
+          <thead class="border-bottom border-subtle cs-bg-gray-050 fg-3">
             <tr>
-              <th class="p-4">Sinh viên</th>
-              <th class="p-4">Bài tập</th>
-              <th class="p-4">Kết quả</th>
-              <th class="p-4">Nhận xét</th>
-              <th class="p-4">Cập nhật</th>
+              <th scope="col" class="p-5">Sinh viên</th>
+              <th scope="col" class="p-5">Bài tập</th>
+              <th scope="col" class="p-5">Kết quả</th>
+              <th scope="col" class="p-5">Nhận xét</th>
+              <th scope="col" class="p-5">Cập nhật</th>
             </tr>
           </thead>
-          <tbody id="grading-table-body">
+          <tbody id="grading-table-body" class="cs-divide-y cs-divide-gray-100">
             <tr class="border-top">
-              <td class="p-4">Nguyễn Minh Khoa</td>
-              <td class="p-4">Tính tổng các số chẵn từ 1 đến N</td>
-              <td class="p-4">
-                <select id="grade-sub-1" class="border rounded-3 p-1">
+              <td class="p-5">Nguyễn Minh Khoa</td>
+              <td class="p-5">Tính tổng các số chẵn từ 1 đến N</td>
+              <td class="p-5">
+                <select id="grade-sub-1" class="border rounded p-2">
                   <option selected>PASS (3/3)</option>
                   <option>PASS (đã duyệt)</option>
                   <option>FAIL (cần sửa)</option>
                   <option>Đang chờ</option>
                 </select>
               </td>
-              <td class="p-4"><input id="comment-sub-1" class="border rounded-3 p-1" value="" placeholder="Nhận xét"></td>
-              <td class="p-4"><button type="button" data-save-grade="sub-1" class="fg-emphasis-primary fw-semibold">Lưu</button></td>
+              <td class="p-5"><input id="comment-sub-1" class="border rounded p-2" value="" placeholder="Nhận xét"></td>
+              <td class="p-5"><button type="button" data-save-grade="sub-1" class="fg-emphasis-primary fw-semibold">Lưu</button></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </main>
-  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" role="status" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-6 py-5 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>

@@ -1,7 +1,6 @@
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
-import { renderNavbar } from "../components/navbar.js";
 
 function hydrateAnalytics() {
   const struggleList = document.getElementById("struggle-list");
@@ -17,7 +16,7 @@ function hydrateAnalytics() {
               : "bg-success";
         return `
           <div>
-            <div class="d-flex justify-content-between text-xs fw-semibold mb-1">
+            <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
               <span>${escapeHtml(a.title)} (${escapeHtml(a.topic)})</span>
               <span class="${rate > 50 ? "fg-danger" : "fg-3"}">${rate}% sinh viên cần hỗ trợ</span>
             </div>
@@ -27,42 +26,37 @@ function hydrateAnalytics() {
           </div>
         `;
       })
-      .join("");
+      .join("") || '<p class="text-sm fg-3">Chưa có bài tập để phân tích.</p>';
   }
 
   const tbody = document.getElementById("submissions-log-body");
   if (tbody) {
-    tbody.innerHTML = db.submissions
+    tbody.innerHTML = (db.submissions || [])
       .map(
         (s) => `
           <tr>
-            <td class="p-4 fw-semibold">${escapeHtml(s.studentName)}</td>
-            <td class="p-4 fg-4">${escapeHtml(s.studentEmail)}</td>
-            <td class="p-4">${escapeHtml(s.assignmentTitle)}</td>
-            <td class="p-4 fw-bold ${String(s.status || "").includes("PASS") ? "fg-success" : "fg-danger"}">${escapeHtml(s.status)}</td>
-            <td class="p-4">
+            <td class="p-5 fw-semibold">${escapeHtml(s.studentName)}</td>
+            <td class="p-5 fg-4">${escapeHtml(s.studentEmail)}</td>
+            <td class="p-5">${escapeHtml(s.assignmentTitle)}</td>
+            <td class="p-5 fw-bold ${String(s.status || "").startsWith("PASS") ? "fg-success" : "fg-danger"}">${escapeHtml(s.status)}</td>
+            <td class="p-5">
               ${
                 s.pasteAlert
-                  ? `<span class="px-3 py-1 rounded-3 bg-subtle-danger fg-emphasis-danger fw-bold">⚠️ Cảnh báo Paste lớn</span>`
-                  : `<span class="px-3 py-1 rounded-3 bg-subtle-success fg-emphasis-success">Bình thường</span>`
+                  ? `<span class="px-3 py-1 rounded bg-subtle-danger fg-emphasis-danger fw-bold">⚠️ Cảnh báo Paste lớn</span>`
+                  : `<span class="px-3 py-1 rounded bg-subtle-success fg-emphasis-success">Bình thường</span>`
               }
             </td>
-            <td class="p-4 cs-fg-gray-400">${escapeHtml(s.time)}</td>
+            <td class="p-5 fg-4">${escapeHtml(s.time)}</td>
           </tr>
         `,
       )
-      .join("");
+      .join("") || '<tr><td colspan="6" class="p-6 text-sm fg-3">Chưa có bài nộp.</td></tr>';
   }
 }
 
-function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-}
-
 function boot() {
-  renderNavbar("lecturer", "teacher-analysis.html");
+  initLecturerNavigation("teacher-analysis.html");
   hydrateAnalytics();
-  bindEvents();
   safeCreateIcons();
 }
 

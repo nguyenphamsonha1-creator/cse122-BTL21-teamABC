@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { resolve, basename } from "node:path";
 
+import { NAV_ROUTES } from "../src/components/navbar.js";
+
 const ROOT = resolve(import.meta.dirname, "..");
 
 const CORE_PAGES = [
@@ -43,6 +45,29 @@ describe("Page structure & Vite assets", () => {
       expect(existsSync(resolve(ROOT, filename)), `missing ${filename}`).toBe(
         true,
       );
+    }
+  });
+
+  it("lecturer pages link to each other and to shared screens before scripts run", () => {
+    const teacherPages = CORE_PAGES.filter((page) => page.startsWith("teacher-"));
+    const routes = [
+      ...teacherPages,
+      "profile.html",
+      "notifications.html",
+      "settings.html",
+    ];
+    expect(NAV_ROUTES.lecturer.map(([url]) => url)).toEqual(routes);
+
+    for (const page of teacherPages) {
+      const html = readFileSync(resolve(ROOT, page), "utf8");
+      const nav = html.match(/<nav id="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+      const links = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+      expect(links.map(([, url]) => url), page).toEqual(routes);
+      expect(
+        links.filter(([, , attributes]) => attributes.includes('aria-current="page"'))
+          .map(([, url]) => url),
+        page,
+      ).toEqual([page]);
     }
   });
 

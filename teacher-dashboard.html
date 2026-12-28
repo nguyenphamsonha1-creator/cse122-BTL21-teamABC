@@ -9,166 +9,95 @@
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/teacher-dashboard.js"></script>
 </head>
-<body data-screen="teacher-dashboard" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
-  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+<body data-screen="teacher-dashboard" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-col">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40">
+    <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links cs-max-w-7xl mx-auto px-5 d-flex flex-wrap align-items-center gap-1 text-sm fg-3">
+      <a href="teacher-dashboard.html" aria-current="page" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition tab-active"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span></a>
+      <a href="teacher-problem-manage.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span></a>
+      <a href="teacher-test-case-build.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span></a>
+      <a href="teacher-grading.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span></a>
+      <a href="teacher-analysis.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span></a>
+      <a href="profile.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span></a>
+      <a href="notifications.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="bell" class="w-4 h-4"></i><span>Thông báo</span></a>
+      <a href="settings.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span></a>
+    </nav>
+  </header>
 
   <main id="app-root" class="flex-grow-1">
-    <div class="cs-max-w-7xl mx-auto px-5 py-7 cs-space-y-6">
-      <div class="bg-subtle-primary border cs-border-blue-200 rounded-7 p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
-        <div class="d-flex align-items-center gap-4">
+    <div class="page-shell cs-space-y-6">
+      <div class="bg-subtle-primary border cs-border-blue-200 rounded-7 p-6 d-flex flex-wrap align-items-center justify-content-between gap-5">
+        <div class="d-flex align-items-center gap-5">
           <span id="site-announcement" class="text-sm fw-medium fg-emphasis-primary">📢 Tuần 6: Mở bài tập thực hành Vòng lặp &amp; Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.</span>
         </div>
       </div>
 
-      <div class="bg-body rounded-9 border border-subtle p-7 sm:p-8 d-flex flex-column md:flex-row align-items-start md:align-items-center justify-content-between gap-7">
-        <div class="cs-max-w-2xl">
-          <span id="welcome-badge" class="d-inline-block text-xs fw-bold text-uppercase cs-tracking-wider px-4 py-1 rounded-4 cs-bg-gray-100 fg-2 mb-4">
-            Xin chào, TS. Trần Hoàng Nam (Giảng viên)
-          </span>
-          <h1 id="hero-title" class="text-2xl cs-sm-text-3xl cs-fw-800 fg-body mb-3">Làm chủ Tư duy Lập trình ngay trên Trình duyệt</h1>
-          <p id="hero-subtitle" class="fg-3 text-sm cs-leading-relaxed mb-6">Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.</p>
-          <div class="d-flex flex-wrap gap-4">
-            <button id="btn-interactive-lessons" type="button" class="px-5 py-4 bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold rounded-7 d-flex align-items-center gap-3">
-              <i data-lucide="play-circle" class="cs-w-4 cs-h-4"></i> Học bài tương tác
-            </button>
-            <button id="btn-open-ide" type="button" class="px-5 py-4 cs-bg-gray-900 cs-hover-bg-gray-800 fg-white text-sm fw-semibold rounded-7 d-flex align-items-center gap-3">
-              <i data-lucide="terminal" class="cs-w-4 cs-h-4"></i> Mở VS Code Web IDE
-            </button>
-          </div>
+      <header class="rounded-9 border border-subtle bg-body p-6 sm:p-9">
+        <h1 class="text-2xl cs-fw-800 fg-body cs-sm-text-3xl">Bảng điều khiển giảng viên</h1>
+        <p id="welcome-badge" class="mt-2 text-sm fg-3"></p>
+        <div class="mt-6 d-flex flex-wrap gap-3">
+          <a href="teacher-problem-manage.html" class="d-inline-flex align-items-center gap-3 rounded bg-primary px-6 py-3 text-sm fw-semibold fg-white cs-hover-bg-blue-700">
+            <i data-lucide="folder-kanban" class="cs-h-4 cs-w-4"></i> Quản lý bài tập
+          </a>
+          <a href="teacher-test-case-build.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">
+            <i data-lucide="list-checks" class="cs-h-4 cs-w-4"></i> Cấu hình bộ test
+          </a>
         </div>
+      </header>
 
-        <div class="w-100 cs-md-w-72 cs-bg-gray-050 rounded-7 p-5 border border-subtle cs-space-y-3">
-          <div class="d-flex align-items-center justify-content-between">
-            <span class="text-xs fw-bold fg-4 text-uppercase">Mục tiêu hôm nay</span>
-            <span class="text-xs fw-bold fg-success">2/3 bài</span>
-          </div>
-          <div class="w-100 cs-bg-gray-200 cs-h-2 rounded-pill overflow-hidden">
-            <div class="bg-success h-100 cs-w-2-3"></div>
-          </div>
-          <p class="text-xs fg-3">Hoàn thành thêm <strong>1 bài tập</strong> để giữ chuỗi học tập liên tục!</p>
+      <dl class="d-grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
+        <div class="rounded-7 border border-subtle bg-body p-6">
+          <dt class="text-sm fw-medium fg-3">Bài giảng</dt>
+          <dd id="lessons-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
         </div>
-      </div>
+        <div class="rounded-7 border border-subtle bg-body p-6">
+          <dt class="text-sm fw-medium fg-3">Bài tập</dt>
+          <dd id="assignments-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
+        </div>
+        <div class="rounded-7 border border-subtle bg-body p-6">
+          <dt class="text-sm fw-medium fg-3">Lượt nộp bài</dt>
+          <dd id="submissions-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
+        </div>
+        <div class="rounded-7 border border-subtle bg-body p-6">
+          <dt class="text-sm fw-medium fg-3">Tỷ lệ lượt nộp đạt</dt>
+          <dd id="pass-rate" class="mt-2 text-2xl fw-bold fg-body">—</dd>
+        </div>
+      </dl>
 
-      <div class="d-grid lg:grid-cols-3 gap-7">
-        <div class="cs-lg-col-span-2 cs-space-y-4">
-          <div class="d-flex align-items-center justify-content-between">
-            <h2 class="text-lg fw-bold fg-body">Lộ trình Bài giảng (<span id="lessons-count">2</span>)</h2>
+      <div class="d-grid lg:grid-cols-3 gap-9">
+        <div class="cs-space-y-4 cs-lg-col-span-2">
+          <h2 class="text-lg fw-bold fg-body">Bài giảng</h2>
+
+          <div id="lessons-grid" class="d-grid sm:grid-cols-2 gap-6">
+            <p class="text-sm fg-3">Đang tải bài giảng…</p>
           </div>
 
-          <div id="lessons-grid" class="d-grid sm:grid-cols-2 gap-5">
-            <div class="bg-body rounded-7 border border-subtle p-6 cs-hover-border-blue-400 cs-transition d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                  <span class="text-xs fw-semibold px-3 py-1 rounded-3 bg-subtle-primary fg-emphasis-primary">Cấu trúc lặp</span>
-                  <span class="cs-fs-11 px-3 py-1 rounded-pill cs-bg-purple-100 cs-fg-purple-700">
-                    Theme: RPG
-                  </span>
-                </div>
-                <h3 class="fw-bold fg-body mb-2">Bài 1: Vòng lặp for &amp; Tư duy tích lũy</h3>
-                <p class="text-xs fg-3 cs-line-clamp-2 mb-5">Khám phá cách sử dụng vòng lặp for để tính tổng, đếm phần tử và giải cứu Vương quốc Thuật toán.</p>
-              </div>
-              <button type="button" data-lesson-id="les-1" class="w-100 py-3 rounded cs-bg-gray-100 cs-hover-bg-blue-600 cs-hover-fg-white fg-1 text-xs fw-semibold cs-transition">
-                Vào học ngay &rarr;
-              </button>
-            </div>
-
-            <div class="bg-body rounded-7 border border-subtle p-6 cs-hover-border-blue-400 cs-transition d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                  <span class="text-xs fw-semibold px-3 py-1 rounded-3 bg-subtle-primary fg-emphasis-primary">Hàm</span>
-                  <span class="cs-fs-11 px-3 py-1 rounded-pill cs-bg-gray-100 fg-3">
-                    Theme: STANDARD
-                  </span>
-                </div>
-                <h3 class="fw-bold fg-body mb-2">Bài 2: Hàm (Function) &amp; Tham trị / Tham chiếu</h3>
-                <p class="text-xs fg-3 cs-line-clamp-2 mb-5">Chia nhỏ chương trình thành các module độc lập, dễ bảo trì và tái sử dụng.</p>
-              </div>
-              <button type="button" data-lesson-id="les-2" class="w-100 py-3 rounded cs-bg-gray-100 cs-hover-bg-blue-600 cs-hover-fg-white fg-1 text-xs fw-semibold cs-transition">
-                Vào học ngay &rarr;
-              </button>
-            </div>
-          </div>
-
-          <h2 class="text-lg fw-bold fg-body pt-3">Bài tập Thực hành (<span id="assignments-count">3</span>)</h2>
+          <h2 class="text-lg fw-bold fg-body pt-3">Bài tập thực hành</h2>
           <div id="assignments-list" class="bg-body rounded-7 border border-subtle cs-divide-y cs-divide-gray-100">
-            <div class="p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
-              <div>
-                <div class="d-flex align-items-center gap-3">
-                  <span class="fw-semibold text-sm fg-body">Tính tổng các số chẵn từ 1 đến N</span>
-                  <span class="cs-fs-11 px-3 py-1 rounded-3 fw-medium bg-subtle-success fg-emphasis-success">Dễ</span>
-                  <span class="cs-fs-11 text-uppercase px-2 py-1 rounded-3 cs-bg-gray-100 fg-3 font-monospace">python</span>
-                </div>
-                <p class="text-xs fg-4 mt-1">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
-              </div>
-              <button type="button" data-assignment-id="ass-1" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
-              </button>
-            </div>
-
-            <div class="p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
-              <div>
-                <div class="d-flex align-items-center gap-3">
-                  <span class="fw-semibold text-sm fg-body">Kiểm tra số nguyên tố</span>
-                  <span class="cs-fs-11 px-3 py-1 rounded-3 fw-medium bg-subtle-warning fg-emphasis-warning">Trung bình</span>
-                  <span class="cs-fs-11 text-uppercase px-2 py-1 rounded-3 cs-bg-gray-100 fg-3 font-monospace">cpp</span>
-                </div>
-                <p class="text-xs fg-4 mt-1">Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.</p>
-              </div>
-              <button type="button" data-assignment-id="ass-2" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
-              </button>
-            </div>
-
-            <div class="p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
-              <div>
-                <div class="d-flex align-items-center gap-3">
-                  <span class="fw-semibold text-sm fg-body">Tìm phần tử lớn thứ hai trong mảng</span>
-                  <span class="cs-fs-11 px-3 py-1 rounded-3 fw-medium bg-subtle-danger fg-emphasis-danger">Khó</span>
-                  <span class="cs-fs-11 text-uppercase px-2 py-1 rounded-3 cs-bg-gray-100 fg-3 font-monospace">cpp</span>
-                </div>
-                <p class="text-xs fg-4 mt-1">Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).</p>
-              </div>
-              <button type="button" data-assignment-id="ass-3" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
-              </button>
-            </div>
+            <p class="p-6 text-sm fg-3">Đang tải bài tập…</p>
           </div>
         </div>
 
-        <div class="cs-space-y-4">
+        <aside class="cs-space-y-4">
+          <h2 class="text-lg fw-bold fg-body">Theo dõi lớp học</h2>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="teacher-grading.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Chấm bài</a>
+            <a href="teacher-analysis.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Xem phân tích</a>
+          </div>
           <h2 class="text-lg fw-bold fg-body">Lịch học &amp; Phòng họp trực tuyến</h2>
-          <div class="bg-body rounded-7 border border-subtle p-5 cs-space-y-3">
+          <div class="bg-body rounded-7 border border-subtle p-6 cs-space-y-3">
             <div id="schedules-list" class="cs-space-y-3">
-              <div class="p-4 rounded cs-bg-gray-050 border border-subtle">
-                <div class="fw-semibold text-sm fg-body">Thực hành Lab 03: Vòng lặp &amp; Mảng</div>
-                <div class="text-xs fg-primary fw-medium mt-1 d-flex align-items-center gap-1">
-                  <i data-lucide="calendar" class="cs-w-3-5 cs-h-3-5"></i> Thứ 4, 14:00 - 16:30
-                </div>
-                <div class="text-xs fg-4 mt-1 d-flex align-items-center gap-1">
-                  <i data-lucide="video" class="cs-w-3-5 cs-h-3-5"></i> Phòng máy B204 / Zoom ID: 892 110 442
-                </div>
-              </div>
-
-              <div class="p-4 rounded cs-bg-gray-050 border border-subtle">
-                <div class="fw-semibold text-sm fg-body">Tư vấn đồ án &amp; Giải đáp thắc mắc</div>
-                <div class="text-xs fg-primary fw-medium mt-1 d-flex align-items-center gap-1">
-                  <i data-lucide="calendar" class="cs-w-3-5 cs-h-3-5"></i> Thứ 6, 20:00 - 21:00
-                </div>
-                <div class="text-xs fg-4 mt-1 d-flex align-items-center gap-1">
-                  <i data-lucide="video" class="cs-w-3-5 cs-h-3-5"></i> Online Google Meet
-                </div>
-              </div>
+              <p class="text-sm fg-3">Đang tải lịch học…</p>
             </div>
-            <button id="btn-join-online-class" type="button" class="w-100 py-3 bg-success cs-hover-bg-green-700 fg-white text-xs fw-semibold rounded d-flex align-items-center justify-content-center gap-2">
+            <button id="btn-join-online-class" type="button" class="w-100 py-3 bg-success cs-hover-bg-green-700 fg-white text-xs fw-semibold rounded d-flex align-items-center justify-content-center gap-3">
               <i data-lucide="video" class="cs-w-4 cs-h-4"></i> Tham gia Lớp học Online
             </button>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   </main>
 
-  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition">
+  <div id="toast" role="status" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-6 py-5 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition">
     <i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i>
     <span id="toast-msg">Thông báo</span>
   </div>
