@@ -31,6 +31,19 @@ AGENTS.md                     # Hướng dẫn & quy chuẩn dự án cho AI/con
 README.md                     # Hướng dẫn chạy nhanh
 ```
 
+## Development & Testing Commands
+
+```bash
+npm install      # Cài đặt dependencies
+npm run dev      # Chạy Vite dev server (proxy /api -> http://localhost:3000)
+npm test         # Chạy Vitest (tests/pages.test.js)
+npm run build    # Build multi-page production ra dist/
+npm run preview  # Xem trước bản build production
+```
+
+- `vite.config.js` tự động gom toàn bộ file `*.html` ở thư mục gốc làm entry points cho `build.rolldownOptions.input`.
+- `npm test` chạy `vitest run` kiểm tra tồn tại và quy chuẩn tài nguyên của cả 25 trang HTML.
+
 ## Pages design:
 
 Read files in 'docs/'
