@@ -5,121 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Phân tích năng lực — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/teacher-analysis.js"></script>
 </head>
-<body data-screen="teacher-analysis" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="bg-white border-b border-slate-200 lg:sticky lg:top-0 lg:z-40">
-    <div class="max-w-7xl mx-auto grid grid-cols-[1fr_auto] items-center gap-x-2 px-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-4">
-      <a href="index.html" class="flex min-w-0 items-center gap-2 py-3 text-inherit no-underline sm:gap-3">
-        <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-base tracking-tight sm:text-lg">CodeSkill</strong><small class="hidden xl:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
-      </a>
-      <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links col-span-2 row-start-2 flex min-w-0 flex-wrap gap-x-1 border-t border-slate-100 text-sm text-slate-600 lg:col-span-1 lg:row-start-1 lg:justify-center lg:border-0">
-        <a href="teacher-dashboard.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span></a>
-        <a href="teacher-problem-manage.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span></a>
-        <a href="teacher-test-case-build.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span></a>
-        <a href="teacher-grading.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span></a>
-        <a href="teacher-analysis.html" aria-current="page" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors tab-active"><i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span></a>
-        <a href="profile.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span></a>
-        <a href="notifications.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="bell" class="w-4 h-4"></i><span>Thông báo</span></a>
-        <a href="settings.html" class="px-3 py-4 flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-slate-900"><i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span></a>
-      </nav>
-      <div class="col-start-2 row-start-1 flex items-center gap-1 sm:gap-2 lg:col-start-3">
-        <select id="role-switcher" aria-label="Vai trò demo" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option>
-          <option value="lecturer" selected>Vai trò: Giảng viên</option>
-          <option value="guest">Vai trò: Khách</option>
-          <option value="admin">Vai trò: Quản trị viên</option>
-        </select>
-        <button id="logout-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
-      </div>
-    </div>
+<body data-screen="teacher-analysis" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-col">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40">
+    <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links cs-max-w-7xl mx-auto px-5 d-flex flex-wrap align-items-center gap-1 text-sm fg-3">
+      <a href="teacher-dashboard.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span></a>
+      <a href="teacher-problem-manage.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span></a>
+      <a href="teacher-test-case-build.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span></a>
+      <a href="teacher-grading.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span></a>
+      <a href="teacher-analysis.html" aria-current="page" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition tab-active"><i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span></a>
+      <a href="profile.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span></a>
+      <a href="notifications.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="bell" class="w-4 h-4"></i><span>Thông báo</span></a>
+      <a href="settings.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span></a>
+    </nav>
   </header>
 
-  <main id="app-root" class="flex-1">
-    <div class="page-shell space-y-6">
-      <header class="flex flex-wrap items-center justify-between gap-4">
+  <main id="app-root" class="flex-grow-1">
+    <div class="page-shell cs-space-y-6">
+      <header class="d-flex flex-wrap align-items-center justify-content-between gap-6">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">Phân tích tiến độ lớp</h1>
-          <p class="mt-1 text-sm text-slate-600">Theo dõi bài tập sinh viên gặp khó khăn, kết quả nộp bài và cảnh báo dán mã.</p>
+          <h1 class="text-2xl cs-fw-800 fg-body cs-sm-text-3xl">Phân tích tiến độ lớp</h1>
+          <p class="mt-2 text-sm fg-3">Theo dõi bài tập sinh viên gặp khó khăn, kết quả nộp bài và cảnh báo dán mã.</p>
         </div>
-        <a href="teacher-grading.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Đến trang chấm bài</a>
+        <a href="teacher-grading.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Đến trang chấm bài</a>
       </header>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
-        <h2 class="font-bold text-base text-slate-900 mb-4">Tỷ lệ sinh viên cần hỗ trợ theo bài tập</h2>
-        <div id="struggle-list" class="space-y-4">
+      <div class="bg-body rounded-9 border border-subtle p-6 sm:p-9">
+        <h2 class="fw-bold text-body fg-body mb-6">Tỷ lệ sinh viên cần hỗ trợ theo bài tập</h2>
+        <div id="struggle-list" class="cs-space-y-4">
           <div>
-            <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-xs font-semibold">
+            <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
               <span>Tính tổng các số chẵn từ 1 đến N (Cấu trúc lặp)</span>
-              <span class="text-slate-600">18% sinh viên cần hỗ trợ</span>
+              <span class="fg-3">18% sinh viên cần hỗ trợ</span>
             </div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-              <div class="h-full bg-emerald-500" style="width: 18%"></div>
+            <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
+              <div class="h-100 bg-success" style="width: 18%"></div>
             </div>
           </div>
           <div>
-            <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-xs font-semibold">
+            <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
               <span>Kiểm tra số nguyên tố (Hàm)</span>
-              <span class="text-slate-600">46% sinh viên cần hỗ trợ</span>
+              <span class="fg-3">46% sinh viên cần hỗ trợ</span>
             </div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-              <div class="h-full bg-amber-500" style="width: 46%"></div>
+            <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
+              <div class="h-100 cs-bg-amber-500" style="width: 46%"></div>
             </div>
           </div>
           <div>
-            <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-xs font-semibold">
+            <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
               <span>Tìm phần tử lớn thứ hai trong mảng (Mảng 1 chiều)</span>
-              <span class="text-rose-600">68% sinh viên cần hỗ trợ</span>
+              <span class="fg-danger">68% sinh viên cần hỗ trợ</span>
             </div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-              <div class="h-full bg-rose-500" style="width: 68%"></div>
+            <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
+              <div class="h-100 bg-danger" style="width: 68%"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
-        <h2 id="submission-log" class="font-bold text-base text-slate-900 mb-4">Nhật ký nộp bài và cảnh báo</h2>
+      <div class="bg-body rounded-9 border border-subtle p-6 sm:p-9">
+        <h2 id="submission-log" class="fw-bold text-body fg-body mb-6">Nhật ký nộp bài và cảnh báo</h2>
         <div class="overflow-x-auto">
-          <table aria-labelledby="submission-log" class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+          <table aria-labelledby="submission-log" class="w-100 text-start text-xs">
+            <thead class="cs-bg-gray-050 fg-3 border-bottom border-subtle">
               <tr>
-                <th scope="col" class="p-3">Sinh viên</th>
-                <th scope="col" class="p-3">Email trường</th>
-                <th scope="col" class="p-3">Bài tập</th>
-                <th scope="col" class="p-3">Kết quả chấm</th>
-                <th scope="col" class="p-3">Cảnh báo dán mã</th>
-                <th scope="col" class="p-3">Thời gian</th>
+                <th scope="col" class="p-5">Sinh viên</th>
+                <th scope="col" class="p-5">Email trường</th>
+                <th scope="col" class="p-5">Bài tập</th>
+                <th scope="col" class="p-5">Kết quả chấm</th>
+                <th scope="col" class="p-5">Cảnh báo dán mã</th>
+                <th scope="col" class="p-5">Thời gian</th>
               </tr>
             </thead>
-            <tbody id="submissions-log-body" class="divide-y divide-slate-100">
+            <tbody id="submissions-log-body" class="cs-divide-y cs-divide-gray-100">
               <tr>
-                <td class="p-3 font-semibold">Nguyễn Minh Khoa</td>
-                <td class="p-3 text-slate-500">khoa.nm24@sv.edu.vn</td>
-                <td class="p-3">Tính tổng các số chẵn từ 1 đến N</td>
-                <td class="p-3 font-bold text-emerald-600">PASS (3/3)</td>
-                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Bình thường</span></td>
-                <td class="p-3 text-slate-400">10 phút trước</td>
+                <td class="p-5 fw-semibold">Nguyễn Minh Khoa</td>
+                <td class="p-5 fg-4">khoa.nm24@sv.edu.vn</td>
+                <td class="p-5">Tính tổng các số chẵn từ 1 đến N</td>
+                <td class="p-5 fw-bold fg-success">PASS (3/3)</td>
+                <td class="p-5"><span class="px-3 py-1 rounded bg-subtle-success fg-emphasis-success">Bình thường</span></td>
+                <td class="p-5 fg-4">10 phút trước</td>
               </tr>
               <tr>
-                <td class="p-3 font-semibold">Lê Thu Hà</td>
-                <td class="p-3 text-slate-500">ha.lt24@sv.edu.vn</td>
-                <td class="p-3">Kiểm tra số nguyên tố</td>
-                <td class="p-3 font-bold text-rose-600">FAIL (1/3)</td>
-                <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Bình thường</span></td>
-                <td class="p-3 text-slate-400">25 phút trước</td>
+                <td class="p-5 fw-semibold">Lê Thu Hà</td>
+                <td class="p-5 fg-4">ha.lt24@sv.edu.vn</td>
+                <td class="p-5">Kiểm tra số nguyên tố</td>
+                <td class="p-5 fw-bold fg-danger">FAIL (1/3)</td>
+                <td class="p-5"><span class="px-3 py-1 rounded bg-subtle-success fg-emphasis-success">Bình thường</span></td>
+                <td class="p-5 fg-4">25 phút trước</td>
               </tr>
               <tr>
-                <td class="p-3 font-semibold">Phạm Quốc Anh</td>
-                <td class="p-3 text-slate-500">anh.pq24@sv.edu.vn</td>
-                <td class="p-3">Tìm phần tử lớn thứ hai trong mảng</td>
-                <td class="p-3 font-bold text-emerald-600">PASS (2/2)</td>
-                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">⚠️ Cảnh báo Paste lớn</span></td>
-                <td class="p-3 text-slate-400">1 giờ trước</td>
+                <td class="p-5 fw-semibold">Phạm Quốc Anh</td>
+                <td class="p-5 fg-4">anh.pq24@sv.edu.vn</td>
+                <td class="p-5">Tìm phần tử lớn thứ hai trong mảng</td>
+                <td class="p-5 fw-bold fg-success">PASS (2/2)</td>
+                <td class="p-5"><span class="px-3 py-1 rounded bg-subtle-danger fg-emphasis-danger fw-bold">⚠️ Cảnh báo Paste lớn</span></td>
+                <td class="p-5 fg-4">1 giờ trước</td>
               </tr>
             </tbody>
           </table>
@@ -127,6 +111,6 @@
       </div>
     </div>
   </main>
-  <div id="toast" role="status" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  <div id="toast" role="status" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-6 py-5 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>

@@ -7,14 +7,14 @@ import { escapeHtml } from "../lib/ui.js";
 function renderPublishedLessons() {
   const list = document.getElementById("published-lessons");
   list.innerHTML = db.lessons.slice().reverse().map((lesson) => `
-    <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+    <li class="d-flex flex-wrap align-items-center justify-content-between gap-3 rounded-7 border border-subtle cs-bg-gray-050 p-5">
       <div>
-        <p class="font-semibold text-slate-900">${escapeHtml(lesson.title)}</p>
-        <p class="mt-1 text-xs text-slate-600">${escapeHtml([lessonCourseName(lesson.course), lesson.chapter || lesson.topic].filter(Boolean).join(" · "))}</p>
+        <p class="fw-semibold fg-body">${escapeHtml(lesson.title)}</p>
+        <p class="mt-2 text-xs fg-3">${escapeHtml([lessonCourseName(lesson.course), lesson.chapter || lesson.topic].filter(Boolean).join(" · "))}</p>
       </div>
-      <span class="text-xs font-medium text-slate-600">${lesson.isPublic ? "Khách xem được" : "Chỉ trong lớp"}</span>
+      <span class="text-xs fw-medium fg-3">${lesson.isPublic ? "Khách xem được" : "Chỉ trong lớp"}</span>
     </li>
-  `).join("") || '<li class="text-sm text-slate-600">Chưa có bài giảng.</li>';
+  `).join("") || '<li class="text-sm fg-3">Chưa có bài giảng.</li>';
 }
 
 export function initLessonStudio() {
@@ -55,10 +55,10 @@ export function initLessonStudio() {
     orderList.innerHTML = active.map((section, index) => {
       const name = LESSON_SECTIONS[section];
       const button = (direction, symbol, boundary) =>
-        `<button type="button" data-move="${direction}" aria-label="Đưa ${name} ${direction < 0 ? "lên" : "xuống"}" class="rounded-lg border border-slate-200 bg-white px-3 py-1 hover:bg-slate-100 disabled:opacity-40" ${boundary ? "disabled" : ""}>${symbol}</button>`;
-      return `<li data-section="${section}" class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-2">
-        <span><strong class="mr-2 text-blue-700">Phần ${index + 1}</strong>${name}</span>
-        <span class="flex gap-1">${button(-1, "↑", index === 0)}${button(1, "↓", index === active.length - 1)}</span>
+        `<button type="button" data-move="${direction}" aria-label="Đưa ${name} ${direction < 0 ? "lên" : "xuống"}" class="rounded border border-subtle bg-body px-5 py-2 cs-hover-bg-gray-100 cs-disabled-opacity" ${boundary ? "disabled" : ""}>${symbol}</button>`;
+      return `<li data-section="${section}" class="d-flex align-items-center justify-content-between gap-3 rounded border border-subtle bg-body p-3">
+        <span><strong class="me-3 fg-emphasis-primary">Phần ${index + 1}</strong>${name}</span>
+        <span class="d-flex gap-2">${button(-1, "↑", index === 0)}${button(1, "↓", index === active.length - 1)}</span>
       </li>`;
     }).join("");
   }

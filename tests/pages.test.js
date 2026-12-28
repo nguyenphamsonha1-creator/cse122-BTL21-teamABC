@@ -122,4 +122,23 @@ describe("Page structure & Vite assets", () => {
       expect(statSync(fullPath).size, `empty ${relPath}`).toBeGreaterThan(0);
     }
   });
+
+  it("auth and error pages have no hidden navbar or inline role/logout handlers", () => {
+    const NO_NAVBAR_PAGES = [
+      "index.html",
+      "login.html",
+      "register.html",
+      "forgot-password.html",
+      "403.html",
+      "404.html",
+    ];
+
+    for (const filename of NO_NAVBAR_PAGES) {
+      const html = readFileSync(resolve(ROOT, filename), "utf8");
+      expect(html, `${filename} still has #navbar`).not.toMatch(/id=["']navbar["']/i);
+      expect(html, `${filename} still has inline quickSwitchRole/logout`).not.toMatch(
+        /on(?:change|click)=["'](?:quickSwitchRole|logout)/i,
+      );
+    }
+  });
 });

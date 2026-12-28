@@ -10,22 +10,22 @@ function renderGradingTable() {
     .map(
       (s) => `
         <tr>
-          <td class="p-3">${escapeHtml(s.studentName)}</td>
-          <td class="p-3">${escapeHtml(s.assignmentTitle)}</td>
-          <td class="p-3">
-            <select id="grade-${escapeHtml(s.id)}" aria-label="Kết quả của ${escapeHtml(s.studentName)}" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5">
+          <td class="p-5">${escapeHtml(s.studentName)}</td>
+          <td class="p-5">${escapeHtml(s.assignmentTitle)}</td>
+          <td class="p-5">
+            <select id="grade-${escapeHtml(s.id)}" aria-label="Kết quả của ${escapeHtml(s.studentName)}" class="rounded border cs-border-gray-300 bg-body px-3 py-3">
               <option ${String(s.status || "").startsWith("PASS") ? "selected" : ""}>${escapeHtml(s.status)}</option>
               <option>PASS (đã duyệt)</option>
               <option>FAIL (cần sửa)</option>
               <option>Đang chờ</option>
             </select>
           </td>
-          <td class="p-3"><input id="comment-${escapeHtml(s.id)}" aria-label="Nhận xét cho ${escapeHtml(s.studentName)}" class="rounded-lg border border-slate-300 px-2 py-1.5" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
-          <td class="p-3"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="rounded-lg bg-blue-50 px-3 py-1.5 font-semibold text-blue-700 hover:bg-blue-100">Lưu</button></td>
+          <td class="p-5"><input id="comment-${escapeHtml(s.id)}" aria-label="Nhận xét cho ${escapeHtml(s.studentName)}" class="rounded border cs-border-gray-300 px-3 py-3" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
+          <td class="p-5"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="rounded bg-subtle-primary px-5 py-3 fw-semibold fg-emphasis-primary cs-hover-bg-gray-100">Lưu</button></td>
         </tr>
       `,
     )
-    .join("") || '<tr><td colspan="5" class="p-4 text-slate-600">Chưa có bài nộp.</td></tr>';
+    .join("") || '<tr><td colspan="5" class="p-6 fg-3">Chưa có bài nộp.</td></tr>';
 }
 
 function saveGrade(id) {
