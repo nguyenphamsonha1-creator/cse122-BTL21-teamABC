@@ -31,7 +31,7 @@ function bindEvents(role) {
 
 function boot() {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-  renderNavbar(role);
+  renderNavbar(role, "notifications.html");
   hydrateNotifications();
   bindEvents(role);
   safeCreateIcons();
