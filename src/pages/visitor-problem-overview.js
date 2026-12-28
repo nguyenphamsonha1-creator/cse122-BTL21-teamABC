@@ -28,6 +28,61 @@ function openAssignmentInIDE(id) {
 
 
 
+function renderOverviewStats() {
+  const statsEl = document.getElementById("overview-stats");
+  if (!statsEl) return;
+  const publicAssignments = db.assignments.filter((a) => a.isPublic);
+  const pythonCount = publicAssignments.filter(
+    (a) => String(a.language || "").toLowerCase() === "python",
+  ).length;
+  const topicCount = new Set(
+    db.assignments.map((a) => a.topic).filter(Boolean),
+  ).size;
+  const feedbackCount = Array.isArray(db.feedbacks) ? db.feedbacks.length : 0;
+  const stats = [
+    { value: pythonCount, label: "Bài Python công khai" },
+    { value: db.lessons.length, label: "Bài giảng" },
+    { value: topicCount, label: "Chủ đề nền tảng" },
+    { value: feedbackCount, label: "Góp ý chủ đề" },
+  ];
+  statsEl.innerHTML = stats
+    .map(
+      (s) => `
+        <div class="bg-body rounded-7 border border-subtle p-5">
+          <div class="text-2xl fw-bold fg-body">${s.value}</div>
+          <div class="text-xs fg-4 mt-1">${escapeHtml(s.label)}</div>
+        </div>
+      `,
+    )
+    .join("");
+}
+
+function renderTopicCatalog() {
+  const grid = document.getElementById("topics-grid");
+  if (!grid) return;
+  const topics = [];
+  db.assignments.forEach((a) => {
+    if (a.topic && !topics.includes(a.topic)) topics.push(a.topic);
+  });
+  if (!topics.length) {
+    grid.innerHTML = '<p class="text-sm fg-4">Chưa có chủ đề nào.</p>';
+    return;
+  }
+  grid.innerHTML = topics
+    .map((topic) => {
+      const count = db.assignments.filter(
+        (a) => a.topic === topic && a.isPublic,
+      ).length;
+      return `
+        <div class="bg-body rounded-7 border border-subtle p-5">
+          <strong class="text-sm fg-body">${escapeHtml(topic)}</strong>
+          <p class="text-xs fg-4 mt-1">${count} bài tập công khai</p>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 function hydrateVisitorOverview() {
   const visibleLessons = db.lessons.filter((l) => l.isPublic);
   const visibleAssignments = db.assignments.filter((a) => a.isPublic);
@@ -117,6 +172,8 @@ function bindEvents() {
 function boot() {
   renderNavbar("guest", "visitor-problem-overview.html");
   hydrateVisitorOverview();
+  renderOverviewStats();
+  renderTopicCatalog();
   bindEvents();
   safeCreateIcons();
 }
