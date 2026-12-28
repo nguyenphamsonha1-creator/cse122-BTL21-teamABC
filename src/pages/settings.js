@@ -30,7 +30,7 @@ function bindEvents(role) {
 
 function boot() {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-  renderNavbar(role);
+  renderNavbar(role, "settings.html");
   bindEvents(role);
   safeCreateIcons();
 }

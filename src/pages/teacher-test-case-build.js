@@ -1,7 +1,7 @@
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession } from "../lib/session.js";
 
 let selectedAssignmentId = db.assignments[0]?.id || "";
@@ -22,14 +22,14 @@ function hydrateTestCases() {
 
   if (!ass) {
     if (subtitle) subtitle.textContent = "Chưa có bài tập nào trong hệ thống.";
-    if (emptyState) emptyState.classList.remove("hidden");
-    if (workspace) workspace.classList.add("hidden");
+    if (emptyState) emptyState.classList.remove("d-none");
+    if (workspace) workspace.classList.add("d-none");
     return;
   }
 
   selectedAssignmentId = ass.id;
-  if (emptyState) emptyState.classList.add("hidden");
-  if (workspace) workspace.classList.remove("hidden");
+  if (emptyState) emptyState.classList.add("d-none");
+  if (workspace) workspace.classList.remove("d-none");
   if (subtitle) {
     subtitle.textContent = `Thêm test case cho bài tập đang chọn: ${ass.title}`;
   }
@@ -53,7 +53,7 @@ function hydrateTestCases() {
     listEl.innerHTML = testCases
       .map(
         (tc, i) =>
-          `<li class="p-3 bg-slate-50 rounded-lg text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`,
+          `<li class="p-5 cs-bg-gray-050 rounded text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`,
       )
       .join("");
   }
@@ -81,8 +81,6 @@ function addTestCase(e) {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   const select = document.getElementById("tc-assignment-select");
   if (select) {
     select.addEventListener("change", (e) => {
@@ -97,6 +95,7 @@ function bindEvents() {
 }
 
 function boot() {
+  initLecturerNavigation("teacher-test-case-build.html");
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;

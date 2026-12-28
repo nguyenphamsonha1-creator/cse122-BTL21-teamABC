@@ -1,4 +1,4 @@
-import DEFAULT_DB from "/db.json" with { type: "json" };
+import DEFAULT_DB from "../../db.json" with { type: "json" };
 
 export const DB_STORAGE_KEY = "codeskill_db_v1";
 
@@ -19,7 +19,10 @@ try {
 export function saveDB() {
   try {
     localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
-  } catch (e) {}
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export { DEFAULT_DB, db };

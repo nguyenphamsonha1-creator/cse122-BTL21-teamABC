@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { resolve, basename } from "node:path";
 
+import { NAV_ROUTES } from "../src/components/navbar.js";
+
 const ROOT = resolve(import.meta.dirname, "..");
 
 const CORE_PAGES = [
@@ -43,6 +45,29 @@ describe("Page structure & Vite assets", () => {
       expect(existsSync(resolve(ROOT, filename)), `missing ${filename}`).toBe(
         true,
       );
+    }
+  });
+
+  it("lecturer pages link to each other and to shared screens before scripts run", () => {
+    const teacherPages = CORE_PAGES.filter((page) => page.startsWith("teacher-"));
+    const routes = [
+      ...teacherPages,
+      "profile.html",
+      "notifications.html",
+      "settings.html",
+    ];
+    expect(NAV_ROUTES.lecturer.map(([url]) => url)).toEqual(routes);
+
+    for (const page of teacherPages) {
+      const html = readFileSync(resolve(ROOT, page), "utf8");
+      const nav = html.match(/<nav id="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+      const links = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+      expect(links.map(([, url]) => url), page).toEqual(routes);
+      expect(
+        links.filter(([, , attributes]) => attributes.includes('aria-current="page"'))
+          .map(([, url]) => url),
+        page,
+      ).toEqual([page]);
     }
   });
 
@@ -95,6 +120,25 @@ describe("Page structure & Vite assets", () => {
       const fullPath = resolve(ROOT, relPath);
       expect(existsSync(fullPath), `missing ${relPath}`).toBe(true);
       expect(statSync(fullPath).size, `empty ${relPath}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("auth and error pages have no hidden navbar or inline role/logout handlers", () => {
+    const NO_NAVBAR_PAGES = [
+      "index.html",
+      "login.html",
+      "register.html",
+      "forgot-password.html",
+      "403.html",
+      "404.html",
+    ];
+
+    for (const filename of NO_NAVBAR_PAGES) {
+      const html = readFileSync(resolve(ROOT, filename), "utf8");
+      expect(html, `${filename} still has #navbar`).not.toMatch(/id=["']navbar["']/i);
+      expect(html, `${filename} still has inline quickSwitchRole/logout`).not.toMatch(
+        /on(?:change|click)=["'](?:quickSwitchRole|logout)/i,
+      );
     }
   });
 });
