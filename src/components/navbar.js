@@ -60,7 +60,7 @@ export function renderNavbar(role, activeUrl = "") {
         <span class="cs-w-9 cs-h-9 rounded bg-primary fg-white d-flex align-items-center justify-content-center fw-bold text-lg">&lt;/&gt;</span>
         <span><strong class="cs-fw-800 text-lg cs-tracking-tight">Codeskill</strong><small class="d-none sm:d-inline-block ms-3 text-xs px-3 py-1 rounded-pill bg-subtle-primary fg-emphasis-primary fw-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" aria-label="${lecturer ? "Điều hướng giảng viên" : "Điều hướng chính"}" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 ${lecturer ? "order-3 order-xl-0 w-100 flex-xl-grow-1" : "sm:gap-4"}">
+      <nav id="nav-links" aria-label="${lecturer ? "Điều hướng giảng viên" : "Điều hướng chính"}" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 ${lecturer ? "cs-lecturer-nav" : "sm:gap-4"}">
         ${linksHtml}
       </nav>
       <div class="d-flex align-items-center gap-3">

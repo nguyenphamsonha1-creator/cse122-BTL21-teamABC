@@ -9,17 +9,17 @@
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/teacher-problem-manage.js"></script>
 </head>
-<body data-screen="teacher-problem-manage" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-col">
+<body data-screen="teacher-problem-manage" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
   <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40">
     <nav id="nav-links" aria-label="Điều hướng giảng viên" class="nav-links cs-max-w-7xl mx-auto px-5 d-flex flex-wrap align-items-center gap-1 text-sm fg-3">
-      <a href="teacher-dashboard.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span></a>
-      <a href="teacher-problem-manage.html" aria-current="page" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition tab-active"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Quản lý bài tập</span></a>
-      <a href="teacher-test-case-build.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="list-checks" class="w-4 h-4"></i><span>Bộ test</span></a>
-      <a href="teacher-grading.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Chấm bài</span></a>
-      <a href="teacher-analysis.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="chart-no-axes-column" class="w-4 h-4"></i><span>Phân tích</span></a>
-      <a href="profile.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="user" class="w-4 h-4"></i><span>Hồ sơ</span></a>
-      <a href="notifications.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="bell" class="w-4 h-4"></i><span>Thông báo</span></a>
-      <a href="settings.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span></a>
+      <a href="teacher-dashboard.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="layout-dashboard" class="cs-w-4 cs-h-4"></i><span>Tổng quan</span></a>
+      <a href="teacher-problem-manage.html" aria-current="page" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition tab-active"><i data-lucide="folder-kanban" class="cs-w-4 cs-h-4"></i><span>Quản lý bài tập</span></a>
+      <a href="teacher-test-case-build.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="list-checks" class="cs-w-4 cs-h-4"></i><span>Bộ test</span></a>
+      <a href="teacher-grading.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="clipboard-check" class="cs-w-4 cs-h-4"></i><span>Chấm bài</span></a>
+      <a href="teacher-analysis.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="chart-no-axes-column" class="cs-w-4 cs-h-4"></i><span>Phân tích</span></a>
+      <a href="profile.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="user" class="cs-w-4 cs-h-4"></i><span>Hồ sơ</span></a>
+      <a href="notifications.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="bell" class="cs-w-4 cs-h-4"></i><span>Thông báo</span></a>
+      <a href="settings.html" class="px-5 py-6 d-flex align-items-center gap-3 text-nowrap cs-transition cs-hover-fg-gray-900"><i data-lucide="settings" class="cs-w-4 cs-h-4"></i><span>Cài đặt</span></a>
     </nav>
   </header>
 
@@ -144,7 +144,7 @@
       </section>
 
       <div class="bg-body rounded-9 border border-subtle p-6 sm:p-9 cs-space-y-4">
-        <h2 class="fw-bold text-body fg-body">Tạo bài tập lập trình và bộ test</h2>
+        <h2 class="fw-bold text-lg fg-body">Tạo bài tập lập trình và bộ test</h2>
         <form id="create-assignment-form" class="cs-space-y-3 text-sm">
           <div>
             <label for="lec-ass-title" class="d-block fw-semibold mb-2">Tên bài tập *</label>
@@ -199,7 +199,7 @@
       </div>
 
       <div class="bg-body rounded-9 border border-subtle p-6 sm:p-9">
-        <h2 id="assignment-list" class="mb-5 cs-scroll-mt-20 text-body fw-bold fg-body">Bài tập hiện có</h2>
+        <h2 id="assignment-list" class="mb-5 cs-scroll-mt-20 text-lg fw-bold fg-body">Bài tập hiện có</h2>
         <div class="overflow-x-auto">
           <table aria-labelledby="assignment-list" class="w-100 text-start text-xs">
             <thead class="cs-bg-gray-050 fg-3 border-bottom border-subtle">

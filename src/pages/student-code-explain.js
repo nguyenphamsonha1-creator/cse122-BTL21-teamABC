@@ -1,9 +1,12 @@
+import { lessonCourseName } from "../lib/lessons.js";
+import { initLessonSections } from "./lesson-sections.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
-import { renderNavbar } from "../components/navbar.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+
+let renderLessonSections;
 
 let state = {
   selectedLessonId: db.lessons[0]?.id || "les-1",
@@ -22,29 +25,38 @@ function restoreSession() {
   }
 }
 
+function getVisibleLessons() {
+  return localStorage.getItem(ACTIVE_ROLE_KEY) === "guest"
+    ? db.lessons.filter((lesson) => lesson.isPublic)
+    : db.lessons;
+}
 
 function getCurrentLesson() {
-  return (
-    db.lessons.find((l) => l.id === state.selectedLessonId) ||
-    db.lessons[0] ||
-    null
-  );
+  const lessons = getVisibleLessons();
+  return lessons.find((lesson) => lesson.id === state.selectedLessonId) || lessons[0] || null;
 }
 
 function renderSidebar(currentLesson) {
   const sidebar = document.getElementById("lesson-sidebar");
-  if (!sidebar) return;
-  sidebar.innerHTML = db.lessons
-    .map(
-      (l) => `
-        <button type="button" data-lesson-id="${escapeHtml(l.id)}"
-          class="w-100 text-start p-5 rounded-7 border cs-transition ${currentLesson && l.id === currentLesson.id ? "bg-primary fg-white border-primary shadow-sm" : "bg-body fg-1 border-subtle cs-hover-border-blue-300"}">
-          <div class="cs-fs-11 cs-opacity-80 mb-1">${escapeHtml(l.topic)} • Theme ${escapeHtml(String(l.theme || "standard").toUpperCase())}</div>
-          <div class="fw-bold text-sm">${escapeHtml(l.title)}</div>
-        </button>
-      `,
-    )
-    .join("");
+  const byCourse = Map.groupBy(getVisibleLessons(), (lesson) => lessonCourseName(lesson.course));
+  sidebar.innerHTML = Array.from(byCourse, ([course, lessons]) => `
+    <section class="cs-space-y-2">
+      <h3 class="text-sm fw-bold fg-1">${escapeHtml(course)}</h3>
+      ${Array.from(Map.groupBy(lessons, (lesson) => lesson.chapter || ""), ([chapter, chapterLessons]) => `
+        <div class="cs-space-y-2">
+          ${chapter ? `<p class="text-xs fw-semibold fg-3">${escapeHtml(chapter)}</p>` : ""}
+          ${chapterLessons.map((lesson) => {
+            const active = lesson.id === currentLesson?.id;
+            return `<button type="button" data-lesson-id="${escapeHtml(lesson.id)}" aria-current="${active ? "true" : "false"}"
+              class="w-100 rounded-7 border p-5 text-start cs-transition ${active ? "border-primary bg-primary fg-white" : "border-subtle bg-body fg-1 cs-hover-border-blue-300"}">
+              <span class="d-block text-sm fw-bold">${escapeHtml(lesson.title)}</span>
+              ${lesson.topic ? `<span class="mt-2 d-block text-xs opacity-100">${escapeHtml(lesson.topic)}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+      `).join("")}
+    </section>
+  `).join("");
 }
 
 function renderDebugSteps(lesson) {
@@ -67,7 +79,7 @@ function renderDebugSteps(lesson) {
           <div data-step-index="${idx}" class="cs-cursor-pointer p-4 rounded border text-xs cs-transition ${idx === state.activeDebugStep ? "bg-subtle-primary border-primary fw-semibold fg-emphasis-primary" : "cs-bg-gray-050 border-subtle fg-3 cs-hover-bg-gray-100"}">
             <div class="d-flex align-items-center justify-content-between">
               <code class="fg-emphasis-primary fw-bold">Dòng ${item.line}: ${escapeHtml(item.code)}</code>
-              <span class="cs-fs-10 px-3 py-1 rounded-3 bg-body border border-subtle font-monospace">${escapeHtml(item.state)}</span>
+              <span class="cs-fs-10 px-3 py-1 rounded bg-body border border-subtle font-monospace">${escapeHtml(item.state)}</span>
             </div>
           </div>
         `,
@@ -91,7 +103,7 @@ function renderQuestions() {
       (q) => `
         <div class="p-4 rounded cs-bg-gray-050 text-xs cs-space-y-1">
           <div class="fw-bold fg-1">${escapeHtml(q.author)}: <span class="fw-normal">${escapeHtml(q.text)}</span></div>
-          ${q.reply ? `<div class="fg-emphasis-primary ps-3 cs-border-s-2 border-primary"><strong>GV trả lời:</strong> ${escapeHtml(q.reply)}</div>` : `<div class="cs-fg-gray-400 fst-italic">Đang chờ giảng viên phản hồi...</div>`}
+          ${q.reply ? `<div class="fg-emphasis-primary ps-3 cs-border-s-2 border-primary"><strong>GV trả lời:</strong> ${escapeHtml(q.reply)}</div>` : `<div class="fg-4 fst-italic">Đang chờ giảng viên phản hồi...</div>`}
         </div>
       `,
     )
@@ -101,32 +113,33 @@ function renderQuestions() {
 function hydrateLesson() {
   const lesson = getCurrentLesson();
   renderSidebar(lesson);
+  document.getElementById("lesson-reader").hidden = !lesson;
+  document.getElementById("no-lessons").hidden = !!lesson;
   renderQuestions();
   if (!lesson) return;
 
   const isRPG = lesson.theme === "rpg";
   const banner = document.getElementById("lesson-banner");
   if (banner) {
-    banner.className = `rounded-9 p-7 border ${isRPG ? "cs-bg-gradient-rpg fg-white cs-border-purple-700" : "bg-body fg-body border-subtle"}`;
+    banner.className = `rounded-9 p-9 border ${isRPG ? "cs-bg-gradient-rpg fg-white cs-border-purple-700" : "bg-body fg-body border-subtle"}`;
   }
 
   const badge = document.getElementById("lesson-theme-badge");
   if (badge) {
-    badge.className = `text-xs fw-bold px-4 py-1 rounded-pill ${isRPG ? "cs-bg-amber-400 cs-fg-gray-950" : "bg-subtle-primary fg-emphasis-primary"}`;
+    badge.className = `text-xs fw-bold px-4 py-2 rounded-pill ${isRPG ? "cs-bg-amber-400 cs-fg-gray-950" : "bg-subtle-primary fg-emphasis-primary"}`;
     badge.textContent = isRPG
       ? "⚔️ CHẾ ĐỘ PHIÊU LƯU RPG QUEST"
       : "📘 BÀI GIẢNG TƯƠNG TÁC";
   }
 
   const topicLabel = document.getElementById("lesson-topic-label");
-  if (topicLabel) topicLabel.textContent = `Chủ đề: ${lesson.topic}`;
+  if (topicLabel) topicLabel.textContent = [lesson.course && lessonCourseName(lesson.course), lesson.chapter, lesson.topic].filter(Boolean).join(" · ");
 
   const titleEl = document.getElementById("lesson-title");
   if (titleEl) titleEl.textContent = lesson.title;
 
   const theoryEl = document.getElementById("lesson-theory");
   if (theoryEl) {
-    theoryEl.className = `text-sm ${isRPG ? "cs-fg-purple-200" : "fg-3"} leading-relaxed`;
     theoryEl.textContent = lesson.theory;
   }
 
@@ -138,7 +151,12 @@ function hydrateLesson() {
     outEl.textContent = 'Nhấn "Chạy trực tiếp" để xem kết quả thực thi...';
   }
 
+  document.getElementById("lesson-example-panel").hidden = !lesson.exampleCode;
+  document.getElementById("btn-run-example").hidden = !lesson.exampleOutput;
+  document.getElementById("debug-panel").hidden = !lesson.lineByLine?.length;
+  document.getElementById("lesson-quiz").hidden = !lesson.quiz;
   renderDebugSteps(lesson);
+  renderLessonSections(lesson);
 
   const quizQ = document.getElementById("quiz-question");
   if (quizQ && lesson.quiz) quizQ.textContent = lesson.quiz.question;
@@ -179,7 +197,7 @@ function bindEvents() {
       const lesson = getCurrentLesson();
       const outEl = document.getElementById("lesson-example-out");
       if (outEl && lesson) {
-        outEl.innerHTML = `<span class="cs-fg-gray-400">$ ./program</span><br/>${escapeHtml(lesson.exampleOutput)}<br/><span class="cs-fg-green-500 cs-fs-11">[Thực thi thành công trong 0.014s]</span>`;
+        outEl.innerHTML = `<span class="fg-4">$ ./program</span><br/>${escapeHtml(lesson.exampleOutput)}<br/><span class="cs-fg-green-500 cs-fs-11">[Thực thi thành công trong 0.014s]</span>`;
       }
       showToast("Đã chạy mã nguồn ví dụ của giảng viên!");
     });
@@ -262,7 +280,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("student", "student-code-explain.html");
+  renderLessonSections = initLessonSections();
   restoreSession();
   hydrateLesson();
   bindEvents();

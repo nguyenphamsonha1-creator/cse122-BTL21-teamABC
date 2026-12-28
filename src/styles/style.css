@@ -231,3 +231,9 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 }
 
 @media (min-width: 576px) { .cs-sm-text-3xl { font-size: 1.875rem !important; } }
+
+.cs-whitespace-pre-wrap { white-space: pre-wrap; }
+.cs-lecturer-nav { order: 3; flex: 1 1 100%; min-width: 0; }
+@media (min-width: 1200px) {
+  .cs-lecturer-nav { order: 0; flex-basis: 0; }
+}
