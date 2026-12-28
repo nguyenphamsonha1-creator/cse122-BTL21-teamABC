@@ -1,8 +1,7 @@
+import { initLecturerNavigation } from "../components/navbar.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
-import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession } from "../lib/session.js";
 
 let selectedAssignmentId = db.assignments[0]?.id || "";
@@ -54,7 +53,7 @@ function hydrateTestCases() {
     listEl.innerHTML = testCases
       .map(
         (tc, i) =>
-          `<li class="p-4 cs-bg-gray-050 rounded text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`,
+          `<li class="p-5 cs-bg-gray-050 rounded text-sm"><strong>#${i + 1}</strong> · ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`,
       )
       .join("");
   }
@@ -82,8 +81,6 @@ function addTestCase(e) {
 }
 
 function bindEvents() {
-  bindRoleAndLogoutEvents("lecturer");
-
   const select = document.getElementById("tc-assignment-select");
   if (select) {
     select.addEventListener("change", (e) => {
@@ -98,7 +95,7 @@ function bindEvents() {
 }
 
 function boot() {
-  renderNavbar("lecturer", "teacher-test-case-build.html");
+  initLecturerNavigation("teacher-test-case-build.html");
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;
