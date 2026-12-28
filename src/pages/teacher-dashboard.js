@@ -27,15 +27,15 @@ function hydrateTeacherDashboard() {
 
   document.getElementById("lessons-grid").innerHTML = db.lessons
     .map((lesson) => renderLessonCard({ ...lesson, actionLabel: "Đến trang soạn bài" }))
-    .join("") || '<p class="text-sm text-slate-600">Chưa có bài giảng.</p>';
+    .join("") || '<p class="text-sm fg-3">Chưa có bài giảng.</p>';
 
   document.getElementById("assignments-list").innerHTML = db.assignments
     .map((assignment) => renderAssignmentRow({ ...assignment, actionLabel: "Cấu hình bộ test" }))
-    .join("") || '<p class="p-4 text-sm text-slate-600">Chưa có bài tập.</p>';
+    .join("") || '<p class="p-6 text-sm fg-3">Chưa có bài tập.</p>';
 
   document.getElementById("schedules-list").innerHTML = (db.schedules || [])
     .map(renderScheduleItem)
-    .join("") || '<p class="text-sm text-slate-600">Chưa có lịch học.</p>';
+    .join("") || '<p class="text-sm fg-3">Chưa có lịch học.</p>';
 }
 
 function bindEvents() {

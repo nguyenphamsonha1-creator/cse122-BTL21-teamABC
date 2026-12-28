@@ -28,11 +28,11 @@ export function initLessonSections() {
 
   function renderSteps() {
     list.innerHTML = order.map((step, index) => `
-      <li draggable="true" data-index="${index}" class="flex cursor-grab items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 text-sm">
-        <span><strong class="mr-2 text-blue-700">${index + 1}.</strong>${escapeHtml(steps[step])}</span>
-        <span class="flex gap-1">
-          <button type="button" data-shift="-1" aria-label="Đưa bước ${index + 1} lên" class="rounded border bg-white px-2 py-1 disabled:opacity-40" ${index === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" data-shift="1" aria-label="Đưa bước ${index + 1} xuống" class="rounded border bg-white px-2 py-1 disabled:opacity-40" ${index === order.length - 1 ? "disabled" : ""}>↓</button>
+      <li draggable="true" data-index="${index}" class="d-flex cs-cursor-grab align-items-center justify-content-between gap-3 rounded border border-subtle cs-bg-gray-050 p-3 text-sm">
+        <span><strong class="me-3 fg-emphasis-primary">${index + 1}.</strong>${escapeHtml(steps[step])}</span>
+        <span class="d-flex gap-2">
+          <button type="button" data-shift="-1" aria-label="Đưa bước ${index + 1} lên" class="rounded border bg-body px-3 py-2 cs-disabled-opacity" ${index === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" data-shift="1" aria-label="Đưa bước ${index + 1} xuống" class="rounded border bg-body px-3 py-2 cs-disabled-opacity" ${index === order.length - 1 ? "disabled" : ""}>↓</button>
         </span>
       </li>
     `).join("");

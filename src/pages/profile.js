@@ -31,10 +31,10 @@ function hydrateProfile(role) {
   const extraEl = document.getElementById("profile-extra");
   if (extraEl) {
     if (u.majorClass) {
-      extraEl.className = "text-xs text-blue-600 font-medium mt-0.5";
+      extraEl.className = "text-xs fg-primary fw-medium mt-1";
       extraEl.textContent = `Lớp chuyên ngành: ${u.majorClass}${u.phone ? " • SĐT: " + u.phone : ""}`;
     } else if (u.department) {
-      extraEl.className = "text-xs text-purple-600 font-medium mt-0.5";
+      extraEl.className = "text-xs cs-fg-purple-600 fw-medium mt-1";
       extraEl.textContent = u.department;
     } else {
       extraEl.textContent = "";
