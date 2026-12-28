@@ -16,7 +16,7 @@
     <div class="cs-max-w-6xl mx-auto px-5 py-7 cs-space-y-5">
       <header>
         <h1 class="text-2xl cs-fw-800">Danh sách bài tập</h1>
-        <p class="text-sm fg-3 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó.</p>
+        <p class="text-sm fg-3 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó, ngôn ngữ.</p>
       </header>
       <div class="d-flex flex-wrap gap-4">
         <input id="problem-search" class="px-4 py-3 border rounded text-sm" placeholder="Tìm bài tập...">
@@ -25,6 +25,9 @@
           <option value="Dễ">Dễ</option>
           <option value="Trung bình">Trung bình</option>
           <option value="Khó">Khó</option>
+        </select>
+        <select id="problem-lang-filter" class="px-4 py-3 border rounded text-sm">
+          <option value="Tất cả">Ngôn ngữ: Tất cả</option>
         </select>
       </div>
       <div id="problem-list-grid" class="d-grid md:grid-cols-2 gap-5">
