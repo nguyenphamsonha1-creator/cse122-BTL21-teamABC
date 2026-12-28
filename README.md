@@ -9,15 +9,18 @@ Bản demo frontend gồm các trang HTML riêng theo danh sách màn hình tron
 Cài đặt phụ thuộc và chạy Vite dev server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Kiểm tra cấu trúc trang và build bản production:
+Mở http://localhost:5173 trong trình duyệt.
+
+Kiểm tra cấu trúc trang, build và chạy bản production:
 
 ```bash
 npm test
 npm run build
+npm run preview
 ```
 
 ### Cấu trúc giao diện
