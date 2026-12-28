@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderUsersTable() {
   const tbody = document.getElementById("users-table-body");
@@ -9,12 +10,12 @@ function renderUsersTable() {
   tbody.innerHTML = db.users
     .map(
       (u) => `
-        <tr class="border-t">
-          <td class="p-3">${escapeHtml(u.name)}</td>
-          <td class="p-3">${escapeHtml(u.email)}</td>
-          <td class="p-3">${getRoleLabel(u.role)}</td>
-          <td class="p-3">${u.disabled ? "Vô hiệu hóa" : "Hoạt động"}</td>
-          <td class="p-3"><button type="button" data-toggle-user-id="${escapeHtml(u.id)}" class="text-blue-700">${u.disabled ? "Kích hoạt" : "Vô hiệu hóa"}</button></td>
+        <tr class="border-top">
+          <td class="p-4">${escapeHtml(u.name)}</td>
+          <td class="p-4">${escapeHtml(u.email)}</td>
+          <td class="p-4">${getRoleLabel(u.role)}</td>
+          <td class="p-4">${u.disabled ? "Vô hiệu hóa" : "Hoạt động"}</td>
+          <td class="p-4"><button type="button" data-toggle-user-id="${escapeHtml(u.id)}" class="fg-emphasis-primary">${u.disabled ? "Kích hoạt" : "Vô hiệu hóa"}</button></td>
         </tr>
       `,
     )
@@ -65,6 +66,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("admin", "admin-user-management.html");
   renderUsersTable();
   bindEvents();
   safeCreateIcons();

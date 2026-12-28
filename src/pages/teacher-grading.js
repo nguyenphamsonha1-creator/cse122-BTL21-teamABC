@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { renderNavbar } from "../components/navbar.js";
 
 function renderGradingTable() {
   const tbody = document.getElementById("grading-table-body");
@@ -9,19 +10,19 @@ function renderGradingTable() {
   tbody.innerHTML = db.submissions
     .map(
       (s) => `
-        <tr class="border-t">
-          <td class="p-3">${escapeHtml(s.studentName)}</td>
-          <td class="p-3">${escapeHtml(s.assignmentTitle)}</td>
-          <td class="p-3">
-            <select id="grade-${escapeHtml(s.id)}" class="border rounded p-1">
+        <tr class="border-top">
+          <td class="p-4">${escapeHtml(s.studentName)}</td>
+          <td class="p-4">${escapeHtml(s.assignmentTitle)}</td>
+          <td class="p-4">
+            <select id="grade-${escapeHtml(s.id)}" class="border rounded-3 p-1">
               <option ${String(s.status || "").startsWith("PASS") ? "selected" : ""}>${escapeHtml(s.status)}</option>
               <option>PASS (đã duyệt)</option>
               <option>FAIL (cần sửa)</option>
               <option>Đang chờ</option>
             </select>
           </td>
-          <td class="p-3"><input id="comment-${escapeHtml(s.id)}" class="border rounded p-1" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
-          <td class="p-3"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="text-blue-700 font-semibold">Lưu</button></td>
+          <td class="p-4"><input id="comment-${escapeHtml(s.id)}" class="border rounded-3 p-1" value="${escapeHtml(s.feedback || "")}" placeholder="Nhận xét"></td>
+          <td class="p-4"><button type="button" data-save-grade="${escapeHtml(s.id)}" class="fg-emphasis-primary fw-semibold">Lưu</button></td>
         </tr>
       `,
     )
@@ -53,6 +54,7 @@ function bindEvents() {
 }
 
 function boot() {
+  renderNavbar("lecturer", "teacher-grading.html");
   renderGradingTable();
   bindEvents();
   safeCreateIcons();

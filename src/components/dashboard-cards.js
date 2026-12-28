@@ -8,21 +8,21 @@ import { escapeHtml } from "../lib/ui.js";
 export function renderLessonCard(les) {
   const themeClass =
     les.theme === "rpg"
-      ? "bg-purple-100 text-purple-700"
-      : "bg-slate-100 text-slate-600";
+      ? "cs-bg-purple-100 cs-fg-purple-700"
+      : "cs-bg-gray-100 fg-3";
   return `
-    <div class="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-400 transition flex flex-col justify-between">
+    <div class="bg-body rounded-7 border border-subtle p-6 cs-hover-border-blue-400 cs-transition d-flex flex-column justify-content-between">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(les.topic)}</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-full ${themeClass}">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+          <span class="text-xs fw-semibold px-3 py-1 rounded-3 bg-subtle-primary fg-emphasis-primary">${escapeHtml(les.topic)}</span>
+          <span class="cs-fs-11 px-3 py-1 rounded-pill ${themeClass}">
             Theme: ${escapeHtml(String(les.theme || "standard").toUpperCase())}
           </span>
         </div>
-        <h3 class="font-bold text-slate-900 mb-1.5">${escapeHtml(les.title)}</h3>
-        <p class="text-xs text-slate-600 line-clamp-2 mb-4">${escapeHtml(les.summary)}</p>
+        <h3 class="fw-bold fg-body mb-2">${escapeHtml(les.title)}</h3>
+        <p class="text-xs fg-3 cs-line-clamp-2 mb-5">${escapeHtml(les.summary)}</p>
       </div>
-      <button type="button" data-lesson-id="${escapeHtml(les.id)}" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 text-xs font-semibold transition">
+      <button type="button" data-lesson-id="${escapeHtml(les.id)}" class="w-100 py-3 rounded cs-bg-gray-100 cs-hover-bg-blue-600 cs-hover-fg-white fg-1 text-xs fw-semibold cs-transition">
         Vào học ngay &rarr;
       </button>
     </div>
@@ -30,8 +30,8 @@ export function renderLessonCard(les) {
 }
 
 export const DIFFICULTY_BADGE_CLASSES = {
-  "Dễ": "bg-emerald-50 text-emerald-700",
-  "Trung bình": "bg-amber-50 text-amber-700",
+  "Dễ": "bg-subtle-success fg-emphasis-success",
+  "Trung bình": "bg-subtle-warning fg-emphasis-warning",
 };
 
 /**
@@ -41,18 +41,18 @@ export const DIFFICULTY_BADGE_CLASSES = {
  */
 export function renderAssignmentRow(ass) {
   const diffClass =
-    DIFFICULTY_BADGE_CLASSES[ass.difficulty] || "bg-rose-50 text-rose-700";
+    DIFFICULTY_BADGE_CLASSES[ass.difficulty] || "bg-subtle-danger fg-emphasis-danger";
   return `
-    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-sm text-slate-900">${escapeHtml(ass.title)}</span>
-          <span class="text-[11px] px-2 py-0.5 rounded font-medium ${diffClass}">${escapeHtml(ass.difficulty)}</span>
-          <span class="text-[11px] uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono">${escapeHtml(ass.language)}</span>
+        <div class="d-flex align-items-center gap-3">
+          <span class="fw-semibold text-sm fg-body">${escapeHtml(ass.title)}</span>
+          <span class="cs-fs-11 px-3 py-1 rounded-3 fw-medium ${diffClass}">${escapeHtml(ass.difficulty)}</span>
+          <span class="cs-fs-11 text-uppercase px-2 py-1 rounded-3 cs-bg-gray-100 fg-3 font-monospace">${escapeHtml(ass.language)}</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">${escapeHtml(ass.description)}</p>
+        <p class="text-xs fg-4 mt-1">${escapeHtml(ass.description)}</p>
       </div>
-      <button type="button" data-assignment-id="${escapeHtml(ass.id)}" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg">
+      <button type="button" data-assignment-id="${escapeHtml(ass.id)}" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
         Giải trên IDE
       </button>
     </div>
@@ -66,13 +66,13 @@ export function renderAssignmentRow(ass) {
  */
 export function renderScheduleItem(s) {
   return `
-    <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
-      <div class="font-semibold text-sm text-slate-900">${escapeHtml(s.title)}</div>
-      <div class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
-        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${escapeHtml(s.date)}
+    <div class="p-4 rounded cs-bg-gray-050 border border-subtle">
+      <div class="fw-semibold text-sm fg-body">${escapeHtml(s.title)}</div>
+      <div class="text-xs fg-primary fw-medium mt-1 d-flex align-items-center gap-1">
+        <i data-lucide="calendar" class="cs-w-3-5 cs-h-3-5"></i> ${escapeHtml(s.date)}
       </div>
-      <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-        <i data-lucide="video" class="w-3.5 h-3.5"></i> ${escapeHtml(s.room)}
+      <div class="text-xs fg-4 mt-1 d-flex align-items-center gap-1">
+        <i data-lucide="video" class="cs-w-3-5 cs-h-3-5"></i> ${escapeHtml(s.room)}
       </div>
     </div>
   `;
