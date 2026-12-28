@@ -5,28 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Giải thích code — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="static/css/style.css">
-  <script defer src="static/js/main.js"></script>
+  <link rel="stylesheet" href="src/styles/style.css">
+  <script type="module" src="src/pages/student-code-explain.js"></script>
 </head>
-<body data-screen="student-code-explain" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="hidden bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
-        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
-      </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600"></nav>
-      <div class="flex items-center gap-2">
-        <select id="role-switcher" onchange="quickSwitchRole(this.value)" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option><option value="lecturer">Vai trò: Giảng viên</option><option value="guest">Vai trò: Khách</option><option value="admin">Vai trò: Quản trị viên</option>
-        </select>
-        <button onclick="logout()" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
+<body data-screen="student-code-explain" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+
+  <main id="app-root" class="flex-grow-1">
+    <div class="cs-max-w-7xl mx-auto px-6 py-9 d-grid lg:grid-cols-4 gap-9">
+      <div class="cs-space-y-3">
+        <h3 class="fw-bold text-sm fg-2 text-uppercase cs-tracking-wider">Danh sách bài giảng</h3>
+        <div id="lesson-sidebar" class="cs-space-y-3">
+          <button type="button" data-lesson-id="les-1" class="w-100 text-start p-5 rounded-7 border cs-transition bg-primary fg-white border-primary shadow-sm">
+            <div class="cs-fs-11 opacity-75 mb-1">Cấu trúc lặp • Theme RPG</div>
+            <div class="fw-bold text-sm">Bài 1: Vòng lặp for &amp; Tư duy tích lũy</div>
+          </button>
+          <button type="button" data-lesson-id="les-2" class="w-100 text-start p-5 rounded-7 border cs-transition bg-body fg-1 border-subtle cs-hover-border-blue-300">
+            <div class="cs-fs-11 opacity-75 mb-1">Hàm • Theme STANDARD</div>
+            <div class="fw-bold text-sm">Bài 2: Hàm (Function) &amp; Tham trị / Tham chiếu</div>
+          </button>
+        </div>
+      </div>
+
+      <p id="no-lessons" class="rounded-7 border border-subtle bg-body p-6 text-sm fg-3 cs-lg-col-span-3" hidden>Chưa có bài giảng để xem.</p>
+      <div id="lesson-reader" class="cs-lg-col-span-3 cs-space-y-6">
+        <div id="lesson-banner" class="rounded-9 p-9 border cs-bg-gradient-rpg fg-white cs-border-purple-700">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-5">
+            <span id="lesson-theme-badge" class="text-xs fw-bold px-4 py-2 rounded-pill cs-bg-amber-400 cs-fg-gray-950">
+              ⚔️ CHẾ ĐỘ PHIÊU LƯU RPG QUEST
+            </span>
+            <span id="lesson-topic-label" class="text-xs opacity-75">Chủ đề: Cấu trúc lặp</span>
+          </div>
+          <h1 id="lesson-title" class="text-2xl cs-fw-800 mb-3">Bài 1: Vòng lặp for &amp; Tư duy tích lũy</h1>
+        </div>
+
+        <div id="lesson-content-sections" class="cs-space-y-4">
+          <section data-lesson-section="theory" class="cs-space-y-4">
+            <div class="rounded-9 border border-subtle bg-body p-6 sm:p-9">
+              <h2 class="mb-3 fw-bold">Lý thuyết bài giảng</h2>
+              <p id="lesson-theory" class="cs-whitespace-pre-wrap text-sm cs-leading-relaxed fg-2"></p>
+            </div>
+            <div class="d-grid md:grid-cols-2 gap-9">
+              <div id="lesson-example-panel" class="cs-bg-gray-900 cs-fg-gray-100 rounded-9 p-7 d-flex flex-column justify-content-between border cs-border-gray-800">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-5">
+                    <span class="text-xs fw-bold cs-fg-green-400 d-flex align-items-center gap-3">
+                      <i data-lucide="play" class="cs-w-3-5 cs-h-3-5"></i> 1. CHẠY THỬ CODE VÍ DỤ CỦA GIẢNG VIÊN
+                    </span>
+                    <button id="btn-run-example" type="button" class="px-5 py-2 bg-success cs-hover-bg-green-500 fg-white text-xs fw-semibold rounded">
+                      Chạy trực tiếp
+                    </button>
+                  </div>
+                  <pre id="lesson-example-code" class="text-xs cs-bg-gray-950 p-6 rounded-7 overflow-x-auto cs-fg-blue-300 cs-leading-relaxed border cs-border-gray-800">#include &lt;iostream&gt;
+    using namespace std;
+
+    int main() {
+        int sum = 0;
+        for (int i = 1; i &lt;= 4; i++) {
+            sum += i;
+        }
+        cout &lt;&lt; "Tong = " &lt;&lt; sum;
+        return 0;
+    }</pre>
+                </div>
+                <div class="mt-6">
+                  <div class="cs-fs-11 fg-4 text-uppercase fw-semibold mb-2">Kết quả Console:</div>
+                  <div id="lesson-example-out" class="cs-bg-black-60 cs-fg-green-400 font-monospace text-xs p-5 rounded border cs-border-gray-800">
+                    Nhấn "Chạy trực tiếp" để xem kết quả thực thi...
+                  </div>
+                </div>
+              </div>
+
+              <div id="debug-panel" class="bg-body rounded-9 p-7 border border-subtle d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-5">
+                    <span class="text-xs fw-bold fg-primary text-uppercase">2. Giải thích từng dòng &amp; Trạng thái biến</span>
+                    <span id="debug-step-counter" class="text-xs fw-semibold fg-4">Bước 1/4</span>
+                  </div>
+
+                  <div id="debug-steps-list" class="cs-space-y-2 mb-6">
+                    <div data-step-index="0" class="cs-cursor-pointer p-4 rounded border text-xs cs-transition bg-subtle-primary border-primary fw-semibold fg-emphasis-primary">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <code class="fg-emphasis-primary fw-bold">Dòng 5: int sum = 0;</code>
+                        <span class="cs-fs-10 px-3 py-1 rounded bg-body border border-subtle font-monospace">sum = 0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="debug-step-explain" class="p-5 rounded-7 bg-subtle-warning border cs-border-amber-200 text-xs cs-fg-amber-950">
+                    <strong>Giải thích chi tiết:</strong> Khởi tạo biến tích lũy sum = 0 trước khi vào vòng lặp.
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between pt-6 mt-6 border-top border-subtle">
+                  <button id="btn-prev-step" type="button" class="px-5 py-3 rounded border cs-border-gray-300 text-xs fw-semibold cs-hover-bg-gray-050">
+                    &larr; Bước trước
+                  </button>
+                  <button id="btn-next-step" type="button" class="px-5 py-3 rounded bg-primary fg-white text-xs fw-semibold cs-hover-bg-blue-700">
+                    Bước tiếp theo &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-lesson-section="image" class="rounded-9 border border-subtle bg-body p-6 sm:p-9" hidden>
+            <h2 class="mb-5 fw-bold">Ảnh minh họa</h2>
+            <figure>
+              <img id="lesson-illustration" class="cs-max-h-96 cs-max-w-full rounded-7 object-fit-contain" alt="">
+              <figcaption id="lesson-illustration-caption" class="mt-3 text-sm fg-3"></figcaption>
+            </figure>
+          </section>
+          <section data-lesson-section="lab" aria-labelledby="lesson-lab-title" class="rounded-9 border border-subtle bg-body p-6 sm:p-9" hidden>
+            <h2 id="lesson-lab-title" class="fw-bold"></h2>
+            <p id="lesson-lab-goal" class="mt-2 text-sm fg-3"></p>
+            <p class="my-5 text-sm fg-3">Kéo các bước đến đúng vị trí hoặc dùng nút lên, xuống.</p>
+            <ol id="lesson-lab-steps" class="cs-space-y-2"></ol>
+            <div class="mt-6 d-flex flex-wrap align-items-center gap-5">
+              <button id="lesson-lab-check" type="button" class="rounded bg-primary px-6 py-3 text-sm fw-semibold fg-white cs-hover-bg-blue-700">Kiểm tra thứ tự</button>
+              <p id="lesson-lab-result" role="status" class="text-sm fw-medium"></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="d-grid md:grid-cols-2 gap-9">
+          <div id="lesson-quiz" class="bg-body rounded-9 p-7 border border-subtle">
+            <span class="text-xs fw-bold cs-fg-purple-600 text-uppercase">3. Câu hỏi kiểm tra nhanh</span>
+            <p id="quiz-question" class="fw-bold text-sm fg-body mt-3 mb-5">Nếu đổi điều kiện thành i &lt; 4 trong ví dụ trên, giá trị sum in ra là bao nhiêu?</p>
+            <div id="quiz-options" class="cs-space-y-2">
+              <button type="button" data-quiz-index="0" class="w-100 text-start px-5 py-3 rounded border border-subtle cs-hover-border-purple-500 cs-hover-bg-purple-050 text-xs fw-medium cs-transition">A. 6</button>
+              <button type="button" data-quiz-index="1" class="w-100 text-start px-5 py-3 rounded border border-subtle cs-hover-border-purple-500 cs-hover-bg-purple-050 text-xs fw-medium cs-transition">B. 10</button>
+              <button type="button" data-quiz-index="2" class="w-100 text-start px-5 py-3 rounded border border-subtle cs-hover-border-purple-500 cs-hover-bg-purple-050 text-xs fw-medium cs-transition">C. 4</button>
+              <button type="button" data-quiz-index="3" class="w-100 text-start px-5 py-3 rounded border border-subtle cs-hover-border-purple-500 cs-hover-bg-purple-050 text-xs fw-medium cs-transition">D. 15</button>
+            </div>
+          </div>
+
+          <div class="bg-body rounded-9 p-7 border border-subtle d-flex flex-column justify-content-between">
+            <div>
+              <span class="text-xs fw-bold fg-2 text-uppercase">Hỏi đáp trực tiếp với Giảng viên</span>
+              <div id="questions-list" class="mt-5 cs-space-y-2-5 cs-max-h-40 overflow-y-auto">
+                <div class="p-4 rounded cs-bg-gray-050 text-xs cs-space-y-1">
+                  <div class="fw-bold fg-1">Nguyễn Minh Khoa: <span class="fw-normal">Thưa thầy, khi nào nên dùng vòng lặp while thay vì for ạ?</span></div>
+                  <div class="fg-emphasis-primary ps-3 cs-border-s-2 border-primary"><strong>GV trả lời:</strong> Khi chưa biết trước chính xác số lần lặp (ví dụ đọc dữ liệu đến khi gặp số 0), em nên dùng while nhé!</div>
+                </div>
+              </div>
+            </div>
+            <form id="question-form" class="mt-5 d-flex gap-3">
+              <input id="new-question-input" type="text" required placeholder="Đặt câu hỏi cho giảng viên..."
+                class="flex-grow-1 px-5 py-3 rounded border cs-border-gray-300 text-xs" />
+              <button type="submit" class="px-5 py-3 cs-bg-gray-900 fg-white rounded text-xs fw-semibold">Gửi</button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
-  <main id="app-root" class="flex-1"></main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  </main>
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-6 py-5 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>

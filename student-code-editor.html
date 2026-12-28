@@ -5,28 +5,149 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
   <title>Trình soạn thảo — CodeSkill</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="static/css/style.css">
-  <script defer src="static/js/main.js"></script>
+  <link rel="stylesheet" href="src/styles/style.css">
+  <script type="module" src="src/pages/student-code-editor.js"></script>
 </head>
-<body data-screen="student-code-editor" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header id="navbar" class="hidden bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 text-inherit no-underline">
-        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="font-extrabold text-lg tracking-tight">Codeskill</strong><small class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">LMS Lập trình</small></span>
-      </a>
-      <nav id="nav-links" class="nav-links flex items-center gap-1 sm:gap-4 overflow-x-auto text-sm text-slate-600"></nav>
-      <div class="flex items-center gap-2">
-        <select id="role-switcher" onchange="quickSwitchRole(this.value)" title="Chuyển vai trò demo" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-medium text-slate-700">
-          <option value="student">Vai trò: Sinh viên</option><option value="lecturer">Vai trò: Giảng viên</option><option value="guest">Vai trò: Khách</option><option value="admin">Vai trò: Quản trị viên</option>
-        </select>
-        <button onclick="logout()" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600">Thoát</button>
+<body data-screen="student-code-editor" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+
+  <main id="app-root" class="flex-grow-1">
+    <div class="cs-max-w-7xl mx-auto px-5 py-6 cs-space-y-4">
+      <div class="bg-body p-5 rounded-7 border border-subtle d-flex flex-wrap align-items-center justify-content-between gap-4">
+        <div class="d-flex flex-wrap align-items-center gap-3 flex-grow-1">
+          <div class="position-relative flex-grow-1 cs-min-w-200 cs-max-w-xs">
+            <input id="ide-search" type="text" placeholder="Tìm bài tập, chủ đề..."
+              class="w-100 ps-4 pe-4 py-2 rounded border cs-border-gray-300 text-xs cs-focus-ring" />
+          </div>
+          <select id="ide-diff-filter" class="px-4 py-2 rounded border cs-border-gray-300 text-xs bg-body fw-medium">
+            <option value="Tất cả">Độ khó: Tất cả</option>
+            <option value="Dễ">Dễ</option>
+            <option value="Trung bình">Trung bình</option>
+            <option value="Khó">Khó</option>
+          </select>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-xs fg-4">Giao diện IDE:</span>
+          <select id="ide-theme-select" class="px-4 py-2 rounded border cs-border-gray-300 text-xs fw-medium cs-bg-gray-050">
+            <option value="dark">VS Code Dark+</option>
+            <option value="monokai">Monokai Pro</option>
+            <option value="light">Light Modern</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-grid cs-lg-grid-cols-12 gap-5">
+        <div class="cs-lg-col-span-4 cs-space-y-4">
+          <div class="bg-body rounded-7 border border-subtle p-4 cs-max-h-48 overflow-y-auto cs-space-y-1-5">
+            <div class="cs-fs-11 fw-bold cs-fg-gray-400 text-uppercase px-1">Danh sách bài tập (<span id="ide-assignment-count">3</span>)</div>
+            <div id="ide-assignment-list" class="cs-space-y-1-5">
+              <button type="button" data-assignment-id="ass-1" class="w-100 text-start px-4 py-3 rounded text-xs d-flex align-items-center justify-content-between bg-subtle-primary fg-emphasis-primary fw-bold border cs-border-blue-200">
+                <span class="text-truncate">Tính tổng các số chẵn từ 1 đến N</span>
+                <span class="cs-fs-10 px-2 py-1 rounded-3 cs-bg-gray-100">Dễ</span>
+              </button>
+              <button type="button" data-assignment-id="ass-2" class="w-100 text-start px-4 py-3 rounded text-xs d-flex align-items-center justify-content-between cs-hover-bg-gray-050 fg-2">
+                <span class="text-truncate">Kiểm tra số nguyên tố</span>
+                <span class="cs-fs-10 px-2 py-1 rounded-3 cs-bg-gray-100">Trung bình</span>
+              </button>
+              <button type="button" data-assignment-id="ass-3" class="w-100 text-start px-4 py-3 rounded text-xs d-flex align-items-center justify-content-between cs-hover-bg-gray-050 fg-2">
+                <span class="text-truncate">Tìm phần tử lớn thứ hai trong mảng</span>
+                <span class="cs-fs-10 px-2 py-1 rounded-3 cs-bg-gray-100">Khó</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-body rounded-7 border border-subtle p-5 cs-space-y-3">
+            <div class="d-flex align-items-center justify-content-between">
+              <span id="ass-topic" class="text-xs fw-bold px-3 py-1 rounded-3 bg-subtle-primary fg-emphasis-primary">Cấu trúc lặp</span>
+              <span id="ass-lang" class="text-xs font-monospace text-uppercase fg-4">Ngôn ngữ: python</span>
+            </div>
+            <h2 id="ass-title" class="fw-bold text-md fg-body">Tính tổng các số chẵn từ 1 đến N</h2>
+            <p id="ass-description" class="text-xs fg-3 cs-leading-relaxed">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
+
+            <div class="pt-3 border-top border-subtle">
+              <div class="text-xs fw-bold fg-2 mb-3">Bộ Test Case kiểm thử:</div>
+              <div id="ass-testcases" class="cs-space-y-1-5">
+                <div class="p-3 rounded border text-xs d-flex align-items-center justify-content-between cs-bg-gray-050 border-subtle">
+                  <div><span class="font-monospace fw-semibold">Test #1:</span> n = 10 &rarr; <code>30</code></div>
+                  <span class="cs-fs-10 cs-fg-gray-400">Chưa chạy</span>
+                </div>
+                <div class="p-3 rounded border text-xs d-flex align-items-center justify-content-between cs-bg-gray-050 border-subtle">
+                  <div><span class="font-monospace fw-semibold">Test #2:</span> n = 5 &rarr; <code>6</code></div>
+                  <span class="cs-fs-10 cs-fg-gray-400">Chưa chạy</span>
+                </div>
+                <div class="p-3 rounded border text-xs d-flex align-items-center justify-content-between cs-bg-gray-050 border-subtle">
+                  <div><span class="font-monospace fw-semibold">Test #3:</span> n = 1 &rarr; <code>0</code></div>
+                  <span class="cs-fs-10 cs-fg-gray-400">Chưa chạy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-lg-col-span-8 rounded-7 overflow-hidden border cs-border-gray-700 shadow-lg d-flex flex-column cs-bg-1e1e1e">
+          <div class="cs-bg-252526 cs-fg-gray-300 px-4 pt-3 d-flex align-items-center justify-content-between border-bottom cs-border-black-40 text-xs">
+            <div class="d-flex align-items-center gap-1">
+              <button type="button" data-ide-file="solution" class="px-4 py-3 rounded-top d-flex align-items-center gap-2 cs-bg-1e1e1e fg-white fw-semibold cs-border-t-2 border-primary">
+                <i data-lucide="file-code" class="cs-w-3-5 cs-h-3-5 cs-fg-blue-400"></i>
+                <span id="solution-filename">solution.py</span>
+              </button>
+              <button type="button" data-ide-file="notes" class="px-4 py-3 rounded-top d-flex align-items-center gap-2 cs-fg-gray-400 cs-hover-fg-white">
+                <i data-lucide="sticky-note" class="cs-w-3-5 cs-h-3-5 cs-fg-amber-400"></i>
+                <span>notes.md (Ghi chú)</span>
+              </button>
+              <button type="button" data-ide-file="readme" class="px-4 py-3 rounded-top d-flex align-items-center gap-2 cs-fg-gray-400 cs-hover-fg-white">
+                <i data-lucide="book" class="cs-w-3-5 cs-h-3-5 cs-fg-green-400"></i>
+                <span>Setup_VSCode_Local.md</span>
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 pb-1">
+              <button id="btn-check-syntax" type="button" class="px-4 py-1 rounded-3 cs-bg-gray-700 cs-hover-bg-gray-600 fg-white cs-fs-11 fw-medium">
+                Kiểm tra cú pháp
+              </button>
+              <button id="btn-run-tests" type="button" class="px-4 py-1 rounded-3 bg-success cs-hover-bg-green-500 fg-white cs-fs-11 fw-bold d-flex align-items-center gap-1">
+                <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy Code &amp; Test
+              </button>
+            </div>
+          </div>
+
+          <div id="paste-warning-banner" class="d-none cs-bg-amber-900-80 cs-fg-amber-200 px-5 py-2 cs-fs-11 d-flex align-items-center justify-content-between border-bottom cs-border-amber-700">
+            <span>⚠️ Hệ thống chống gian lận ghi nhận thao tác dán (Paste) khối mã lớn. Lịch sử chỉnh sửa sẽ được báo cáo cho giảng viên.</span>
+            <button id="btn-hide-paste-warning" type="button" class="text-decoration-underline">Ẩn</button>
+          </div>
+
+          <div id="editor-container" class="d-flex flex-grow-1 cs-min-h-290 cs-bg-1e1e1e cs-fg-d4d4d4">
+            <div id="line-numbers" class="py-5 px-4 text-end user-select-none font-monospace text-xs cs-opacity-40 border-end cs-border-gray-700-40 cs-leading-6">
+              1
+            </div>
+            <textarea id="code-textarea" spellcheck="false" class="code-editor flex-grow-1 p-5 bg-transparent cs-resize-none cs-focus-ring text-xs cs-leading-6 w-100"></textarea>
+          </div>
+
+          <div class="cs-bg-181818 border-top cs-border-gray-700 p-4 text-xs font-monospace">
+            <div class="d-flex align-items-center justify-content-between cs-fg-gray-400 cs-fs-11 mb-2">
+              <span class="fw-bold text-uppercase cs-tracking-wider cs-fg-gray-300">TERMINAL / OUTPUT</span>
+              <span>Sandbox Safe Mode: Đã chặn truy cập DOM</span>
+            </div>
+            <pre id="ide-terminal-out" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</pre>
+          </div>
+
+          <div class="cs-bg-007acc fg-white px-4 py-1 cs-fs-11 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-4">
+              <span>main*</span>
+              <span id="syntax-status">✓ 0 Lỗi cú pháp</span>
+            </div>
+            <div class="d-flex align-items-center gap-5">
+              <span id="line-counter">Dòng: 1 | Ký tự: 0</span>
+              <span>UTF-8</span>
+              <span id="status-lang" class="text-uppercase">python</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
-  <main id="app-root" class="flex-1"></main>
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition-all"><i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+  </main>
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
 </body>
 </html>
