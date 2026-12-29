@@ -4,6 +4,8 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import { buildCheck50Text } from "../lib/check50.js";
+import { addXp, touchStreak } from "../lib/learning-progress.js";
 
 const THEME_CLASSES = {
   dark: "cs-bg-1e1e1e cs-fg-d4d4d4",
@@ -276,7 +278,7 @@ function checkSyntaxBeforeRun() {
   renderEditorArea();
 }
 
-function runCodeAndTests() {
+function runCodeAndTests({ submit = false } = {}) {
   const ass = getCurrentAssignment();
   if (!ass) return;
   const code = state.ideCode;
@@ -291,12 +293,27 @@ function runCodeAndTests() {
 
   const results = (ass.testCases || []).map((tc) => {
     const actual = evaluateTestRule(tc.rule, code);
-    return { passed: actual === tc.expected, expected: tc.expected, actual };
+    return {
+      passed: actual === tc.expected,
+      expected: tc.expected,
+      actual,
+      input: tc.input,
+    };
   });
 
   state.ideTestResults = results;
   const passed = results.filter((r) => r.passed).length;
-  state.ideOutput = `Kết quả: Đạt ${passed}/${results.length} test cases.`;
+  const check50 = buildCheck50Text(ass.title, results);
+
+  if (!submit) {
+    state.ideOutput = `Kết quả chạy thử: Đạt ${passed}/${results.length} test cases.\n\n${check50}`;
+    saveSession();
+    renderEditorArea();
+    showToast(`Đã chạy thử: ${passed}/${results.length} test đạt.`);
+    return;
+  }
+
+  state.ideOutput = `Kết quả nộp bài: Đạt ${passed}/${results.length} test cases.\n\n${check50}`;
 
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role !== "guest") {
@@ -310,11 +327,14 @@ function runCodeAndTests() {
       time: "Vừa xong",
       pasteAlert: state.idePasteWarning,
       feedback: "",
+      results,
     });
     saveDB();
   }
-
+  if (passed === results.length) addXp(10);
+  touchStreak();
   saveSession();
+  showToast(`Đã nộp bài: ${passed}/${results.length} test đạt.`);
   window.location.href = "student-test-result.html";
 }
 
@@ -401,7 +421,10 @@ function bindEvents() {
   if (checkBtn) checkBtn.addEventListener("click", checkSyntaxBeforeRun);
 
   const runBtn = document.getElementById("btn-run-tests");
-  if (runBtn) runBtn.addEventListener("click", runCodeAndTests);
+  if (runBtn) runBtn.addEventListener("click", () => runCodeAndTests());
+
+  const submitBtn = document.getElementById("btn-submit-tests");
+  if (submitBtn) submitBtn.addEventListener("click", () => runCodeAndTests({ submit: true }));
 }
 
 function boot() {
