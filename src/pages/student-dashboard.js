@@ -5,6 +5,13 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { saveSession } from "../lib/session.js";
+import {
+  getSelectedCourse,
+  assignmentsForCourse,
+  lessonsForCourse,
+} from "../lib/course-store.js";
+import { getActiveSessions } from "../lib/student-attendance.js";
+import { getStreak, getXp } from "../lib/learning-progress.js";
 
 /**
  * Safely render Lucide icons if the global library is loaded.
@@ -65,7 +72,28 @@ function hydrateStudentDashboard(db) {
 
   const streakText = document.getElementById("student-streak-text");
   if (streakText && user) {
-    streakText.textContent = `Chuỗi học ${user.streak || 12} ngày! (+${user.xp || 1450} XP)`;
+    const streakDays = getStreak() || user.streak || 1;
+    const xpTotal = (Number(user.xp) || 0) + getXp();
+    streakText.textContent = `Chuỗi học ${streakDays} ngày! (+${xpTotal} XP)`;
+  }
+
+  const course = getSelectedCourse();
+  const assignmentCount = document.getElementById("today-assignment-count");
+  if (assignmentCount) {
+    const count = course ? assignmentsForCourse(course.id).length : db.assignments.length;
+    assignmentCount.textContent = `${count} bài tập cần làm`;
+  }
+  const lessonCount = document.getElementById("today-lesson-count");
+  if (lessonCount) {
+    const count = course ? lessonsForCourse(course.id).length : db.lessons.length;
+    lessonCount.textContent = `${count} bài giảng cần đọc`;
+  }
+  const attendanceText = document.getElementById("today-attendance-text");
+  if (attendanceText) {
+    const activeCount = getActiveSessions().length;
+    attendanceText.textContent = activeCount
+      ? `Có ${activeCount} phiên đang mở`
+      : "Hiện không có phiên nào đang mở";
   }
 
   const welcomeBadge = document.getElementById("welcome-badge");
@@ -116,13 +144,6 @@ function hydrateStudentDashboard(db) {
  */
 function bindEvents(db) {
   bindRoleAndLogoutEvents("student");
-
-  const lessonsBtn = document.getElementById("btn-interactive-lessons");
-  if (lessonsBtn) {
-    lessonsBtn.addEventListener("click", () => {
-      window.location.href = "student-code-explain.html";
-    });
-  }
 
   const ideBtn = document.getElementById("btn-open-ide");
   if (ideBtn) {
