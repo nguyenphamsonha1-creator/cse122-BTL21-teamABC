@@ -2,6 +2,7 @@ import { lessonCourseName } from "../lib/lessons.js";
 import { initLessonSections } from "./lesson-sections.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
+import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
@@ -317,6 +318,9 @@ function bindEvents() {
 }
 
 function boot() {
+  const role =
+    localStorage.getItem(ACTIVE_ROLE_KEY) === "guest" ? "guest" : "student";
+  renderNavbar(role, "student-code-explain.html");
   renderLessonSections = initLessonSections();
   restoreSession();
   hydrateLesson();
