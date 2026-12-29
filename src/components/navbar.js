@@ -1,5 +1,85 @@
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 
+export const STUDENT_MENU = [
+  { href: "student-courses.html", label: "Chọn môn", icon: "graduation-cap" },
+  { href: "student-today.html", label: "Hôm nay", icon: "sun" },
+  {
+    href: "student-learning-path.html",
+    label: "Bài giảng",
+    icon: "book-open",
+    also: ["student-code-explain.html", "student-lesson.html"],
+  },
+  {
+    label: "Luyện tập",
+    icon: "list-checks",
+    children: [
+      { href: "student-problem-list.html", label: "Danh sách bài tập" },
+      { href: "student-code-editor.html", label: "IDE" },
+      { href: "student-test-result.html", label: "Kết quả test" },
+    ],
+  },
+  { href: "student-quiz.html", label: "Trắc nghiệm", icon: "clipboard-check" },
+  { href: "student-game.html", label: "Trò chơi ôn luyện", icon: "gamepad-2" },
+  { href: "student-attendance.html", label: "Điểm danh", icon: "calendar-check" },
+  { href: "student-notifications.html", label: "Thông báo", icon: "bell" },
+  { href: "help.html", label: "Hướng dẫn", icon: "circle-help" },
+  { href: "profile.html", label: "Hồ sơ", icon: "user" },
+  { href: "settings.html", label: "Cài đặt", icon: "settings" },
+];
+
+function menuItemActive(item, activeUrl) {
+  if (item.href && (item.href === activeUrl || (item.also || []).includes(activeUrl))) {
+    return true;
+  }
+  return (item.children || []).some((child) => child.href === activeUrl);
+}
+
+/**
+ * Build the demo-like pill sub-navigation for the student role.
+ * @param {string} [activeUrl=""]
+ * @returns {string}
+ */
+export function buildStudentSubnav(activeUrl = "") {
+  const itemsHtml = STUDENT_MENU.map((item) => {
+    const active = menuItemActive(item, activeUrl);
+    if (item.children) {
+      const childrenHtml = item.children
+        .map((child) => {
+          const childActive = child.href === activeUrl;
+          return `<a class="cs-subnav-pill cs-subnav-pill-sm${childActive ? " is-active" : ""}" href="${child.href}"${childActive ? ' aria-current="page"' : ""}>${child.label}</a>`;
+        })
+        .join("");
+      return `
+        <details class="cs-subnav-group"${active ? " open" : ""}>
+          <summary class="cs-subnav-pill${active ? " is-active" : ""}"><i data-lucide="${item.icon}" class="cs-w-3-5 cs-h-3-5"></i><span>${item.label}</span></summary>
+          <div class="cs-subnav-menu">${childrenHtml}</div>
+        </details>
+      `;
+    }
+    return `<a class="cs-subnav-pill${active ? " is-active" : ""}" href="${item.href}"${active ? ' aria-current="page"' : ""}><i data-lucide="${item.icon}" class="cs-w-3-5 cs-h-3-5"></i><span>${item.label}</span></a>`;
+  }).join("");
+  return `<div class="cs-subnav-inner"><span class="cs-subnav-label">Sinh viên:</span>${itemsHtml}</div>`;
+}
+
+function renderStudentSubnav(role, activeUrl) {
+  const existing = document.getElementById("student-subnav");
+  if (role !== "student") {
+    existing?.remove();
+    return;
+  }
+  const anchor = document.getElementById("navbar") || document.getElementById("nav-links");
+  if (!anchor) return;
+  let subnav = existing;
+  if (!subnav) {
+    subnav = document.createElement("nav");
+    subnav.id = "student-subnav";
+    subnav.setAttribute("aria-label", "Điều hướng sinh viên");
+    anchor.insertAdjacentElement("afterend", subnav);
+  }
+  subnav.className = "cs-subnav";
+  subnav.innerHTML = buildStudentSubnav(activeUrl);
+}
+
 export const NAV_ROUTES = {
   guest: [
     ["visitor-problem-overview.html", "Tổng quan", "layout-dashboard"],
@@ -78,12 +158,14 @@ export function renderNavbar(role, activeUrl = "") {
     if (roleSwitcher && role) {
       roleSwitcher.value = role;
     }
+    renderStudentSubnav(role, activeUrl);
     return;
   }
 
   const nav = document.getElementById("nav-links");
   if (!nav) return;
   nav.innerHTML = linksHtml;
+  renderStudentSubnav(role, activeUrl);
 }
 
 export function initLecturerNavigation(activeUrl) {
