@@ -70,9 +70,18 @@
       ],
       "quiz": {
         "question": "Nếu đổi điều kiện thành i < 4 trong ví dụ trên, giá trị sum in ra là bao nhiêu?",
-        "options": ["6", "10", "4", "15"],
+        "options": [
+          "6",
+          "10",
+          "4",
+          "15"
+        ],
         "answerIndex": 0
-      }
+      },
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "order": 1
     },
     {
       "id": "les-2",
@@ -112,7 +121,112 @@
       ],
       "quiz": {
         "question": "Từ khóa nào dùng để trả về giá trị từ một hàm trong C++ và Python?",
-        "options": ["break", "return", "output", "yields"],
+        "options": [
+          "break",
+          "return",
+          "output",
+          "yields"
+        ],
+        "answerIndex": 1
+      },
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "order": 1
+    },
+    {
+      "id": "les-3",
+      "title": "Bài 3: Danh sách (List) & Duyệt phần tử",
+      "topic": "Danh sách",
+      "theme": "standard",
+      "isPublic": true,
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "order": 2,
+      "summary": "Lưu nhiều giá trị trong một biến, thêm bớt phần tử và duyệt danh sách bằng vòng lặp for.",
+      "theory": "Danh sách (list) trong Python dùng dấu ngoặc vuông [] để chứa nhiều phần tử. Có thể thêm bằng append(), bớt bằng pop() và duyệt từng phần tử bằng vòng lặp for.",
+      "exampleCode": "diem = [8, 9, 7, 10]\ntong = 0\nfor d in diem:\n    tong += d\nprint(\"Diem trung binh:\", tong / len(diem))",
+      "exampleOutput": "Diem trung binh: 8.5",
+      "lineByLine": [
+        {
+          "line": 1,
+          "code": "diem = [8, 9, 7, 10]",
+          "explain": "Tạo danh sách gồm 4 điểm.",
+          "state": "diem = [8, 9, 7, 10]"
+        },
+        {
+          "line": 3,
+          "code": "for d in diem:",
+          "explain": "Duyệt lần lượt từng phần tử trong danh sách.",
+          "state": "d = 8"
+        },
+        {
+          "line": 4,
+          "code": "tong += d",
+          "explain": "Cộng dồn điểm vào biến tong.",
+          "state": "tong = 34"
+        },
+        {
+          "line": 5,
+          "code": "print(...)",
+          "explain": "Chia tổng cho số phần tử để lấy điểm trung bình.",
+          "state": "Output: 8.5"
+        }
+      ],
+      "quiz": {
+        "question": "Hàm nào dùng để thêm phần tử vào cuối danh sách trong Python?",
+        "options": [
+          "add()",
+          "append()",
+          "push()",
+          "insertEnd()"
+        ],
+        "answerIndex": 1
+      }
+    },
+    {
+      "id": "les-4",
+      "title": "Bài 4: Hàm và tham chiếu trong C++",
+      "topic": "Hàm",
+      "theme": "standard",
+      "isPublic": true,
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Hàm & Mảng",
+      "order": 2,
+      "summary": "Chia chương trình thành các hàm nhỏ và dùng tham chiếu (&) để thay đổi giá trị biến gốc.",
+      "theory": "Hàm giúp đóng gói một khối chức năng. Truyền tham chiếu (& trong C++) cho phép hàm thay đổi trực tiếp giá trị của biến gốc mà không cần trả về.",
+      "exampleCode": "#include <iostream>\nusing namespace std;\n\nvoid tang(int &x) {\n    x += 1;\n}\n\nint main() {\n    int a = 5;\n    tang(a);\n    cout << \"a = \" << a;\n    return 0;\n}",
+      "exampleOutput": "a = 6",
+      "lineByLine": [
+        {
+          "line": 4,
+          "code": "void tang(int &x)",
+          "explain": "Khai báo hàm nhận tham chiếu tới biến int.",
+          "state": "x tham chiếu tới a"
+        },
+        {
+          "line": 5,
+          "code": "x += 1;",
+          "explain": "Tăng giá trị của biến mà x đang tham chiếu.",
+          "state": "a = 6"
+        },
+        {
+          "line": 11,
+          "code": "cout << \"a = \" << a;",
+          "explain": "In giá trị a sau khi gọi hàm.",
+          "state": "Output: a = 6"
+        }
+      ],
+      "quiz": {
+        "question": "Dấu nào dùng để truyền tham chiếu trong C++?",
+        "options": [
+          "*",
+          "&",
+          "@",
+          "#"
+        ],
         "answerIndex": 1
       }
     }
@@ -128,9 +242,21 @@
       "description": "Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.",
       "starterCode": "def solve(n):\n    # Viết code của bạn tại đây\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nprint(solve(10))",
       "testCases": [
-        { "input": "n = 10", "expected": "30", "rule": "even_sum" },
-        { "input": "n = 5", "expected": "6", "rule": "even_sum_5" },
-        { "input": "n = 1", "expected": "0", "rule": "zero" }
+        {
+          "input": "n = 10",
+          "expected": "30",
+          "rule": "even_sum"
+        },
+        {
+          "input": "n = 5",
+          "expected": "6",
+          "rule": "even_sum_5"
+        },
+        {
+          "input": "n = 1",
+          "expected": "0",
+          "rule": "zero"
+        }
       ],
       "struggleRate": 18
     },
@@ -144,9 +270,21 @@
       "description": "Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.",
       "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\nint main() {\n    cout << isPrime(17);\n    return 0;\n}",
       "testCases": [
-        { "input": "n = 17", "expected": "true", "rule": "prime_17" },
-        { "input": "n = 1", "expected": "false", "rule": "prime_1" },
-        { "input": "n = 9", "expected": "false", "rule": "prime_9" }
+        {
+          "input": "n = 17",
+          "expected": "true",
+          "rule": "prime_17"
+        },
+        {
+          "input": "n = 1",
+          "expected": "false",
+          "rule": "prime_1"
+        },
+        {
+          "input": "n = 9",
+          "expected": "false",
+          "rule": "prime_9"
+        }
       ],
       "struggleRate": 46
     },
@@ -160,8 +298,16 @@
       "description": "Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).",
       "starterCode": "#include <iostream>\nusing namespace std;\n\nint secondMax(int a[], int n) {\n    // Xử lý tìm số lớn thứ 2\n    return -1;\n}",
       "testCases": [
-        { "input": "[5, 9, 2, 9, 7]", "expected": "7", "rule": "second_max" },
-        { "input": "[3, 3, 3]", "expected": "-1", "rule": "all_same" }
+        {
+          "input": "[5, 9, 2, 9, 7]",
+          "expected": "7",
+          "rule": "second_max"
+        },
+        {
+          "input": "[3, 3, 3]",
+          "expected": "-1",
+          "rule": "all_same"
+        }
       ],
       "struggleRate": 68
     }
@@ -236,5 +382,364 @@
       "createdAt": "2026-12-22T09:30:00.000Z"
     }
   ],
-  "notes": "Ghi chú cá nhân:\n- Nhớ kiểm tra điều kiện biên n < 2 khi làm bài số nguyên tố.\n- C++ dùng i * i <= n để tránh tràn số khi dùng sqrt(n)."
+  "notes": "Ghi chú cá nhân:\n- Nhớ kiểm tra điều kiện biên n < 2 khi làm bài số nguyên tố.\n- C++ dùng i * i <= n để tránh tràn số khi dùng sqrt(n).",
+  "courses": [
+    {
+      "id": "py-basic",
+      "title": "Python cơ bản",
+      "language": "python",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "icon": "🐍",
+      "description": "Làm quen biến, rẽ nhánh, vòng lặp, hàm, danh sách và bài tập xử lý dữ liệu thực tế.",
+      "instructorEmail": "nam.th@gv.edu.vn"
+    },
+    {
+      "id": "cpp-basic",
+      "title": "Lập trình C++ cơ bản",
+      "language": "cpp",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "icon": "⚙️",
+      "description": "Cú pháp C++, nhập xuất, vòng lặp, mảng, hàm và tư duy bộ nhớ qua ví dụ đời thực.",
+      "instructorEmail": "nam.th@gv.edu.vn"
+    },
+    {
+      "id": "js-basic",
+      "title": "JavaScript & trang web sống",
+      "language": "javascript",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "icon": "🌐",
+      "description": "Biến, hàm, mảng, DOM và sự kiện để làm trang web phản hồi theo thao tác người dùng.",
+      "instructorEmail": "nam.th@gv.edu.vn"
+    },
+    {
+      "id": "c-basic",
+      "title": "Lập trình C căn bản",
+      "language": "c",
+      "level": "BEGINNER",
+      "status": "PUBLISHED",
+      "icon": "🔧",
+      "description": "Nền tảng C: nhập xuất, kiểu dữ liệu, mảng, con trỏ và hàm.",
+      "instructorEmail": "nam.th@gv.edu.vn"
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "qz-01",
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "question": "Vòng lặp for gồm mấy thành phần chính?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Gồm khởi tạo, điều kiện dừng và bước nhảy."
+    },
+    {
+      "id": "qz-02",
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "question": "Trong C++, câu lệnh nào in giá trị ra màn hình?",
+      "options": [
+        "cout <<",
+        "cin >>",
+        "print()",
+        "printf >>"
+      ],
+      "correctAnswer": 0,
+      "explanation": "cout << dùng để xuất dữ liệu ra màn hình."
+    },
+    {
+      "id": "qz-03",
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "question": "Nếu đổi i <= 4 thành i < 4 thì tổng 1+2+3+4 còn bao nhiêu?",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "15"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Chỉ cộng 1+2+3 = 6."
+    },
+    {
+      "id": "qz-04",
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "question": "Kiểu dữ liệu nào lưu số nguyên trong C++?",
+      "options": [
+        "int",
+        "string",
+        "char",
+        "void"
+      ],
+      "correctAnswer": 0,
+      "explanation": "int lưu số nguyên."
+    },
+    {
+      "id": "qz-05",
+      "courseId": "cpp-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Cấu trúc điều khiển",
+      "question": "Toán tử nào kiểm tra bằng nhau trong C++?",
+      "options": [
+        "=",
+        "==",
+        "!=",
+        "=>"
+      ],
+      "correctAnswer": 1,
+      "explanation": "== so sánh bằng, = là gán."
+    },
+    {
+      "id": "qz-06",
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "question": "Từ khóa nào khai báo hàm trong Python?",
+      "options": [
+        "func",
+        "def",
+        "function",
+        "lambda"
+      ],
+      "correctAnswer": 1,
+      "explanation": "def dùng để định nghĩa hàm."
+    },
+    {
+      "id": "qz-07",
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "question": "Từ khóa nào trả về giá trị từ hàm Python?",
+      "options": [
+        "break",
+        "return",
+        "output",
+        "yield"
+      ],
+      "correctAnswer": 1,
+      "explanation": "return trả về giá trị."
+    },
+    {
+      "id": "qz-08",
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "question": "Giá trị của tinh_giai_thua(5) trong bài là bao nhiêu?",
+      "options": [
+        "25",
+        "100",
+        "120",
+        "60"
+      ],
+      "correctAnswer": 2,
+      "explanation": "1*2*3*4*5 = 120."
+    },
+    {
+      "id": "qz-09",
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "question": "Kiểu dữ liệu nào lưu số nguyên trong Python?",
+      "options": [
+        "int",
+        "str",
+        "float",
+        "bool"
+      ],
+      "correctAnswer": 0,
+      "explanation": "int dùng cho số nguyên."
+    },
+    {
+      "id": "qz-10",
+      "courseId": "py-basic",
+      "chapterId": "chuong-1",
+      "chapter": "Chương 1: Hàm & Module",
+      "question": "Hàm trong Python có thể nhận mấy tham số?",
+      "options": [
+        "Chỉ 1",
+        "Tối đa 2",
+        "Không nhận",
+        "Nhiều tham số"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Hàm có thể nhận nhiều tham số, ngăn cách bởi dấu phẩy."
+    },
+    {
+      "id": "qz-11",
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "question": "Danh sách trong Python được viết bằng dấu gì?",
+      "options": [
+        "()",
+        "[]",
+        "{}",
+        "<>"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Danh sách dùng ngoặc vuông []."
+    },
+    {
+      "id": "qz-12",
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "question": "Hàm nào thêm phần tử vào cuối danh sách?",
+      "options": [
+        "add()",
+        "append()",
+        "push()",
+        "put()"
+      ],
+      "correctAnswer": 1,
+      "explanation": "append() thêm phần tử vào cuối danh sách."
+    },
+    {
+      "id": "qz-13",
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "question": "len([8, 9, 7, 10]) trả về bao nhiêu?",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "10"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Danh sách có 4 phần tử."
+    },
+    {
+      "id": "qz-14",
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "question": "Điểm trung bình của [8, 9, 7, 10] là bao nhiêu?",
+      "options": [
+        "8.5",
+        "8",
+        "9",
+        "34"
+      ],
+      "correctAnswer": 0,
+      "explanation": "(8+9+7+10)/4 = 8.5."
+    },
+    {
+      "id": "qz-15",
+      "courseId": "py-basic",
+      "chapterId": "chuong-2",
+      "chapter": "Chương 2: Danh sách & Vòng lặp",
+      "question": "Vòng lặp nào duyệt từng phần tử của danh sách?",
+      "options": [
+        "if",
+        "for",
+        "while True",
+        "def"
+      ],
+      "correctAnswer": 1,
+      "explanation": "for d in diem duyệt từng phần tử."
+    }
+  ],
+  "attendanceSessions": [
+    {
+      "id": "att-1",
+      "title": "Thực hành Lab 03: Vòng lặp & Mảng",
+      "code": "A7K2Q9",
+      "open": true,
+      "createdAt": "2026-12-28T08:00:00.000Z",
+      "durationMinutes": 30
+    },
+    {
+      "id": "att-2",
+      "title": "Thực hành Lab 02: Hàm & Module",
+      "code": "B4M8R3",
+      "open": false,
+      "createdAt": "2026-12-21T08:00:00.000Z",
+      "endedAt": "2026-12-21T08:25:00.000Z",
+      "durationMinutes": 25
+    },
+    {
+      "id": "att-3",
+      "title": "Thực hành Lab 01: Nhập môn lập trình",
+      "code": "C9T5W1",
+      "open": false,
+      "createdAt": "2026-12-14T08:00:00.000Z",
+      "endedAt": "2026-12-14T08:30:00.000Z",
+      "durationMinutes": 30
+    }
+  ],
+  "attendanceRecords": [
+    {
+      "sessionId": "att-2",
+      "studentId": "sv01",
+      "method": "code",
+      "at": "2026-12-21T08:05:00.000Z"
+    },
+    {
+      "sessionId": "att-3",
+      "studentId": "sv01",
+      "method": "code",
+      "at": "2026-12-14T08:03:00.000Z"
+    }
+  ],
+  "leaderboard": [
+    {
+      "name": "Nguyễn Minh Khoa",
+      "xp": 1450
+    },
+    {
+      "name": "Lê Thu Hà",
+      "xp": 1320
+    },
+    {
+      "name": "Phạm Quốc Anh",
+      "xp": 1180
+    },
+    {
+      "name": "Trần Gia Bảo",
+      "xp": 960
+    },
+    {
+      "name": "Võ Minh Thư",
+      "xp": 820
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-1",
+      "title": "Mở bài tập thực hành Vòng lặp & Mảng",
+      "body": "Bài tập tuần 6 đã mở. Hạn nộp 23:59 Chủ Nhật tuần này.",
+      "audience": "all",
+      "author": "TS. Trần Hoàng Nam",
+      "createdAt": "2026-12-28T07:00:00.000Z"
+    },
+    {
+      "id": "nt-2",
+      "title": "Lịch học bù lớp KTPM-K19A",
+      "body": "Buổi thực hành Lab 03 chuyển sang phòng máy B204, thứ 4 lúc 14:00.",
+      "audience": "KTPM-K19A",
+      "author": "TS. Trần Hoàng Nam",
+      "createdAt": "2026-12-27T09:30:00.000Z"
+    },
+    {
+      "id": "nt-3",
+      "title": "Nhắc nhở điểm danh",
+      "body": "Vào mục Điểm danh và nhập mã phiên đang mở trước khi kết thúc.",
+      "audience": "all",
+      "author": "Hệ thống",
+      "createdAt": "2026-12-26T08:00:00.000Z"
+    }
+  ]
 }
