@@ -31,11 +31,13 @@ function hydrateTestResult() {
   const titleEl = document.getElementById("result-title");
   const outEl = document.getElementById("result-output");
   const tbody = document.getElementById("result-table-body");
+  const summaryEl = document.getElementById("result-summary");
 
   if (!ass) {
     if (titleEl) titleEl.textContent = "Chưa có bài tập";
     if (outEl) outEl.textContent = "Không tìm thấy bài tập để hiển thị kết quả.";
     if (tbody) tbody.innerHTML = "";
+    if (summaryEl) summaryEl.innerHTML = "";
     return;
   }
 
@@ -45,6 +47,27 @@ function hydrateTestResult() {
   const results = Array.isArray(session.ideTestResults)
     ? session.ideTestResults
     : [];
+  if (summaryEl) {
+    const total = (ass.testCases || []).length;
+    const passed = results.filter((item) => item?.passed).length;
+    const percent = total ? Math.round((passed / total) * 100) : 0;
+    const done = results.length > 0;
+    const allPassed = done && passed === total;
+    summaryEl.innerHTML = `
+      <div class="p-4 rounded-7 border border-subtle cs-bg-gray-050">
+        <div class="text-xl fw-bold ${allPassed ? "fg-success" : done ? "fg-danger" : "fg-4"}">${done ? `${passed}/${total}` : "—"}</div>
+        <div class="text-xs fg-4 mt-1">Test đạt</div>
+      </div>
+      <div class="p-4 rounded-7 border border-subtle cs-bg-gray-050">
+        <div class="text-xl fw-bold fg-body">${done ? `${percent}%` : "—"}</div>
+        <div class="text-xs fg-4 mt-1">Tỉ lệ đạt</div>
+      </div>
+      <div class="p-4 rounded-7 border border-subtle cs-bg-gray-050 d-flex flex-column justify-content-center">
+        <span class="cs-pill ${allPassed ? "is-ok" : done ? "is-bad" : ""}">${allPassed ? "✓ PASS" : done ? "✗ FAIL" : "Chưa chạy"}</span>
+        <div class="text-xs fg-4 mt-2">${escapeHtml(ass.language || "")} · ${escapeHtml(ass.difficulty || "")}</div>
+      </div>
+    `;
+  }
   if (tbody) {
     tbody.innerHTML = (ass.testCases || [])
       .map((tc, i) => {
