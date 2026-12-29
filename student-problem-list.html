@@ -14,10 +14,22 @@
 
   <main id="app-root" class="flex-grow-1">
     <div class="cs-max-w-6xl mx-auto px-5 py-7 cs-space-y-5">
-      <header>
-        <h1 class="text-2xl cs-fw-800">Danh sách bài tập</h1>
-        <p class="text-sm fg-3 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó, ngôn ngữ.</p>
+      <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <p class="text-xs fw-bold text-uppercase cs-tracking-wider fg-primary">Luyện tập</p>
+          <h1 class="text-2xl cs-fw-800">Danh sách bài tập</h1>
+          <p class="text-sm fg-3 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó, ngôn ngữ. <span id="problem-count" class="fw-semibold fg-2"></span></p>
+        </div>
+        <a href="student-test-result.html" class="px-4 py-2 rounded border cs-border-gray-300 text-xs fw-semibold cs-hover-bg-gray-050">🧪 Xem kết quả test →</a>
       </header>
+
+      <nav class="d-flex flex-wrap gap-2" aria-label="Luyện tập">
+        <a href="student-problem-list.html" class="cs-subnav-pill is-active" aria-current="page">📋 Danh sách bài tập</a>
+        <a href="student-code-editor.html" class="cs-subnav-pill">💻 IDE</a>
+        <a href="student-test-result.html" class="cs-subnav-pill">🧪 Kết quả test</a>
+        <a href="student-quiz.html" class="cs-subnav-pill">📝 Trắc nghiệm</a>
+      </nav>
+
       <div class="d-flex flex-wrap gap-4">
         <input id="problem-search" class="px-4 py-3 border rounded text-sm" placeholder="Tìm bài tập...">
         <select id="problem-diff-filter" class="px-4 py-3 border rounded text-sm">
@@ -28,6 +40,9 @@
         </select>
         <select id="problem-lang-filter" class="px-4 py-3 border rounded text-sm">
           <option value="Tất cả">Ngôn ngữ: Tất cả</option>
+        </select>
+        <select id="problem-course-filter" class="px-4 py-3 border rounded text-sm">
+          <option value="Tất cả">Khóa học: Tất cả</option>
         </select>
       </div>
       <div id="problem-list-grid" class="d-grid md:grid-cols-2 gap-5">
