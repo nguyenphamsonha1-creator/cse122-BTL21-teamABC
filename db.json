@@ -126,7 +126,7 @@
       "language": "python",
       "isPublic": true,
       "description": "Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.",
-      "starterCode": "def solve(n):\n    # Viết code của bạn tại đây\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nprint(solve(10))",
+      "starterCode": "import sys\n\ndef solve(n):\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nline = sys.stdin.readline()\nprint(solve(int(line) if line.strip() else 10))",
       "testCases": [
         { "input": "n = 10", "expected": "30", "rule": "even_sum" },
         { "input": "n = 5", "expected": "6", "rule": "even_sum_5" },
@@ -142,7 +142,7 @@
       "language": "cpp",
       "isPublic": true,
       "description": "Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.",
-      "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\nint main() {\n    cout << isPrime(17);\n    return 0;\n}",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i <= n / i; ++i) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\nint main() {\n    int n;\n    if (!(cin >> n)) n = 17;\n    cout << boolalpha << isPrime(n) << '\\n';\n}",
       "testCases": [
         { "input": "n = 17", "expected": "true", "rule": "prime_17" },
         { "input": "n = 1", "expected": "false", "rule": "prime_1" },
@@ -158,7 +158,7 @@
       "language": "cpp",
       "isPublic": false,
       "description": "Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).",
-      "starterCode": "#include <iostream>\nusing namespace std;\n\nint secondMax(int a[], int n) {\n    // Xử lý tìm số lớn thứ 2\n    return -1;\n}",
+      "starterCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint secondMax(const vector<int>& values) {\n    // Xử lý tìm số lớn thứ 2\n    return -1;\n}\n\nint main() {\n    int n;\n    if (!(cin >> n) || n < 0) return 0;\n    vector<int> values(n);\n    for (int& value : values) {\n        if (!(cin >> value)) return 0;\n    }\n    cout << secondMax(values) << '\\n';\n}",
       "testCases": [
         { "input": "[5, 9, 2, 9, 7]", "expected": "7", "rule": "second_max" },
         { "input": "[3, 3, 3]", "expected": "-1", "rule": "all_same" }

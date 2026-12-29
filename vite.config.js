@@ -8,6 +8,8 @@ const input = readdirSync(root)
   .map((f) => resolve(root, f));
 
 export default defineConfig({
+  optimizeDeps: { exclude: ["browsercc"] },
+  worker: { format: "es" },
   server: {
     proxy: {
       "/api": {

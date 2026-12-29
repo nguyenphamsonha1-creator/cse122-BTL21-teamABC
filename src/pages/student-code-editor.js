@@ -1,3 +1,14 @@
+import { editor as monaco } from "monaco-editor/editor/editor.api";
+import EditorWorker from "monaco-editor/editor/editor.worker?worker";
+import "monaco-editor/editor/contrib/bracketMatching/browser/bracketMatching";
+import "monaco-editor/editor/contrib/comment/browser/comment";
+import "monaco-editor/editor/contrib/find/browser/findController";
+import "monaco-editor/editor/contrib/folding/browser/folding";
+import "monaco-editor/editor/contrib/links/browser/links";
+import "monaco-editor/editor/contrib/suggest/browser/suggestController";
+import "monaco-editor/languages/definitions/cpp/register";
+import "monaco-editor/languages/definitions/markdown/register";
+import "monaco-editor/languages/definitions/python/register";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -5,11 +16,17 @@ import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
-const THEME_CLASSES = {
-  dark: "cs-bg-1e1e1e cs-fg-d4d4d4",
-  monokai: "cs-bg-272822 cs-fg-f8f8f2",
-  light: "bg-body fg-body",
+import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
+
+const EDITOR_THEMES = {
+  dark: "vs-dark",
+  monokai: "codeskill-monokai",
+  light: "vs",
 };
+
+const editorModels = new Map();
+let codeEditor;
+let isRunning = false;
 
 const README_CONTENT =
   "# HƯỚNG DẪN TỰ CÀI ĐẶT VS CODE TRÊN MÁY CÁ NHÂN\n\nSau khi hoàn thành khóa học, bạn có thể tự lập trình độc lập:\n1. Tải Visual Studio Code tại: https://code.visualstudio.com\n2. Mở tab Extensions (Ctrl+Shift+X), cài đặt:\n   - C/C++ (Microsoft) hoặc Python (Microsoft)\n   - Code Runner (Jun Han) để chạy nhanh bằng 1 nút bấm\n3. Cài đặt trình biên dịch MinGW-w64 (cho C++) hoặc Python 3.12.\n4. Mở Terminal (Ctrl+`) và gõ: g++ main.cpp -o main && ./main";
@@ -19,7 +36,7 @@ let state = {
   ideTheme: "dark",
   ideActiveFile: "solution",
   ideCode: db.assignments[0]?.starterCode || "",
-  ideOutput: "Sẵn sàng thực thi. Nhấn 'Chạy Code & Test' để kiểm tra.",
+  ideOutput: "Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.",
   ideTestResults: [],
   idePasteWarning: false,
   searchQuery: "",
@@ -38,30 +55,12 @@ function restoreSession() {
     db.assignments[0];
   if (assignment) {
     state.selectedAssignmentId = assignment.id;
-    if (typeof state.ideCode !== "string" || !state.ideCode) {
+    if (saved.selectedAssignmentId !== assignment.id || typeof saved.ideCode !== "string") {
       state.ideCode = assignment.starterCode || "";
     }
   }
 }
 
-
-function evaluateTestRule(rule, code) {
-  if (rule === "even_sum")
-    return code.includes("return") && !code.includes("return 0") ? "30" : "0";
-  if (rule === "even_sum_5")
-    return code.includes("return") && !code.includes("return 0") ? "6" : "0";
-  if (rule === "zero") return "0";
-  if (rule === "prime_17")
-    return code.includes("n % i == 0") ? "true" : "false";
-  if (rule === "prime_1") return code.includes("n < 2") ? "false" : "true";
-  if (rule === "prime_9")
-    return code.includes("i * i <= n") || code.includes("i <= n/2")
-      ? "false"
-      : "true";
-  if (rule === "second_max") return code.includes("return -1") ? "-1" : "7";
-  if (rule === "all_same") return "-1";
-  return "OK";
-}
 
 function getCurrentAssignment() {
   return (
@@ -72,17 +71,58 @@ function getCurrentAssignment() {
 }
 
 function updateEditorStats() {
-  const textarea = document.getElementById("code-textarea");
-  const lineNums = document.getElementById("line-numbers");
+  const model = codeEditor.getModel();
   const counter = document.getElementById("line-counter");
-  if (!textarea || !lineNums) return;
-  const lines = textarea.value.split("\n").length;
-  lineNums.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join(
-    "<br/>",
-  );
-  if (counter) {
-    counter.textContent = `Dòng: ${lines} | Ký tự: ${textarea.value.length}`;
-  }
+  counter.textContent = `Dòng: ${model.getLineCount()} | Ký tự: ${model.getValueLength()}`;
+}
+
+function initEditor() {
+  globalThis.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+  monaco.defineTheme(EDITOR_THEMES.monokai, {
+    base: "vs-dark",
+    inherit: true,
+    rules: [
+      { token: "comment", foreground: "9E9B87" },
+      { token: "keyword", foreground: "F92672" },
+      { token: "number", foreground: "AE81FF" },
+      { token: "string", foreground: "E6DB74" },
+    ],
+    colors: {
+      "editor.background": "#272822",
+      "editor.foreground": "#F8F8F2",
+    },
+  });
+  codeEditor = monaco.create(document.getElementById("monaco-editor"), {
+    model: null,
+    ariaLabel: "Trình soạn thảo mã",
+    automaticLayout: true,
+    fontSize: 13,
+    minimap: { enabled: false },
+    scrollBeyondLastLine: false,
+    tabSize: 4,
+  });
+}
+
+function showEditorFile() {
+  const file = state.ideActiveFile;
+  const isSolution = file === "solution";
+  const readOnly = file === "readme";
+  const assignment = getCurrentAssignment();
+  const language = isSolution ? (assignment?.language || "plaintext") : "markdown";
+  const key = isSolution ? assignment?.id : file;
+  const content = isSolution ? state.ideCode : readOnly ? README_CONTENT : (db.notes || "");
+  const previous = editorModels.get(file);
+  const model = previous && previous.key === key
+    ? previous.model
+    : monaco.createModel(content, language);
+
+  if (previous?.model !== model) editorModels.set(file, { key, model });
+  if (model.getValue() !== content) model.setValue(content);
+  if (codeEditor.getModel() !== model) codeEditor.setModel(model);
+  if (previous && previous.model !== model) previous.model.dispose();
+
+  monaco.setTheme(EDITOR_THEMES[state.ideTheme] || EDITOR_THEMES.dark);
+  codeEditor.updateOptions({ readOnly });
 }
 
 function renderAssignmentList() {
@@ -158,20 +198,7 @@ function renderAssignmentDetails() {
 }
 
 function renderEditorArea() {
-  const container = document.getElementById("editor-container");
-  if (container) {
-    const themeClass = THEME_CLASSES[state.ideTheme] || THEME_CLASSES.dark;
-    container.className = `d-flex flex-grow-1 cs-min-h-290 ${themeClass}`;
-  }
-
-  const textarea = document.getElementById("code-textarea");
-  if (textarea) {
-    let content = state.ideCode;
-    if (state.ideActiveFile === "notes") content = db.notes || "";
-    if (state.ideActiveFile === "readme") content = README_CONTENT;
-    textarea.value = content;
-    textarea.readOnly = state.ideActiveFile === "readme";
-  }
+  showEditorFile();
 
   const borderColors = {
     solution: "border-primary",
@@ -214,15 +241,19 @@ function hydrateAll() {
   renderAssignmentList();
   renderAssignmentDetails();
   renderEditorArea();
+  renderResultLink();
 }
 
 function selectAssignment(id) {
+  if (isRunning) return;
   const ass = db.assignments.find((a) => a.id === id);
   if (!ass) return;
   state.selectedAssignmentId = ass.id;
   state.ideCode = ass.starterCode || "";
   state.ideActiveFile = "solution";
   state.ideTestResults = [];
+  state.ideTestOutput = "";
+  renderResultLink();
   state.ideOutput = `Đã tải đề bài: ${ass.title}`;
   saveSession();
   renderAssignmentList();
@@ -248,69 +279,122 @@ function checkSyntaxBeforeRun() {
       `Lỗi dấu ngoặc tròn: mở ${openParens} nhưng đóng ${closeParens}.`,
     );
   }
-  if (
-    code.includes("document.") ||
-    code.includes("window.") ||
-    code.includes("localStorage")
-  ) {
-    errors.push(
-      "Cảnh báo bảo mật: Không được phép truy cập DOM/Window trong môi trường Sandbox!",
-    );
-  }
 
   if (errors.length > 0) {
     state.ideOutput = "❌ PHÁT HIỆN LỖI TRƯỚC KHI CHẠY:\n" + errors.join("\n");
-    showToast("Phát hiện lỗi cú pháp hoặc vi phạm Sandbox!");
+    showToast("Kiểm tra sơ bộ đã phát hiện dấu ngoặc không khớp.");
   } else {
     state.ideOutput =
-      "✅ Kiểm tra cú pháp hoàn tất: Không phát hiện lỗi ngoặc hoặc vi phạm bảo mật.";
+      "✅ Kiểm tra cú pháp hoàn tất: Không phát hiện dấu ngoặc không khớp.";
     showToast("Cú pháp hợp lệ!");
   }
   saveSession();
   renderEditorArea();
 }
 
-function runCodeAndTests() {
-  const ass = getCurrentAssignment();
-  if (!ass) return;
-  const code = state.ideCode;
+function setRunBusy(busy) {
+  isRunning = busy;
+  for (const id of ["btn-run-code", "btn-run-tests", "btn-check-syntax"]) {
+    document.getElementById(id).disabled = busy;
+  }
+  document.getElementById("ide-terminal-out").setAttribute("aria-busy", String(busy));
+}
 
-  if (code.includes("document.") || code.includes("window.")) {
-    state.ideOutput =
-      "🛑 Mã nguồn bị từ chối do chứa từ khóa thao túng trình duyệt.";
-    saveSession();
-    renderEditorArea();
+function showRunOutput(output) {
+  state.ideOutput = output;
+  document.getElementById("ide-terminal-out").textContent = output;
+}
+
+function renderResultLink() {
+  document.getElementById("ide-result-link").hidden = !state.ideTestResults.length;
+}
+
+function formatRunResult(result) {
+  const output = [];
+  if (result.stdout) output.push(result.stdout);
+  if (result.stderr) output.push(`stderr:\n${result.stderr.trimEnd()}`);
+  if (result.error) output.push(result.error);
+  if (result.exitCode !== null && result.exitCode !== 0) {
+    output.push(`Mã thoát: ${result.exitCode}`);
+  }
+  return output.join("\n") || "(Không có output)";
+}
+
+function recordTestSubmission(ass, passed, total) {
+  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
+  if (role === "guest") return;
+
+  const user = db.users.find((u) => u.role === role) || db.users[0];
+  db.submissions.unshift({
+    id: "sub-" + Date.now(),
+    studentName: user?.name || "Sinh viên",
+    studentEmail: user?.email || "",
+    assignmentTitle: ass.title,
+    status: `${passed === total ? "PASS" : "FAIL"} (${passed}/${total})`,
+    time: "Vừa xong",
+    pasteAlert: state.idePasteWarning,
+    feedback: "",
+  });
+  saveDB();
+}
+
+async function executeCode(withTests) {
+  const assignment = getCurrentAssignment();
+  if (!assignment || isRunning) return;
+  const testCases = assignment.testCases || [];
+  if (withTests && !testCases.length) {
+    showRunOutput("Bài tập này chưa có bộ test. Dùng Chạy thử để xem output.");
     return;
   }
-
-  const results = (ass.testCases || []).map((tc) => {
-    const actual = evaluateTestRule(tc.rule, code);
-    return { passed: actual === tc.expected, expected: tc.expected, actual };
-  });
-
-  state.ideTestResults = results;
-  const passed = results.filter((r) => r.passed).length;
-  state.ideOutput = `Kết quả: Đạt ${passed}/${results.length} test cases.`;
-
-  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-  if (role !== "guest") {
-    const user = db.users.find((u) => u.role === role) || db.users[0];
-    db.submissions.unshift({
-      id: "sub-" + Date.now(),
-      studentName: user?.name || "Sinh viên",
-      studentEmail: user?.email || "",
-      assignmentTitle: ass.title,
-      status: `${passed === results.length ? "PASS" : "FAIL"} (${passed}/${results.length})`,
-      time: "Vừa xong",
-      pasteAlert: state.idePasteWarning,
-      feedback: "",
-    });
-    saveDB();
+  if (withTests) {
+    state.ideTestResults = [];
+    state.ideTestOutput = "";
+    renderAssignmentDetails();
+    renderResultLink();
   }
 
-  saveSession();
-  window.location.href = "student-test-result.html";
+  const inputs = withTests
+    ? testCases.map(sandboxTestInput)
+    : [document.getElementById("ide-stdin").value];
+  setRunBusy(true);
+  showRunOutput(assignment.language === "cpp" ? "Đang tải trình biên dịch C++ và biên dịch…" : "Đang tải runtime Python…");
+  try {
+    const execution = await runInSandbox(assignment.language, state.ideCode, inputs, (step) => {
+      showRunOutput(`Đang chạy ${step}/${inputs.length}…`);
+    });
+    const diagnostics = execution.diagnostics.trim();
+    if (!execution.compiled) {
+      showRunOutput(`Biên dịch thất bại.\n${diagnostics}`);
+    } else if (withTests) {
+      state.ideTestResults = execution.results.map((run, index) => {
+        const expected = String(testCases[index].expected ?? "");
+        const actual = run.stdout.trim();
+        const passed = run.exitCode === 0 && !run.error && actual.replace(/\r\n/g, "\n") === expected.trim().replace(/\r\n/g, "\n");
+        return { expected, actual, passed };
+      });
+      const passed = state.ideTestResults.filter((test) => test.passed).length;
+      const summary = `Kết quả: Đạt ${passed}/${testCases.length} test cases.`;
+      const details = execution.results.map((run, index) => {
+        const result = state.ideTestResults[index];
+        return `Test #${index + 1} · ${result.passed ? "PASS" : "FAIL"}\n${formatRunResult(run)}`;
+      });
+      showRunOutput([summary, diagnostics, ...details].filter(Boolean).join("\n\n"));
+      state.ideTestOutput = summary;
+      state.ideTestAssignmentId = assignment.id;
+      recordTestSubmission(assignment, passed, testCases.length);
+    } else {
+      showRunOutput([diagnostics, formatRunResult(execution.results[0])].filter(Boolean).join("\n\n"));
+    }
+  } catch (error) {
+    showRunOutput(error.message);
+  } finally {
+    setRunBusy(false);
+    saveSession();
+    renderAssignmentDetails();
+    renderResultLink();
+  }
 }
+
 
 function bindEvents() {
   bindRoleAndLogoutEvents();
@@ -358,29 +442,27 @@ function bindEvents() {
     });
   });
 
-  const textarea = document.getElementById("code-textarea");
-  if (textarea) {
-    textarea.addEventListener("input", (e) => {
-      if (state.ideActiveFile === "solution") {
-        state.ideCode = e.target.value;
-      } else if (state.ideActiveFile === "notes") {
-        db.notes = e.target.value;
-        saveDB();
-      }
-      saveSession();
-      updateEditorStats();
-    });
+  codeEditor.onDidChangeModelContent(() => {
+    const content = codeEditor.getValue();
+    if (state.ideActiveFile === "solution") {
+      state.ideCode = content;
+    } else if (state.ideActiveFile === "notes") {
+      db.notes = content;
+      saveDB();
+    }
+    saveSession();
+    updateEditorStats();
+  });
 
-    textarea.addEventListener("paste", (e) => {
-      const pasted = (e.clipboardData || window.clipboardData).getData("text");
-      if (pasted && pasted.length > 60 && state.ideActiveFile === "solution") {
-        state.idePasteWarning = true;
-        saveSession();
-        showToast("⚠️ Cảnh báo: Phát hiện dán đoạn code lớn!");
-        renderEditorArea();
-      }
-    });
-  }
+  codeEditor.onDidPaste(({ range }) => {
+    if (state.ideActiveFile !== "solution") return;
+    if (codeEditor.getModel().getValueInRange(range).length <= 60) return;
+
+    state.idePasteWarning = true;
+    saveSession();
+    showToast("⚠️ Cảnh báo: Phát hiện dán đoạn code lớn!");
+    document.getElementById("paste-warning-banner").classList.remove("hidden");
+  });
 
   const hideWarnBtn = document.getElementById("btn-hide-paste-warning");
   if (hideWarnBtn) {
@@ -395,12 +477,14 @@ function bindEvents() {
   if (checkBtn) checkBtn.addEventListener("click", checkSyntaxBeforeRun);
 
   const runBtn = document.getElementById("btn-run-tests");
-  if (runBtn) runBtn.addEventListener("click", runCodeAndTests);
+  if (runBtn) runBtn.addEventListener("click", () => executeCode(true));
+  document.getElementById("btn-run-code").addEventListener("click", () => executeCode(false));
 }
 
 function boot() {
   renderNavbar("student", "student-code-editor.html");
   restoreSession();
+  initEditor();
   hydrateAll();
   bindEvents();
   safeCreateIcons();

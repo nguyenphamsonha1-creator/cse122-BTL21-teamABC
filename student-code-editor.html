@@ -32,7 +32,7 @@
           <span class="text-xs fg-4">Giao diện IDE:</span>
           <select id="ide-theme-select" class="px-4 py-2 rounded border cs-border-gray-300 text-xs fw-medium cs-bg-gray-050">
             <option value="dark">VS Code Dark+</option>
-            <option value="monokai">Monokai Pro</option>
+            <option value="monokai">Monokai</option>
             <option value="light">Light Modern</option>
           </select>
         </div>
@@ -87,8 +87,8 @@
         </div>
 
         <div class="cs-lg-col-span-8 rounded-7 overflow-hidden border cs-border-gray-700 shadow-lg d-flex flex-column cs-bg-1e1e1e">
-          <div class="cs-bg-252526 cs-fg-gray-300 px-4 pt-3 d-flex align-items-center justify-content-between border-bottom cs-border-black-40 text-xs">
-            <div class="d-flex align-items-center gap-1">
+          <div class="cs-bg-252526 cs-fg-gray-300 px-4 pt-3 d-flex flex-wrap align-items-center justify-content-between border-bottom cs-border-black-40 text-xs">
+            <div class="d-flex flex-wrap align-items-center gap-1">
               <button type="button" data-ide-file="solution" class="px-4 py-3 rounded-top d-flex align-items-center gap-2 cs-bg-1e1e1e fg-white fw-semibold cs-border-t-2 border-primary">
                 <i data-lucide="file-code" class="cs-w-3-5 cs-h-3-5 cs-fg-blue-400"></i>
                 <span id="solution-filename">solution.py</span>
@@ -107,8 +107,11 @@
               <button id="btn-check-syntax" type="button" class="px-4 py-1 rounded-3 cs-bg-gray-700 cs-hover-bg-gray-600 fg-white cs-fs-11 fw-medium">
                 Kiểm tra cú pháp
               </button>
+              <button id="btn-run-code" type="button" class="px-4 py-1 rounded-3 bg-primary cs-hover-bg-blue-700 fg-white cs-fs-11 fw-bold">
+                Chạy thử
+              </button>
               <button id="btn-run-tests" type="button" class="px-4 py-1 rounded-3 bg-success cs-hover-bg-green-500 fg-white cs-fs-11 fw-bold d-flex align-items-center gap-1">
-                <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy Code &amp; Test
+                <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy bộ test
               </button>
             </div>
           </div>
@@ -118,25 +121,26 @@
             <button id="btn-hide-paste-warning" type="button" class="text-decoration-underline">Ẩn</button>
           </div>
 
-          <div id="editor-container" class="d-flex flex-grow-1 cs-min-h-290 cs-bg-1e1e1e cs-fg-d4d4d4">
-            <div id="line-numbers" class="py-5 px-4 text-end user-select-none font-monospace text-xs cs-opacity-40 border-end cs-border-gray-700-40 cs-leading-6">
-              1
-            </div>
-            <textarea id="code-textarea" spellcheck="false" class="code-editor flex-grow-1 p-5 bg-transparent cs-resize-none cs-focus-ring text-xs cs-leading-6 w-100"></textarea>
+          <div id="editor-container" class="position-relative flex-grow-1 cs-min-h-290 cs-bg-1e1e1e">
+            <div id="monaco-editor" class="position-absolute top-0 bottom-0 start-0 end-0"></div>
           </div>
 
           <div class="cs-bg-181818 border-top cs-border-gray-700 p-4 text-xs font-monospace">
             <div class="d-flex align-items-center justify-content-between cs-fg-gray-400 cs-fs-11 mb-2">
               <span class="fw-bold text-uppercase cs-tracking-wider cs-fg-gray-300">TERMINAL / OUTPUT</span>
-              <span>Sandbox Safe Mode: Đã chặn truy cập DOM</span>
+              <span>Sandbox WebAssembly · Python / C++</span>
             </div>
-            <pre id="ide-terminal-out" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</pre>
+            <label for="ide-stdin" class="d-block cs-fg-gray-300 mb-1">Đầu vào cho Chạy thử (stdin)</label>
+            <textarea id="ide-stdin" rows="2" class="w-100 rounded border cs-border-gray-700 cs-bg-252526 fg-white p-2 mb-3"
+              placeholder="Để trống nếu chương trình không cần đầu vào."></textarea>
+            <pre id="ide-terminal-out" role="status" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.</pre>
+            <a id="ide-result-link" href="student-test-result.html" class="cs-fg-blue-300 text-decoration-underline" hidden>Xem kết quả từng test</a>
           </div>
 
           <div class="cs-bg-007acc fg-white px-4 py-1 cs-fs-11 d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-4">
               <span>main*</span>
-              <span id="syntax-status">✓ 0 Lỗi cú pháp</span>
+              <span id="syntax-status">✓ Ngoặc khớp</span>
             </div>
             <div class="d-flex align-items-center gap-5">
               <span id="line-counter">Dòng: 1 | Ký tự: 0</span>
