@@ -240,9 +240,9 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 
 /* Student UI following the demo: pill subnav, course cards, quiz, attendance, game, streak tree. */
 .cs-subnav { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 4rem; z-index: 30; }
-.cs-subnav-inner { max-width: 80rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; overflow-x: auto; }
-.cs-subnav-label { font-size: .75rem; font-weight: 600; color: #64748b; margin-right: .25rem; }
-.cs-subnav-pill { display: inline-flex; align-items: center; gap: .375rem; padding: .45rem .8rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-size: .78rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.cs-subnav-inner { max-width: 80rem; margin: 0 auto; padding: .45rem 1.25rem; display: flex; flex-wrap: nowrap; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: none; }
+.cs-subnav-inner::-webkit-scrollbar { display: none; }
+.cs-subnav-pill { display: inline-flex; align-items: center; padding: .38rem .7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-size: .74rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
 .cs-subnav-pill:hover { background: #f1f5f9; border-color: #cbd5e1; }
 .cs-subnav-pill.is-active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
 .cs-subnav-pill-sm { padding: .3rem .65rem; font-size: .72rem; }
