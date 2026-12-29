@@ -202,6 +202,12 @@ function renderEditorArea() {
 }
 
 function hydrateAll() {
+  const submissionCount = document.getElementById("ide-submission-count");
+  if (submissionCount) {
+    const count = Array.isArray(db.submissions) ? db.submissions.length : 0;
+    submissionCount.textContent = `Đã nộp ${count} bài`;
+  }
+
   const searchInput = document.getElementById("ide-search");
   if (searchInput) searchInput.value = state.searchQuery || "";
 
