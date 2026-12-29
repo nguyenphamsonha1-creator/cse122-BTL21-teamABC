@@ -42,7 +42,10 @@ function hydrateTestResult() {
   }
 
   if (titleEl) titleEl.textContent = ass.title;
-  if (outEl && session.ideOutput) outEl.textContent = session.ideOutput;
+  const output = session.ideTestAssignmentId === ass.id && session.ideTestResults?.length
+    ? session.ideTestOutput
+    : session.ideOutput;
+  if (outEl && output) outEl.textContent = output;
 
   const results = Array.isArray(session.ideTestResults)
     ? session.ideTestResults

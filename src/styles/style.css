@@ -237,3 +237,67 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 @media (min-width: 1200px) {
   .cs-lecturer-nav { order: 0; flex-basis: 0; }
 }
+
+/* Student UI following the demo: pill subnav, course cards, quiz, attendance, game, streak tree. */
+.cs-subnav { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 4rem; z-index: 30; }
+.cs-subnav-inner { max-width: 80rem; margin: 0 auto; padding: .45rem 1.25rem; display: flex; flex-wrap: nowrap; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: none; }
+.cs-subnav-inner::-webkit-scrollbar { display: none; }
+.cs-subnav-pill { display: inline-flex; align-items: center; padding: .38rem .7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; font-size: .74rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.cs-subnav-pill:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.cs-subnav-pill.is-active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+.cs-subnav-pill-sm { padding: .3rem .65rem; font-size: .72rem; }
+.cs-subnav-group { position: relative; }
+.cs-subnav-group > summary { list-style: none; }
+.cs-subnav-group > summary::-webkit-details-marker { display: none; }
+.cs-subnav-menu { position: absolute; top: calc(100% + .35rem); left: 0; min-width: 12rem; padding: .35rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; box-shadow: 0 12px 30px rgb(15 23 42 / .12); display: flex; flex-direction: column; gap: .25rem; z-index: 60; }
+.cs-subnav-menu .cs-subnav-pill { border-color: transparent; justify-content: flex-start; width: 100%; }
+.cs-grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.cs-grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.cs-grid-2-1 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+.cs-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (min-width: 768px) {
+  .cs-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-grid-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .cs-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.cs-course-card { border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; height: 100%; transition: border-color .15s, box-shadow .15s; }
+.cs-course-card:hover { border-color: #93c5fd; box-shadow: 0 10px 24px rgb(37 99 235 / .08); }
+.cs-course-card.is-selected { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / .12); }
+.cs-course-icon { width: 2.75rem; height: 2.75rem; border-radius: .75rem; background: #eff6ff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.cs-pill { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 600; background: #f1f5f9; color: #475569; }
+.cs-pill.is-ok { background: #dcfce7; color: #166534; }
+.cs-pill.is-warn { background: #fef3c7; color: #92400e; }
+.cs-pill.is-bad { background: #fee2e2; color: #991b1b; }
+.cs-pill.is-brand { background: #dbeafe; color: #1d4ed8; }
+.cs-today-col { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; height: 100%; }
+.cs-today-item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #f8fafc; }
+.cs-today-item:hover { border-color: #93c5fd; background: #eff6ff; }
+.cs-option { width: 100%; text-align: left; padding: .75rem 1rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; font-size: .85rem; transition: border-color .15s, background-color .15s; }
+.cs-option:hover { border-color: #93c5fd; background: #eff6ff; }
+.cs-option.is-selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
+.cs-option.is-correct { border-color: #16a34a; background: #dcfce7; color: #166534; font-weight: 600; }
+.cs-option.is-wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; font-weight: 600; }
+.cs-option:disabled { cursor: default; opacity: 1; }
+.cs-attendance-code { text-transform: uppercase; letter-spacing: .35rem; font-family: 'Fira Code', monospace; font-size: 1.15rem; font-weight: 600; }
+.cs-progress-track { height: .5rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.cs-progress-fill { height: 100%; border-radius: 999px; background: #2563eb; transition: width .3s ease; }
+.cs-streak-card { background: linear-gradient(135deg, #fff7ed, #fffbeb); border: 1px solid #fed7aa; border-radius: 1rem; padding: 1.25rem; }
+.cs-streak-tree { display: flex; flex-direction: column; align-items: center; gap: .35rem; cursor: pointer; transform-origin: bottom center; }
+.cs-streak-tree svg { width: 7rem; height: 8rem; }
+.cs-streak-tree.is-shaking { animation: cs-tree-shake .6s ease; }
+@keyframes cs-tree-shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.cs-help-toc { position: sticky; top: 8.5rem; align-self: start; }
+.cs-help-toc a { display: block; padding: .4rem .65rem; border-radius: .5rem; font-size: .82rem; color: #475569; }
+.cs-help-toc a:hover { background: #f1f5f9; color: #1d4ed8; }
+@media (prefers-reduced-motion: reduce) { .cs-streak-tree.is-shaking { animation: none; } }
+
+/* Giữ chỗ chiều cao thanh điều hướng trước khi JS vẽ xong để nội dung không nhảy. */
+#navbar { min-height: 4rem; }
+
+/* Chuyển trang mượt giữa các trang cùng gốc (View Transitions, Chrome/Edge/Safari mới). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; }
+}
