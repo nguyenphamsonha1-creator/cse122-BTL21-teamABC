@@ -4,6 +4,7 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { saveSession } from "../lib/session.js";
+import { renderStreakTree, shakeTree } from "../components/streak-tree.js";
 import {
   getSelectedCourse,
   assignmentsForCourse,
@@ -182,7 +183,10 @@ function render() {
             </div>
             <button id="btn-water-tree" type="button" class="px-4 py-2 rounded bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold">🌱 Tưới cây</button>
           </div>
-          <p class="text-xs fg-3 mt-3">Học đều mỗi ngày để cây streak lớn thêm và ra quả nhé!</p>
+          <div id="streak-tree" class="cs-streak-tree" title="Bấm vào cây để rung">
+            ${renderStreakTree({ streak })}
+          </div>
+          <p class="text-xs fg-3 mt-3">Học đều mỗi ngày để cây streak lớn thêm và ra quả nhé! Cây ra quả từ ngày thứ 3.</p>
         </div>
         <div class="bg-body border border-subtle rounded-7 p-5 cs-space-y-2">
           <h3 class="fw-bold fg-body text-sm">Lối tắt</h3>
@@ -236,11 +240,17 @@ function bindEvents() {
       window.location.href = "student-quiz.html";
       return;
     }
+    if (event.target.closest("#streak-tree")) {
+      shakeTree(document.getElementById("streak-tree"));
+      showToast("🌿 Cây streak rung nhẹ — cố gắng học đều nhé!");
+      return;
+    }
     if (event.target.closest("#btn-water-tree")) {
       addXp(5);
       touchStreak();
       showToast("🌱 Đã tưới cây! +5 XP. Cố lên nhé!");
       render();
+      shakeTree(document.getElementById("streak-tree"));
       safeCreateIcons();
     }
   });
