@@ -51,14 +51,14 @@ export function buildStudentSubnav(activeUrl = "") {
         .join("");
       return `
         <details class="cs-subnav-group"${active ? " open" : ""}>
-          <summary class="cs-subnav-pill${active ? " is-active" : ""}"><i data-lucide="${item.icon}" class="cs-w-3-5 cs-h-3-5"></i><span>${item.label}</span></summary>
+          <summary class="cs-subnav-pill${active ? " is-active" : ""}">${item.label}</summary>
           <div class="cs-subnav-menu">${childrenHtml}</div>
         </details>
       `;
     }
-    return `<a class="cs-subnav-pill${active ? " is-active" : ""}" href="${item.href}"${active ? ' aria-current="page"' : ""}><i data-lucide="${item.icon}" class="cs-w-3-5 cs-h-3-5"></i><span>${item.label}</span></a>`;
+    return `<a class="cs-subnav-pill${active ? " is-active" : ""}" href="${item.href}"${active ? ' aria-current="page"' : ""}>${item.label}</a>`;
   }).join("");
-  return `<div class="cs-subnav-inner"><span class="cs-subnav-label">Sinh viên:</span>${itemsHtml}</div>`;
+  return `<div class="cs-subnav-inner">${itemsHtml}</div>`;
 }
 
 function renderStudentSubnav(role, activeUrl) {
@@ -133,6 +133,12 @@ export function renderNavbar(role, activeUrl = "") {
 
   const navbar = document.getElementById("navbar");
   if (navbar) {
+    const headerLinksHtml =
+      role === "student"
+        ? ""
+        : `<nav id="nav-links" aria-label="${lecturer ? "Điều hướng giảng viên" : "Điều hướng chính"}" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 ${lecturer ? "cs-lecturer-nav" : "sm:gap-4"}">
+        ${linksHtml}
+      </nav>`;
     navbar.className = "bg-body border-bottom border-subtle sticky-top top-0 cs-z-40";
     navbar.innerHTML = `
     <div class="cs-max-w-7xl mx-auto px-5 d-flex align-items-center justify-content-between ${lecturer ? "flex-wrap gap-2 py-2" : "cs-h-16 gap-5"}">
@@ -140,9 +146,7 @@ export function renderNavbar(role, activeUrl = "") {
         <span class="cs-w-9 cs-h-9 rounded bg-primary fg-white d-flex align-items-center justify-content-center fw-bold text-lg">&lt;/&gt;</span>
         <span><strong class="cs-fw-800 text-lg cs-tracking-tight">Codeskill</strong><small class="d-none sm:d-inline-block ms-3 text-xs px-3 py-1 rounded-pill bg-subtle-primary fg-emphasis-primary fw-medium">LMS Lập trình</small></span>
       </a>
-      <nav id="nav-links" aria-label="${lecturer ? "Điều hướng giảng viên" : "Điều hướng chính"}" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 ${lecturer ? "cs-lecturer-nav" : "sm:gap-4"}">
-        ${linksHtml}
-      </nav>
+      ${headerLinksHtml}
       <div class="d-flex align-items-center gap-3">
         <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
           <option value="student"${selected("student")}>Vai trò: Sinh viên</option>
