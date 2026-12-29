@@ -27,7 +27,7 @@ const GUIDE_SECTIONS = [
   {
     id: "guide-practice",
     title: "4. Luyện tập & làm bài tập",
-    body: "Vào mục “Luyện tập” → “Danh sách bài tập”, tìm và lọc bài theo độ khó, ngôn ngữ. Bấm “Mở trên IDE” để soạn code. Trong IDE, bấm “Chạy Code & Test” để xem kết quả trong terminal, rồi bấm “Nộp bài” để lưu kết quả.",
+    body: "Vào mục “Luyện tập” → “Danh sách bài tập”, tìm và lọc bài theo độ khó, ngôn ngữ. Bấm “Mở trên IDE” để soạn code. Trong IDE, bấm “Chạy thử” để xem kết quả trong terminal, rồi bấm “Nộp bài” để lưu kết quả.",
     links: [
       { href: "student-problem-list.html", label: "Danh sách bài tập →" },
       { href: "student-code-editor.html", label: "Mở IDE →" },
