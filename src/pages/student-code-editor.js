@@ -21,7 +21,7 @@ let state = {
   ideTheme: "dark",
   ideActiveFile: "solution",
   ideCode: db.assignments[0]?.starterCode || "",
-  ideOutput: "Sẵn sàng thực thi. Nhấn 'Chạy Code & Test' để kiểm tra.",
+  ideOutput: "Sẵn sàng thực thi. Nhấn 'Chạy thử' để kiểm tra, rồi 'Nộp bài' để lưu kết quả.",
   ideTestResults: [],
   idePasteWarning: false,
   searchQuery: "",
