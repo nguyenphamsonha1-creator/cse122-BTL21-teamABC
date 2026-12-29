@@ -5,6 +5,13 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import {
+  isLessonRead,
+  markLessonRead,
+  unmarkLessonRead,
+  addXp,
+  touchStreak,
+} from "../lib/learning-progress.js";
 
 let renderLessonSections;
 
@@ -49,7 +56,7 @@ function renderSidebar(currentLesson) {
             const active = lesson.id === currentLesson?.id;
             return `<button type="button" data-lesson-id="${escapeHtml(lesson.id)}" aria-current="${active ? "true" : "false"}"
               class="w-100 rounded-7 border p-5 text-start cs-transition ${active ? "border-primary bg-primary fg-white" : "border-subtle bg-body fg-1 cs-hover-border-blue-300"}">
-              <span class="d-block text-sm fw-bold">${escapeHtml(lesson.title)}</span>
+              <span class="d-block text-sm fw-bold">${isLessonRead(lesson.id) ? "✓ " : ""}${escapeHtml(lesson.title)}</span>
               ${lesson.topic ? `<span class="mt-2 d-block text-xs opacity-100">${escapeHtml(lesson.topic)}</span>` : ""}
             </button>`;
           }).join("")}
@@ -138,6 +145,17 @@ function hydrateLesson() {
   const titleEl = document.getElementById("lesson-title");
   if (titleEl) titleEl.textContent = lesson.title;
 
+  const read = isLessonRead(lesson.id);
+  const readStatus = document.getElementById("lesson-read-status");
+  if (readStatus) {
+    readStatus.textContent = read ? "✓ Đã đọc" : "Chưa đọc";
+    readStatus.className = `cs-pill ${read ? "is-ok" : "is-warn"}`;
+  }
+  const markReadBtn = document.getElementById("btn-mark-read");
+  if (markReadBtn) {
+    markReadBtn.textContent = read ? "↺ Bỏ đánh dấu đã đọc" : "✓ Đánh dấu đã đọc";
+  }
+
   const theoryEl = document.getElementById("lesson-theory");
   if (theoryEl) {
     theoryEl.textContent = lesson.theory;
@@ -188,6 +206,25 @@ function bindEvents() {
       state.activeDebugStep = 0;
       saveSession();
       hydrateLesson();
+    });
+  }
+
+  const markReadBtn = document.getElementById("btn-mark-read");
+  if (markReadBtn) {
+    markReadBtn.addEventListener("click", () => {
+      const lesson = getCurrentLesson();
+      if (!lesson) return;
+      if (isLessonRead(lesson.id)) {
+        unmarkLessonRead(lesson.id);
+        showToast("Đã bỏ đánh dấu đã đọc.");
+      } else {
+        markLessonRead(lesson.id);
+        addXp(10);
+        touchStreak();
+        showToast("✓ Đã đánh dấu đọc xong bài giảng! +10 XP");
+      }
+      hydrateLesson();
+      safeCreateIcons();
     });
   }
 
