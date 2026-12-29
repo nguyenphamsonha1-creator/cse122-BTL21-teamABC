@@ -108,7 +108,8 @@ function render() {
         </div>
         <div class="bg-body border border-subtle rounded-7 p-5 cs-space-y-2">
           <h3 class="fw-bold fg-body text-sm">Học tiếp</h3>
-          <a href="student-code-explain.html" class="d-block text-sm fg-primary cs-hover-underline">📖 Mở bài giảng tương tác</a>
+          <a href="student-lesson.html" class="d-block text-sm fg-primary cs-hover-underline">📖 Đọc bài giảng</a>
+          <a href="student-code-explain.html" class="d-block text-sm fg-primary cs-hover-underline">🧩 Mở bài giảng tương tác</a>
           <a href="student-quiz.html" class="d-block text-sm fg-primary cs-hover-underline">📝 Làm trắc nghiệm chương</a>
           <a href="student-problem-list.html" class="d-block text-sm fg-primary cs-hover-underline">📋 Luyện tập bài tập</a>
         </div>
@@ -124,7 +125,7 @@ function bindEvents() {
     const lessonBtn = event.target.closest("[data-open-lesson]");
     if (lessonBtn) {
       saveSession({ selectedLessonId: lessonBtn.dataset.openLesson, activeDebugStep: 0 });
-      window.location.href = "student-code-explain.html";
+      window.location.href = `student-lesson.html?lessonId=${encodeURIComponent(lessonBtn.dataset.openLesson)}`;
       return;
     }
     const quizBtn = event.target.closest("[data-open-quiz]");
