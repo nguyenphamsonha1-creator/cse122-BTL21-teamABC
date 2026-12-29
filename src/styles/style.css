@@ -291,3 +291,13 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 .cs-help-toc a { display: block; padding: .4rem .65rem; border-radius: .5rem; font-size: .82rem; color: #475569; }
 .cs-help-toc a:hover { background: #f1f5f9; color: #1d4ed8; }
 @media (prefers-reduced-motion: reduce) { .cs-streak-tree.is-shaking { animation: none; } }
+
+/* Giữ chỗ chiều cao thanh điều hướng trước khi JS vẽ xong để nội dung không nhảy. */
+#navbar { min-height: 4rem; }
+
+/* Chuyển trang mượt giữa các trang cùng gốc (View Transitions, Chrome/Edge/Safari mới). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; }
+}
