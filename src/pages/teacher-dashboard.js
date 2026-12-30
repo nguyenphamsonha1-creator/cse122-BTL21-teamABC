@@ -17,8 +17,16 @@ function getActiveLecturer() {
 }
 
 function renderTeacherSwitcher(activeLecturer) {
+  const wrap = document.getElementById("teacher-switcher-wrap");
   const switcher = document.getElementById("teacher-switcher");
   if (!switcher) return;
+
+  const isDemo = loadSession().isDemo === true;
+  if (wrap) {
+    wrap.classList.toggle("d-none", !isDemo);
+  }
+  if (!isDemo) return;
+
   const lecturers = getLecturers();
   switcher.innerHTML = lecturers
     .map(

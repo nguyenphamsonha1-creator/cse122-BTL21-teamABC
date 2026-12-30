@@ -1,3 +1,5 @@
+import { saveSession } from "./session.js";
+
 export const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
 export const DASHBOARD_ROUTES = {
@@ -13,6 +15,7 @@ export const DASHBOARD_ROUTES = {
  */
 export function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);
+  saveSession({ isDemo: true });
   window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
 }
 
@@ -21,6 +24,7 @@ export function quickSwitchRole(role) {
  */
 export function logout() {
   localStorage.removeItem(ACTIVE_ROLE_KEY);
+  saveSession({ isDemo: false, currentUserId: null });
   window.location.href = "login.html";
 }
 

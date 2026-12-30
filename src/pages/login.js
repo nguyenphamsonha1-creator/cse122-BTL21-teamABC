@@ -2,6 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, quickSwitchRole } from "../lib/auth.js";
+import { saveSession } from "../lib/session.js";
 
 /**
  * Handle school email login and redirect to the matched role dashboard.
@@ -49,6 +50,7 @@ function handleEmailLogin(e) {
   }
 
   localStorage.setItem(ACTIVE_ROLE_KEY, user.role);
+  saveSession({ isDemo: false, currentUserId: user.id });
   window.location.href = DASHBOARD_ROUTES[user.role] || DASHBOARD_ROUTES.student;
 }
 
@@ -57,6 +59,7 @@ function handleEmailLogin(e) {
  */
 function loginAsGuest() {
   localStorage.setItem(ACTIVE_ROLE_KEY, "guest");
+  saveSession({ isDemo: false, currentUserId: null });
   window.location.href = DASHBOARD_ROUTES.guest;
 }
 
