@@ -25,15 +25,62 @@
       "role": "lecturer"
     },
     {
+      "id": "gv02",
+      "name": "ThS. Lê Minh Phương",
+      "email": "phuong.lm@gv.edu.vn",
+      "department": "Bộ môn Khoa học Máy tính",
+      "bio": "Giảng dạy Lập trình Python, Cơ sở dữ liệu & SQL.",
+      "role": "lecturer"
+    },
+    {
       "id": "ad01",
       "name": "Quản trị Hệ thống",
       "email": "admin@edu.vn",
       "role": "admin"
     }
   ],
+  "classes": [
+    {
+      "id": "cls-1",
+      "name": "Nhập môn Lập trình C++ — K19A",
+      "topic": "Cấu trúc lặp & Mảng",
+      "description": "Nền tảng tư duy lập trình với C++: vòng lặp, hàm và xử lý mảng 1 chiều.",
+      "teacherId": "gv01",
+      "code": "CPP-K19A",
+      "theme": "rpg",
+      "isPublic": true,
+      "studentCount": 42,
+      "createdAt": "2026-09-05T08:00:00.000Z"
+    },
+    {
+      "id": "cls-2",
+      "name": "Cấu trúc dữ liệu & Giải thuật — K19B",
+      "topic": "Hàm & Đệ quy",
+      "description": "Rèn luyện phân tích độ phức tạp, tổ chức hàm và giải thuật cơ bản.",
+      "teacherId": "gv01",
+      "code": "DSA-K19B",
+      "theme": "standard",
+      "isPublic": false,
+      "studentCount": 36,
+      "createdAt": "2026-09-12T08:00:00.000Z"
+    },
+    {
+      "id": "cls-3",
+      "name": "Python Cơ bản — K20C",
+      "topic": "Xử lý chuỗi & Hàm",
+      "description": "Làm quen Python 3, hàm, vòng lặp và bài tập tự động chấm trên trình duyệt.",
+      "teacherId": "gv02",
+      "code": "PY-K20C",
+      "theme": "minimal",
+      "isPublic": true,
+      "studentCount": 48,
+      "createdAt": "2026-09-18T08:00:00.000Z"
+    }
+  ],
   "lessons": [
     {
       "id": "les-1",
+      "classId": "cls-1",
       "title": "Bài 1: Vòng lặp for & Tư duy tích lũy",
       "topic": "Cấu trúc lặp",
       "theme": "rpg",
@@ -76,6 +123,7 @@
     },
     {
       "id": "les-2",
+      "classId": "cls-2",
       "title": "Bài 2: Hàm (Function) & Tham trị / Tham chiếu",
       "topic": "Hàm",
       "theme": "standard",
@@ -120,6 +168,7 @@
   "assignments": [
     {
       "id": "ass-1",
+      "classId": "cls-3",
       "title": "Tính tổng các số chẵn từ 1 đến N",
       "topic": "Cấu trúc lặp",
       "difficulty": "Dễ",
@@ -136,6 +185,7 @@
     },
     {
       "id": "ass-2",
+      "classId": "cls-1",
       "title": "Kiểm tra số nguyên tố",
       "topic": "Hàm",
       "difficulty": "Trung bình",
@@ -152,6 +202,7 @@
     },
     {
       "id": "ass-3",
+      "classId": "cls-2",
       "title": "Tìm phần tử lớn thứ hai trong mảng",
       "topic": "Mảng 1 chiều",
       "difficulty": "Khó",
@@ -207,12 +258,14 @@
   "schedules": [
     {
       "id": "sch-1",
+      "classId": "cls-1",
       "title": "Thực hành Lab 03: Vòng lặp & Mảng",
       "date": "Thứ 4, 14:00 - 16:30",
       "room": "Phòng máy B204 / Zoom ID: 892 110 442"
     },
     {
       "id": "sch-2",
+      "classId": "cls-2",
       "title": "Tư vấn đồ án & Giải đáp thắc mắc",
       "date": "Thứ 6, 20:00 - 21:00",
       "room": "Online Google Meet"

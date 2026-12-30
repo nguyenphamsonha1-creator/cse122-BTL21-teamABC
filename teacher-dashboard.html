@@ -66,10 +66,21 @@
       </div>
 
       <header class="rounded-9 border border-subtle bg-body p-6 sm:p-9">
-        <h1 class="text-2xl cs-fw-800 fg-body cs-sm-text-3xl">Bảng điều khiển giảng viên</h1>
-        <p id="welcome-badge" class="mt-2 text-sm fg-3"></p>
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-4">
+          <div>
+            <h1 class="text-2xl cs-fw-800 fg-body cs-sm-text-3xl">Bảng điều khiển giảng viên</h1>
+            <p id="welcome-badge" class="mt-2 text-sm fg-3"></p>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <label for="teacher-switcher" class="text-xs fw-medium fg-3">Giảng viên demo:</label>
+            <select id="teacher-switcher" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2"></select>
+          </div>
+        </div>
         <div class="mt-6 d-flex flex-wrap gap-3">
-          <a href="teacher-problem-manage.html" class="d-inline-flex align-items-center gap-3 rounded bg-primary px-6 py-3 text-sm fw-semibold fg-white cs-hover-bg-blue-700">
+          <button id="btn-toggle-create-class" type="button" class="d-inline-flex align-items-center gap-3 rounded bg-primary px-6 py-3 text-sm fw-semibold fg-white cs-hover-bg-blue-700">
+            <i data-lucide="plus" class="cs-h-4 cs-w-4"></i> Tạo lớp mới
+          </button>
+          <a href="teacher-problem-manage.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">
             <i data-lucide="folder-kanban" class="cs-h-4 cs-w-4"></i> Quản lý bài tập
           </a>
           <a href="teacher-test-case-build.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">
@@ -80,16 +91,16 @@
 
       <dl class="d-grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
         <div class="rounded-7 border border-subtle bg-body p-6">
-          <dt class="text-sm fw-medium fg-3">Bài giảng</dt>
-          <dd id="lessons-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
+          <dt class="text-sm fw-medium fg-3">Lớp đang dạy</dt>
+          <dd id="classes-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
+        </div>
+        <div class="rounded-7 border border-subtle bg-body p-6">
+          <dt class="text-sm fw-medium fg-3">Tổng học sinh</dt>
+          <dd id="students-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
         </div>
         <div class="rounded-7 border border-subtle bg-body p-6">
           <dt class="text-sm fw-medium fg-3">Bài tập</dt>
           <dd id="assignments-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
-        </div>
-        <div class="rounded-7 border border-subtle bg-body p-6">
-          <dt class="text-sm fw-medium fg-3">Lượt nộp bài</dt>
-          <dd id="submissions-count" class="mt-2 text-2xl fw-bold fg-body">—</dd>
         </div>
         <div class="rounded-7 border border-subtle bg-body p-6">
           <dt class="text-sm fw-medium fg-3">Tỷ lệ lượt nộp đạt</dt>
@@ -99,10 +110,61 @@
 
       <div class="d-grid lg:grid-cols-3 gap-9">
         <div class="cs-space-y-4 cs-lg-col-span-2">
-          <h2 class="text-lg fw-bold fg-body">Bài giảng</h2>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h2 class="text-lg fw-bold fg-body mb-0">Lớp học của tôi</h2>
+            <span id="classes-summary" class="text-xs fg-3"></span>
+          </div>
 
-          <div id="lessons-grid" class="d-grid sm:grid-cols-2 gap-6">
-            <p class="text-sm fg-3">Đang tải bài giảng…</p>
+          <form id="create-class-form" class="d-none rounded-7 border border-subtle bg-body p-6 cs-space-y-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <h3 class="text-sm fw-bold fg-body mb-0">Tạo lớp học mới</h3>
+              <button id="btn-cancel-create-class" type="button" class="text-xs px-3 py-1 rounded border border-subtle fg-3 cs-hover-bg-gray-100">Đóng</button>
+            </div>
+            <div class="d-grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="class-name-input" class="d-block text-xs fw-medium fg-2 mb-1">Tên lớp *</label>
+                <input id="class-name-input" name="name" type="text" required placeholder="VD: Lập trình Web — K20A" class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label for="class-topic-input" class="d-block text-xs fw-medium fg-2 mb-1">Chủ đề *</label>
+                <input id="class-topic-input" name="topic" type="text" required placeholder="VD: HTML/CSS &amp; JavaScript" class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label for="class-code-input" class="d-block text-xs fw-medium fg-2 mb-1">Mã lớp (tùy chọn)</label>
+                <input id="class-code-input" name="code" type="text" placeholder="VD: WEB-K20A" class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm font-monospace">
+              </div>
+              <div>
+                <label for="class-theme-select" class="d-block text-xs fw-medium fg-2 mb-1">Theme giao diện</label>
+                <select id="class-theme-select" name="theme" class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm bg-body">
+                  <option value="standard">Standard</option>
+                  <option value="rpg">RPG</option>
+                  <option value="minimal">Minimal</option>
+                </select>
+              </div>
+              <div>
+                <label for="class-student-count-input" class="d-block text-xs fw-medium fg-2 mb-1">Số lượng học sinh</label>
+                <input id="class-student-count-input" name="studentCount" type="number" min="0" value="0" class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm">
+              </div>
+              <div class="d-flex align-items-center pt-4">
+                <label class="d-inline-flex align-items-center gap-2 text-sm fg-2">
+                  <input id="class-public-input" name="isPublic" type="checkbox" checked>
+                  <span>Lớp công khai</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label for="class-description-input" class="d-block text-xs fw-medium fg-2 mb-1">Mô tả ngắn</label>
+              <textarea id="class-description-input" name="description" rows="2" placeholder="Mục tiêu và nội dung chính của lớp..." class="w-100 border cs-border-gray-300 rounded px-3 py-2 text-sm"></textarea>
+            </div>
+            <div class="d-flex flex-wrap justify-content-end gap-3">
+              <button type="submit" class="d-inline-flex align-items-center gap-2 rounded bg-primary px-5 py-2 text-sm fw-semibold fg-white cs-hover-bg-blue-700">
+                <i data-lucide="check" class="cs-w-4 cs-h-4"></i> Lưu lớp học
+              </button>
+            </div>
+          </form>
+
+          <div id="classes-grid" class="d-grid sm:grid-cols-2 gap-6">
+            <p class="text-sm fg-3">Đang tải danh sách lớp…</p>
           </div>
 
           <h2 class="text-lg fw-bold fg-body pt-3">Bài tập thực hành</h2>

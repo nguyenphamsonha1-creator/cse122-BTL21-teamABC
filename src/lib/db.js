@@ -9,6 +9,9 @@ try {
   if (!db || !Array.isArray(db.lessons) || !Array.isArray(db.assignments)) {
     db = JSON.parse(JSON.stringify(DEFAULT_DB));
   }
+  if (!Array.isArray(db.classes)) {
+    db.classes = JSON.parse(JSON.stringify(DEFAULT_DB.classes || []));
+  }
 } catch (e) {
   db = JSON.parse(JSON.stringify(DEFAULT_DB));
 }

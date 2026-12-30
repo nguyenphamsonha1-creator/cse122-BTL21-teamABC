@@ -61,6 +61,60 @@ export function renderAssignmentRow(ass) {
   `;
 }
 
+export const CLASS_THEME_BADGE_CLASSES = {
+  rpg: "cs-bg-purple-100 cs-fg-purple-700",
+  minimal: "bg-subtle-success fg-emphasis-success",
+  standard: "cs-bg-gray-100 fg-3",
+};
+
+/**
+ * Render a class card for the lecturer dashboard.
+ * @param {{ id: string, name: string, topic: string, description?: string, code?: string, theme?: string, isPublic?: boolean, studentCount?: number }} cls
+ * @param {{ lessonCount?: number, assignmentCount?: number }} [meta]
+ * @returns {string}
+ */
+export function renderClassCard(cls, meta = {}) {
+  const themeKey = String(cls.theme || "standard").toLowerCase();
+  const themeClass = CLASS_THEME_BADGE_CLASSES[themeKey] || CLASS_THEME_BADGE_CLASSES.standard;
+  const visibilityClass = cls.isPublic
+    ? "bg-subtle-success fg-emphasis-success"
+    : "cs-bg-gray-100 fg-3";
+  const visibilityLabel = cls.isPublic ? "Công khai" : "Riêng tư";
+  const studentCount = Number.isFinite(Number(cls.studentCount)) ? Number(cls.studentCount) : 0;
+  const lessonCount = meta.lessonCount ?? 0;
+  const assignmentCount = meta.assignmentCount ?? 0;
+
+  return `
+    <article data-class-id="${escapeHtml(cls.id)}" class="bg-body rounded-7 border border-subtle p-6 d-flex flex-column justify-content-between cs-space-y-4">
+      <div class="cs-space-y-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span class="text-xs fw-semibold px-3 py-1 rounded-3 bg-subtle-primary fg-emphasis-primary">${escapeHtml(cls.topic || "Chưa có chủ đề")}</span>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="cs-fs-11 px-3 py-1 rounded-pill ${themeClass}">Theme: ${escapeHtml(themeKey.toUpperCase())}</span>
+            <span class="cs-fs-11 px-3 py-1 rounded-pill ${visibilityClass}">${visibilityLabel}</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="fw-bold fg-body mb-1">${escapeHtml(cls.name)}</h3>
+          ${cls.code ? `<span class="text-xs font-monospace fg-4">Mã lớp: ${escapeHtml(cls.code)}</span>` : ""}
+        </div>
+        <p class="text-xs fg-3 cs-line-clamp-2 mb-0">${escapeHtml(cls.description || "Chưa có mô tả cho lớp học này.")}</p>
+      </div>
+      <div class="pt-4 border-top border-subtle d-flex flex-wrap align-items-center gap-4 text-xs fg-3">
+        <span class="d-inline-flex align-items-center gap-2 fw-medium fg-body">
+          <i data-lucide="users" class="cs-w-3-5 cs-h-3-5"></i> ${studentCount} học sinh
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <i data-lucide="book-open" class="cs-w-3-5 cs-h-3-5"></i> ${lessonCount} bài giảng
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <i data-lucide="file-code-2" class="cs-w-3-5 cs-h-3-5"></i> ${assignmentCount} bài tập
+        </span>
+      </div>
+    </article>
+  `;
+}
+
 /**
  * Render a schedule item card for dashboard sidebars.
  * @param {{ title: string, date: string, room: string }} s
