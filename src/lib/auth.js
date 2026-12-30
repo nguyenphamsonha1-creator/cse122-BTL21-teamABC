@@ -1,3 +1,5 @@
+import { getSelectedCourseId, getCourse } from "./course-store.js";
+
 export const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
 export const DASHBOARD_ROUTES = {
@@ -11,9 +13,24 @@ export const DASHBOARD_ROUTES = {
  * Switch the active role in localStorage and redirect to that role's dashboard.
  * @param {string} role
  */
+/**
+ * Landing page for a student: "Hôm nay" when a course is selected, otherwise
+ * the course picker (same flow as the demo).
+ * @returns {string}
+ */
+export function studentLandingRoute() {
+  const courseId = getSelectedCourseId();
+  return courseId && getCourse(courseId)
+    ? "student-today.html"
+    : "student-courses.html";
+}
+
 export function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
+  window.location.href =
+    role === "student"
+      ? studentLandingRoute()
+      : DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
 }
 
 /**
