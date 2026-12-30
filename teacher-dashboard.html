@@ -78,8 +78,13 @@
       <div class="d-grid lg:grid-cols-3 gap-9">
         <div class="cs-space-y-4 cs-lg-col-span-2">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <h2 class="text-lg fw-bold fg-body mb-0">Lớp học của tôi</h2>
-            <span id="classes-summary" class="text-xs fg-3"></span>
+            <div>
+              <h2 class="text-lg fw-bold fg-body mb-0">Lớp học sắp đến lịch dạy</h2>
+              <span id="classes-summary" class="text-xs fg-3"></span>
+            </div>
+            <button id="btn-view-all-classes" type="button" class="text-xs fw-semibold fg-primary d-inline-flex align-items-center gap-1 cs-hover-bg-gray-100 rounded px-3 py-2 border border-subtle bg-body">
+              Xem tất cả các lớp <i data-lucide="arrow-right" class="cs-w-3-5 cs-h-3-5"></i>
+            </button>
           </div>
 
           <form id="create-class-form" class="d-none rounded-7 border border-subtle bg-body p-6 cs-space-y-4">
@@ -141,11 +146,6 @@
         </div>
 
         <aside class="cs-space-y-4">
-          <h2 class="text-lg fw-bold fg-body">Theo dõi lớp học</h2>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="teacher-grading.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Chấm bài</a>
-            <a href="teacher-analysis.html" class="d-inline-flex align-items-center gap-3 rounded border border-subtle bg-body px-6 py-3 text-sm fw-semibold fg-2 cs-hover-bg-gray-100">Xem phân tích</a>
-          </div>
           <h2 class="text-lg fw-bold fg-body">Lịch học &amp; Phòng họp trực tuyến</h2>
           <div class="bg-body rounded-7 border border-subtle p-6 cs-space-y-3">
             <div id="schedules-list" class="cs-space-y-3">

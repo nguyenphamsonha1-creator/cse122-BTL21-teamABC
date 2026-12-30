@@ -48,6 +48,39 @@ function generateClassCode(name) {
   return `${prefix}-${suffix}`;
 }
 
+const MAX_UPCOMING_CLASSES = 4;
+
+const WEEKDAY_PATTERNS = [
+  { day: 0, regex: /chủ\s*nhật|chu\s*nhat|\bcn\b/i },
+  { day: 1, regex: /thứ\s*2|thu\s*2|\bt2\b/i },
+  { day: 2, regex: /thứ\s*3|thu\s*3|\bt3\b/i },
+  { day: 3, regex: /thứ\s*4|thu\s*4|\bt4\b/i },
+  { day: 4, regex: /thứ\s*5|thu\s*5|\bt5\b/i },
+  { day: 5, regex: /thứ\s*6|thu\s*6|\bt6\b/i },
+  { day: 6, regex: /thứ\s*7|thu\s*7|\bt7\b/i },
+];
+
+function getScheduleDayOfWeek(schedule) {
+  if (typeof schedule?.dayOfWeek === "number" && schedule.dayOfWeek >= 0 && schedule.dayOfWeek <= 6) {
+    return schedule.dayOfWeek;
+  }
+  const dateText = String(schedule?.date || "");
+  const matched = WEEKDAY_PATTERNS.find(({ regex }) => regex.test(dateText));
+  return matched ? matched.day : null;
+}
+
+function getScheduleDayOffset(schedule, now = new Date()) {
+  const dayOfWeek = getScheduleDayOfWeek(schedule);
+  if (dayOfWeek === null) return null;
+  const today = now.getDay();
+  const offset = (dayOfWeek - today + 7) % 7;
+  return offset === 0 || offset === 1 ? offset : null;
+}
+
+function getDayOffsetLabel(offset) {
+  return offset === 0 ? "Hôm nay" : "Ngày mai";
+}
+
 function hydrateTeacherDashboard() {
   const activeLecturer = getActiveLecturer();
   renderTeacherSwitcher(activeLecturer);
@@ -63,38 +96,69 @@ function hydrateTeacherDashboard() {
     ? allClasses.filter((cls) => cls.teacherId === activeLecturer.id)
     : [];
   const teacherClassIds = new Set(teacherClasses.map((cls) => cls.id));
+  const teacherClassById = new Map(teacherClasses.map((cls) => [cls.id, cls]));
 
   const teacherLessons = (db.lessons || []).filter((lesson) => teacherClassIds.has(lesson.classId));
   const teacherAssignments = (db.assignments || []).filter((ass) => teacherClassIds.has(ass.classId));
-  const teacherSchedules = (db.schedules || []).filter(
-    (schedule) => !schedule.classId || teacherClassIds.has(schedule.classId),
-  );
-  const totalStudents = teacherClasses.reduce(
-    (sum, cls) => sum + (Number.isFinite(Number(cls.studentCount)) ? Number(cls.studentCount) : 0),
-    0,
-  );
+
+  const now = new Date();
+  const upcomingEntries = (db.schedules || [])
+    .filter((schedule) => teacherClassIds.has(schedule.classId))
+    .map((schedule) => {
+      const dayOffset = getScheduleDayOffset(schedule, now);
+      return dayOffset === null ? null : { schedule, dayOffset };
+    })
+    .filter(Boolean)
+    .sort(
+      (a, b) =>
+        a.dayOffset - b.dayOffset ||
+        String(a.schedule.date || "").localeCompare(String(b.schedule.date || "")),
+    );
+
+  const upcomingClassMap = new Map();
+  for (const entry of upcomingEntries) {
+    if (!upcomingClassMap.has(entry.schedule.classId) && upcomingClassMap.size < MAX_UPCOMING_CLASSES) {
+      upcomingClassMap.set(entry.schedule.classId, entry);
+    }
+  }
+
+  const upcomingClassIds = new Set(upcomingClassMap.keys());
+  const upcomingClasses = [...upcomingClassMap.entries()]
+    .map(([classId, entry]) => ({
+      cls: teacherClassById.get(classId),
+      scheduleLabel: `${getDayOffsetLabel(entry.dayOffset)} · ${entry.schedule.date}`,
+    }))
+    .filter((item) => Boolean(item.cls));
+
+  const upcomingSchedules = upcomingEntries
+    .filter((entry) => upcomingClassIds.has(entry.schedule.classId))
+    .map((entry) => ({
+      ...entry.schedule,
+      date: `${getDayOffsetLabel(entry.dayOffset)} · ${entry.schedule.date}`,
+    }));
 
   const summary = document.getElementById("classes-summary");
   if (summary) {
-    summary.textContent = `${teacherClasses.length} lớp · ${totalStudents} học sinh`;
+    summary.textContent = `${upcomingClasses.length} lớp trong hôm nay & ngày mai (tổng ${teacherClasses.length} lớp)`;
   }
 
-  document.getElementById("classes-grid").innerHTML = teacherClasses
-    .map((cls) =>
+  document.getElementById("classes-grid").innerHTML = upcomingClasses
+    .map(({ cls, scheduleLabel }) =>
       renderClassCard(cls, {
         lessonCount: teacherLessons.filter((l) => l.classId === cls.id).length,
         assignmentCount: teacherAssignments.filter((a) => a.classId === cls.id).length,
+        scheduleLabel,
       }),
     )
-    .join("") || '<p class="text-sm fg-3">Chưa có lớp học nào. Nhấn "Tạo lớp mới" để bắt đầu.</p>';
+    .join("") || '<p class="text-sm fg-3">Không có lớp nào có lịch dạy trong hôm nay và ngày mai.</p>';
 
   document.getElementById("assignments-list").innerHTML = teacherAssignments
     .map((assignment) => renderAssignmentRow({ ...assignment, actionLabel: "Cấu hình bộ test" }))
     .join("") || '<p class="p-6 text-sm fg-3">Chưa có bài tập thuộc các lớp của bạn.</p>';
 
-  document.getElementById("schedules-list").innerHTML = teacherSchedules
+  document.getElementById("schedules-list").innerHTML = upcomingSchedules
     .map(renderScheduleItem)
-    .join("") || '<p class="text-sm fg-3">Chưa có lịch học.</p>';
+    .join("") || '<p class="text-sm fg-3">Không có lịch học trong hôm nay và ngày mai.</p>';
 
   safeCreateIcons();
 }
@@ -162,6 +226,10 @@ function bindEvents() {
   document.getElementById("teacher-switcher")?.addEventListener("change", (event) => {
     saveSession({ currentUserId: event.target.value });
     hydrateTeacherDashboard();
+  });
+
+  document.getElementById("btn-view-all-classes")?.addEventListener("click", () => {
+    showToast("Trang danh sách tất cả lớp học đang được phát triển.");
   });
 
   document.getElementById("btn-toggle-create-class")?.addEventListener("click", () => {

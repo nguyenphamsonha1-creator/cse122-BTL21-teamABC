@@ -259,6 +259,7 @@
     {
       "id": "sch-1",
       "classId": "cls-1",
+      "dayOfWeek": 3,
       "title": "Thực hành Lab 03: Vòng lặp & Mảng",
       "date": "Thứ 4, 14:00 - 16:30",
       "room": "Phòng máy B204 / Zoom ID: 892 110 442"
@@ -266,9 +267,18 @@
     {
       "id": "sch-2",
       "classId": "cls-2",
+      "dayOfWeek": 4,
       "title": "Tư vấn đồ án & Giải đáp thắc mắc",
-      "date": "Thứ 6, 20:00 - 21:00",
+      "date": "Thứ 5, 19:30 - 21:00",
       "room": "Online Google Meet"
+    },
+    {
+      "id": "sch-3",
+      "classId": "cls-3",
+      "dayOfWeek": 3,
+      "title": "Thực hành Python: Xử lý chuỗi & Hàm",
+      "date": "Thứ 4, 18:00 - 20:00",
+      "room": "Phòng máy A102 / Google Meet"
     }
   ],
   "feedbacks": [
