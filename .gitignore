@@ -6,7 +6,9 @@ node_modules/
 dist/
 
 # secrets
-.env/
+.env*
 
 # Mac stuff
 .DS_Store
+
+other/
