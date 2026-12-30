@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#2563eb">
-  <title>Danh sách bài tập — CodeSkill</title>
+  <title>Bài tập của tôi — CodeSkill</title>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="src/styles/style.css">
   <script type="module" src="src/pages/student-problem-list.js"></script>
@@ -14,42 +14,33 @@
 
   <main id="app-root" class="flex-grow-1">
     <div class="cs-max-w-6xl mx-auto px-5 py-7 cs-space-y-5">
-      <header>
-        <h1 class="text-2xl cs-fw-800">Danh sách bài tập</h1>
-        <p class="text-sm fg-3 mt-1">Tìm và lọc bài tập theo chủ đề, độ khó, ngôn ngữ.</p>
+      <header class="cs-page-head">
+        <h1 class="text-3xl cs-fw-800">Bài tập của tôi</h1>
+        <p class="text-sm fg-3 mt-2">Bài tập của từng khóa học, xếp theo chương. Bài chưa nộp và còn hạn nằm ở trang “Hôm nay”.</p>
       </header>
-      <div class="d-flex flex-wrap gap-4">
-        <input id="problem-search" class="px-4 py-3 border rounded text-sm" placeholder="Tìm bài tập...">
-        <select id="problem-diff-filter" class="px-4 py-3 border rounded text-sm">
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <h2 id="problem-course-title" class="text-lg fw-bold fg-body"></h2>
+        <span id="problem-submitted" class="text-xs fg-3"></span>
+      </div>
+
+      <div class="d-flex flex-wrap gap-3">
+        <input id="problem-search" class="px-3 py-2 border rounded text-xs" placeholder="Tìm bài tập...">
+        <select id="problem-diff-filter" class="px-3 py-2 border rounded text-xs">
           <option value="Tất cả">Tất cả</option>
           <option value="Dễ">Dễ</option>
           <option value="Trung bình">Trung bình</option>
           <option value="Khó">Khó</option>
         </select>
-        <select id="problem-lang-filter" class="px-4 py-3 border rounded text-sm">
+        <select id="problem-lang-filter" class="px-3 py-2 border rounded text-xs">
           <option value="Tất cả">Ngôn ngữ: Tất cả</option>
         </select>
+        <select id="problem-course-filter" class="px-3 py-2 border rounded text-xs">
+          <option value="Tất cả">Khóa học: Tất cả</option>
+        </select>
       </div>
-      <div id="problem-list-grid" class="d-grid md:grid-cols-2 gap-5">
-        <article class="bg-body border rounded-7 p-6">
-          <div class="d-flex justify-content-between"><span class="text-xs fg-emphasis-primary fw-semibold">Cấu trúc lặp</span><span class="text-xs fg-4">Dễ</span></div>
-          <h2 class="fw-bold mt-3">Tính tổng các số chẵn từ 1 đến N</h2>
-          <p class="text-sm fg-3 mt-3">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
-          <button type="button" data-assignment-id="ass-1" class="mt-5 px-5 py-3 rounded bg-primary fg-white text-sm">Mở trên IDE</button>
-        </article>
-        <article class="bg-body border rounded-7 p-6">
-          <div class="d-flex justify-content-between"><span class="text-xs fg-emphasis-primary fw-semibold">Hàm</span><span class="text-xs fg-4">Trung bình</span></div>
-          <h2 class="fw-bold mt-3">Kiểm tra số nguyên tố</h2>
-          <p class="text-sm fg-3 mt-3">Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.</p>
-          <button type="button" data-assignment-id="ass-2" class="mt-5 px-5 py-3 rounded bg-primary fg-white text-sm">Mở trên IDE</button>
-        </article>
-        <article class="bg-body border rounded-7 p-6">
-          <div class="d-flex justify-content-between"><span class="text-xs fg-emphasis-primary fw-semibold">Mảng 1 chiều</span><span class="text-xs fg-4">Khó</span></div>
-          <h2 class="fw-bold mt-3">Tìm phần tử lớn thứ hai trong mảng</h2>
-          <p class="text-sm fg-3 mt-3">Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).</p>
-          <button type="button" data-assignment-id="ass-3" class="mt-5 px-5 py-3 rounded bg-primary fg-white text-sm">Mở trên IDE</button>
-        </article>
-      </div>
+
+      <div id="problem-list-grid"></div>
     </div>
   </main>
   <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
