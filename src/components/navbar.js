@@ -1,30 +1,41 @@
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { db } from "../lib/db.js";
 
+const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
+
+/** Student main navigation — same layout as the reference UI (top bar items). */
 export const STUDENT_MENU = [
-  { href: "student-courses.html", label: "Chọn môn", icon: "graduation-cap" },
-  { href: "student-today.html", label: "Hôm nay", icon: "sun" },
+  { href: "student-today.html", label: "Hôm nay", icon: "home" },
   {
     href: "student-learning-path.html",
-    label: "Bài giảng",
+    label: "Giáo trình",
     icon: "book-open",
-    also: ["student-code-explain.html", "student-lesson.html"],
+    also: ["student-lesson.html", "student-code-explain.html"],
   },
   {
-    label: "Luyện tập",
-    icon: "list-checks",
-    children: [
-      { href: "student-problem-list.html", label: "Danh sách bài tập" },
-      { href: "student-code-editor.html", label: "IDE" },
-      { href: "student-test-result.html", label: "Kết quả test" },
-    ],
+    href: "student-problem-list.html",
+    label: "Bài tập",
+    icon: "code-2",
+    also: ["student-code-editor.html"],
   },
+  { href: "student-test-result.html", label: "Điểm", icon: "bar-chart-3" },
+];
+
+/** Student "Khác" dropdown — only pages that already exist in this app. */
+export const STUDENT_MORE_MENU = [
+  { href: "student-courses.html", label: "Chọn môn", icon: "graduation-cap" },
   { href: "student-quiz.html", label: "Trắc nghiệm", icon: "clipboard-check" },
   { href: "student-game.html", label: "Trò chơi ôn luyện", icon: "gamepad-2" },
   { href: "student-attendance.html", label: "Điểm danh", icon: "calendar-check" },
-  { href: "student-notifications.html", label: "Thông báo", icon: "bell" },
-  { href: "help.html", label: "Hướng dẫn", icon: "circle-help" },
-  { href: "profile.html", label: "Hồ sơ", icon: "user" },
-  { href: "settings.html", label: "Cài đặt", icon: "settings" },
+  { href: "student-notifications.html", label: "Thông báo", icon: "bell", badge: "unread" },
+  { href: "help.html", label: "Hướng dẫn sử dụng", icon: "circle-help" },
+];
+
+/** Kept for compatibility with older imports. */
+export const STUDENT_MENU_END = [
+  { href: "help.html", label: "Hướng dẫn" },
+  { href: "profile.html", label: "Hồ sơ" },
+  { href: "settings.html", label: "Cài đặt" },
 ];
 
 function menuItemActive(item, activeUrl) {
@@ -34,50 +45,134 @@ function menuItemActive(item, activeUrl) {
   return (item.children || []).some((child) => child.href === activeUrl);
 }
 
+function studentUser() {
+  return (db.users || []).find((user) => user.role === "student") || { name: "Sinh viên", streak: 0 };
+}
+
+function initialsOf(name) {
+  const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+  return words
+    .slice(-2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
+function unreadNotificationsCount(user) {
+  let readIds = [];
+  try {
+    readIds = JSON.parse(localStorage.getItem(READ_NOTIFICATIONS_KEY) || "[]");
+  } catch (e) {
+    readIds = [];
+  }
+  return (db.notifications || []).filter((item) => {
+    const forStudent = item.audience === "all" || item.audience === user.majorClass;
+    return forStudent && !readIds.includes(item.id);
+  }).length;
+}
+
 /**
- * Build the demo-like pill sub-navigation for the student role.
+ * Build the student top-bar main links.
  * @param {string} [activeUrl=""]
  * @returns {string}
  */
-export function buildStudentSubnav(activeUrl = "") {
-  const itemsHtml = STUDENT_MENU.map((item) => {
+export function buildStudentNav(activeUrl = "") {
+  return STUDENT_MENU.map((item) => {
     const active = menuItemActive(item, activeUrl);
-    if (item.children) {
-      const childrenHtml = item.children
-        .map((child) => {
-          const childActive = child.href === activeUrl;
-          return `<a class="cs-subnav-pill cs-subnav-pill-sm${childActive ? " is-active" : ""}" href="${child.href}"${childActive ? ' aria-current="page"' : ""}>${child.label}</a>`;
-        })
-        .join("");
-      return `
-        <details class="cs-subnav-group"${active ? " open" : ""}>
-          <summary class="cs-subnav-pill${active ? " is-active" : ""}">${item.label}</summary>
-          <div class="cs-subnav-menu">${childrenHtml}</div>
-        </details>
-      `;
-    }
-    return `<a class="cs-subnav-pill${active ? " is-active" : ""}" href="${item.href}"${active ? ' aria-current="page"' : ""}>${item.label}</a>`;
+    return `<a href="${item.href}" class="cs-top-link${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}><i data-lucide="${item.icon}"></i><span>${item.label}</span></a>`;
   }).join("");
-  return `<div class="cs-subnav-inner">${itemsHtml}</div>`;
 }
 
-function renderStudentSubnav(role, activeUrl) {
-  const existing = document.getElementById("student-subnav");
-  if (role !== "student") {
-    existing?.remove();
-    return;
+/**
+ * Build the "Khác" dropdown items.
+ * @param {string} [activeUrl=""]
+ * @param {number} [unread=0]
+ * @returns {string}
+ */
+export function buildStudentMoreMenu(activeUrl = "", unread = 0) {
+  return STUDENT_MORE_MENU.map((item) => {
+    const active = item.href === activeUrl;
+    const badge =
+      item.badge === "unread" && unread > 0 ? `<span class="cs-badge">${unread}</span>` : "";
+    return `<a href="${item.href}" class="cs-more-item${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""} role="menuitem"><i data-lucide="${item.icon}"></i><span>${item.label}</span>${badge}</a>`;
+  }).join("");
+}
+
+/** Kept for compatibility with older imports. */
+export function buildStudentSubnav(activeUrl = "") {
+  return `<div class="cs-subnav-inner">${buildStudentNav(activeUrl)}</div>`;
+}
+
+function closeStudentMenus(except) {
+  document.querySelectorAll("#navbar details.cs-more, #navbar details.cs-user").forEach((details) => {
+    if (details !== except) details.open = false;
+  });
+}
+
+function renderStudentTopbar(navbar, activeUrl) {
+  const user = studentUser();
+  const unread = unreadNotificationsCount(user);
+  const moreActive = STUDENT_MORE_MENU.some((item) => item.href === activeUrl);
+
+  navbar.className = "cs-topbar sticky-top top-0 cs-z-40";
+  navbar.innerHTML = `
+    <div class="cs-topbar-inner">
+      <a href="index.html" class="cs-brand" title="Về trang tổng quan">
+        <span class="cs-brand-mark">&lt;/&gt;</span>
+        <span class="cs-brand-name">Codeskill</span>
+      </a>
+      <nav class="cs-top-nav" aria-label="Điều hướng sinh viên">
+        ${buildStudentNav(activeUrl)}
+        <details class="cs-more">
+          <summary class="cs-top-link${moreActive ? " is-active" : ""}">
+            <i data-lucide="layout-grid"></i><span>Khác</span>
+            ${unread > 0 ? `<span class="cs-badge">${unread}</span>` : ""}
+            <i data-lucide="chevron-down" class="cs-chevron"></i>
+          </summary>
+          <div class="cs-more-menu" role="menu" aria-label="Mục khác">
+            ${buildStudentMoreMenu(activeUrl, unread)}
+          </div>
+        </details>
+      </nav>
+      <div class="cs-top-right">
+        <select id="role-switcher" title="Chuyển vai trò demo" class="cs-role-pill">
+          <option value="student" selected>Sinh viên</option>
+          <option value="lecturer">Giảng viên</option>
+          <option value="guest">Khách</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+        <details class="cs-user">
+          <summary class="cs-user-summary">
+            <span class="cs-avatar">${initialsOf(user.name)}</span>
+            <span class="cs-user-name">${user.name}</span>
+            <i data-lucide="chevron-down" class="cs-chevron"></i>
+          </summary>
+          <div class="cs-user-menu" role="menu" aria-label="Tài khoản">
+            <a href="profile.html" class="cs-more-item" role="menuitem"><i data-lucide="user"></i><span>Hồ sơ</span></a>
+            <a href="settings.html" class="cs-more-item" role="menuitem"><i data-lucide="settings"></i><span>Cài đặt</span></a>
+            <button id="logout-btn" type="button" class="cs-more-item cs-logout-item" role="menuitem"><i data-lucide="log-out"></i><span>Thoát</span></button>
+          </div>
+        </details>
+      </div>
+    </div>
+  `;
+
+  navbar.querySelectorAll("details.cs-more, details.cs-user").forEach((details) => {
+    details.addEventListener("toggle", () => {
+      if (details.open) closeStudentMenus(details);
+    });
+  });
+  if (!navbar.dataset.menuBound) {
+    navbar.dataset.menuBound = "1";
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#navbar details.cs-more, #navbar details.cs-user")) {
+        closeStudentMenus(null);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeStudentMenus(null);
+    });
   }
-  const anchor = document.getElementById("navbar") || document.getElementById("nav-links");
-  if (!anchor) return;
-  let subnav = existing;
-  if (!subnav) {
-    subnav = document.createElement("nav");
-    subnav.id = "student-subnav";
-    subnav.setAttribute("aria-label", "Điều hướng sinh viên");
-    anchor.insertAdjacentElement("afterend", subnav);
-  }
-  subnav.className = "cs-subnav";
-  subnav.innerHTML = buildStudentSubnav(activeUrl);
 }
 
 export const NAV_ROUTES = {
@@ -117,6 +212,12 @@ export const NAV_ROUTES = {
  * @param {string} [activeUrl=""]
  */
 export function renderNavbar(role, activeUrl = "") {
+  const navbar = document.getElementById("navbar");
+  if (role === "student" && navbar) {
+    renderStudentTopbar(navbar, activeUrl);
+    return;
+  }
+
   const routes = NAV_ROUTES[role] || NAV_ROUTES.student;
   const linksHtml = routes
     .map(
@@ -131,7 +232,6 @@ export function renderNavbar(role, activeUrl = "") {
   const lecturer = role === "lecturer";
   const selected = (value) => (role === value ? " selected" : "");
 
-  const navbar = document.getElementById("navbar");
   if (navbar) {
     const headerLinksHtml =
       role === "student"
