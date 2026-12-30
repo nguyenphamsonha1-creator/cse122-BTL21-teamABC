@@ -70,7 +70,7 @@ export const CLASS_THEME_BADGE_CLASSES = {
 /**
  * Render a class card for the lecturer dashboard.
  * @param {{ id: string, name: string, topic: string, description?: string, code?: string, theme?: string, isPublic?: boolean, studentCount?: number }} cls
- * @param {{ lessonCount?: number, assignmentCount?: number, scheduleLabel?: string }} [meta]
+ * @param {{ lessonCount?: number, assignmentCount?: number }} [meta]
  * @returns {string}
  */
 export function renderClassCard(cls, meta = {}) {
@@ -83,7 +83,6 @@ export function renderClassCard(cls, meta = {}) {
   const studentCount = Number.isFinite(Number(cls.studentCount)) ? Number(cls.studentCount) : 0;
   const lessonCount = meta.lessonCount ?? 0;
   const assignmentCount = meta.assignmentCount ?? 0;
-  const scheduleLabel = meta.scheduleLabel || "";
 
   return `
     <article data-class-id="${escapeHtml(cls.id)}" class="bg-body rounded-7 border border-subtle p-6 d-flex flex-column justify-content-between cs-space-y-4">
@@ -99,7 +98,6 @@ export function renderClassCard(cls, meta = {}) {
           <h3 class="fw-bold fg-body mb-1">${escapeHtml(cls.name)}</h3>
           ${cls.code ? `<span class="text-xs font-monospace fg-4">Mã lớp: ${escapeHtml(cls.code)}</span>` : ""}
         </div>
-        ${scheduleLabel ? `<div class="text-xs fg-primary fw-medium d-flex align-items-center gap-1"><i data-lucide="calendar" class="cs-w-3-5 cs-h-3-5"></i> ${escapeHtml(scheduleLabel)}</div>` : ""}
         <p class="text-xs fg-3 cs-line-clamp-2 mb-0">${escapeHtml(cls.description || "Chưa có mô tả cho lớp học này.")}</p>
       </div>
       <div class="pt-4 border-top border-subtle d-flex flex-wrap align-items-center gap-4 text-xs fg-3">

@@ -131,12 +131,9 @@ function hydrateTeacherDashboard() {
   }
 
   const upcomingClassIds = new Set(upcomingClassMap.keys());
-  const upcomingClasses = [...upcomingClassMap.entries()]
-    .map(([classId, entry]) => ({
-      cls: teacherClassById.get(classId),
-      scheduleLabel: `${getDayOffsetLabel(entry.dayOffset)} · ${entry.schedule.date}`,
-    }))
-    .filter((item) => Boolean(item.cls));
+  const upcomingClasses = [...upcomingClassMap.keys()]
+    .map((classId) => teacherClassById.get(classId))
+    .filter(Boolean);
 
   const upcomingSchedules = upcomingEntries
     .filter((entry) => upcomingClassIds.has(entry.schedule.classId))
@@ -151,11 +148,10 @@ function hydrateTeacherDashboard() {
   }
 
   document.getElementById("classes-grid").innerHTML = upcomingClasses
-    .map(({ cls, scheduleLabel }) =>
+    .map((cls) =>
       renderClassCard(cls, {
         lessonCount: teacherLessons.filter((l) => l.classId === cls.id).length,
         assignmentCount: teacherAssignments.filter((a) => a.classId === cls.id).length,
-        scheduleLabel,
       }),
     )
     .join("") || '<p class="text-sm fg-3">Không có lớp nào có lịch dạy trong hôm nay và ngày mai.</p>';
