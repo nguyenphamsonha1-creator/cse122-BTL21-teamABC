@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Trò chơi ôn luyện — CodeSkill</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="src/styles/style.css">
+  <script type="module" src="src/pages/student-game.js"></script>
+</head>
+<body data-screen="student-game" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
+  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+
+  <main id="app-root" class="flex-grow-1">
+    <div id="page-root" class="cs-max-w-7xl mx-auto px-5 py-7 cs-space-y-6"></div>
+  </main>
+
+  <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
+</body>
+</html>
