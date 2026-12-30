@@ -1,0 +1,276 @@
+import { db } from "../lib/db.js";
+import { renderNavbar } from "../components/navbar.js";
+import { showToast } from "../components/toast.js";
+import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
+import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { saveSession } from "../lib/session.js";
+import { renderStreakTree, shakeTree } from "../components/streak-tree.js";
+import {
+  getCourses,
+  getSelectedCourse,
+  selectCourse,
+  assignmentsForCourse,
+  lessonsForCourse,
+} from "../lib/course-store.js";
+import { getQuizChapters } from "../lib/quiz-bank.js";
+import {
+  isLessonRead,
+  touchStreak,
+  getStreak,
+  getXp,
+  addXp,
+  getLatestQuizResult,
+} from "../lib/learning-progress.js";
+
+function currentStudent() {
+  return db.users.find((user) => user.role === "student") || db.users[0] || {};
+}
+
+function todayLabel() {
+  return new Date().toLocaleDateString("vi-VN", {
+    weekday: "long",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+function hasSubmitted(studentName, assignmentTitle) {
+  return (db.submissions || []).some(
+    (item) =>
+      item.studentName === studentName && item.assignmentTitle === assignmentTitle,
+  );
+}
+
+function pendingAssignments(student, course) {
+  const list = course ? assignmentsForCourse(course.id) : db.assignments;
+  return list.filter((item) => !hasSubmitted(student.name, item.title));
+}
+
+function pendingLessons(course) {
+  const list = course ? lessonsForCourse(course.id) : db.lessons;
+  return list.filter((lesson) => !isLessonRead(lesson.id));
+}
+
+function pendingQuizzes(course) {
+  return getQuizChapters()
+    .filter((chapter) => !course || chapter.courseId === course.id)
+    .filter((chapter) => !getLatestQuizResult(chapter.courseId, chapter.chapterId));
+}
+
+function emptyState(text) {
+  return `<p class="cs-today-empty">${text}</p>`;
+}
+
+function todayButton(attr, title) {
+  return `
+    <button type="button" class="cs-today-btn" ${attr} title="${escapeHtml(title)}">
+      <span class="cs-today-btn-title">${escapeHtml(title)}</span>
+    </button>
+  `;
+}
+
+function renderAssignments(student, course) {
+  const list = pendingAssignments(student, course);
+  if (!list.length) return emptyState("✓ Đã xong — không còn bài tập nào.");
+  return list
+    .map((item) => todayButton(`data-open-assignment="${escapeHtml(item.id)}"`, item.title))
+    .join("");
+}
+
+function renderLessons(course) {
+  const list = pendingLessons(course);
+  if (!list.length) return emptyState("✓ Đã xong — không còn bài phải đọc.");
+  return list
+    .map((lesson) => todayButton(`data-open-lesson="${escapeHtml(lesson.id)}"`, lesson.title))
+    .join("");
+}
+
+function renderQuizzes(course) {
+  const list = pendingQuizzes(course);
+  if (!list.length) return emptyState("✓ Đã xong — không còn bài kiểm tra nào.");
+  return list
+    .map((chapter) =>
+      todayButton(
+        `data-open-quiz="${escapeHtml(chapter.courseId)}" data-chapter="${escapeHtml(chapter.chapterId)}"`,
+        chapter.chapter,
+      ),
+    )
+    .join("");
+}
+
+function renderCoursePicker() {
+  const courses = getCourses();
+  return `
+    <section class="cs-today-card">
+      <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Hôm nay · ${escapeHtml(todayLabel())}</p>
+      <h1 class="text-2xl cs-fw-800 fg-body mt-1">Chọn môn học</h1>
+      <p class="text-sm fg-3 mt-2">Chọn môn để bắt đầu việc học hôm nay. Môn đã chọn sẽ được ghi nhớ cho lần sau.</p>
+      <div class="cs-chapter-card mt-4">
+        <div class="cs-chapter-body">
+          ${courses
+            .map((course) => {
+              const lessonCount = lessonsForCourse(course.id).length;
+              const assignmentCount = assignmentsForCourse(course.id).length;
+              return `
+                <button type="button" class="cs-chapter-row" data-pick-course="${escapeHtml(course.id)}">
+                  <span class="cs-chapter-row-title">${escapeHtml(course.icon || "📘")} ${escapeHtml(course.title)}<span class="cs-chapter-row-sub">${escapeHtml(course.description || "")} · ${lessonCount} bài giảng · ${assignmentCount} bài tập</span></span>
+                  <span class="cs-pill is-brand">Chọn</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function render() {
+  const root = document.getElementById("page-root");
+  if (!root) return;
+  const student = currentStudent();
+  const course = getSelectedCourse();
+  if (!course) {
+    root.innerHTML = renderCoursePicker();
+    return;
+  }
+  const streak = Math.max(getStreak(), 1);
+  const xp = getXp() + (Number(student.xp) || 0);
+
+  const quizTotal = getQuizChapters().filter((c) => !course || c.courseId === course.id).length;
+  const quizPending = pendingQuizzes(course).length;
+
+  root.innerHTML = `
+    <section class="cs-today-card">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Hôm nay · ${escapeHtml(todayLabel())}${course ? ` · ${escapeHtml(course.icon || "📘")} ${escapeHtml(course.title)}` : ""}</p>
+          <h1 class="text-2xl cs-fw-800 fg-body mt-1">Việc học hôm nay</h1>
+        </div>
+        <span class="cs-pill is-brand">Xin chào ${escapeHtml(student.name || "Sinh viên")}</span>
+      </div>
+
+      <div class="cs-today-layout mt-5">
+        <div class="cs-grid-3">
+          <div class="cs-today-col">
+            <div class="cs-today-head">
+              <h2 class="fw-bold fg-body">🧪 Bài phải làm</h2>
+              <span class="cs-pill is-warn">${pendingAssignments(student, course).length}</span>
+            </div>
+            <div class="cs-today-list">${renderAssignments(student, course)}</div>
+          </div>
+
+          <div class="cs-today-col">
+            <div class="cs-today-head">
+              <h2 class="fw-bold fg-body">📖 Bài phải đọc</h2>
+              <span class="cs-pill is-warn">${pendingLessons(course).length}</span>
+            </div>
+            <div class="cs-today-list">${renderLessons(course)}</div>
+          </div>
+
+          <div class="cs-today-col">
+            <div class="cs-today-head">
+              <h2 class="fw-bold fg-body">📝 Trắc nghiệm phải làm</h2>
+              <span class="cs-pill is-warn">${quizPending}</span>
+            </div>
+            <div class="cs-today-list">${renderQuizzes(course)}</div>
+            <p class="text-xs fg-4 mt-auto">${quizTotal ? `Đã làm ${Math.max(quizTotal - quizPending, 0)}/${quizTotal} chương` : "Chưa có bài kiểm tra"}</p>
+          </div>
+        </div>
+
+        <aside class="cs-streak-card">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+              <p class="text-xs fw-bold text-uppercase cs-fg-orange-600">Daily streak</p>
+              <h2 class="text-lg fw-bold cs-fg-orange-600 mt-1">🔥 Chuỗi học ${streak} ngày</h2>
+            </div>
+            <button id="btn-water-tree" type="button" class="cs-water-btn">🌱 Tưới cây</button>
+          </div>
+          <div id="streak-tree" class="cs-streak-tree" title="Bấm vào cây để rung">
+            ${renderStreakTree({ streak })}
+          </div>
+          <p class="text-xs fg-3 text-center">${xp} XP tích lũy · Học đều mỗi ngày để cây lớn thêm nhé!</p>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+function openAssignment(id) {
+  const assignment = db.assignments.find((item) => item.id === id);
+  if (assignment) {
+    saveSession({
+      selectedAssignmentId: assignment.id,
+      ideCode: assignment.starterCode,
+      ideActiveFile: "solution",
+      ideTestResults: [],
+      ideOutput: `Đã tải đề bài: ${assignment.title}`,
+    });
+  }
+  window.location.href = "student-code-editor.html";
+}
+
+function bindEvents() {
+  const root = document.getElementById("page-root");
+  if (!root) return;
+  root.addEventListener("click", (event) => {
+    const pickCourseBtn = event.target.closest("[data-pick-course]");
+    if (pickCourseBtn) {
+      const courseId = pickCourseBtn.dataset.pickCourse;
+      selectCourse(courseId);
+      const picked = getSelectedCourse();
+      showToast(`Đã chọn môn ${picked ? picked.title : ""}`.trim());
+      render();
+      safeCreateIcons();
+      return;
+    }
+    const assignmentBtn = event.target.closest("[data-open-assignment]");
+    if (assignmentBtn) {
+      openAssignment(assignmentBtn.dataset.openAssignment);
+      return;
+    }
+    const lessonBtn = event.target.closest("[data-open-lesson]");
+    if (lessonBtn) {
+      saveSession({ selectedLessonId: lessonBtn.dataset.openLesson, activeDebugStep: 0 });
+      window.location.href = "student-code-explain.html";
+      return;
+    }
+    const quizBtn = event.target.closest("[data-open-quiz]");
+    if (quizBtn) {
+      saveSession({
+        quizCourseId: quizBtn.dataset.openQuiz,
+        quizChapterId: quizBtn.dataset.chapter,
+      });
+      window.location.href = "student-quiz.html";
+      return;
+    }
+    if (event.target.closest("#streak-tree")) {
+      shakeTree(document.getElementById("streak-tree"));
+      showToast("🌿 Cây streak rung nhẹ — cố gắng học đều nhé!");
+      return;
+    }
+    if (event.target.closest("#btn-water-tree")) {
+      addXp(5);
+      touchStreak();
+      showToast("🌱 Đã tưới cây! +5 XP. Cố lên nhé!");
+      render();
+      shakeTree(document.getElementById("streak-tree"));
+      safeCreateIcons();
+    }
+  });
+  bindRoleAndLogoutEvents("student");
+}
+
+function boot() {
+  renderNavbar("student", "student-today.html");
+  render();
+  bindEvents();
+  safeCreateIcons();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
+}
