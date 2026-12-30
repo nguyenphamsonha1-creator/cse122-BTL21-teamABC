@@ -75,6 +75,30 @@
       "isPublic": true,
       "studentCount": 48,
       "createdAt": "2026-09-18T08:00:00.000Z"
+    },
+    {
+      "id": "cls-4",
+      "name": "Lập trình Hướng đối tượng — K19C",
+      "topic": "OOP & Thiết kế lớp",
+      "description": "Xây dựng ứng dụng theo mô hình hướng đối tượng: đóng gói, kế thừa và đa hình.",
+      "teacherId": "gv01",
+      "code": "OOP-K19C",
+      "theme": "minimal",
+      "isPublic": true,
+      "studentCount": 39,
+      "createdAt": "2026-09-20T08:00:00.000Z"
+    },
+    {
+      "id": "cls-5",
+      "name": "Thuật toán & Luyện thi — K18A",
+      "topic": "Quy hoạch động & Đồ thị",
+      "description": "Thực hành các bài toán nâng cao về quy hoạch động, duyệt đồ thị và tối ưu bộ nhớ.",
+      "teacherId": "gv01",
+      "code": "ALG-K18A",
+      "theme": "rpg",
+      "isPublic": false,
+      "studentCount": 28,
+      "createdAt": "2026-09-25T08:00:00.000Z"
     }
   ],
   "lessons": [
@@ -259,26 +283,42 @@
     {
       "id": "sch-1",
       "classId": "cls-1",
-      "dayOfWeek": 3,
+      "daysOfWeek": [0, 1, 3, 5],
       "title": "Thực hành Lab 03: Vòng lặp & Mảng",
-      "date": "Thứ 4, 14:00 - 16:30",
+      "date": "14:00 - 16:30",
       "room": "Phòng máy B204 / Zoom ID: 892 110 442"
     },
     {
       "id": "sch-2",
       "classId": "cls-2",
-      "dayOfWeek": 4,
+      "daysOfWeek": [0, 2, 4, 6],
       "title": "Tư vấn đồ án & Giải đáp thắc mắc",
-      "date": "Thứ 5, 19:30 - 21:00",
+      "date": "19:30 - 21:00",
       "room": "Online Google Meet"
     },
     {
       "id": "sch-3",
       "classId": "cls-3",
-      "dayOfWeek": 3,
+      "daysOfWeek": [0, 1, 3, 5],
       "title": "Thực hành Python: Xử lý chuỗi & Hàm",
-      "date": "Thứ 4, 18:00 - 20:00",
+      "date": "18:00 - 20:00",
       "room": "Phòng máy A102 / Google Meet"
+    },
+    {
+      "id": "sch-4",
+      "classId": "cls-4",
+      "daysOfWeek": [1, 2, 4, 6],
+      "title": "Thực hành OOP: Kế thừa & Đa hình",
+      "date": "08:00 - 10:00",
+      "room": "Phòng máy C301 / Zoom ID: 745 220 118"
+    },
+    {
+      "id": "sch-5",
+      "classId": "cls-5",
+      "daysOfWeek": [0, 2, 3, 5],
+      "title": "Workshop Thuật toán: Quy hoạch động",
+      "date": "16:00 - 18:00",
+      "room": "Phòng B105 / Online Microsoft Teams"
     }
   ],
   "feedbacks": [

@@ -70,9 +70,17 @@ function getScheduleDayOfWeek(schedule) {
 }
 
 function getScheduleDayOffset(schedule, now = new Date()) {
+  const today = now.getDay();
+  if (Array.isArray(schedule?.daysOfWeek) && schedule.daysOfWeek.length > 0) {
+    const validDays = schedule.daysOfWeek.filter(
+      (d) => typeof d === "number" && d >= 0 && d <= 6,
+    );
+    if (validDays.includes(today)) return 0;
+    if (validDays.includes((today + 1) % 7)) return 1;
+    return null;
+  }
   const dayOfWeek = getScheduleDayOfWeek(schedule);
   if (dayOfWeek === null) return null;
-  const today = now.getDay();
   const offset = (dayOfWeek - today + 7) % 7;
   return offset === 0 || offset === 1 ? offset : null;
 }
