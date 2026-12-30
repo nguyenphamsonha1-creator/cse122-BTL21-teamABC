@@ -137,10 +137,17 @@ function hydrateTeacherDashboard() {
 
   const upcomingSchedules = upcomingEntries
     .filter((entry) => upcomingClassIds.has(entry.schedule.classId))
-    .map((entry) => ({
-      ...entry.schedule,
-      date: `${getDayOffsetLabel(entry.dayOffset)} · ${entry.schedule.date}`,
-    }));
+    .map((entry) => {
+      const cls = teacherClassById.get(entry.schedule.classId);
+      const sessionType =
+        entry.schedule.type ||
+        (/thực\s*hành|lab/i.test(String(entry.schedule.title || "")) ? "Thực hành" : "Lý thuyết");
+      return {
+        ...entry.schedule,
+        title: cls ? `${sessionType}: ${cls.name}` : entry.schedule.title,
+        date: `${getDayOffsetLabel(entry.dayOffset)} · ${entry.schedule.date}`,
+      };
+    });
 
   const summary = document.getElementById("classes-summary");
   if (summary) {

@@ -283,6 +283,7 @@
     {
       "id": "sch-1",
       "classId": "cls-1",
+      "type": "Thực hành",
       "daysOfWeek": [0, 1, 3, 5],
       "title": "Thực hành Lab 03: Vòng lặp & Mảng",
       "date": "14:00 - 16:30",
@@ -291,6 +292,7 @@
     {
       "id": "sch-2",
       "classId": "cls-2",
+      "type": "Lý thuyết",
       "daysOfWeek": [0, 2, 4, 6],
       "title": "Tư vấn đồ án & Giải đáp thắc mắc",
       "date": "19:30 - 21:00",
@@ -299,6 +301,7 @@
     {
       "id": "sch-3",
       "classId": "cls-3",
+      "type": "Thực hành",
       "daysOfWeek": [0, 1, 3, 5],
       "title": "Thực hành Python: Xử lý chuỗi & Hàm",
       "date": "18:00 - 20:00",
@@ -307,6 +310,7 @@
     {
       "id": "sch-4",
       "classId": "cls-4",
+      "type": "Thực hành",
       "daysOfWeek": [1, 2, 4, 6],
       "title": "Thực hành OOP: Kế thừa & Đa hình",
       "date": "08:00 - 10:00",
@@ -315,6 +319,7 @@
     {
       "id": "sch-5",
       "classId": "cls-5",
+      "type": "Lý thuyết",
       "daysOfWeek": [0, 2, 3, 5],
       "title": "Workshop Thuật toán: Quy hoạch động",
       "date": "16:00 - 18:00",
