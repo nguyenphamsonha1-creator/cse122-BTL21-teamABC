@@ -1,6 +1,4 @@
-import { ConsoleStdout, File, OpenFile, WASI } from "@bjorn3/browser_wasi_shim";
-import pythonUrl from "../assets/micropython-wasi/micropython.wasm?url";
-
+const pythonUrl = new URL("../assets/micropython-wasi/micropython.wasm", import.meta.url);
 const encoder = new TextEncoder();
 const OUTPUT_LIMIT = 8192;
 
@@ -16,7 +14,9 @@ async function getProgram(language, source) {
     return { module, args: ["micropython", "-X", "heapsize=16777216", "-c", script], diagnostics: "" };
   }
 
-  const { compile } = await import("browsercc");
+  const { compile } = import.meta.env
+    ? await import("browsercc")
+    : await import("https://cdn.jsdelivr.net/npm/browsercc@0.1.1/dist/index.js");
   const { module, compileOutput } = await compile({
     source,
     fileName: "main.cpp",
@@ -25,7 +25,7 @@ async function getProgram(language, source) {
   return { module, args: ["main"], diagnostics: compileOutput.slice(0, OUTPUT_LIMIT) };
 }
 
-async function execute(program, input) {
+async function execute(program, input, { ConsoleStdout, File, OpenFile, WASI }) {
   const stdout = new TextDecoder();
   const stderr = new TextDecoder();
   const result = { stdout: "", stderr: "", exitCode: null, error: "" };
@@ -63,9 +63,12 @@ self.addEventListener("message", async ({ data: { language, source, inputs } }) 
     const program = await getProgram(language, source);
     self.postMessage({ type: "prepared", diagnostics: program.diagnostics, compiled: !!program.module });
     if (program.module) {
+      const wasiShim = import.meta.env
+        ? await import("@bjorn3/browser_wasi_shim")
+        : await import("https://cdn.jsdelivr.net/npm/@bjorn3/browser_wasi_shim@0.4.2/dist/index.js");
       for (const input of inputs) {
         self.postMessage({ type: "executing" });
-        self.postMessage({ type: "result", result: await execute(program, input) });
+        self.postMessage({ type: "result", result: await execute(program, input, wasiShim) });
       }
     }
     self.postMessage({ type: "done" });
