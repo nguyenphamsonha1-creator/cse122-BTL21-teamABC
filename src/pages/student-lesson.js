@@ -100,7 +100,7 @@ function renderSidebar(lesson) {
     null;
 
   sidebar.innerHTML = `
-    <p class="cs-guide-label">Các chương của môn</p>
+    <p class="cs-guide-label">Các chương của lớp</p>
     <div class="cs-guide-books">
       ${chapters
         .map((chapter) => {

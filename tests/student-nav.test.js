@@ -13,6 +13,7 @@ describe("Student top-bar navigation", () => {
       ["student-today.html", "Hôm nay"],
       ["student-learning-path.html", "Giáo trình"],
       ["student-problem-list.html", "Bài tập"],
+      ["student-code-editor.html", "IDE"],
       ["student-test-result.html", "Điểm"],
     ]) {
       expect(html, `missing ${label}`).toContain(`href="${href}"`);
@@ -26,14 +27,17 @@ describe("Student top-bar navigation", () => {
       /<a href="student-learning-path\.html" class="cs-top-link is-active"/,
     );
     expect(buildStudentNav("student-code-editor.html")).toMatch(
-      /<a href="student-problem-list\.html" class="cs-top-link is-active"/,
+      /<a href="student-code-editor\.html" class="cs-top-link is-active"/,
+    );
+    expect(buildStudentNav("student-test-result.html")).toMatch(
+      /<a href="student-test-result\.html" class="cs-top-link is-active"/,
     );
   });
 
   it("lists only existing pages in the Khác dropdown", () => {
     const html = buildStudentMoreMenu("student-quiz.html", 2);
     for (const [href, label] of [
-      ["student-courses.html", "Chọn môn"],
+      ["student-courses.html", "Chọn lớp"],
       ["student-quiz.html", "Trắc nghiệm"],
       ["student-game.html", "Trò chơi ôn luyện"],
       ["student-attendance.html", "Điểm danh"],
@@ -50,6 +54,7 @@ describe("Student top-bar navigation", () => {
       "student-today.html",
       "student-learning-path.html",
       "student-problem-list.html",
+      "student-code-editor.html",
       "student-test-result.html",
     ]);
   });

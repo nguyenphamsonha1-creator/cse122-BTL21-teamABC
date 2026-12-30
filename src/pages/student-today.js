@@ -104,8 +104,8 @@ function renderCoursePicker() {
   return `
     <section class="cs-today-card">
       <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Hôm nay · ${escapeHtml(todayLabel())}</p>
-      <h1 class="text-2xl cs-fw-800 fg-body mt-1">Chọn môn học</h1>
-      <p class="text-sm fg-3 mt-2">Chọn môn để bắt đầu việc học hôm nay. Môn đã chọn sẽ được ghi nhớ cho lần sau.</p>
+      <h1 class="text-2xl cs-fw-800 fg-body mt-1">Chọn lớp học</h1>
+      <p class="text-sm fg-3 mt-2">Chọn lớp để bắt đầu việc học hôm nay. Lớp đã chọn sẽ được ghi nhớ cho lần sau.</p>
       <div class="cs-chapter-card mt-4">
         <div class="cs-chapter-body">
           ${courses
@@ -220,7 +220,7 @@ function bindEvents() {
       const courseId = pickCourseBtn.dataset.pickCourse;
       selectCourse(courseId);
       const picked = getSelectedCourse();
-      showToast(`Đã chọn môn ${picked ? picked.title : ""}`.trim());
+      showToast(`Đã chọn lớp ${picked ? picked.title : ""}`.trim());
       render();
       safeCreateIcons();
       return;
