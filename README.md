@@ -53,17 +53,12 @@ Trang nạp `src/pages/student-code-editor.js` bằng thẻ `<script type="modul
 
 #### 3. Khởi tạo editor và Web Worker
 
-Trong [`src/pages/student-code-editor.js`](src/pages/student-code-editor.js), nhập API của Monaco, đăng ký Python, C++ và Markdown, rồi khởi tạo editor. Vite dùng hậu tố `?worker` để đóng gói worker của Monaco.
+Trang gọi `loadMonaco()` từ [`src/lib/monaco.js`](src/lib/monaco.js). Vite nạp API Monaco và worker qua [`src/lib/monaco-vite.js`](src/lib/monaco-vite.js). Khi GitHub Pages phục vụ trực tiếp từ nhánh, trình duyệt nạp bản Monaco `0.58.0` từ jsDelivr qua AMD loader.
 
 ```js
-import { editor as monaco } from "monaco-editor/editor/editor.api";
-import EditorWorker from "monaco-editor/editor/editor.worker?worker";
-import "monaco-editor/languages/definitions/python/register";
-import "monaco-editor/languages/definitions/cpp/register";
-import "monaco-editor/languages/definitions/markdown/register";
+import { loadMonaco } from "../lib/monaco.js";
 
-globalThis.MonacoEnvironment = { getWorker: () => new EditorWorker() };
-
+const monaco = await loadMonaco();
 const codeEditor = monaco.create(document.getElementById("monaco-editor"), {
   model: null,
   ariaLabel: "Trình soạn thảo mã",

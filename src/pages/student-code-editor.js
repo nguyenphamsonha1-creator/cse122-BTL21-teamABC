@@ -1,15 +1,5 @@
-import { editor as monaco } from "monaco-editor/editor/editor.api";
-import EditorWorker from "monaco-editor/editor/editor.worker?worker";
-import "monaco-editor/editor/contrib/bracketMatching/browser/bracketMatching";
-import "monaco-editor/editor/contrib/comment/browser/comment";
-import "monaco-editor/editor/contrib/find/browser/findController";
-import "monaco-editor/editor/contrib/folding/browser/folding";
-import "monaco-editor/editor/contrib/links/browser/links";
-import "monaco-editor/editor/contrib/suggest/browser/suggestController";
-import "monaco-editor/languages/definitions/cpp/register";
-import "monaco-editor/languages/definitions/markdown/register";
-import "monaco-editor/languages/definitions/python/register";
 import { db, saveDB } from "../lib/db.js";
+import { loadMonaco } from "../lib/monaco.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
@@ -25,6 +15,7 @@ const EDITOR_THEMES = {
 };
 
 const editorModels = new Map();
+let monaco;
 let codeEditor;
 let isRunning = false;
 
@@ -77,7 +68,6 @@ function updateEditorStats() {
 }
 
 function initEditor() {
-  globalThis.MonacoEnvironment = { getWorker: () => new EditorWorker() };
   monaco.defineTheme(EDITOR_THEMES.monokai, {
     base: "vs-dark",
     inherit: true,
@@ -481,9 +471,19 @@ function bindEvents() {
   document.getElementById("btn-run-code").addEventListener("click", () => executeCode(false));
 }
 
-function boot() {
+async function boot() {
   renderNavbar("student", "student-code-editor.html");
   restoreSession();
+  const editorStatus = document.getElementById("editor-status");
+  try {
+    monaco = await loadMonaco();
+  } catch (error) {
+    console.error("Không tải được Monaco Editor.", error);
+    editorStatus.textContent = "Không tải được trình soạn thảo. Hãy thử tải lại trang.";
+    safeCreateIcons();
+    return;
+  }
+  editorStatus.hidden = true;
   initEditor();
   hydrateAll();
   bindEvents();
