@@ -260,8 +260,8 @@ function bindEvents() {
     window.location.href = "teacher-test-case-build.html";
   });
 
-  document.getElementById("btn-join-online-class").addEventListener("click", () => {
-    showToast("Đang kết nối phòng họp trực tuyến Codeskill Meet...");
+  document.getElementById("btn-view-all-schedules")?.addEventListener("click", () => {
+    showToast("Trang lịch dạy đầy đủ đang được phát triển.");
   });
 }
 
