@@ -50,10 +50,6 @@ function hydrateTeacherDashboard() {
     document.getElementById("welcome-badge").textContent = "";
   }
 
-  if (db.siteConfig?.announcement) {
-    document.getElementById("site-announcement").textContent = db.siteConfig.announcement;
-  }
-
   const allClasses = Array.isArray(db.classes) ? db.classes : [];
   const teacherClasses = activeLecturer
     ? allClasses.filter((cls) => cls.teacherId === activeLecturer.id)
@@ -62,25 +58,13 @@ function hydrateTeacherDashboard() {
 
   const teacherLessons = (db.lessons || []).filter((lesson) => teacherClassIds.has(lesson.classId));
   const teacherAssignments = (db.assignments || []).filter((ass) => teacherClassIds.has(ass.classId));
-  const teacherAssignmentTitles = new Set(teacherAssignments.map((ass) => ass.title));
   const teacherSchedules = (db.schedules || []).filter(
     (schedule) => !schedule.classId || teacherClassIds.has(schedule.classId),
   );
-  const teacherSubmissions = (db.submissions || []).filter((sub) =>
-    teacherAssignmentTitles.has(sub.assignmentTitle),
-  );
-  const passed = teacherSubmissions.filter((sub) => String(sub.status).startsWith("PASS")).length;
   const totalStudents = teacherClasses.reduce(
     (sum, cls) => sum + (Number.isFinite(Number(cls.studentCount)) ? Number(cls.studentCount) : 0),
     0,
   );
-
-  document.getElementById("classes-count").textContent = teacherClasses.length;
-  document.getElementById("students-count").textContent = totalStudents;
-  document.getElementById("assignments-count").textContent = teacherAssignments.length;
-  document.getElementById("pass-rate").textContent = teacherSubmissions.length
-    ? `${Math.round((passed / teacherSubmissions.length) * 100)}%`
-    : "—";
 
   const summary = document.getElementById("classes-summary");
   if (summary) {
