@@ -76,7 +76,7 @@ npm run preview  # Xem trước bản build production
 
 - **Các nhánh chính**:
   - `main`: nhánh chính (default branch).
-  - `Restructure`: nhánh tích hợp cho giai đoạn tái cấu trúc (các PR refactor merge vào nhánh này trước khi đưa lên `main`).
+  - `Restructure`: nhánh tích hợp cho giai đoạn tái cấu trúc (cũ đã bị xoá).
 
 - **Lưu ý**: Trừ khi những thay đổi quá là nhỏ nhặt như là thêm vài folder vào .gitignore, sửa lỗi chính tả ... mới ghép lại thành 1 branch chung, thì luôn tạo branch riêng (có thể cả issue) cho một thay đổi có tính thống nhất
 
@@ -102,13 +102,13 @@ npm run preview  # Xem trước bản build production
 4. **Đồng bộ (Rebase) & Push lên GitHub**:
    - Đảm bảo đã commit hết thay đổi trước khi rebase (working tree sạch).
    - Đồng bộ với nhánh đích để giữ lịch sử commit tuyến tính (linear history):
-     `git fetch origin && git rebase origin/Restructure`
+     `git fetch origin && git rebase origin/main`
    - Push nhánh lên remote:
      `git push -u origin <branch-name>`
    - _(Nếu push lại nhánh PR sau khi rebase, dùng `git push --force-with-lease`, không dùng `--force`.)_
 
 5. **Tạo Pull Request (PR)**:
-   - Mở PR trên GitHub (hoặc `gh pr create --base Restructure`) merge vào `main` ( hoặc mục tiêu khác nếu được chỉ định).
+   - Mở PR trên GitHub (hoặc `gh pr create --base main) merge vào `main` ( hoặc mục tiêu khác nếu được chỉ định).
    - Tiêu đề PR: viết theo chuẩn Conventional Commits, mô tả ngắn thay đổi chính kèm số issue nếu có (ví dụ: `fix(index): 2/Xóa thẻ header #navbar ẩn khỏi index.html`), không dùng tên branch làm tiêu đề.
    - Mô tả PR theo mẫu:
      ```markdown
@@ -123,5 +123,5 @@ npm run preview  # Xem trước bản build production
      Closes #<issue-number> <!-- nếu có issue liên kết -->
      ```
 6. **Xử lý conflict, Merge & Dọn nhánh**:
-   - Nếu `Restructure` có cập nhật mới gây conflict trên PR, rebase lên `origin/Restructure`, giải quyết conflict, chạy lại test/build rồi push bằng `git push --force-with-lease`.
+   - Nếu `main` có cập nhật mới gây conflict trên PR, rebase lên `origin/main`, giải quyết conflict, chạy lại test/build rồi push bằng `git push --force-with-lease`.
    - Sau khi PR được review, sạch conflict và pass kiểm tra, tiến hành merge vào nhánh đích và xóa nhánh đã merge (`git branch -d <branch-name>` và xóa nhánh remote).
