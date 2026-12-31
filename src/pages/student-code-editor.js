@@ -264,6 +264,7 @@ function checkSyntaxBeforeRun() {
       `Lỗi dấu ngoặc nhọn: mở ${openBrackets} nhưng đóng ${closeBrackets}.`,
     );
   }
+
   if (openParens !== closeParens) {
     errors.push(
       `Lỗi dấu ngoặc tròn: mở ${openParens} nhưng đóng ${closeParens}.`,
@@ -388,6 +389,14 @@ async function executeCode(withTests) {
 
 function bindEvents() {
   bindRoleAndLogoutEvents();
+
+  const expandButton = document.getElementById("btn-expand-ide");
+  expandButton.addEventListener("click", () => {
+    const expanded = document.getElementById("ide-workspace").classList.toggle("cs-ide-expanded");
+    expandButton.setAttribute("aria-pressed", String(expanded));
+    expandButton.textContent = expanded ? "Thu nhỏ IDE" : "Phóng to IDE";
+    codeEditor.layout();
+  });
 
   const searchInput = document.getElementById("ide-search");
   if (searchInput) {

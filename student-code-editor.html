@@ -28,8 +28,8 @@
           </select>
         </div>
 
-        <div class="d-flex align-items-center gap-3">
-          <span class="text-xs fg-4">Giao diện IDE:</span>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <label for="ide-theme-select" class="text-xs fg-4">Giao diện IDE:</label>
           <select id="ide-theme-select" class="px-4 py-2 rounded border cs-border-gray-300 text-xs fw-medium cs-bg-gray-050">
             <option value="dark">VS Code Dark+</option>
             <option value="monokai">Monokai</option>
@@ -86,7 +86,7 @@
           </div>
         </div>
 
-        <div class="cs-lg-col-span-8 rounded-7 overflow-hidden border cs-border-gray-700 shadow-lg d-flex flex-column cs-bg-1e1e1e">
+        <div id="ide-workspace" class="cs-lg-col-span-8 rounded-7 overflow-hidden border cs-border-gray-700 shadow-lg d-flex flex-column cs-bg-1e1e1e">
           <div class="cs-bg-252526 cs-fg-gray-300 px-4 pt-3 d-flex flex-wrap align-items-center justify-content-between border-bottom cs-border-black-40 text-xs">
             <div class="d-flex flex-wrap align-items-center gap-1">
               <button type="button" data-ide-file="solution" class="px-4 py-3 rounded-top d-flex align-items-center gap-2 cs-bg-1e1e1e fg-white fw-semibold cs-border-t-2 border-primary">
@@ -103,7 +103,8 @@
               </button>
             </div>
 
-            <div class="d-flex align-items-center gap-3 pb-1">
+            <div class="d-flex flex-wrap align-items-center gap-3 pb-1">
+              <button id="btn-expand-ide" type="button" aria-pressed="false" class="px-4 py-1 rounded-3 cs-bg-gray-700 cs-hover-bg-gray-600 fg-white cs-fs-11 fw-medium">Phóng to IDE</button>
               <button id="btn-check-syntax" type="button" class="px-4 py-1 rounded-3 cs-bg-gray-700 cs-hover-bg-gray-600 fg-white cs-fs-11 fw-medium">
                 Kiểm tra cú pháp
               </button>
@@ -126,7 +127,7 @@
             <div id="monaco-editor" class="position-absolute top-0 bottom-0 start-0 end-0"></div>
           </div>
 
-          <div class="cs-bg-181818 border-top cs-border-gray-700 p-4 text-xs font-monospace">
+          <div id="ide-terminal" class="cs-bg-181818 border-top cs-border-gray-700 p-4 text-xs font-monospace">
             <div class="d-flex align-items-center justify-content-between cs-fg-gray-400 cs-fs-11 mb-2">
               <span class="fw-bold text-uppercase cs-tracking-wider cs-fg-gray-300">TERMINAL / OUTPUT</span>
               <span>Sandbox WebAssembly · Python / C++</span>

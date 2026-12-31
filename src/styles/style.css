@@ -17,6 +17,10 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 .page-error { max-width: 42rem; margin: 4rem auto; padding: 2rem; text-align: center; }
 .nav-links a { text-decoration: none; }
 .code-editor { tab-size: 4; }
+.cs-ide-expanded { position: fixed; inset: 1rem; z-index: 100; }
+.cs-ide-expanded #ide-terminal { max-height: 40vh; overflow: auto; }
+.cs-ide-expanded #ide-terminal-out { max-height: 25vh; }
+@media (max-width: 575px) { .cs-ide-expanded { inset: .25rem; } }
 
 /* Base reset kept in Bootstrap's reboot layer so Bootstrap utilities still win. */
 @layer reboot {
