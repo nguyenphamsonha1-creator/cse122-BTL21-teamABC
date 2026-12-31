@@ -7,6 +7,8 @@ import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
+import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
+import { addXp, touchStreak } from "../lib/learning-progress.js";
 
 const EDITOR_THEMES = {
   dark: "vs-dark",
@@ -219,6 +221,11 @@ function renderEditorArea() {
 }
 
 function hydrateAll() {
+  const submissionCount = document.getElementById("ide-submission-count");
+  if (submissionCount) {
+    const count = Array.isArray(db.submissions) ? db.submissions.length : 0;
+    submissionCount.textContent = `Đã nộp ${count} bài`;
+  }
   const searchInput = document.getElementById("ide-search");
   if (searchInput) searchInput.value = state.searchQuery || "";
 
@@ -284,8 +291,9 @@ function checkSyntaxBeforeRun() {
 
 function setRunBusy(busy) {
   isRunning = busy;
-  for (const id of ["btn-run-code", "btn-run-tests", "btn-check-syntax"]) {
-    document.getElementById(id).disabled = busy;
+  for (const id of ["btn-run-code", "btn-run-tests", "btn-submit-code", "btn-check-syntax"]) {
+    const button = document.getElementById(id);
+    if (button) button.disabled = busy;
   }
   document.getElementById("ide-terminal-out").setAttribute("aria-busy", String(busy));
 }
@@ -310,25 +318,31 @@ function formatRunResult(result) {
   return output.join("\n") || "(Không có output)";
 }
 
-function recordTestSubmission(ass, passed, total) {
+function recordTestSubmission(ass, results, passed, total) {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role === "guest") return;
 
   const user = db.users.find((u) => u.role === role) || db.users[0];
   db.submissions.unshift({
     id: "sub-" + Date.now(),
+    assignmentId: ass.id,
+    assignmentTitle: ass.title,
+    language: ass.language,
     studentName: user?.name || "Sinh viên",
     studentEmail: user?.email || "",
-    assignmentTitle: ass.title,
     status: `${passed === total ? "PASS" : "FAIL"} (${passed}/${total})`,
+    score: total ? Math.round((passed / total) * 100) : 0,
+    passed,
+    total,
     time: "Vừa xong",
     pasteAlert: state.idePasteWarning,
     feedback: "",
+    results,
   });
   saveDB();
 }
 
-async function executeCode(withTests) {
+async function executeCode(withTests, submit = false) {
   const assignment = getCurrentAssignment();
   if (!assignment || isRunning) return;
   const testCases = assignment.testCases || [];
@@ -363,15 +377,38 @@ async function executeCode(withTests) {
         return { expected, actual, passed };
       });
       const passed = state.ideTestResults.filter((test) => test.passed).length;
-      const summary = `Kết quả: Đạt ${passed}/${testCases.length} test cases.`;
+      const summary = submit
+        ? `Kết quả nộp bài: Đạt ${passed}/${testCases.length} test cases.`
+        : `Kết quả chạy thử: Đạt ${passed}/${testCases.length} test cases.`;
+      const check50Text = buildCheck50Text(
+        assignment.title,
+        state.ideTestResults.map((result, index) => ({
+          ...result,
+          input: testCases[index]?.input,
+        })),
+      );
+      const check50 = runCheck50(assignment.title, state.ideTestResults);
       const details = execution.results.map((run, index) => {
         const result = state.ideTestResults[index];
         return `Test #${index + 1} · ${result.passed ? "PASS" : "FAIL"}\n${formatRunResult(run)}`;
       });
-      showRunOutput([summary, diagnostics, ...details].filter(Boolean).join("\n\n"));
+      showRunOutput(
+        [summary, check50Text, `check50: ${check50.passed}/${check50.total} test đạt.`, diagnostics, ...details]
+          .filter(Boolean)
+          .join("\n\n"),
+      );
       state.ideTestOutput = summary;
       state.ideTestAssignmentId = assignment.id;
-      recordTestSubmission(assignment, passed, testCases.length);
+      if (submit) {
+        recordTestSubmission(assignment, state.ideTestResults, passed, testCases.length);
+        if (passed === testCases.length) addXp(10);
+        touchStreak();
+        saveSession();
+        showToast(`Đã nộp bài: ${passed}/${testCases.length} test đạt.`);
+        window.location.href = "student-test-result.html";
+        return;
+      }
+      showToast(`Đã chạy thử: ${passed}/${testCases.length} test đạt.`);
     } else {
       showRunOutput([diagnostics, formatRunResult(execution.results[0])].filter(Boolean).join("\n\n"));
     }
@@ -468,7 +505,10 @@ function bindEvents() {
 
   const runBtn = document.getElementById("btn-run-tests");
   if (runBtn) runBtn.addEventListener("click", () => executeCode(true));
-  document.getElementById("btn-run-code").addEventListener("click", () => executeCode(false));
+  const runCodeBtn = document.getElementById("btn-run-code");
+  if (runCodeBtn) runCodeBtn.addEventListener("click", () => executeCode(false));
+  const submitBtn = document.getElementById("btn-submit-code") || document.getElementById("btn-submit-tests");
+  if (submitBtn) submitBtn.addEventListener("click", () => executeCode(true, true));
 }
 
 async function boot() {

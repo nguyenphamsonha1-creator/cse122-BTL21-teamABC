@@ -14,6 +14,18 @@
 
   <main id="app-root" class="flex-grow-1">
     <div class="cs-max-w-7xl mx-auto px-5 py-6 cs-space-y-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <p class="text-xs fw-bold text-uppercase cs-tracking-wider fg-primary">Luyện tập · IDE</p>
+          <h1 class="text-2xl cs-fw-800 fg-body">Trình soạn thảo code</h1>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span id="ide-submission-count" class="cs-pill">Đã nộp 0 bài</span>
+          <a href="student-problem-list.html" class="cs-subnav-pill">Danh sách bài tập</a>
+          <a href="student-test-result.html" class="cs-subnav-pill">🧪 Kết quả test</a>
+        </div>
+      </div>
+
       <div class="bg-body p-5 rounded-7 border border-subtle d-flex flex-wrap align-items-center justify-content-between gap-4">
         <div class="d-flex flex-wrap align-items-center gap-3 flex-grow-1">
           <div class="position-relative flex-grow-1 cs-min-w-200 cs-max-w-xs">
@@ -113,6 +125,9 @@
               <button id="btn-run-tests" type="button" class="px-4 py-1 rounded-3 bg-success cs-hover-bg-green-500 fg-white cs-fs-11 fw-bold d-flex align-items-center gap-1">
                 <i data-lucide="play" class="cs-w-3 cs-h-3"></i> Chạy bộ test
               </button>
+              <button id="btn-submit-code" type="button" class="px-4 py-1 rounded-3 bg-primary cs-hover-bg-blue-700 fg-white cs-fs-11 fw-bold d-flex align-items-center gap-1">
+                <i data-lucide="send" class="cs-w-3 cs-h-3"></i> Nộp bài
+              </button>
             </div>
           </div>
 
@@ -134,7 +149,7 @@
             <label for="ide-stdin" class="d-block cs-fg-gray-300 mb-1">Đầu vào cho Chạy thử (stdin)</label>
             <textarea id="ide-stdin" rows="2" class="w-100 rounded border cs-border-gray-700 cs-bg-252526 fg-white p-2 mb-3"
               placeholder="Để trống nếu chương trình không cần đầu vào."></textarea>
-            <pre id="ide-terminal-out" role="status" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.</pre>
+            <pre id="ide-terminal-out" role="status" class="cs-fg-green-400 cs-pre-wrap cs-max-h-32 overflow-y-auto">Sẵn sàng. Dùng Chạy thử để xem output, Chạy bộ test để kiểm tra hoặc Nộp bài để lưu kết quả.</pre>
             <a id="ide-result-link" href="student-test-result.html" class="cs-fg-blue-300 text-decoration-underline" hidden>Xem kết quả từng test</a>
           </div>
 

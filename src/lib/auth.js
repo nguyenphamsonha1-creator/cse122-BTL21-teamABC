@@ -11,9 +11,21 @@ export const DASHBOARD_ROUTES = {
  * Switch the active role in localStorage and redirect to that role's dashboard.
  * @param {string} role
  */
+/**
+ * Landing page for a student: always "Hôm nay". When no class is selected yet,
+ * the Today page shows the class picker inline.
+ * @returns {string}
+ */
+export function studentLandingRoute() {
+  return "student-today.html";
+}
+
 export function quickSwitchRole(role) {
   localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  window.location.href = DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
+  window.location.href =
+    role === "student"
+      ? studentLandingRoute()
+      : DASHBOARD_ROUTES[role] || DASHBOARD_ROUTES.student;
 }
 
 /**
@@ -34,13 +46,17 @@ export function bindRoleAndLogoutEvents(
   const roleSwitcher = document.getElementById("role-switcher");
   if (roleSwitcher) {
     roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
+    if (!roleSwitcher.dataset.bound) {
+      roleSwitcher.dataset.bound = "1";
+      roleSwitcher.addEventListener("change", (e) =>
+        quickSwitchRole(e.target.value),
+      );
+    }
   }
 
   const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
+  if (logoutBtn && !logoutBtn.dataset.bound) {
+    logoutBtn.dataset.bound = "1";
     logoutBtn.addEventListener("click", logout);
   }
 }

@@ -3,6 +3,7 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
 
 const LANGUAGE_LABELS = {
   python: "Python",
@@ -27,6 +28,7 @@ let state = {
   searchQuery: "",
   difficultyFilter: "Tất cả",
   languageFilter: "Tất cả",
+  courseFilter: "Tất cả",
 };
 
 function saveSession(patch = {}) {
@@ -41,6 +43,33 @@ function restoreSession() {
     state.difficultyFilter = saved.difficultyFilter;
   if (typeof saved.languageFilter === "string")
     state.languageFilter = saved.languageFilter;
+  if (typeof saved.courseFilter === "string") {
+    state.courseFilter = saved.courseFilter;
+  } else {
+    const selected = getSelectedCourse();
+    if (selected) state.courseFilter = selected.id;
+  }
+}
+
+function populateCourseFilter() {
+  const select = document.getElementById("problem-course-filter");
+  if (!select) return;
+  const courses = getCourses();
+  select.innerHTML =
+    '<option value="Tất cả">Khóa học: Tất cả</option>' +
+    courses
+      .map(
+        (course) =>
+          `<option value="${escapeHtml(course.id)}">Khóa học: ${escapeHtml(course.title)}</option>`,
+      )
+      .join("");
+  if (
+    state.courseFilter !== "Tất cả" &&
+    !courses.some((course) => course.id === state.courseFilter)
+  ) {
+    state.courseFilter = "Tất cả";
+  }
+  select.value = state.courseFilter;
 }
 
 function openAssignmentInIDE(id) {
@@ -80,12 +109,25 @@ function populateLanguageFilter() {
   select.value = savedLang === "tất cả" ? "Tất cả" : savedLang;
 }
 
+function currentStudent() {
+  return (db.users || []).find((user) => user.role === "student") || {};
+}
+
+function submissionFor(student, assignment) {
+  return (db.submissions || []).find(
+    (item) => item.studentName === student.name && item.assignmentTitle === assignment.title,
+  );
+}
+
 function renderProblems() {
   const grid = document.getElementById("problem-list-grid");
   if (!grid) return;
 
   const q = state.searchQuery.trim().toLowerCase();
   const langFilter = languageKey(state.languageFilter);
+  const courseFilter = state.courseFilter;
+  const selectedCourse =
+    courseFilter !== "Tất cả" ? getCourse(courseFilter) : null;
   const filtered = db.assignments.filter((a) => {
     const okQuery =
       !q ||
@@ -98,38 +140,84 @@ function renderProblems() {
       a.difficulty === state.difficultyFilter;
     const okLang =
       langFilter === "tất cả" || languageKey(a.language) === langFilter;
-    return okQuery && okDiff && okLang;
+    const okCourse =
+      !selectedCourse ||
+      languageKey(a.language) === languageKey(selectedCourse.language);
+    return okQuery && okDiff && okLang && okCourse;
+  });
+
+  const student = currentStudent();
+  const submittedCount = filtered.filter((a) => submissionFor(student, a)).length;
+  const titleEl = document.getElementById("problem-course-title");
+  if (titleEl) titleEl.textContent = selectedCourse ? selectedCourse.title : "Tất cả khóa học";
+  const submittedEl = document.getElementById("problem-submitted");
+  if (submittedEl) submittedEl.textContent = `Đã nộp ${submittedCount} / ${filtered.length} bài`;
+
+  const courses = getCourses();
+  const courseForAssignment = (assignment) =>
+    courses.find(
+      (course) => languageKey(course.language) === languageKey(assignment.language),
+    ) || null;
+
+  const groups = [];
+  filtered.forEach((a) => {
+    const course = courseForAssignment(a);
+    const key = course ? course.id : "other";
+    const title = course ? course.title : "Khác";
+    let group = groups.find((item) => item.key === key);
+    if (!group) {
+      group = { key, title, items: [] };
+      groups.push(group);
+    }
+    group.items.push(a);
   });
 
   grid.innerHTML =
-    filtered
+    groups
       .map(
-        (a) => `
-          <article class="bg-body border rounded-7 p-6">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-              <span class="text-xs fg-emphasis-primary fw-semibold">${escapeHtml(a.topic)}</span>
-              <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="text-xs cs-bg-gray-100 fg-3 px-3 py-1 rounded-3 font-monospace text-uppercase">${escapeHtml(languageLabel(a.language))}</span>
-                <span class="text-xs fg-4">${escapeHtml(a.difficulty)}</span>
-              </div>
+        (group, index) => `
+          <details class="cs-chapter-card"${index === 0 ? " open" : ""}>
+            <summary class="cs-chapter-summary">
+              <i data-lucide="chevron-right" class="cs-chapter-chevron"></i>
+              <span class="cs-chapter-icon"><i data-lucide="folder"></i></span>
+              <span class="cs-chapter-head">
+                <span class="cs-chapter-title">${escapeHtml(group.title)}</span>
+                <span class="cs-chapter-meta">${group.items.length} bài</span>
+              </span>
+            </summary>
+            <div class="cs-chapter-body">
+              ${group.items
+                .map((a) => {
+                  const sub = submissionFor(student, a);
+                  return `
+                    <button type="button" class="cs-problem-row" data-assignment-id="${escapeHtml(a.id)}">
+                      <span class="cs-problem-icon"><i data-lucide="code-2"></i></span>
+                      <span class="cs-problem-main">
+                        <span class="cs-problem-title">${escapeHtml(a.title)}</span>
+                        <span class="cs-problem-meta">${escapeHtml(a.topic || "Bài tập")} · ${escapeHtml(a.difficulty)} · ${escapeHtml(languageLabel(a.language))}</span>
+                      </span>
+                      <span class="cs-problem-side">
+                        ${sub ? `<span class="cs-problem-status">${escapeHtml(sub.status || "Đã nộp")}</span>` : ""}
+                        <span class="cs-pill ${sub ? "is-ok" : "is-warn"}">${sub ? "Đã nộp" : "Chưa nộp"}</span>
+                        <span class="cs-problem-open">IDE</span>
+                      </span>
+                    </button>
+                  `;
+                })
+                .join("")}
             </div>
-            <h2 class="fw-bold mt-3">${escapeHtml(a.title)}</h2>
-            <p class="text-sm fg-3 mt-3">${escapeHtml(a.description)}</p>
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-5">
-              <button type="button" data-assignment-id="${escapeHtml(a.id)}" class="px-5 py-3 rounded bg-primary fg-white text-sm">Mở trên IDE</button>
-              <span class="text-xs fg-4">Tỉ lệ gặp khó: ${Number(a.struggleRate) || 0}%</span>
-            </div>
-          </article>
+          </details>
         `,
       )
-      .join("") ||
-    `<p class="text-sm fg-4">Không tìm thấy bài tập.</p>`;
+      .join("") || `<p class="text-sm fg-4">Không tìm thấy bài tập.</p>`;
+  safeCreateIcons();
 }
 
 function bindEvents() {
   bindRoleAndLogoutEvents();
 
   populateLanguageFilter();
+  populateCourseFilter();
 
   const searchInput = document.getElementById("problem-search");
   if (searchInput) {
@@ -155,6 +243,15 @@ function bindEvents() {
   if (langSelect) {
     langSelect.addEventListener("change", (e) => {
       state.languageFilter = e.target.value;
+      saveSession();
+      renderProblems();
+    });
+  }
+
+  const courseSelect = document.getElementById("problem-course-filter");
+  if (courseSelect) {
+    courseSelect.addEventListener("change", (e) => {
+      state.courseFilter = e.target.value;
       saveSession();
       renderProblems();
     });

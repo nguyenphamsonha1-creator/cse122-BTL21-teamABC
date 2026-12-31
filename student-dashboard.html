@@ -31,10 +31,16 @@
           </span>
           <h1 id="hero-title" class="text-2xl cs-sm-text-3xl cs-fw-800 fg-body mb-3">Làm chủ Tư duy Lập trình ngay trên Trình duyệt</h1>
           <p id="hero-subtitle" class="fg-3 text-sm cs-leading-relaxed mb-6">Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.</p>
-          <div class="d-flex flex-wrap gap-4">
-            <button id="btn-interactive-lessons" type="button" class="px-5 py-4 bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold rounded-7 d-flex align-items-center gap-3">
-              <i data-lucide="play-circle" class="cs-w-4 cs-h-4"></i> Học bài tương tác
-            </button>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="student-today.html" class="px-5 py-4 bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold rounded-7 d-flex align-items-center gap-3">
+              <i data-lucide="sun" class="cs-w-4 cs-h-4"></i> Việc học hôm nay
+            </a>
+            <a href="student-courses.html" class="px-5 py-4 border cs-border-gray-300 fg-body text-sm fw-semibold rounded-7 d-flex align-items-center gap-3 cs-hover-bg-gray-050">
+              <i data-lucide="graduation-cap" class="cs-w-4 cs-h-4"></i> Chọn lớp học
+            </a>
+            <a href="student-attendance.html" class="px-5 py-4 border cs-border-gray-300 fg-body text-sm fw-semibold rounded-7 d-flex align-items-center gap-3 cs-hover-bg-gray-050">
+              <i data-lucide="calendar-check" class="cs-w-4 cs-h-4"></i> Điểm danh
+            </a>
             <button id="btn-open-ide" type="button" class="px-5 py-4 cs-bg-gray-900 cs-hover-bg-gray-800 fg-white text-sm fw-semibold rounded-7 d-flex align-items-center gap-3">
               <i data-lucide="terminal" class="cs-w-4 cs-h-4"></i> Mở VS Code Web IDE
             </button>
@@ -51,6 +57,27 @@
           </div>
           <p class="text-xs fg-3">Hoàn thành thêm <strong>1 bài tập</strong> để giữ chuỗi học tập liên tục!</p>
         </div>
+      </div>
+
+      <div class="cs-grid-3">
+        <a href="student-today.html" class="cs-today-col">
+          <span class="text-xs fw-bold fg-primary text-uppercase">Việc học hôm nay</span>
+          <h3 class="fw-bold fg-body text-lg">Bài tập phải làm</h3>
+          <p id="today-assignment-count" class="text-sm fg-3">Đang tải...</p>
+          <span class="text-xs fw-semibold fg-primary mt-auto">Hôm nay</span>
+        </a>
+        <a href="student-learning-path.html" class="cs-today-col">
+          <span class="text-xs fw-bold fg-primary text-uppercase">Bài giảng</span>
+          <h3 class="fw-bold fg-body text-lg">Bài phải đọc</h3>
+          <p id="today-lesson-count" class="text-sm fg-3">Đang tải...</p>
+          <span class="text-xs fw-semibold fg-primary mt-auto">Lộ trình</span>
+        </a>
+        <a href="student-attendance.html" class="cs-today-col">
+          <span class="text-xs fw-bold fg-primary text-uppercase">Điểm danh</span>
+          <h3 class="fw-bold fg-body text-lg">Phiên điểm danh</h3>
+          <p id="today-attendance-text" class="text-sm fg-3">Đang tải...</p>
+          <span class="text-xs fw-semibold fg-primary mt-auto">Điểm danh</span>
+        </a>
       </div>
 
       <div class="d-grid lg:grid-cols-3 gap-7">
@@ -105,7 +132,7 @@
                 <p class="text-xs fg-4 mt-1">Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.</p>
               </div>
               <button type="button" data-assignment-id="ass-1" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
+                IDE
               </button>
             </div>
 
@@ -119,7 +146,7 @@
                 <p class="text-xs fg-4 mt-1">Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.</p>
               </div>
               <button type="button" data-assignment-id="ass-2" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
+                IDE
               </button>
             </div>
 
@@ -133,7 +160,7 @@
                 <p class="text-xs fg-4 mt-1">Cho mảng số nguyên gồm N phần tử. Tìm giá trị lớn thứ hai (phân biệt với giá trị lớn nhất).</p>
               </div>
               <button type="button" data-assignment-id="ass-3" class="px-5 py-3 bg-primary cs-hover-bg-blue-700 fg-white text-xs fw-semibold rounded">
-                Giải trên IDE
+                IDE
               </button>
             </div>
           </div>

@@ -13,7 +13,20 @@
   <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
 
   <main id="app-root" class="flex-grow-1">
-    <div class="cs-max-w-7xl mx-auto px-6 py-9 d-grid lg:grid-cols-4 gap-9">
+    <div class="cs-max-w-7xl mx-auto px-6 py-9 cs-space-y-6">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Bài giảng</p>
+          <h1 class="text-2xl cs-fw-800 fg-body mt-2">Bài giảng tương tác &amp; Giải thích code</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="student-learning-path.html" class="cs-subnav-pill">Về lộ trình</a>
+          <a href="student-quiz.html" class="cs-subnav-pill">📝 Trắc nghiệm chương</a>
+          <a href="student-today.html" class="cs-subnav-pill">Hôm nay</a>
+        </div>
+      </div>
+
+      <div class="d-grid lg:grid-cols-4 gap-9">
       <div class="cs-space-y-3">
         <h3 class="fw-bold text-sm fg-2 text-uppercase cs-tracking-wider">Danh sách bài giảng</h3>
         <div id="lesson-sidebar" class="cs-space-y-3">
@@ -38,6 +51,10 @@
             <span id="lesson-topic-label" class="text-xs opacity-75">Chủ đề: Cấu trúc lặp</span>
           </div>
           <h1 id="lesson-title" class="text-2xl cs-fw-800 mb-3">Bài 1: Vòng lặp for &amp; Tư duy tích lũy</h1>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span id="lesson-read-status" class="cs-pill is-warn">Chưa đọc</span>
+            <button id="btn-mark-read" type="button" class="px-4 py-2 rounded bg-body fg-body text-xs fw-semibold border border-subtle">✓ Đánh dấu đã đọc</button>
+          </div>
         </div>
 
         <div id="lesson-content-sections" class="cs-space-y-4">
@@ -157,6 +174,7 @@
             </form>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </main>

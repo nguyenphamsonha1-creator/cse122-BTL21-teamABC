@@ -14,11 +14,18 @@
 
   <main id="app-root" class="flex-grow-1">
     <div class="cs-max-w-5xl mx-auto px-5 py-7 cs-space-y-5">
+      <nav class="d-flex flex-wrap gap-2" aria-label="Luyện tập">
+        <a href="student-problem-list.html" class="cs-subnav-pill">📋 Danh sách bài tập</a>
+        <a href="student-code-editor.html" class="cs-subnav-pill">💻 IDE</a>
+        <a href="student-test-result.html" class="cs-subnav-pill is-active" aria-current="page">🧪 Kết quả test</a>
+        <a href="student-quiz.html" class="cs-subnav-pill">📝 Trắc nghiệm</a>
+      </nav>
       <header>
-        <p class="text-xs text-uppercase fw-bold fg-primary">Kết quả nộp bài</p>
+        <p class="text-xs text-uppercase fw-bold fg-primary">Luyện tập · Kết quả nộp bài</p>
         <h1 id="result-title" class="text-2xl cs-fw-800">Tính tổng các số chẵn từ 1 đến N</h1>
-        <p id="result-output" class="text-sm fg-3 mt-3">Sẵn sàng thực thi. Nhấn 'Chạy Code &amp; Test' để kiểm tra.</p>
+        <p id="result-output" class="text-sm fg-3 mt-3">Sẵn sàng thực thi. Nhấn 'Chạy thử' để kiểm tra, rồi 'Nộp bài' để lưu kết quả.</p>
       </header>
+      <div id="result-summary" class="cs-grid-3"></div>
       <div class="bg-body border rounded-7 overflow-hidden">
         <table class="w-100 text-start text-sm">
           <thead class="cs-bg-gray-050">
@@ -63,7 +70,10 @@
         <div id="submission-history" class="cs-space-y-2"></div>
         <div id="submission-feedback" class="cs-bg-gray-050 border border-subtle rounded-3 p-4 text-sm"></div>
       </section>
-      <a class="d-inline-block px-5 py-3 bg-primary fg-white rounded text-sm" href="student-code-editor.html">Quay lại IDE</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="d-inline-block px-5 py-3 bg-primary fg-white rounded text-sm" href="student-code-editor.html">IDE</a>
+        <a class="d-inline-block px-5 py-3 border rounded text-sm cs-hover-bg-gray-050" href="student-problem-list.html">Danh sách bài tập</a>
+      </div>
     </div>
   </main>
   <div id="toast" class="position-fixed cs-bottom-5 cs-right-5 cs-z-50 d-none cs-bg-gray-900 fg-white px-5 py-4 rounded-7 shadow-lg text-sm d-flex align-items-center gap-3 cs-transition"><i data-lucide="info" class="cs-w-4 cs-h-4 cs-fg-blue-400"></i><span id="toast-msg">Thông báo</span></div>
