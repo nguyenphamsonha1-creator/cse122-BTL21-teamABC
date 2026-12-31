@@ -47,6 +47,7 @@ npm run preview  # Xem trước bản build production
 ## Pages design
 
 Đọc chi tiết trong `docs/`:
+
 - `docs/screen-list.md`: Bảng kiểm kê **16 màn hình cốt lõi** theo 4 vai trò (Khách: 3, Sinh viên: 5, Giảng viên: 5, Quản trị viên: 3) và **9 trang dùng chung** (`index`, `login`, `register`, `forgot-password`, `profile`, `settings`, `notifications`, `403`, `404`).
 - `docs/project-proposal.md`: Ngữ cảnh, hành trình người dùng, dữ liệu giả lập (`db.json`) và checklist MVP.
 - `docs/team-assignment.md`: Phân công màn hình và trách nhiệm chéo giữa các thành viên.
@@ -125,3 +126,7 @@ npm run preview  # Xem trước bản build production
 6. **Xử lý conflict, Merge & Dọn nhánh**:
    - Nếu `main` có cập nhật mới gây conflict trên PR, rebase lên `origin/main`, giải quyết conflict, chạy lại test/build rồi push bằng `git push --force-with-lease`.
    - Sau khi PR được review, sạch conflict và pass kiểm tra, tiến hành merge vào nhánh đích và xóa nhánh đã merge (`git branch -d <branch-name>` và xóa nhánh remote).
+
+## Lưu ý:
+
+Mọi việc sửa hoặc thêm tính năng phải theo skill fix-loop.
