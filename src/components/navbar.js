@@ -16,14 +16,15 @@ export const STUDENT_MENU = [
     href: "student-problem-list.html",
     label: "Bài tập",
     icon: "code-2",
-    also: ["student-code-editor.html"],
+    also: ["student-test-result.html"],
   },
+  { href: "student-code-editor.html", label: "IDE", icon: "terminal" },
   { href: "student-test-result.html", label: "Điểm", icon: "bar-chart-3" },
 ];
 
 /** Student "Khác" dropdown — only pages that already exist in this app. */
 export const STUDENT_MORE_MENU = [
-  { href: "student-courses.html", label: "Chọn môn", icon: "graduation-cap" },
+  { href: "student-courses.html", label: "Chọn lớp", icon: "graduation-cap" },
   { href: "student-quiz.html", label: "Trắc nghiệm", icon: "clipboard-check" },
   { href: "student-game.html", label: "Trò chơi ôn luyện", icon: "gamepad-2" },
   { href: "student-attendance.html", label: "Điểm danh", icon: "calendar-check" },
@@ -173,6 +174,7 @@ function renderStudentTopbar(navbar, activeUrl) {
       if (event.key === "Escape") closeStudentMenus(null);
     });
   }
+  bindRoleAndLogoutEvents("student");
 }
 
 export const NAV_ROUTES = {
@@ -258,18 +260,13 @@ export function renderNavbar(role, activeUrl = "") {
       </div>
     </div>
   `;
-    const roleSwitcher = document.getElementById("role-switcher");
-    if (roleSwitcher && role) {
-      roleSwitcher.value = role;
-    }
-    renderStudentSubnav(role, activeUrl);
+    bindRoleAndLogoutEvents(role);
     return;
   }
 
   const nav = document.getElementById("nav-links");
   if (!nav) return;
   nav.innerHTML = linksHtml;
-  renderStudentSubnav(role, activeUrl);
 }
 
 export function initLecturerNavigation(activeUrl) {

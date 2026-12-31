@@ -5,9 +5,9 @@ import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 const GUIDE_SECTIONS = [
   {
     id: "guide-courses",
-    title: "1. Chọn môn học",
-    body: "Vào mục “Chọn môn” để chọn môn bạn đang học. Sau khi chọn, các trang Hôm nay, Bài giảng, Trắc nghiệm và Luyện tập đều theo môn này cho đến khi bạn đổi môn.",
-    links: [{ href: "student-courses.html", label: "Chọn môn" }],
+    title: "1. Chọn lớp học",
+    body: "Vào mục “Chọn lớp” để chọn lớp bạn đang học. Sau khi chọn, các trang Hôm nay, Giáo trình, Bài tập, Trắc nghiệm và Luyện tập đều theo lớp này cho đến khi bạn đổi lớp.",
+    links: [{ href: "student-courses.html", label: "Chọn lớp" }],
   },
   {
     id: "guide-today",
@@ -18,7 +18,7 @@ const GUIDE_SECTIONS = [
   {
     id: "guide-lessons",
     title: "3. Bài giảng & Lộ trình",
-    body: "Chọn “Bài giảng” để xem các chương của môn đang học. Trong bài giảng, bạn có thể chạy thử code ví dụ, xem giải thích từng dòng, kéo thả các bước ở phòng thí nghiệm và đánh dấu đã đọc.",
+    body: "Chọn “Giáo trình” để xem các chương của lớp đang học. Trong bài giảng, bạn có thể chạy thử code ví dụ, xem giải thích từng dòng, kéo thả các bước ở phòng thí nghiệm và đánh dấu đã đọc.",
     links: [
       { href: "student-learning-path.html", label: "Lộ trình" },
       { href: "student-code-explain.html", label: "Bài giảng tương tác" },

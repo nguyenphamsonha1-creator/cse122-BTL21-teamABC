@@ -25,12 +25,12 @@ function render() {
     root.innerHTML = `
       <section class="cs-page-head">
         <h1 class="text-3xl cs-fw-800 fg-body">Giáo trình số</h1>
-        <p class="text-sm fg-3 mt-2">Tài liệu học tập theo từng môn, có ghi nhận tiến độ đọc và bài kiểm tra mở chương.</p>
+        <p class="text-sm fg-3 mt-2">Tài liệu học tập theo từng lớp, có ghi nhận tiến độ đọc và bài kiểm tra mở chương.</p>
       </section>
       <div class="cs-chapter-card p-6">
-        <p class="fw-semibold fg-body">Bạn chưa chọn môn học.</p>
-        <p class="text-sm fg-3 mt-1">Chọn môn để xem giáo trình của môn đó.</p>
-        <a href="student-courses.html" class="cs-outline-btn mt-4"><i data-lucide="graduation-cap"></i><span>Chọn môn học</span></a>
+        <p class="fw-semibold fg-body">Bạn chưa chọn lớp học.</p>
+        <p class="text-sm fg-3 mt-1">Chọn lớp để xem giáo trình của lớp đó.</p>
+        <a href="student-courses.html" class="cs-outline-btn mt-4"><i data-lucide="graduation-cap"></i><span>Chọn lớp học</span></a>
       </div>
     `;
     return;
@@ -43,7 +43,7 @@ function render() {
   root.innerHTML = `
     <section class="cs-page-head">
       <h1 class="text-3xl cs-fw-800 fg-body">Giáo trình số</h1>
-      <p class="text-sm fg-3 mt-2">Tài liệu học tập theo từng môn, có ghi nhận tiến độ đọc và bài kiểm tra mở chương.</p>
+      <p class="text-sm fg-3 mt-2">Tài liệu học tập theo từng lớp, có ghi nhận tiến độ đọc và bài kiểm tra mở chương.</p>
     </section>
 
     <section class="d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -100,7 +100,7 @@ function render() {
                 `;
               })
               .join("")
-          : `<div class="cs-chapter-card p-6 text-sm fg-3">Môn này chưa có bài giảng. Hãy chọn môn khác hoặc quay lại sau nhé.</div>`
+          : `<div class="cs-chapter-card p-6 text-sm fg-3">Lớp này chưa có bài giảng. Hãy chọn lớp khác hoặc quay lại sau nhé.</div>`
       }
     </section>
   `;

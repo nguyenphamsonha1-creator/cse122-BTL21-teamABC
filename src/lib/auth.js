@@ -1,5 +1,3 @@
-import { getSelectedCourseId, getCourse } from "./course-store.js";
-
 export const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
 export const DASHBOARD_ROUTES = {
@@ -14,15 +12,12 @@ export const DASHBOARD_ROUTES = {
  * @param {string} role
  */
 /**
- * Landing page for a student: "Hôm nay" when a course is selected, otherwise
- * the course picker (same flow as the demo).
+ * Landing page for a student: always "Hôm nay". When no class is selected yet,
+ * the Today page shows the class picker inline.
  * @returns {string}
  */
 export function studentLandingRoute() {
-  const courseId = getSelectedCourseId();
-  return courseId && getCourse(courseId)
-    ? "student-today.html"
-    : "student-courses.html";
+  return "student-today.html";
 }
 
 export function quickSwitchRole(role) {
@@ -51,13 +46,17 @@ export function bindRoleAndLogoutEvents(
   const roleSwitcher = document.getElementById("role-switcher");
   if (roleSwitcher) {
     roleSwitcher.value = role;
-    roleSwitcher.addEventListener("change", (e) =>
-      quickSwitchRole(e.target.value),
-    );
+    if (!roleSwitcher.dataset.bound) {
+      roleSwitcher.dataset.bound = "1";
+      roleSwitcher.addEventListener("change", (e) =>
+        quickSwitchRole(e.target.value),
+      );
+    }
   }
 
   const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
+  if (logoutBtn && !logoutBtn.dataset.bound) {
+    logoutBtn.dataset.bound = "1";
     logoutBtn.addEventListener("click", logout);
   }
 }
