@@ -5,6 +5,11 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import {
+  getCurrentUserDraftKey,
+  loadCodeDraft,
+  saveCodeDraft,
+} from "../lib/code-drafts.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
@@ -47,10 +52,9 @@ function restoreSession() {
     db.assignments.find((a) => a.id === state.selectedAssignmentId) ||
     db.assignments[0];
   if (assignment) {
+    const userKey = getCurrentUserDraftKey();
     state.selectedAssignmentId = assignment.id;
-    if (saved.selectedAssignmentId !== assignment.id || typeof saved.ideCode !== "string") {
-      state.ideCode = assignment.starterCode || "";
-    }
+    state.ideCode = loadCodeDraft(userKey, assignment.id, assignment.starterCode || "");
   }
 }
 
@@ -245,8 +249,12 @@ function selectAssignment(id) {
   if (isRunning) return;
   const ass = db.assignments.find((a) => a.id === id);
   if (!ass) return;
+  const userKey = getCurrentUserDraftKey();
+  if (state.selectedAssignmentId) {
+    saveCodeDraft(userKey, state.selectedAssignmentId, state.ideCode);
+  }
   state.selectedAssignmentId = ass.id;
-  state.ideCode = ass.starterCode || "";
+  state.ideCode = loadCodeDraft(userKey, ass.id, ass.starterCode || "");
   state.ideActiveFile = "solution";
   state.ideTestResults = [];
   state.ideTestOutput = "";
@@ -473,6 +481,7 @@ function bindEvents() {
     const content = codeEditor.getValue();
     if (state.ideActiveFile === "solution") {
       state.ideCode = content;
+      saveCodeDraft(getCurrentUserDraftKey(), state.selectedAssignmentId, content);
     } else if (state.ideActiveFile === "notes") {
       db.notes = content;
       saveDB();
