@@ -46,9 +46,9 @@ Có review: sửa bằng commit mới trên cùng nhánh. Đã push mà phải r
 
 ### Giai đoạn 0: dọn PR tồn đọng (agent chuẩn bị, người bấm)
 Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ main" cho P0.1 và P0.2.
-- [ ] P0.1 Agent thử merge #241 trên nhánh cục bộ, chạy test và build, báo cáo. **Người merge.**
-- [ ] P0.2 Agent thử gộp đỉnh chuỗi (#243), chạy test, build, mở thử các trang, báo cáo. **Người đổi base của #243 sang `main` và merge bằng merge commit.** Sau đó agent được đóng các PR đã nằm trong đó, kèm ghi chú, khi người dùng đồng ý.
-- [ ] P0.3 Agent viết workflow CI chạy `npm ci`, test, build và mở PR. **Người merge và bật branch protection** (cần quyền admin repo).
+- [x] P0.1 Agent thử merge #241 trên nhánh cục bộ, chạy test và build, báo cáo. **Người merge.**
+- [x] P0.2 Agent thử gộp đỉnh chuỗi (#243), chạy test, build, mở thử các trang, báo cáo. **Người đổi base của #243 sang `main` và merge bằng merge commit.** Sau đó agent được đóng các PR đã nằm trong đó, kèm ghi chú, khi người dùng đồng ý.
+- [x] P0.3 Agent viết workflow CI chạy `npm ci`, test, build và mở PR. **Người merge và bật branch protection** (cần quyền admin repo).
 
 ### Giai đoạn 1: lỗi đúng sai
 - [ ] P1.1 Đổi bài hoặc bấm "Mở trên IDE" không làm mất code (lưu theo từng user và từng bài)
