@@ -51,7 +51,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P0.3 Agent viết workflow CI chạy `npm ci`, test, build và mở PR. **Người merge và bật branch protection** (cần quyền admin repo).
 
 ### Giai đoạn 1: lỗi đúng sai
-- [ ] P1.1 Đổi bài hoặc bấm "Mở trên IDE" không làm mất code (lưu theo từng user và từng bài)
+- [x] P1.1 Đổi bài hoặc bấm "Mở trên IDE" không làm mất code (lưu theo từng user và từng bài)
 - [ ] P1.2 Bài nộp ghi đúng người đang đăng nhập, lưu cả code, assignmentId, thời gian thật
 - [ ] P1.3 Cảnh báo dán code hiện ngay; bấm "Ẩn" không xóa cờ
 - [ ] P1.4 Test case giảng viên nhập chạy đúng; bỏ danh sách `rule` viết cứng

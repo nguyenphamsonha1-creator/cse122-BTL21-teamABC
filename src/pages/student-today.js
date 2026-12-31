@@ -202,7 +202,6 @@ function openAssignment(id) {
   if (assignment) {
     saveSession({
       selectedAssignmentId: assignment.id,
-      ideCode: assignment.starterCode,
       ideActiveFile: "solution",
       ideTestResults: [],
       ideOutput: `Đã tải đề bài: ${assignment.title}`,
