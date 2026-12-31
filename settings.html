@@ -11,6 +11,13 @@
 </head>
 <body data-screen="settings" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
   <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
+  <main id="app-root" class="flex-grow-1">
+    <div class="page-shell cs-max-w-3xl">
+      <div class="bg-body border rounded-7 p-6 cs-space-y-4">
+        <h1 class="text-2xl cs-fw-800">Cài đặt</h1>
+        <p class="text-sm fg-3">Tùy chọn demo được lưu trên trình duyệt này.</p>
+        <label class="d-block text-sm">Vai trò demo
+          <select id="settings-role-select" class="ms-2 border rounded p-2">
             <option value="student">Sinh viên</option>
             <option value="lecturer">Giảng viên</option>
             <option value="guest">Khách</option>
