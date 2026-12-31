@@ -11,6 +11,11 @@ import {
   saveCodeDraft,
 } from "../lib/code-drafts.js";
 import { createSubmissionRecord } from "../lib/submission.js";
+import {
+  applyPasteWarning,
+  dismissPasteBanner,
+  shouldShowPasteBanner,
+} from "../lib/paste-warning.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
@@ -38,6 +43,7 @@ let state = {
   ideOutput: "Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.",
   ideTestResults: [],
   idePasteWarning: false,
+  idePasteBannerDismissed: false,
   searchQuery: "",
   difficultyFilter: "Tất cả",
 };
@@ -214,7 +220,7 @@ function renderEditorArea() {
 
   const warningBanner = document.getElementById("paste-warning-banner");
   if (warningBanner) {
-    warningBanner.classList.toggle("d-none", !state.idePasteWarning);
+    warningBanner.classList.toggle("d-none", !shouldShowPasteBanner(state));
   }
 
   const terminalOut = document.getElementById("ide-terminal-out");
@@ -490,16 +496,19 @@ function bindEvents() {
     if (state.ideActiveFile !== "solution") return;
     if (codeEditor.getModel().getValueInRange(range).length <= 60) return;
 
-    state.idePasteWarning = true;
+    Object.assign(state, applyPasteWarning(state));
     saveSession();
     showToast("⚠️ Cảnh báo: Phát hiện dán đoạn code lớn!");
-    document.getElementById("paste-warning-banner").classList.remove("hidden");
+    const warningBanner = document.getElementById("paste-warning-banner");
+    if (warningBanner) {
+      warningBanner.classList.remove("d-none");
+    }
   });
 
   const hideWarnBtn = document.getElementById("btn-hide-paste-warning");
   if (hideWarnBtn) {
     hideWarnBtn.addEventListener("click", () => {
-      state.idePasteWarning = false;
+      Object.assign(state, dismissPasteBanner(state));
       saveSession();
       renderEditorArea();
     });
