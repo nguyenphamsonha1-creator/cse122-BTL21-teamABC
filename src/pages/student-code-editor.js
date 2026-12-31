@@ -10,6 +10,7 @@ import {
   loadCodeDraft,
   saveCodeDraft,
 } from "../lib/code-drafts.js";
+import { createSubmissionRecord } from "../lib/submission.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
@@ -330,23 +331,18 @@ function recordTestSubmission(ass, results, passed, total) {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role === "guest") return;
 
-  const user = db.users.find((u) => u.role === role) || db.users[0];
-  db.submissions.unshift({
-    id: "sub-" + Date.now(),
-    assignmentId: ass.id,
-    assignmentTitle: ass.title,
-    language: ass.language,
-    studentName: user?.name || "Sinh viên",
-    studentEmail: user?.email || "",
-    status: `${passed === total ? "PASS" : "FAIL"} (${passed}/${total})`,
-    score: total ? Math.round((passed / total) * 100) : 0,
+  const submission = createSubmissionRecord({
+    assignment: ass,
+    code: state.ideCode,
+    results,
     passed,
     total,
-    time: "Vừa xong",
     pasteAlert: state.idePasteWarning,
-    feedback: "",
-    results,
+    users: db.users,
+    session: loadSession(),
+    role,
   });
+  db.submissions.unshift(submission);
   saveDB();
 }
 

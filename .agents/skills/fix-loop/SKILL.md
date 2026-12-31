@@ -52,7 +52,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 
 ### Giai đoạn 1: lỗi đúng sai
 - [x] P1.1 Đổi bài hoặc bấm "Mở trên IDE" không làm mất code (lưu theo từng user và từng bài)
-- [ ] P1.2 Bài nộp ghi đúng người đang đăng nhập, lưu cả code, assignmentId, thời gian thật
+- [x] P1.2 Bài nộp ghi đúng người đang đăng nhập, lưu cả code, assignmentId, thời gian thật
 - [ ] P1.3 Cảnh báo dán code hiện ngay; bấm "Ẩn" không xóa cờ
 - [ ] P1.4 Test case giảng viên nhập chạy đúng; bỏ danh sách `rule` viết cứng
 - [ ] P1.5 Code khởi đầu không chứa đáp án
