@@ -3,6 +3,7 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import { getCourses, getCourse } from "../lib/course-store.js";
 
 const LANGUAGE_LABELS = {
   python: "Python",
@@ -27,6 +28,7 @@ let state = {
   searchQuery: "",
   difficultyFilter: "Tất cả",
   languageFilter: "Tất cả",
+  courseFilter: "Tất cả",
 };
 
 function saveSession(patch = {}) {
@@ -41,6 +43,29 @@ function restoreSession() {
     state.difficultyFilter = saved.difficultyFilter;
   if (typeof saved.languageFilter === "string")
     state.languageFilter = saved.languageFilter;
+  if (typeof saved.courseFilter === "string")
+    state.courseFilter = saved.courseFilter;
+}
+
+function populateCourseFilter() {
+  const select = document.getElementById("problem-course-filter");
+  if (!select) return;
+  const courses = getCourses();
+  select.innerHTML =
+    '<option value="Tất cả">Khóa học: Tất cả</option>' +
+    courses
+      .map(
+        (course) =>
+          `<option value="${escapeHtml(course.id)}">Khóa học: ${escapeHtml(course.title)}</option>`,
+      )
+      .join("");
+  if (
+    state.courseFilter !== "Tất cả" &&
+    !courses.some((course) => course.id === state.courseFilter)
+  ) {
+    state.courseFilter = "Tất cả";
+  }
+  select.value = state.courseFilter;
 }
 
 function openAssignmentInIDE(id) {
@@ -86,6 +111,9 @@ function renderProblems() {
 
   const q = state.searchQuery.trim().toLowerCase();
   const langFilter = languageKey(state.languageFilter);
+  const courseFilter = state.courseFilter;
+  const selectedCourse =
+    courseFilter !== "Tất cả" ? getCourse(courseFilter) : null;
   const filtered = db.assignments.filter((a) => {
     const okQuery =
       !q ||
@@ -98,8 +126,14 @@ function renderProblems() {
       a.difficulty === state.difficultyFilter;
     const okLang =
       langFilter === "tất cả" || languageKey(a.language) === langFilter;
-    return okQuery && okDiff && okLang;
+    const okCourse =
+      !selectedCourse ||
+      languageKey(a.language) === languageKey(selectedCourse.language);
+    return okQuery && okDiff && okLang && okCourse;
   });
+
+  const countEl = document.getElementById("problem-count");
+  if (countEl) countEl.textContent = `${filtered.length} bài tập`;
 
   grid.innerHTML =
     filtered
@@ -130,6 +164,7 @@ function bindEvents() {
   bindRoleAndLogoutEvents();
 
   populateLanguageFilter();
+  populateCourseFilter();
 
   const searchInput = document.getElementById("problem-search");
   if (searchInput) {
@@ -155,6 +190,15 @@ function bindEvents() {
   if (langSelect) {
     langSelect.addEventListener("change", (e) => {
       state.languageFilter = e.target.value;
+      saveSession();
+      renderProblems();
+    });
+  }
+
+  const courseSelect = document.getElementById("problem-course-filter");
+  if (courseSelect) {
+    courseSelect.addEventListener("change", (e) => {
+      state.courseFilter = e.target.value;
       saveSession();
       renderProblems();
     });

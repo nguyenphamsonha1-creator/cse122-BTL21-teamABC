@@ -1,0 +1,142 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import { DEFAULT_DB, db } from "../src/lib/db.js";
+import {
+  getCourses,
+  getCourse,
+  lessonsForCourse,
+  chaptersForCourse,
+  assignmentsForCourse,
+  languageLabel,
+} from "../src/lib/course-store.js";
+import {
+  getQuizQuestions,
+  getQuizChapters,
+  getQuestionsForChapter,
+  gradeQuiz,
+} from "../src/lib/quiz-bank.js";
+import {
+  buildGameQuestions,
+  xpForRound,
+  getLeaderboard,
+  getRankedLeaderboard,
+} from "../src/lib/practice-game.js";
+import {
+  getActiveSessions,
+  checkIn,
+  getAttendanceStats,
+  hasAttended,
+} from "../src/lib/student-attendance.js";
+import {
+  markLessonRead,
+  isLessonRead,
+  addXp,
+  getXp,
+  touchStreak,
+  getStreak,
+  recordQuizResult,
+  getLatestQuizResult,
+  addReadingSeconds,
+  getReadingSeconds,
+} from "../src/lib/learning-progress.js";
+
+function installLocalStorage() {
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => store.set(key, String(value)),
+    removeItem: (key) => store.delete(key),
+    clear: () => store.clear(),
+  };
+  return store;
+}
+
+describe("Student foundation data and stores", () => {
+  beforeEach(() => {
+    installLocalStorage();
+  });
+
+  it("db.json has courses, quiz questions, attendance and notifications", () => {
+    expect(Array.isArray(DEFAULT_DB.courses)).toBe(true);
+    expect(DEFAULT_DB.courses.length).toBeGreaterThanOrEqual(4);
+    expect(DEFAULT_DB.quizQuestions.length).toBeGreaterThanOrEqual(10);
+    expect(DEFAULT_DB.attendanceSessions.length).toBeGreaterThanOrEqual(2);
+    expect(DEFAULT_DB.leaderboard.length).toBeGreaterThanOrEqual(3);
+    expect(DEFAULT_DB.notifications.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("course store groups lessons and assignments by course", () => {
+    expect(getCourses().length).toBeGreaterThanOrEqual(4);
+    expect(getCourse("py-basic")?.title).toBe("Python cơ bản");
+    expect(lessonsForCourse("py-basic").length).toBeGreaterThanOrEqual(2);
+    expect(chaptersForCourse("py-basic").length).toBeGreaterThanOrEqual(1);
+    expect(assignmentsForCourse("cpp-basic").every((a) => a.language === "cpp")).toBe(true);
+    expect(languageLabel("cpp")).toBe("C++");
+  });
+
+  it("quiz bank groups chapters and grades answers", () => {
+    const questions = getQuizQuestions();
+    expect(questions.length).toBeGreaterThanOrEqual(10);
+    const chapters = getQuizChapters();
+    expect(chapters.length).toBeGreaterThanOrEqual(3);
+    const chapter = chapters[0];
+    const chapterQuestions = getQuestionsForChapter(chapter.courseId, chapter.chapterId);
+    expect(chapterQuestions.length).toBe(chapter.count);
+    const answers = chapterQuestions.map((q) => q.correctAnswer);
+    const graded = gradeQuiz(chapterQuestions, answers);
+    expect(graded.correct).toBe(chapterQuestions.length);
+    expect(graded.score).toBe(100);
+    const wrong = gradeQuiz(chapterQuestions, chapterQuestions.map(() => null));
+    expect(wrong.correct).toBe(0);
+    expect(wrong.score).toBe(0);
+  });
+
+  it("practice game builds a round and ranks the leaderboard", () => {
+    const round = buildGameQuestions({ limit: 5 });
+    expect(round.length).toBe(5);
+    expect(new Set(round.map((item) => item.id)).size).toBe(5);
+    expect(xpForRound(3)).toBe(60);
+    expect(getLeaderboard().length).toBeGreaterThanOrEqual(3);
+    const ranked = getRankedLeaderboard({ name: "Sinh viên thử", xp: 99999 });
+    expect(ranked[0].isCurrent).toBe(true);
+    expect(ranked[0].rank).toBe(1);
+    for (let i = 1; i < ranked.length; i += 1) {
+      expect(ranked[i - 1].xp).toBeGreaterThanOrEqual(ranked[i].xp);
+    }
+  });
+
+  it("attendance accepts the open session code once", () => {
+    const active = getActiveSessions();
+    expect(active.length).toBeGreaterThanOrEqual(1);
+    const session = active[0];
+    expect(checkIn("ZZZZZZ").ok).toBe(false);
+    expect(checkIn(session.code.toLowerCase()).ok).toBe(true);
+    expect(hasAttended(session.id, "sv01")).toBe(true);
+    const duplicate = checkIn(session.code);
+    expect(duplicate.ok).toBe(false);
+    expect(duplicate.message).toContain("đã điểm danh");
+    const stats = getAttendanceStats("sv01");
+    expect(stats.attended).toBeGreaterThanOrEqual(1);
+    expect(stats.total).toBeGreaterThanOrEqual(stats.attended);
+  });
+
+  it("learning progress stores lessons, XP, quiz results and reading time", () => {
+    markLessonRead("les-1");
+    expect(isLessonRead("les-1")).toBe(true);
+    expect(isLessonRead("les-2")).toBe(false);
+
+    addXp(30);
+    expect(getXp()).toBe(30);
+
+    recordQuizResult({ courseId: "py-basic", chapterId: "chuong-1", correct: 4, total: 5 });
+    const latest = getLatestQuizResult("py-basic", "chuong-1");
+    expect(latest.score).toBe(80);
+    expect(latest.correct).toBe(4);
+
+    addReadingSeconds("les-1", 15);
+    expect(getReadingSeconds("les-1")).toBe(15);
+
+    touchStreak();
+    expect(getStreak()).toBe(1);
+    expect(Array.isArray(db.assignments)).toBe(true);
+  });
+});

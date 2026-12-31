@@ -5,6 +5,8 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import { buildCheck50Text } from "../lib/check50.js";
+import { addXp, touchStreak } from "../lib/learning-progress.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 
@@ -219,6 +221,12 @@ function renderEditorArea() {
 }
 
 function hydrateAll() {
+  const submissionCount = document.getElementById("ide-submission-count");
+  if (submissionCount) {
+    const count = Array.isArray(db.submissions) ? db.submissions.length : 0;
+    submissionCount.textContent = `Đã nộp ${count} bài`;
+  }
+
   const searchInput = document.getElementById("ide-search");
   if (searchInput) searchInput.value = state.searchQuery || "";
 
@@ -284,7 +292,7 @@ function checkSyntaxBeforeRun() {
 
 function setRunBusy(busy) {
   isRunning = busy;
-  for (const id of ["btn-run-code", "btn-run-tests", "btn-check-syntax"]) {
+  for (const id of ["btn-run-code", "btn-run-tests", "btn-submit-tests", "btn-check-syntax"]) {
     document.getElementById(id).disabled = busy;
   }
   document.getElementById("ide-terminal-out").setAttribute("aria-busy", String(busy));
@@ -310,27 +318,37 @@ function formatRunResult(result) {
   return output.join("\n") || "(Không có output)";
 }
 
-function recordTestSubmission(ass, passed, total) {
+function recordTestSubmission(ass, passed, results) {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
-  if (role === "guest") return;
 
   const user = db.users.find((u) => u.role === role) || db.users[0];
+  db.submissions ??= [];
   db.submissions.unshift({
     id: "sub-" + Date.now(),
     studentName: user?.name || "Sinh viên",
     studentEmail: user?.email || "",
     assignmentTitle: ass.title,
-    status: `${passed === total ? "PASS" : "FAIL"} (${passed}/${total})`,
+    status: `${passed === results.length ? "PASS" : "FAIL"} (${passed}/${results.length})`,
     time: "Vừa xong",
     pasteAlert: state.idePasteWarning,
     feedback: "",
+    results,
   });
-  saveDB();
+  if (!saveDB()) {
+    db.submissions.shift();
+    throw new Error("Không lưu được bài nộp trên trình duyệt.");
+  }
+  if (passed === results.length) addXp(10);
+  touchStreak();
 }
 
-async function executeCode(withTests) {
+async function executeCode(withTests, { submit = false } = {}) {
   const assignment = getCurrentAssignment();
   if (!assignment || isRunning) return;
+  if (submit && localStorage.getItem(ACTIVE_ROLE_KEY) === "guest") {
+    showRunOutput("Hãy đăng nhập để nộp bài.");
+    return;
+  }
   const testCases = assignment.testCases || [];
   if (withTests && !testCases.length) {
     showRunOutput("Bài tập này chưa có bộ test. Dùng Chạy thử để xem output.");
@@ -346,6 +364,7 @@ async function executeCode(withTests) {
   const inputs = withTests
     ? testCases.map(sandboxTestInput)
     : [document.getElementById("ide-stdin").value];
+  let submitted = false;
   setRunBusy(true);
   showRunOutput(assignment.language === "cpp" ? "Đang tải trình biên dịch C++ và biên dịch…" : "Đang tải runtime Python…");
   try {
@@ -360,18 +379,22 @@ async function executeCode(withTests) {
         const expected = String(testCases[index].expected ?? "");
         const actual = run.stdout.trim();
         const passed = run.exitCode === 0 && !run.error && actual.replace(/\r\n/g, "\n") === expected.trim().replace(/\r\n/g, "\n");
-        return { expected, actual, passed };
+        return { input: inputs[index], expected, actual, passed };
       });
       const passed = state.ideTestResults.filter((test) => test.passed).length;
-      const summary = `Kết quả: Đạt ${passed}/${testCases.length} test cases.`;
+      const summary = `Kết quả ${submit ? "nộp bài" : "chạy bộ test"}: Đạt ${passed}/${testCases.length} test.`;
       const details = execution.results.map((run, index) => {
         const result = state.ideTestResults[index];
         return `Test #${index + 1} · ${result.passed ? "PASS" : "FAIL"}\n${formatRunResult(run)}`;
       });
-      showRunOutput([summary, diagnostics, ...details].filter(Boolean).join("\n\n"));
+      const check50 = buildCheck50Text(assignment.title, state.ideTestResults);
+      showRunOutput([summary, diagnostics, ...details, check50].filter(Boolean).join("\n\n"));
       state.ideTestOutput = summary;
       state.ideTestAssignmentId = assignment.id;
-      recordTestSubmission(assignment, passed, testCases.length);
+      if (submit) {
+        recordTestSubmission(assignment, passed, state.ideTestResults);
+        submitted = true;
+      }
     } else {
       showRunOutput([diagnostics, formatRunResult(execution.results[0])].filter(Boolean).join("\n\n"));
     }
@@ -383,8 +406,8 @@ async function executeCode(withTests) {
     renderAssignmentDetails();
     renderResultLink();
   }
+  if (submitted) window.location.href = "student-test-result.html";
 }
-
 
 function bindEvents() {
   bindRoleAndLogoutEvents();
@@ -469,6 +492,7 @@ function bindEvents() {
   const runBtn = document.getElementById("btn-run-tests");
   if (runBtn) runBtn.addEventListener("click", () => executeCode(true));
   document.getElementById("btn-run-code").addEventListener("click", () => executeCode(false));
+  document.getElementById("btn-submit-tests").addEventListener("click", () => executeCode(true, { submit: true }));
 }
 
 async function boot() {
