@@ -63,7 +63,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P2.1 Đăng nhập bằng email và mật khẩu, vai trò theo đúng domain
 - [x] P2.2 Chặn trang theo vai trò, dùng `403.html`; bỏ việc trang tự gán vai trò
 - [x] P2.3 Gỡ đăng ký; chỉ admin tạo tài khoản bằng email trường; tài khoản bị khóa không đăng nhập được
-- [ ] P2.4 Sinh viên chỉ thấy bài nộp của mình
+- [x] P2.4 Sinh viên chỉ thấy bài nộp của mình
 - [ ] P2.5 README ghi rõ đây là xác thực giả lập
 
 ### Giai đoạn 3: layout chung
