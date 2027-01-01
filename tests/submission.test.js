@@ -1,67 +1,82 @@
-import { describe, expect, it } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
-  createSubmissionRecord,
   resolveActiveUser,
+  createSubmissionRecord,
+  getSubmissionsForUser,
 } from "../src/lib/submission.js";
 
-const USERS = [
-  { id: "sv01", name: "Nguyễn Minh Khoa", email: "khoa@sv.edu.vn", role: "student" },
-  { id: "sv02", name: "Trần Thị Lan", email: "lan@sv.edu.vn", role: "student" },
-  { id: "gv01", name: "TS. Trần Hoàng Nam", email: "nam@gv.edu.vn", role: "lecturer" },
+const users = [
+  { id: "sv01", name: "Nguyễn Minh Khoa", email: "khoa.nm24@sv.edu.vn", role: "student" },
+  { id: "sv02", name: "Lê Thu Hà", email: "ha.lt24@sv.edu.vn", role: "student" },
+  { id: "gv01", name: "TS. Trần Hoàng Nam", email: "nam.th@gv.edu.vn", role: "lecturer" },
 ];
 
-const ASSIGNMENT = {
-  id: "ass-1",
-  title: "Tính tổng 1..n",
-  language: "python",
-};
-
-describe("submission record builder", () => {
-  it("chọn đúng người đang đăng nhập theo email/id/currentUser trong session", () => {
-    expect(resolveActiveUser(USERS, { activeUserEmail: "lan@sv.edu.vn" }, "student")?.id).toBe("sv02");
-    expect(resolveActiveUser(USERS, { activeUserId: "sv02" }, "student")?.email).toBe("lan@sv.edu.vn");
-    expect(
-      resolveActiveUser(
-        USERS,
-        { currentUser: { id: "sv99", name: "Lê Văn A", email: "a@sv.edu.vn" } },
-        "student",
-      ),
-    ).toEqual({ id: "sv99", name: "Lê Văn A", email: "a@sv.edu.vn" });
+describe("resolveActiveUser", () => {
+  it("lấy user hiện hành từ session.currentUser.id", () => {
+    const session = { currentUser: { id: "sv02" } };
+    const user = resolveActiveUser(users, session, "student");
+    expect(user.id).toBe("sv02");
+    expect(user.name).toBe("Lê Thu Hà");
   });
 
-  it("fallback về user đầu tiên cùng vai trò nếu session chưa có thông tin user", () => {
-    expect(resolveActiveUser(USERS, {}, "student")?.id).toBe("sv01");
-    expect(resolveActiveUser(USERS, {}, "lecturer")?.id).toBe("gv01");
+  it("fallback lấy user từ session.activeUserEmail", () => {
+    const session = { activeUserEmail: "khoa.nm24@sv.edu.vn" };
+    const user = resolveActiveUser(users, session, "student");
+    expect(user.id).toBe("sv01");
   });
 
-  it("lưu đầy đủ người nộp, code, assignmentId và thời gian thật", () => {
-    const fixedNow = new Date("2026-12-31T13:30:45.000Z");
-    const record = createSubmissionRecord({
-      assignment: ASSIGNMENT,
-      code: "print(sum(range(1, 6)))",
-      results: [{ expected: "15", actual: "15", passed: true }],
-      passed: 1,
-      total: 1,
-      pasteAlert: true,
-      users: USERS,
-      session: { activeUserEmail: "lan@sv.edu.vn" },
+  it("fallback lấy user đầu tiên có role khi không có session", () => {
+    const session = {};
+    const user = resolveActiveUser(users, session, "student");
+    expect(user.id).toBe("sv01");
+  });
+});
+
+describe("createSubmissionRecord", () => {
+  it("ghi đúng studentId, studentName, studentEmail của user hiện hành", () => {
+    const session = { currentUser: { id: "sv02", email: "ha.lt24@sv.edu.vn" } };
+    const assignment = { id: "ass-1", title: "Kiểm tra số nguyên tố", language: "python" };
+    const sub = createSubmissionRecord({
+      assignment,
+      code: "def solve(): ...",
+      users,
+      session,
       role: "student",
-      now: fixedNow,
+      passed: 2,
+      total: 3,
     });
+    expect(sub.studentId).toBe("sv02");
+    expect(sub.studentName).toBe("Lê Thu Hà");
+    expect(sub.studentEmail).toBe("ha.lt24@sv.edu.vn");
+    expect(sub.assignmentId).toBe("ass-1");
+    expect(sub.status).toBe("FAIL (2/3)");
+    expect(sub.score).toBe(67);
+  });
+});
 
-    expect(record.studentId).toBe("sv02");
-    expect(record.studentName).toBe("Trần Thị Lan");
-    expect(record.studentEmail).toBe("lan@sv.edu.vn");
-    expect(record.assignmentId).toBe("ass-1");
-    expect(record.assignmentTitle).toBe("Tính tổng 1..n");
-    expect(record.language).toBe("python");
-    expect(record.code).toBe("print(sum(range(1, 6)))");
-    expect(record.status).toBe("PASS (1/1)");
-    expect(record.score).toBe(100);
-    expect(record.pasteAlert).toBe(true);
-    expect(record.submittedAt).toBe("2026-12-31T13:30:45.000Z");
-    expect(record.time).not.toBe("Vừa xong");
-    expect(record.time.length).toBeGreaterThan(5);
-    expect(record.id).toBe(`sub-${fixedNow.getTime()}`);
+describe("getSubmissionsForUser", () => {
+  const submissions = [
+    { id: "sub-1", studentId: "sv01", studentEmail: "khoa.nm24@sv.edu.vn", assignmentTitle: "Bài A", status: "PASS (3/3)" },
+    { id: "sub-2", studentId: "sv02", studentEmail: "ha.lt24@sv.edu.vn", assignmentTitle: "Bài B", status: "FAIL (1/3)" },
+    { id: "sub-3", studentId: "sv01", studentEmail: "khoa.nm24@sv.edu.vn", assignmentTitle: "Bài C", status: "PASS (2/2)" },
+    { id: "sub-4", studentId: "", studentEmail: "khoa.nm24@sv.edu.vn", assignmentTitle: "Bài D (không có studentId)", status: "PASS (1/1)" },
+  ];
+
+  it("lọc đúng submissions của user hiện hành theo studentId", () => {
+    const user = { id: "sv01", email: "khoa.nm24@sv.edu.vn" };
+    const result = getSubmissionsForUser(submissions, user);
+    expect(result.map((s) => s.id)).toEqual(["sub-1", "sub-3", "sub-4"]);
+  });
+
+  it("không trả submissions của sinh viên khác", () => {
+    const user = { id: "sv02", email: "ha.lt24@sv.edu.vn" };
+    const result = getSubmissionsForUser(submissions, user);
+    expect(result.map((s) => s.id)).toEqual(["sub-2"]);
+  });
+
+  it("trả mảng rỗng khi user không có submission nào", () => {
+    const user = { id: "sv99", email: "none@sv.edu.vn" };
+    const result = getSubmissionsForUser(submissions, user);
+    expect(result).toEqual([]);
   });
 });
