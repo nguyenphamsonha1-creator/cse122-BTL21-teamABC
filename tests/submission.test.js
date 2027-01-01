@@ -1,4 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   resolveActiveUser,
   createSubmissionRecord,
@@ -79,4 +81,33 @@ describe("getSubmissionsForUser", () => {
     const result = getSubmissionsForUser(submissions, user);
     expect(result).toEqual([]);
   });
+});
+
+describe("Trang sinh viên chỉ đọc submissions của mình (P2.4)", () => {
+  const pages = [
+    "notifications.js",
+    "student-code-editor.js",
+    "student-problem-list.js",
+    "student-today.js",
+  ];
+
+  it.each(pages)("%s lọc bài nộp theo user hiện hành (không đọc db.submissions thô)", (file) => {
+    const source = readFileSync(resolve("src/pages", file), "utf8");
+    expect(source, `${file} chưa dùng getSubmissionsForUser`).toContain(
+      "getSubmissionsForUser",
+    );
+  });
+
+  it.each(["student-problem-list.js", "student-today.js"])(
+    "%s dùng resolveActiveUser thay cho cách tìm student đầu tiên trong db.users",
+    (file) => {
+      const source = readFileSync(resolve("src/pages", file), "utf8");
+      expect(source, `${file} chưa dùng resolveActiveUser`).toContain(
+        "resolveActiveUser",
+      );
+      expect(source, `${file} còn hàm currentStudent tìm student đầu tiên`).not.toMatch(
+        /db\.users\.find\(\s*\(user\) => user\.role === "student"\s*\)/,
+      );
+    },
+  );
 });
