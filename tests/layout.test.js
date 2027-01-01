@@ -29,4 +29,23 @@ describe("Shared layout (P3.1)", () => {
       }
     }
   });
+
+  it("admin pages use initLayout() and have no hardcoded #toast", () => {
+    const ADMIN_PAGES = [
+      "admin-dashboard.html",
+      "admin-problem-config.html",
+      "admin-user-management.html",
+    ];
+    for (const file of ADMIN_PAGES) {
+      const html = readFileSync(resolve(ROOT, file), "utf8");
+      expect(html, `${file}: vẫn còn #toast tĩnh`).not.toMatch(/id="toast"/);
+
+      const jsPath = resolve(ROOT, "src/pages", `${basename(file, ".html")}.js`);
+      const js = readFileSync(jsPath, "utf8");
+      expect(js, `${file}: chưa import initLayout`).toMatch(
+        /import\s*\{[^}]*\binitLayout\b[^}]*\}\s*from\s*["']\.\.\/components\/layout\.js["']/,
+      );
+      expect(js, `${file}: chưa gọi initLayout()`).toMatch(/\binitLayout\s*\(/);
+    }
+  });
 });
