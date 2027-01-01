@@ -4,13 +4,20 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
-import { loadSession, saveSession as persistSession } from "../lib/session.js";
+import {
+  loadSession,
+  saveSession as persistSession,
+} from "../lib/session.js";
 import {
   getCurrentUserDraftKey,
   loadCodeDraft,
   saveCodeDraft,
 } from "../lib/code-drafts.js";
-import { createSubmissionRecord } from "../lib/submission.js";
+import {
+  createSubmissionRecord,
+  getSubmissionsForUser,
+  resolveActiveUser,
+} from "../lib/submission.js";
 import {
   applyPasteWarning,
   dismissPasteBanner,
@@ -248,7 +255,11 @@ function renderEditorArea() {
 function hydrateAll() {
   const submissionCount = document.getElementById("ide-submission-count");
   if (submissionCount) {
-    const count = Array.isArray(db.submissions) ? db.submissions.length : 0;
+    const own = getSubmissionsForUser(
+      Array.isArray(db.submissions) ? db.submissions : [],
+      resolveActiveUser(db.users, loadSession(), "student") || {},
+    );
+    const count = own.length;
     submissionCount.textContent = `Đã nộp ${count} bài`;
   }
   const searchInput = document.getElementById("ide-search");
