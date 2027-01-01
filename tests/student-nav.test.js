@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   STUDENT_MENU,
   STUDENT_MENU_END,
@@ -87,5 +87,96 @@ describe("Student top-bar navigation", () => {
     expect(navbarJs).toContain('<span class="cs-nav-section-label">Học tập</span>');
     expect(navbarJs).toContain('<span class="cs-nav-section-label">Khác</span>');
     expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*\.cs-more\s*>\s*summary\s*\{\s*display:\s*none;/);
+  });
+});
+
+describe("Shared topbar layout across roles", () => {
+  function storageMock() {
+    const store = new Map();
+    return {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+  }
+
+  function fakeNavbar() {
+    return {
+      className: "",
+      innerHTML: "",
+      dataset: {},
+      classList: { toggle: () => {}, contains: () => false },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      addEventListener: () => {},
+    };
+  }
+
+  let navbar;
+  beforeEach(() => {
+    vi.resetModules();
+    globalThis.localStorage = storageMock();
+    navbar = fakeNavbar();
+    vi.stubGlobal("window", { location: { replace: () => {} } });
+    vi.stubGlobal("document", {
+      getElementById: (id) => (id === "navbar" ? navbar : null),
+      addEventListener: () => {},
+    });
+  });
+
+  async function renderFor(role, activeUrl) {
+    const { renderNavbar } = await import("../src/components/navbar.js");
+    renderNavbar(role, activeUrl);
+    return navbar.innerHTML;
+  }
+
+  it("mọi vai trò dùng cùng khung cs-topbar của sinh viên", async () => {
+    for (const [role, active] of [
+      ["student", "student-today.html"],
+      ["lecturer", "teacher-dashboard.html"],
+      ["admin", "admin-dashboard.html"],
+      ["guest", "visitor-problem-overview.html"],
+    ]) {
+      const html = await renderFor(role, active);
+      expect(html, role).toContain("cs-topbar-inner");
+      expect(html, role).toContain("cs-brand-mark");
+      expect(html, role).toContain("cs-avatar");
+      expect(html, role).toContain("cs-user-summary");
+      expect(html, role).toContain('id="role-switcher"');
+      expect(html, role).toContain('id="logout-btn"');
+      expect(html, role).toMatch(/<nav id="student-sidebar" class="cs-top-nav"/);
+    }
+  });
+
+  it("nav chính của giảng viên/admin lấy từ NAV_ROUTES, bỏ link trang dùng chung", async () => {
+    const lecturerHtml = await renderFor("lecturer", "teacher-grading.html");
+    expect(lecturerHtml).toContain('href="teacher-problem-manage.html"');
+    expect(lecturerHtml).toContain('href="teacher-analysis.html"');
+    expect(lecturerHtml).toMatch(/href="teacher-grading\.html" class="cs-top-link is-active"/);
+    // Hồ sơ/Thông báo/Cài đặt chỉ nằm trong dropdown, không lặp ở nav chính
+    const mainNav = lecturerHtml.match(/<div class="cs-nav-group"[^>]*>([\s\S]*?)<\/div>/)[1];
+    expect(mainNav).not.toContain("profile.html");
+    expect(mainNav).not.toContain("settings.html");
+
+    const adminHtml = await renderFor("admin", "admin-user-management.html");
+    expect(adminHtml).toContain('href="admin-user-management.html"');
+    expect(adminHtml).toMatch(/href="admin-user-management\.html" class="cs-top-link is-active"/);
+  });
+
+  it("dropdown Khác có Hồ sơ/Cài đặt; giảng viên có Thông báo, khách không có", async () => {
+    for (const [role, expectNotifications] of [
+      ["lecturer", true],
+      ["admin", true],
+      ["guest", false],
+    ]) {
+      const html = await renderFor(role, "settings.html");
+      const moreMenu = html.match(/<div class="cs-more-menu"[^>]*>([\s\S]*?)<\/div>/)[1];
+      expect(moreMenu, role).toContain('href="profile.html"');
+      expect(moreMenu, role).toContain('href="settings.html"');
+      expect(moreMenu.includes('href="notifications.html"'), role).toBe(
+        expectNotifications,
+      );
+      expect(moreMenu, role).toMatch(/href="settings\.html" class="cs-more-item is-active"/);
+    }
   });
 });
