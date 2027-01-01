@@ -10,6 +10,7 @@
       "id": "sv01",
       "name": "Nguyễn Minh Khoa",
       "email": "khoa.nm24@sv.edu.vn",
+      "password": "CodeSkill@2026",
       "majorClass": "KTPM-K19A",
       "phone": "0912345678",
       "role": "student",
@@ -20,6 +21,7 @@
       "id": "gv01",
       "name": "TS. Trần Hoàng Nam",
       "email": "nam.th@gv.edu.vn",
+      "password": "CodeSkill@2026",
       "department": "Bộ môn Kỹ thuật Phần mềm",
       "bio": "10 năm giảng dạy Nhập môn Lập trình, Cấu trúc dữ liệu & Giải thuật.",
       "role": "lecturer"
@@ -28,6 +30,7 @@
       "id": "ad01",
       "name": "Quản trị Hệ thống",
       "email": "admin@edu.vn",
+      "password": "CodeSkill@2026",
       "role": "admin"
     }
   ],

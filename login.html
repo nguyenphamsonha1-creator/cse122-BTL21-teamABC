@@ -12,13 +12,20 @@
 <body data-screen="login" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
   <main id="app-root" class="flex-grow-1">
     <div class="min-vh-100 cs-bg-gradient-slate d-flex align-items-center justify-content-center p-5">
-      <div class="cs-max-w-4xl w-100 d-grid md:grid-cols-2 bg-body rounded-9 cs-shadow-2xl overflow-hidden">
-        <div class="p-9 bg-primary fg-white d-flex flex-column justify-content-between">
+      <div class="cs-max-w-5xl w-100 d-grid md:grid-cols-2 bg-body rounded-9 cs-shadow-2xl overflow-hidden">
+        <div class="cs-login-hero p-9 bg-primary fg-white d-flex flex-column justify-content-between">
           <div>
-            <div class="d-inline-flex align-items-center gap-3 cs-bg-blue-500-40 px-4 py-1 rounded-pill text-xs fw-semibold mb-7">
+            <div class="d-inline-flex align-items-center gap-3 cs-bg-blue-500-40 px-4 py-1 rounded-pill text-xs fw-semibold mb-6">
               <span>&lt;/&gt; CODESKILL UNIVERSITY LMS</span>
             </div>
-            <h1 id="hero-title" class="text-3xl cs-fw-800 cs-leading-tight mb-5">Làm chủ Tư duy Lập trình ngay trên Trình duyệt</h1>
+            <div class="d-flex align-items-center gap-3 mb-6">
+              <div class="cs-w-9 cs-h-9 rounded-7 bg-body fg-primary d-flex align-items-center justify-content-center fw-bold text-lg shadow-sm">CS</div>
+              <div>
+                <div class="fw-bold text-lg cs-tracking-tight">CodeSkill</div>
+                <div class="text-xs cs-fg-blue-100">LMS Nhập môn Lập trình</div>
+              </div>
+            </div>
+            <h1 id="hero-title" class="text-2xl cs-fw-800 cs-leading-tight mb-5">Làm chủ Tư duy Lập trình ngay trên Trình duyệt</h1>
             <p id="hero-subtitle" class="cs-fg-blue-100 text-sm cs-leading-relaxed mb-7">Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.</p>
             <ul class="cs-space-y-2-5 text-sm cs-fg-blue-050">
               <li class="d-flex align-items-center gap-3"><i data-lucide="check-circle-2" class="cs-w-4 cs-h-4 cs-fg-green-300"></i> Nhận diện tự động Sinh viên / Giảng viên qua Email trường</li>
@@ -33,37 +40,35 @@
 
         <div class="p-9 d-flex flex-column justify-content-center">
           <h2 class="text-2xl fw-bold fg-body mb-1">Đăng nhập hệ thống</h2>
-          <p class="text-xs fg-4 mb-7">Sử dụng email do nhà trường cấp để tự động phân quyền</p>
+          <p class="text-xs fg-4 mb-6">Sử dụng email do nhà trường cấp (xác thực mô phỏng demo — không dùng cho dữ liệu thật).</p>
 
-          <form id="login-form" class="cs-space-y-4">
+          <form id="login-form" novalidate class="cs-space-y-4">
             <div>
               <label for="login-email" class="d-block text-xs fw-semibold fg-2 mb-1">Email trường cấp *</label>
-              <input id="login-email" type="email" required placeholder="VD: khoa.nm24@sv.edu.vn hoặc nam.th@gv.edu.vn"
+              <input id="login-email" name="email" type="email" required autocomplete="email"
+                placeholder="VD: khoa.nm24@sv.edu.vn hoặc nam.th@gv.edu.vn"
+                aria-describedby="email-hint email-error"
                 value="khoa.nm24@sv.edu.vn"
-                class="w-100 px-5 py-4 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
-            </div>
-
-            <div class="d-grid grid-cols-2 gap-4">
-              <div>
-                <label for="login-name" class="d-block text-xs fw-semibold fg-2 mb-1">Họ và tên (SV mới)</label>
-                <input id="login-name" type="text" placeholder="Nguyễn Văn A"
-                  class="w-100 px-4 py-3 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
-              </div>
-              <div>
-                <label for="login-class" class="d-block text-xs fw-semibold fg-2 mb-1">Lớp chuyên ngành</label>
-                <input id="login-class" type="text" placeholder="KTPM-K19A"
-                  class="w-100 px-4 py-3 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
-              </div>
+                class="w-100 px-5 py-3 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
+              <span id="email-hint" class="d-block cs-fs-11 cs-fg-gray-400 mt-1">Chấp nhận @sv.edu.vn, @gv.edu.vn hoặc admin@edu.vn</span>
+              <span id="email-error" class="cs-error-msg" role="alert" aria-live="polite"></span>
             </div>
 
             <div>
-              <label for="login-phone" class="d-block text-xs fw-semibold fg-2 mb-1">Số điện thoại (Tùy chọn)</label>
-              <input id="login-phone" type="tel" placeholder="09xx xxx xxx"
-                class="w-100 px-4 py-3 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <label for="login-password" class="d-block text-xs fw-semibold fg-2">Mật khẩu *</label>
+                <a href="forgot-password.html" class="text-xs fg-primary text-decoration-underline">Quên mật khẩu?</a>
+              </div>
+              <input id="login-password" name="password" type="password" required autocomplete="current-password"
+                placeholder="Nhập mật khẩu (demo: CodeSkill@2026)"
+                aria-describedby="password-hint password-error"
+                class="w-100 px-5 py-3 rounded-7 border cs-border-gray-300 text-sm cs-focus-ring" />
+              <span id="password-hint" class="d-block cs-fs-11 cs-fg-gray-400 mt-1">Xác thực mô phỏng cục bộ · mật khẩu mẫu: <code>CodeSkill@2026</code></span>
+              <span id="password-error" class="cs-error-msg" role="alert" aria-live="polite"></span>
             </div>
 
-            <button type="submit" class="w-100 py-4 bg-primary cs-hover-bg-blue-700 fg-white fw-semibold rounded-7 text-sm shadow-sm cs-transition">
-              Đăng nhập bằng Email Trường
+            <button id="login-btn" type="submit" class="w-100 py-4 bg-primary cs-hover-bg-blue-700 fg-white fw-semibold rounded-7 text-sm shadow-sm cs-transition">
+              Đăng nhập
             </button>
           </form>
 
@@ -73,13 +78,13 @@
             <div class="flex-grow-1 cs-h-px cs-bg-gray-200"></div>
           </div>
 
-          <button id="btn-guest-login" type="button" class="w-100 py-4 cs-bg-gray-100 cs-hover-bg-gray-200 fg-2 fw-semibold rounded-7 text-sm cs-transition d-flex align-items-center justify-content-center gap-3">
+          <button id="btn-guest-login" type="button" class="w-100 py-3 border border-subtle bg-body cs-hover-bg-gray-050 fg-2 fw-semibold rounded-7 text-sm cs-transition d-flex align-items-center justify-content-center gap-3">
             <i data-lucide="eye" class="cs-w-4 cs-h-4"></i>
             Vào xem thử với tư cách Khách
           </button>
 
           <div class="mt-6 pt-5 border-top border-subtle">
-            <p class="cs-fs-11 fw-semibold cs-fg-gray-400 text-uppercase mb-3">Đăng nhập nhanh 1-click (Demo):</p>
+            <p class="cs-fs-11 fw-semibold cs-fg-gray-400 text-uppercase mb-3">Đăng nhập nhanh 1-click (Chỉ dev/demo):</p>
             <div class="d-grid grid-cols-3 gap-3 text-xs">
               <button type="button" data-quick-role="student" class="py-2 px-3 rounded bg-subtle-success fg-emphasis-success fw-medium cs-hover-bg-green-100">Sinh viên</button>
               <button type="button" data-quick-role="lecturer" class="py-2 px-3 rounded cs-bg-purple-050 cs-fg-purple-700 fw-medium cs-hover-bg-purple-100">Giảng viên</button>
