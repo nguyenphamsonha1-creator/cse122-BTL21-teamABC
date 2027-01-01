@@ -46,11 +46,12 @@
     <div class="cs-max-w-6xl mx-auto px-5 py-7 cs-space-y-5">
       <header>
         <h1 class="text-2xl cs-fw-800">Quản lý người dùng</h1>
-        <p class="text-sm fg-3 mt-1">Thêm tài khoản demo và kích hoạt / vô hiệu hóa tài khoản.</p>
+        <p class="text-sm fg-3 mt-1">Chỉ quản trị viên tạo tài khoản bằng email trường (@sv.edu.vn, @gv.edu.vn, admin@edu.vn) và kích hoạt / vô hiệu hóa tài khoản.</p>
       </header>
-      <form id="add-user-form" class="bg-body border rounded-7 p-5 d-grid md:grid-cols-4 gap-4">
+      <form id="add-user-form" class="bg-body border rounded-7 p-5 d-grid md:grid-cols-5 gap-4">
         <input id="user-name" required class="border rounded p-3" placeholder="Họ tên">
-        <input id="user-email" required type="email" class="border rounded p-3" placeholder="Email">
+        <input id="user-email" required type="email" class="border rounded p-3" placeholder="Email trường (@sv.edu.vn, @gv.edu.vn)">
+        <input id="user-password" required type="password" class="border rounded p-3" placeholder="Mật khẩu">
         <select id="user-role" class="border rounded p-3">
           <option value="student">Sinh viên</option>
           <option value="lecturer">Giảng viên</option>

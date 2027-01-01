@@ -28,7 +28,6 @@ const CORE_PAGES = [
 const SHARED_PAGES = [
   "index.html",
   "login.html",
-  "register.html",
   "forgot-password.html",
   "profile.html",
   "settings.html",
@@ -127,7 +126,6 @@ describe("Page structure & Vite assets", () => {
     const NO_NAVBAR_PAGES = [
       "index.html",
       "login.html",
-      "register.html",
       "forgot-password.html",
       "403.html",
       "404.html",
