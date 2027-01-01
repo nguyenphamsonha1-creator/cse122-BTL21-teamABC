@@ -1,7 +1,27 @@
 import { db } from "../lib/db.js";
+import {
+  getSubmissionsForUser,
+  resolveActiveUser,
+} from "../lib/submission.js";
+import { loadSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
+
+function currentStudent() {
+  return resolveActiveUser(db.users, loadSession(), "student") || {};
+}
+
+/**
+ * Bài nộp chỉ thuộc về user hiện hành, không hiển thị bài của sinh viên khác.
+ * @returns {Array<Record<string, any>>}
+ */
+function ownSubmissions() {
+  return getSubmissionsForUser(
+    Array.isArray(db.submissions) ? db.submissions : [],
+    currentStudent(),
+  );
+}
 
 function hydrateNotifications() {
   const announcement = document.getElementById("site-announcement");
@@ -11,7 +31,7 @@ function hydrateNotifications() {
 
   const list = document.getElementById("notifications-list");
   if (list && Array.isArray(db.submissions)) {
-    list.innerHTML = db.submissions
+    list.innerHTML = ownSubmissions()
       .slice(0, 3)
       .map(
         (s) => `

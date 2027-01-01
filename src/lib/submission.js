@@ -82,3 +82,26 @@ export function createSubmissionRecord({
     results,
   };
 }
+
+/**
+ * Lọc danh sách submissions chỉ giữ lại các bản ghi thuộc về user hiện hành.
+ * Ưu tiên khớp theo studentId; fallback theo studentEmail (dữ liệu mẫu cũ
+ * chưa có studentId). Không trả submissions của sinh viên khác.
+ * @param {Array<Record<string, any>>} submissions
+ * @param {Record<string, any>} user
+ * @returns {Array<Record<string, any>>}
+ */
+export function getSubmissionsForUser(submissions = [], user = {}) {
+  const list = Array.isArray(submissions) ? submissions : [];
+  if (!user || typeof user !== "object") return [];
+  const id = String(user.id || "");
+  const email = String(user.email || "").toLowerCase();
+  return list.filter((s) => {
+    if (!s || typeof s !== "object") return false;
+    const sid = String(s.studentId || "");
+    const semail = String(s.studentEmail || "").toLowerCase();
+    if (id && sid === id) return true;
+    if (email && semail === email) return true;
+    return false;
+  });
+}

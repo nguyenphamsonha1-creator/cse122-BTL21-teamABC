@@ -24,7 +24,7 @@ description: Quy trình sửa dự án CodeSkill từng việc một theo git wo
 5. Sửa lỗi: viết test tái hiện, chạy cho thấy đỏ, rồi sửa. Tính năng: viết test theo tiêu chí hoàn thành.
 6. `npm test && npm run build`. Thay đổi giao diện thì mở trình duyệt thử ở 1280px và 375px.
 7. Đọc lại `git diff`; bỏ mọi thay đổi không thuộc việc này.
-8. Commit theo Conventional Commits (mô tả tiếng Việt). `git fetch && git rebase origin/main`, chạy lại test, push.
+8. Chia thành các commit nhỏ theo Conventional Commits (mô tả tiếng Việt). `git fetch && git rebase origin/main`, chạy lại test, push.
 9. Mở PR (mẫu mục 4), đưa link, rồi DỪNG. Chỉ sang việc mới khi người dùng báo đã merge.
 
 Có review: sửa bằng commit mới trên cùng nhánh. Đã push mà phải rebase lại thì hỏi trước khi dùng `--force-with-lease`.
@@ -63,7 +63,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P2.1 Đăng nhập bằng email và mật khẩu, vai trò theo đúng domain
 - [x] P2.2 Chặn trang theo vai trò, dùng `403.html`; bỏ việc trang tự gán vai trò
 - [x] P2.3 Gỡ đăng ký; chỉ admin tạo tài khoản bằng email trường; tài khoản bị khóa không đăng nhập được
-- [ ] P2.4 Sinh viên chỉ thấy bài nộp của mình
+- [x] P2.4 Sinh viên chỉ thấy bài nộp của mình
 - [ ] P2.5 README ghi rõ đây là xác thực giả lập
 
 ### Giai đoạn 3: layout chung

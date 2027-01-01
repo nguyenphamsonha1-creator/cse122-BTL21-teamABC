@@ -1,8 +1,12 @@
 import { db } from "../lib/db.js";
+import {
+  getSubmissionsForUser,
+  resolveActiveUser,
+} from "../lib/submission.js";
+import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
-import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
 
 const LANGUAGE_LABELS = {
@@ -109,11 +113,22 @@ function populateLanguageFilter() {
 }
 
 function currentStudent() {
-  return (db.users || []).find((user) => user.role === "student") || {};
+  return resolveActiveUser(db.users, loadSession(), "student") || {};
+}
+
+/**
+ * Bài nộp chỉ thuộc về user hiện hành, không tính bài của sinh viên khác.
+ * @returns {Array<Record<string, any>>}
+ */
+function ownSubmissions() {
+  return getSubmissionsForUser(
+    Array.isArray(db.submissions) ? db.submissions : [],
+    currentStudent(),
+  );
 }
 
 function submissionFor(student, assignment) {
-  return (db.submissions || []).find(
+  return ownSubmissions().find(
     (item) => item.studentName === student.name && item.assignmentTitle === assignment.title,
   );
 }
@@ -145,8 +160,8 @@ function renderProblems() {
     return okQuery && okDiff && okLang && okCourse;
   });
 
-  const student = currentStudent();
-  const submittedCount = filtered.filter((a) => submissionFor(student, a)).length;
+  const current = currentStudent();
+  const submittedCount = filtered.filter((a) => submissionFor(current, a)).length;
   const titleEl = document.getElementById("problem-course-title");
   if (titleEl) titleEl.textContent = selectedCourse ? selectedCourse.title : "Tất cả khóa học";
   const submittedEl = document.getElementById("problem-submitted");
@@ -187,7 +202,7 @@ function renderProblems() {
             <div class="cs-chapter-body">
               ${group.items
                 .map((a) => {
-                  const sub = submissionFor(student, a);
+                  const sub = submissionFor(current, a);
                   return `
                     <button type="button" class="cs-problem-row" data-assignment-id="${escapeHtml(a.id)}">
                       <span class="cs-problem-icon"><i data-lucide="code-2"></i></span>

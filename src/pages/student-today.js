@@ -1,9 +1,13 @@
 import { db } from "../lib/db.js";
+import {
+  getSubmissionsForUser,
+  resolveActiveUser,
+} from "../lib/submission.js";
+import { loadSession, saveSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
-import { saveSession } from "../lib/session.js";
 import { renderStreakTree, shakeTree } from "../components/streak-tree.js";
 import {
   getCourses,
@@ -23,7 +27,7 @@ import {
 } from "../lib/learning-progress.js";
 
 function currentStudent() {
-  return db.users.find((user) => user.role === "student") || db.users[0] || {};
+  return resolveActiveUser(db.users, loadSession(), "student") || {};
 }
 
 function todayLabel() {
@@ -36,7 +40,11 @@ function todayLabel() {
 }
 
 function hasSubmitted(studentName, assignmentTitle) {
-  return (db.submissions || []).some(
+  const student = currentStudent();
+  return getSubmissionsForUser(
+    Array.isArray(db.submissions) ? db.submissions : [],
+    student,
+  ).some(
     (item) =>
       item.studentName === studentName && item.assignmentTitle === assignmentTitle,
   );
