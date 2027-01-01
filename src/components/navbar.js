@@ -7,7 +7,6 @@ import {
 } from "../lib/auth.js";
 import { db } from "../lib/db.js";
 import { escapeHtml } from "../lib/ui.js";
-import { bindPreloadNavigation } from "./layout.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
 
@@ -243,7 +242,6 @@ function renderTopbar(navbar, role, activeUrl) {
   }
   if (!navbar.dataset.menuBound) {
     navbar.dataset.menuBound = "1";
-    bindPreloadNavigation();
     document.addEventListener("click", (event) => {
       if (!event.target.closest("#navbar details.cs-more, #navbar details.cs-user")) {
         closeStudentMenus(null);

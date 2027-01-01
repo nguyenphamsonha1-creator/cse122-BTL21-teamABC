@@ -26,8 +26,7 @@ export function warnIfUnknownWidth(size) {
 }
 
 /**
- * Khởi tạo layout chung cho trang: áp data-width lên <html>, đảm bảo có toast,
- * và bật điều hướng chờ tải xong trang đích.
+ * Khởi tạo layout chung cho trang: áp data-width lên <html>, đảm bảo có toast.
  * @param {{ width?: "narrow"|"medium"|"wide"|"full" }} [options]
  */
 export function initLayout(options = {}) {
@@ -37,102 +36,6 @@ export function initLayout(options = {}) {
     document.documentElement.setAttribute("data-width", size);
   }
   ensureToast();
-  bindPreloadNavigation();
-}
-
-let activeNavigationHref = null;
-
-/**
- * Tải trước HTML, CSS và JS module cùng gốc của trang đích rồi mới điều hướng,
- * giúp tránh nháy thanh điều hướng / trắng trang khi chuyển giữa các màn hình.
- * @param {string} href
- */
-export async function preloadAndNavigate(href) {
-  let targetUrl;
-  try {
-    targetUrl = new URL(href, window.location.href);
-  } catch {
-    window.location.href = href;
-    return;
-  }
-
-  if (activeNavigationHref === targetUrl.href) return;
-  activeNavigationHref = targetUrl.href;
-
-  try {
-    const res = await fetch(targetUrl.href, { credentials: "same-origin" });
-    if (res.ok && (res.headers.get("content-type") || "").includes("text/html")) {
-      const html = await res.text();
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const assetUrls = new Set();
-
-      doc.querySelectorAll('link[rel="stylesheet"][href]').forEach((el) => {
-        const asset = new URL(el.getAttribute("href"), targetUrl.href);
-        if (asset.origin === window.location.origin) assetUrls.add(asset.href);
-      });
-      doc.querySelectorAll('script[type="module"][src]').forEach((el) => {
-        const asset = new URL(el.getAttribute("src"), targetUrl.href);
-        if (asset.origin === window.location.origin) assetUrls.add(asset.href);
-      });
-
-      await Promise.allSettled(
-        [...assetUrls].map((assetUrl) =>
-          fetch(assetUrl, { credentials: "same-origin" }),
-        ),
-      );
-    }
-  } catch {
-    // Fallback điều hướng bình thường nếu fetch lỗi (offline, CORS...)
-  } finally {
-    activeNavigationHref = null;
-    window.location.href = targetUrl.href;
-  }
-}
-
-const boundPreloadRoots = new WeakSet();
-
-/**
- * Bắt sự kiện click trên các liên kết nội bộ cùng gốc để tải xong trang đích
- * (HTML, CSS, JS) trước khi chuyển trang. Chỉ gắn 1 lần trên mỗi root.
- * @param {Document | Element} [root=document]
- */
-export function bindPreloadNavigation(root = document) {
-  if (!root || typeof root.addEventListener !== "function") return;
-  if (boundPreloadRoots.has(root)) return;
-  boundPreloadRoots.add(root);
-
-  root.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const link = event.target?.closest?.("a[href]");
-    if (!link) return;
-    if (link.hasAttribute("download")) return;
-    const target = link.getAttribute("target");
-    if (target && target !== "_self") return;
-
-    const rawHref = link.getAttribute("href");
-    if (!rawHref || rawHref.startsWith("#")) return;
-
-    let url;
-    try {
-      url = new URL(rawHref, window.location.href);
-    } catch {
-      return;
-    }
-
-    if (url.origin !== window.location.origin) return;
-    if (
-      url.pathname === window.location.pathname &&
-      url.search === window.location.search &&
-      url.hash
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    preloadAndNavigate(url.href);
-  });
 }
 
 /**
