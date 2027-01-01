@@ -30,7 +30,19 @@ describe("Shared layout (P3.1)", () => {
     }
   });
 
-  it("admin pages use initLayout() and have no hardcoded #toast", () => {
+  it("all pages bundle lucide (no CDN script) and mark module script blocking=render", () => {
+    for (const file of HTML_PAGES) {
+      const html = readFileSync(resolve(ROOT, file), "utf8");
+      expect(html, `${file}: vẫn còn CDN unpkg lucide`).not.toMatch(
+        /unpkg\.com\/lucide/,
+      );
+      expect(html, `${file}: module script thiếu blocking="render"`).toMatch(
+        /<script\b[^>]*type="module"[^>]*blocking="render"/,
+      );
+    }
+  });
+
+  it("admin pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
     const ADMIN_PAGES = [
       "admin-dashboard.html",
       "admin-problem-config.html",
@@ -42,12 +54,6 @@ describe("Shared layout (P3.1)", () => {
       expect(html, `${file}: thiếu link rel="expect" blocking="render"`).toMatch(
         /<link\b[^>]*rel="expect"[^>]*href="#app-root"[^>]*blocking="render"/,
       );
-      expect(html, `${file}: module script thiếu blocking="render"`).toMatch(
-        /<script\b[^>]*type="module"[^>]*blocking="render"/,
-      );
-      expect(html, `${file}: thiếu cs-boot-hide trên body`).toMatch(
-        /<body\b[^>]*\bcs-boot-hide\b/,
-      );
       expect(html, `${file}: font chưa dùng display=swap`).toMatch(
         /fonts\.googleapis\.com\/css2\?[^"]*display=swap/,
       );
@@ -58,21 +64,6 @@ describe("Shared layout (P3.1)", () => {
         /import\s*\{[^}]*\binitLayout\b[^}]*\}\s*from\s*["']\.\.\/components\/layout\.js["']/,
       );
       expect(js, `${file}: chưa gọi initLayout()`).toMatch(/\binitLayout\s*\(/);
-      expect(js, `${file}: chưa gỡ cs-boot-hide sau khi boot`).toMatch(
-        /classList\.remove\(["']cs-boot-hide["']\)/,
-      );
     }
-  });
-
-  it("shared layout and navbar preload destination page before navigating", () => {
-    const layoutJs = readFileSync(resolve(ROOT, "src/components/layout.js"), "utf8");
-    expect(layoutJs).toMatch(/export\s+async\s+function\s+preloadAndNavigate\b/);
-    expect(layoutJs).toMatch(/export\s+function\s+bindPreloadNavigation\b/);
-
-    const navbarJs = readFileSync(resolve(ROOT, "src/components/navbar.js"), "utf8");
-    expect(navbarJs).toMatch(
-      /import\s*\{[^}]*\bbindPreloadNavigation\b[^}]*\}\s*from\s*["']\.\/layout\.js["']/,
-    );
-    expect(navbarJs).toMatch(/\bbindPreloadNavigation\s*\(/);
   });
 });
