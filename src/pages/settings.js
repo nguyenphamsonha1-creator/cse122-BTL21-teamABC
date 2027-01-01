@@ -2,7 +2,7 @@ import { DB_STORAGE_KEY } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, quickSwitchRole, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { quickSwitchRole, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
 function resetDemoData() {
   try {
@@ -29,7 +29,8 @@ function bindEvents(role) {
 }
 
 function boot() {
-  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
+  const role = requireRole(["student", "lecturer", "admin"]);
+  if (!role) return;
   renderNavbar(role, "settings.html");
   bindEvents(role);
   safeCreateIcons();

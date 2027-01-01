@@ -1,7 +1,7 @@
 import { db, saveDB } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
 
 function resolveUser(role) {
   if (role === "guest") {
@@ -60,7 +60,8 @@ function bindEvents(role) {
 }
 
 function boot() {
-  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
+  const role = requireRole(["student", "lecturer", "admin"]);
+  if (!role) return;
   renderNavbar(role, "profile.html");
   hydrateProfile(role);
   bindEvents(role);

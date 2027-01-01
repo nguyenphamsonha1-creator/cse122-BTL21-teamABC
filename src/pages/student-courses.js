@@ -1,7 +1,7 @@
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { db } from "../lib/db.js";
 import {
   getCourses,
@@ -138,6 +138,7 @@ function bindEvents() {
 }
 
 function boot() {
+  if (!requireRole(["student"])) return;
   renderNavbar("student", "student-courses.html");
   render();
   bindEvents();

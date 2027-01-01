@@ -61,7 +61,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 
 ### Giai đoạn 2: đăng nhập và quyền (giả lập)
 - [x] P2.1 Đăng nhập bằng email và mật khẩu, vai trò theo đúng domain
-- [ ] P2.2 Chặn trang theo vai trò, dùng `403.html`; bỏ việc trang tự gán vai trò
+- [x] P2.2 Chặn trang theo vai trò, dùng `403.html`; bỏ việc trang tự gán vai trò
 - [ ] P2.3 Đăng ký không tự chọn được vai trò giảng viên; tài khoản bị khóa không vào được
 - [ ] P2.4 Sinh viên chỉ thấy bài nộp của mình
 - [ ] P2.5 README ghi rõ đây là xác thực giả lập

@@ -1,7 +1,7 @@
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents, getRoleLabel } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 
 function renderUsersTable() {
@@ -66,6 +66,7 @@ function bindEvents() {
 }
 
 function boot() {
+  if (!requireRole(["admin"])) return;
   renderNavbar("admin", "admin-user-management.html");
   renderUsersTable();
   bindEvents();

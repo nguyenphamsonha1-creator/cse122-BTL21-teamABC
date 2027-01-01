@@ -1,4 +1,4 @@
-import { saveSession } from "./session.js";
+import { loadSession, saveSession } from "./session.js";
 
 export const ACTIVE_ROLE_KEY = "codeskill_active_role";
 
@@ -58,6 +58,43 @@ export const DASHBOARD_ROUTES = {
   lecturer: "teacher-dashboard.html",
   admin: "admin-dashboard.html",
 };
+
+/**
+ * Return the currently active role if present and consistent with the persisted session user.
+ * @returns {string|null}
+ */
+export function getCurrentRole() {
+  const role = localStorage.getItem(ACTIVE_ROLE_KEY);
+  if (!role) return null;
+  const session = loadSession();
+  const sessionRole = session?.currentUser?.role;
+  if (sessionRole && sessionRole !== role) return null;
+  return role;
+}
+
+/**
+ * Return true when the current session was established via real email/password login
+ * (as opposed to demo quick-switch or guest mode).
+ * @returns {boolean}
+ */
+export function isRealLogin() {
+  const session = loadSession();
+  return Boolean(session?.currentUser?.id && session?.currentUser?.role);
+}
+
+/**
+ * Enforce that the active role is in `allowedRoles`; otherwise redirect to `403.html`.
+ * @param {string[]} allowedRoles
+ * @returns {string|null} The verified role, or `null` when redirected.
+ */
+export function requireRole(allowedRoles = []) {
+  const role = getCurrentRole();
+  if (!role || !allowedRoles.includes(role)) {
+    window.location.replace("403.html");
+    return null;
+  }
+  return role;
+}
 
 /**
  * Switch the active role in localStorage and redirect to that role's dashboard.

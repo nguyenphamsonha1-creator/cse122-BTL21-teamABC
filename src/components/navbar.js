@@ -1,4 +1,10 @@
-import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import {
+  ACTIVE_ROLE_KEY,
+  bindRoleAndLogoutEvents,
+  getRoleLabel,
+  isRealLogin,
+  requireRole,
+} from "../lib/auth.js";
 import { db } from "../lib/db.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
@@ -162,12 +168,16 @@ function renderStudentTopbar(navbar, activeUrl) {
         </details>
       </nav>
       <div class="cs-top-right">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="cs-role-pill">
+        ${
+          isRealLogin()
+            ? `<span id="role-badge" class="cs-role-pill" aria-label="Vai trò hiện tại">${getRoleLabel("student")}</span>`
+            : `<select id="role-switcher" title="Chuyển vai trò demo" class="cs-role-pill">
           <option value="student" selected>Sinh viên</option>
           <option value="lecturer">Giảng viên</option>
           <option value="guest">Khách</option>
           <option value="admin">Quản trị viên</option>
-        </select>
+        </select>`
+        }
         <details class="cs-user">
           <summary class="cs-user-summary">
             <span class="cs-avatar">${initialsOf(user.name)}</span>
@@ -302,12 +312,16 @@ export function renderNavbar(role, activeUrl = "") {
       </a>
       ${headerLinksHtml}
       <div class="d-flex align-items-center gap-3">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
+        ${
+          isRealLogin()
+            ? `<span id="role-badge" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2" aria-label="Vai trò hiện tại">${getRoleLabel(role)}</span>`
+            : `<select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
           <option value="student"${selected("student")}>Vai trò: Sinh viên</option>
           <option value="lecturer"${selected("lecturer")}>Vai trò: Giảng viên</option>
           <option value="guest"${selected("guest")}>Vai trò: Khách</option>
           <option value="admin"${selected("admin")}>Vai trò: Quản trị viên</option>
-        </select>
+        </select>`
+        }
         <button id="logout-btn" type="button" class="text-xs px-4 py-2 rounded border border-subtle cs-hover-bg-gray-100 fg-3">Thoát</button>
       </div>
     </div>
@@ -322,7 +336,8 @@ export function renderNavbar(role, activeUrl = "") {
 }
 
 export function initLecturerNavigation(activeUrl) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, "lecturer");
+  if (!requireRole(["lecturer"])) return false;
   renderNavbar("lecturer", activeUrl);
   bindRoleAndLogoutEvents("lecturer");
+  return true;
 }

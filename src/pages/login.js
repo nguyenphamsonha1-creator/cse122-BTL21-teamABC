@@ -143,6 +143,7 @@ function bindEvents() {
 
   document.querySelectorAll("[data-quick-role]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      saveSession({ activeUserId: "", activeUserEmail: "", currentUser: null });
       quickSwitchRole(btn.dataset.quickRole);
     });
   });
