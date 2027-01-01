@@ -1,10 +1,8 @@
-/**
- * Safely initialize Lucide icons if the global `window.lucide` helper is available.
- */
+import { createIcons, icons } from "lucide";
+
+/** Lucide được đóng gói cùng trang nên icon được vẽ ngay, không chờ CDN. */
 export function safeCreateIcons() {
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
+  if (typeof document !== "undefined") createIcons({ icons });
 }
 
 /**
