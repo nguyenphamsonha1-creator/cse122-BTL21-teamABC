@@ -1,4 +1,5 @@
 import { db } from "../lib/db.js";
+import { resolveActiveUser, getSubmissionsForUser } from "../lib/submission.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
@@ -101,7 +102,12 @@ function renderSubmissions() {
   const count = document.getElementById("submission-count");
   if (!list || !detail) return;
 
-  const submissions = Array.isArray(db.submissions) ? db.submissions : [];
+  const session = loadSession();
+  const user = resolveActiveUser(db.users, session, "student");
+  const submissions = getSubmissionsForUser(
+    Array.isArray(db.submissions) ? db.submissions : [],
+    user
+  );
   if (count) count.textContent = `${submissions.length} lần nộp`;
   if (!submissions.length) {
     list.innerHTML = '<p class="text-sm fg-4">Chưa có bài nộp nào.</p>';
