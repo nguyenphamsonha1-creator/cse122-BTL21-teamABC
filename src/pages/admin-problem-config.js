@@ -66,6 +66,7 @@ function boot() {
   hydrateConfig();
   bindEvents();
   safeCreateIcons();
+  document.body.classList.remove("cs-boot-hide");
 }
 
 if (document.readyState === "loading") {

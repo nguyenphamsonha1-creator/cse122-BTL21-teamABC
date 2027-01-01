@@ -84,6 +84,7 @@ function boot() {
   renderUsersTable();
   bindEvents();
   safeCreateIcons();
+  document.body.classList.remove("cs-boot-hide");
 }
 
 if (document.readyState === "loading") {
