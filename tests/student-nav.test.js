@@ -1,6 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   STUDENT_MENU,
+  STUDENT_MENU_END,
   STUDENT_MORE_MENU,
   buildStudentNav,
   buildStudentMoreMenu,
@@ -57,5 +60,22 @@ describe("Student top-bar navigation", () => {
       "student-code-editor.html",
       "student-test-result.html",
     ]);
+  });
+
+  it("ensures all student menu links point to existing HTML files", () => {
+    const allLinks = [
+      ...STUDENT_MENU.flatMap((item) => [item.href, ...(item.also || [])]),
+      ...STUDENT_MORE_MENU.map((item) => item.href),
+      ...STUDENT_MENU_END.map((item) => item.href),
+    ];
+    for (const href of allLinks) {
+      expect(existsSync(resolve(href)), `missing file for link ${href}`).toBe(true);
+    }
+  });
+
+  it("prevents student topbar and dropdown menus from clipping on narrow viewports", () => {
+    const css = readFileSync(resolve("src/styles/style.css"), "utf8");
+    expect(css).toContain("max-width: calc(100vw - 2rem)");
+    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-top-nav[\s\S]*flex-wrap:\s*wrap/);
   });
 });
