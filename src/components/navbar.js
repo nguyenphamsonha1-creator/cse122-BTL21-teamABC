@@ -105,8 +105,11 @@ export function buildStudentSubnav(activeUrl = "") {
 }
 
 function closeStudentMenus(except) {
+  const isSidebarMode = window.matchMedia?.("(max-width: 991px)")?.matches;
   document.querySelectorAll("#navbar details.cs-more, #navbar details.cs-user").forEach((details) => {
-    if (details !== except) details.open = false;
+    if (details === except) return;
+    if (isSidebarMode && details.classList.contains("cs-more")) return;
+    details.open = false;
   });
 }
 
@@ -142,14 +145,18 @@ function renderStudentTopbar(navbar, activeUrl) {
             <i data-lucide="x"></i>
           </button>
         </div>
-        ${buildStudentNav(activeUrl)}
+        <div class="cs-nav-group" role="group" aria-label="Học tập">
+          <span class="cs-nav-section-label">Học tập</span>
+          ${buildStudentNav(activeUrl)}
+        </div>
         <details class="cs-more">
           <summary class="cs-top-link${moreActive ? " is-active" : ""}">
             <i data-lucide="layout-grid"></i><span>Khác</span>
             ${unread > 0 ? `<span class="cs-badge">${unread}</span>` : ""}
             <i data-lucide="chevron-down" class="cs-chevron"></i>
           </summary>
-          <div class="cs-more-menu" role="menu" aria-label="Mục khác">
+          <div class="cs-more-menu" role="menu" aria-label="Khác">
+            <span class="cs-nav-section-label">Khác</span>
             ${buildStudentMoreMenu(activeUrl, unread)}
           </div>
         </details>
@@ -196,6 +203,15 @@ function renderStudentTopbar(navbar, activeUrl) {
       if (details.open) closeStudentMenus(details);
     });
   });
+  const moreDetails = navbar.querySelector("details.cs-more");
+  const mobileQuery = window.matchMedia?.("(max-width: 991px)");
+  if (moreDetails && mobileQuery) {
+    const syncMoreOpen = () => {
+      moreDetails.open = mobileQuery.matches;
+    };
+    syncMoreOpen();
+    mobileQuery.addEventListener?.("change", syncMoreOpen);
+  }
   if (!navbar.dataset.menuBound) {
     navbar.dataset.menuBound = "1";
     document.addEventListener("click", (event) => {

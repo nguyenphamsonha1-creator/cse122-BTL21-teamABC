@@ -84,5 +84,8 @@ describe("Student top-bar navigation", () => {
     expect(navbarJs).toContain('id="student-sidebar-toggle"');
     expect(navbarJs).toContain('aria-controls="student-sidebar"');
     expect(navbarJs).toContain('id="student-sidebar-backdrop"');
+    expect(navbarJs).toContain('<span class="cs-nav-section-label">Học tập</span>');
+    expect(navbarJs).toContain('<span class="cs-nav-section-label">Khác</span>');
+    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-more\s*>\s*summary\s*\{\s*display:\s*none;/);
   });
 });
