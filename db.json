@@ -240,7 +240,7 @@
       "language": "python",
       "isPublic": true,
       "description": "Viết hàm solve(n) trả về tổng tất cả các số nguyên dương chẵn nhỏ hơn hoặc bằng n.",
-      "starterCode": "import sys\n\ndef solve(n):\n    total = 0\n    for i in range(2, n + 1, 2):\n        total += i\n    return total\n\nline = sys.stdin.readline()\nprint(solve(int(line) if line.strip() else 10))",
+      "starterCode": "import sys\n\ndef solve(n):\n    # Viết code tại đây\n    return 0\n\nline = sys.stdin.readline()\nprint(solve(int(line) if line.strip() else 10))",
       "testCases": [
         {
           "input": "n = 10",
@@ -268,7 +268,7 @@
       "language": "cpp",
       "isPublic": true,
       "description": "Viết hàm isPrime(int n) trả về true nếu n là số nguyên tố, ngược lại trả về false.",
-      "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i <= n / i; ++i) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n\nint main() {\n    int n;\n    if (!(cin >> n)) n = 17;\n    cout << boolalpha << isPrime(n) << '\\n';\n}",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int n) {\n    // Viết code tại đây\n    return false;\n}\n\nint main() {\n    int n;\n    if (!(cin >> n)) n = 17;\n    cout << boolalpha << isPrime(n) << '\\n';\n}",
       "testCases": [
         {
           "input": "n = 17",
