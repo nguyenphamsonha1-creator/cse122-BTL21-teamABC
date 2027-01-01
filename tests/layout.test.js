@@ -45,6 +45,12 @@ describe("Shared layout (P3.1)", () => {
       expect(html, `${file}: module script thiếu blocking="render"`).toMatch(
         /<script\b[^>]*type="module"[^>]*blocking="render"/,
       );
+      expect(html, `${file}: thiếu cs-boot-hide trên body`).toMatch(
+        /<body\b[^>]*\bcs-boot-hide\b/,
+      );
+      expect(html, `${file}: font chưa dùng display=optional`).toMatch(
+        /fonts\.googleapis\.com\/css2\?[^"]*display=optional/,
+      );
 
       const jsPath = resolve(ROOT, "src/pages", `${basename(file, ".html")}.js`);
       const js = readFileSync(jsPath, "utf8");
@@ -52,6 +58,9 @@ describe("Shared layout (P3.1)", () => {
         /import\s*\{[^}]*\binitLayout\b[^}]*\}\s*from\s*["']\.\.\/components\/layout\.js["']/,
       );
       expect(js, `${file}: chưa gọi initLayout()`).toMatch(/\binitLayout\s*\(/);
+      expect(js, `${file}: chưa gỡ cs-boot-hide sau khi boot`).toMatch(
+        /classList\.remove\(["']cs-boot-hide["']\)/,
+      );
     }
   });
 });
