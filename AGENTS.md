@@ -2,10 +2,12 @@
 
 ## Tech stack
 
-- **Build & Test**: Vite (`^8.4.2`) + Vitest (`^5.1.2`)
+- **Build & Test**: Vite (`^8.4.2`), Vitest (`^5.1.2`), Playwright (`^1.66.1`, E2E headless Chromium)
+- **CI**: GitHub Actions (`.github/workflows/ci.yml` — chạy `npm ci`, `npm test`, `npm run build` trên `main` và PR vào `main`)
 - **Backend (mock)**: JSON-Server (Vite dev server proxy `/api` -> `http://localhost:3000`)
-- **Database**: `localStorage` (`codeskill_db_v1`, `codeskill_session_v1`) + `db.json`
-- **Style**: Bootstrap CSS (`^6.0.0-alpha.2`), custom utilities & `@layer reboot` trong `src/styles/style.css`, Google Fonts (`Inter`, `Fira Code`), Lucide Icons (CDN)
+- **Database**: `localStorage` (`codeskill_db_v1`, `codeskill_session_v1`, `codeskill_active_role`, draft theo user/bài) + `db.json`
+- **IDE & Code Sandbox**: Monaco Editor (`^0.58.0`), `browsercc` (`0.1.1`) + `@bjorn3/browser_wasi_shim` (`0.4.2`) / MicroPython WASI (`src/assets/micropython-wasi/`)
+- **Style**: Bootstrap CSS (`^6.0.0-alpha.2`, CDN trong `src/styles/style.css`), custom utilities, Google Fonts (`Inter`, `Fira Code`), Lucide Icons (CDN)
 - **JS**: Vanilla JS (ES Modules, `"type": "module"`)
 - **Email verification**: Gmail
 - **Code checking**: CS50's check50, docs: https://cs50.readthedocs.io/projects/check50/en/latest/
@@ -13,22 +15,36 @@
 ## Project structure
 
 ```text
-.agents/skills/git-workflow/  # Skill quy trình Git cho AI
+.agents/skills/
+  fix-loop/                   # Skill quy trình sửa lỗi/tính năng từng việc một + backlog
+  git-workflow/               # Skill quy trình Git cho AI
+.github/workflows/ci.yml      # Workflow CI (npm ci, npm test, npm run build)
 docs/                         # Tài liệu đề xuất, danh sách màn hình, phân công & design
 src/
-  components/                 # Component dùng chung (navbar.js, toast.js, dashboard-cards.js)
-  lib/                        # Tiện ích cốt lõi (auth.js, db.js, session.js, ui.js)
-  pages/                      # Script riêng cho từng trang (25 file tương ứng 25 trang HTML)
+  assets/                     # Tài nguyên tĩnh (ảnh bài giảng, micropython-wasi)
+  components/                 # Component dùng chung:
+                              #   layout.js, navbar.js, toast.js, dashboard-cards.js, streak-tree.js
+  lib/                        # Tiện ích cốt lõi:
+                              #   auth.js, db.js, session.js, ui.js,
+                              #   code-drafts.js, code-sandbox.js, code-sandbox.worker.js,
+                              #   bracket-check.js, paste-warning.js, submission.js,
+                              #   monaco.js, monaco-vite.js, check50.js,
+                              #   lessons.js, lesson-media.js, course-store.js,
+                              #   learning-progress.js, practice-game.js, quiz-bank.js,
+                              #   student-attendance.js
+  pages/                      # 35 file JS (33 script tương ứng 33 trang HTML + lesson-sections.js, lesson-studio.js)
   styles/
-    style.css                 # Bootstrap 6 + fonts + shared layout helpers & reboot layer
+    style.css                 # Bootstrap 6 (CDN) + fonts + data-width + topbar/sidebar + helpers
 tests/
-  pages.test.js               # Vitest kiểm tra cấu trúc 25 trang HTML và tài nguyên Vite
-*.html                        # 25 trang HTML ở thư mục gốc (16 màn hình vai trò + 9 trang dùng chung)
-db.json                       # Dữ liệu mẫu mặc định
+  e2e/
+    navbar.test.mjs           # Playwright E2E (topbar chung, 4 cỡ data-width, mobile 375px, guard 403)
+  *.test.js                   # 14 file Vitest kiểm tra cấu trúc trang, layout, auth, IDE, sandbox, bài nộp...
+*.html                        # 33 trang HTML ở thư mục gốc (đã gỡ register.html ở P2.3)
+db.json                       # Dữ liệu mẫu mặc định (starterCode không chứa đáp án)
 vite.config.js                # Cấu hình multi-page input & proxy /api -> localhost:3000
-package.json                  # Scripts & dependencies (Vite, Vitest, Bootstrap)
+package.json                  # Scripts & dependencies (Vite, Vitest, Playwright, Monaco, browsercc...)
 AGENTS.md                     # Hướng dẫn & quy chuẩn dự án cho AI/contributor
-README.md                     # Hướng dẫn chạy nhanh
+README.md                     # Hướng dẫn chạy nhanh (ghi rõ xác thực là giả lập phía client)
 ```
 
 ## Development & Testing Commands
@@ -36,97 +52,77 @@ README.md                     # Hướng dẫn chạy nhanh
 ```bash
 npm install      # Cài đặt dependencies
 npm run dev      # Chạy Vite dev server (proxy /api -> http://localhost:3000)
-npm test         # Chạy Vitest (tests/pages.test.js)
+npm test         # Chạy Vitest (14 file unit/structure test trong tests/)
 npm run build    # Build multi-page production ra dist/
+npm run test:e2e # Chạy Playwright E2E (cần chạy `npm run build` trước)
 npm run preview  # Xem trước bản build production
 ```
 
 - `vite.config.js` tự động gom toàn bộ file `*.html` ở thư mục gốc làm entry points cho `build.rolldownOptions.input`.
-- `npm test` chạy `vitest run` kiểm tra tồn tại và quy chuẩn tài nguyên của cả 25 trang HTML.
+- `npm test` chạy `vitest run` cho toàn bộ 14 file test trong `tests/` (layout, pages, auth, submission, code-drafts, code-sandbox, paste-warning, bracket-check, starter-code, student-nav, student-foundations, lesson-media...).
+- `npm run test:e2e` chạy `node tests/e2e/navbar.test.mjs` trên bản build `dist/` bằng Playwright Chromium.
 
 ## Pages design
 
-Đọc chi tiết trong `docs/`:
+Hiện có **33 trang HTML** ở thư mục gốc (đã gỡ `register.html` ở P2.3, chỉ admin tạo tài khoản):
 
-- `docs/screen-list.md`: Bảng kiểm kê **16 màn hình cốt lõi** theo 4 vai trò (Khách: 3, Sinh viên: 5, Giảng viên: 5, Quản trị viên: 3) và **9 trang dùng chung** (`index`, `login`, `register`, `forgot-password`, `profile`, `settings`, `notifications`, `403`, `404`).
-- `docs/project-proposal.md`: Ngữ cảnh, hành trình người dùng, dữ liệu giả lập (`db.json`) và checklist MVP.
-- `docs/team-assignment.md`: Phân công màn hình và trách nhiệm chéo giữa các thành viên.
-- `docs/design/`: Tài liệu thiết kế giao diện (Figma link và đặc tả).
+- **Khách (3)**: `visitor-problem-overview`, `visitor-problem-statements`, `visitor-topic-feedback`
+- **Sinh viên (13)**: `student-dashboard`, `student-today`, `student-learning-path`, `student-lesson`, `student-courses`, `student-problem-list`, `student-code-editor`, `student-test-result`, `student-code-explain`, `student-quiz`, `student-game`, `student-attendance`, `student-notifications`
+- **Giảng viên (5)**: `teacher-dashboard`, `teacher-problem-manage`, `teacher-test-case-build`, `teacher-grading`, `teacher-analysis`
+- **Quản trị viên (3)**: `admin-dashboard`, `admin-user-management`, `admin-problem-config`
+- **Dùng chung (9)**: `index`, `login`, `forgot-password`, `profile`, `settings`, `notifications`, `help`, `403`, `404`
+
+Đọc chi tiết bối cảnh trong `docs/` (`screen-list.md`, `project-proposal.md`, `team-assignment.md`, `design/`).
 
 ## Architecture & Coding Conventions
 
-- **Quy chuẩn trang HTML (được kiểm tra bởi `tests/pages.test.js`)**:
-  - Mỗi trang `<stem>.html` phải có `<body data-screen="<stem>">`.
+- **Quy chuẩn trang HTML (được kiểm tra bởi `tests/pages.test.js` & `tests/layout.test.js`)**:
+  - Mỗi trang `<stem>.html` khai báo `<html lang="vi" data-width="...">` với một trong 4 cỡ hợp lệ: `narrow` (`28rem`), `medium` (`48rem`), `wide` (`80rem`), `full` (`100%`).
+  - Mỗi trang có `<body data-screen="<stem>">`.
   - Nhúng stylesheet dùng chung `<link rel="stylesheet" href="src/styles/style.css">` và module script `<script type="module" src="src/pages/<stem>.js">`.
   - Không viết inline `<style>` hoặc inline `<script>` trong HTML.
-  - Các trang auth/error (`index`, `login`, `register`, `forgot-password`, `403`, `404`) không được chứa `#navbar` hay handler inline `quickSwitchRole`/`logout`.
+  - Các trang auth/error (`index`, `login`, `forgot-password`, `403`, `404`) không được chứa `#navbar` hay handler inline `quickSwitchRole`/`logout`.
+  - Các trang có navbar chỉ đặt `<header id="navbar"></header>` rỗng; nội dung do `renderNavbar()` dựng theo khung `cs-topbar` thống nhất cho 4 vai trò (tự chuyển thành sidebar ở `<= 1199px`).
+  - Các trang đã chuyển sang layout chung (từ P3.2: 3 trang admin) gọi `initLayout()` trong `boot()` và không viết `<div id="toast">` cứng trong HTML.
+- **Xác thực & phân quyền (giả lập phía client — P2.1–P2.5)**:
+  - Đăng nhập bằng email + mật khẩu; vai trò suy ra theo domain (`@sv.edu.vn`, `@gv.edu.vn`, `admin@edu.vn`).
+  - Không có trang tự đăng ký (`register.html` đã gỡ); chỉ admin tạo tài khoản bằng email trường qua `createAccountByAdmin()`. Tài khoản bị khóa (`disabled`) không đăng nhập được.
+  - Chặn trang theo vai trò bằng `requireRole([...])` — sai quyền chuyển hướng sang `403.html`, không tự gán vai trò.
+  - Khi đăng nhập thật (`isRealLogin()`), topbar chỉ hiện nhãn vai trò tĩnh (`#role-badge`) thay vì `#role-switcher`.
+  - Sinh viên chỉ thấy bài nộp của chính mình (`getSubmissionsForUser()`).
+  - Xác thực hoàn toàn giả lập phía client (đã ghi rõ trong `README.md`).
+- **IDE, bài nộp & kiểm tra code (P1.1–P1.7)**:
+  - Bản nháp code lưu riêng theo từng user và từng bài (`src/lib/code-drafts.js`), không mất khi đổi bài hoặc mở IDE.
+  - Bài nộp lưu đúng user đang đăng nhập, kèm code, `assignmentId`, thời gian thật (`src/lib/submission.js`).
+  - Cảnh báo dán code (`src/lib/paste-warning.js`) hiện ngay khi dán; bấm "Ẩn" không xóa cờ.
+  - Sandbox (`src/lib/code-sandbox.js` + `code-sandbox.worker.js`) chạy test case do giảng viên nhập trực tiếp; đã bỏ danh sách `rule` viết cứng.
+  - `starterCode` trong `db.json` không chứa đáp án mẫu.
+  - Kiểm tra cú pháp ngoặc (`src/lib/bracket-check.js`) kiểm tra thật, không báo sai.
 - **Module dùng chung (`src/lib/` & `src/components/`)**:
-  - `src/lib/db.js`: Khởi tạo dữ liệu từ `db.json`, đồng bộ với `localStorage` qua key `codeskill_db_v1` (`db`, `DEFAULT_DB`, `saveDB()`).
-  - `src/lib/auth.js`: Chuyển vai trò demo và đăng xuất (`quickSwitchRole()`, `logout()`, `DASHBOARD_ROUTES`, `ACTIVE_ROLE_KEY`).
-  - `src/lib/session.js`: Lưu/đọc trạng thái phiên làm việc `codeskill_session_v1` (`loadSession()`, `saveSession()`).
-  - `src/lib/ui.js`: `escapeHtml()` để chống XSS khi render template, `safeCreateIcons()` và `initIconsOnReady()` cho Lucide icons.
-  - `src/components/`: `navbar.js` (`NAV_ROUTES`), `toast.js` (`showToast()`), `dashboard-cards.js` (`renderLessonCard()`).
+  - `src/lib/db.js`: Khởi tạo dữ liệu từ `db.json`, đồng bộ với `localStorage` qua `DB_STORAGE_KEY` (`codeskill_db_v1`), export `db`, `DEFAULT_DB`, `saveDB()`.
+  - `src/lib/auth.js`: `ACTIVE_ROLE_KEY`, `DASHBOARD_ROUTES`, `roleFromEmailDomain()`, `authenticateUser()`, `createAccountByAdmin()`, `getCurrentRole()`, `isRealLogin()`, `requireRole()`, `studentLandingRoute()`, `quickSwitchRole()`, `logout()`, `bindRoleAndLogoutEvents()`, `getRoleLabel()`.
+  - `src/lib/session.js`: Lưu/đọc phiên làm việc `SESSION_STORAGE_KEY` (`codeskill_session_v1`), `loadSession()`, `saveSession()`.
+  - `src/lib/ui.js`: `escapeHtml()` chống XSS, `safeCreateIcons()` và `initIconsOnReady()` cho Lucide icons.
+  - `src/components/layout.js`: `PAGE_WIDTHS`, `warnIfUnknownWidth()`, `initLayout()` (áp `data-width` lên `<html>`, tự chèn `#toast`/`#toast-msg`).
+  - `src/components/navbar.js`: `NAV_ROUTES`, `STUDENT_MENU`, `STUDENT_MORE_MENU`, `renderNavbar()`, `buildStudentNav()`, `buildStudentMoreMenu()`, `initLecturerNavigation()`.
+  - `src/components/toast.js`: `showToast(msg)`.
+  - `src/components/dashboard-cards.js`: render thẻ bài học, bài tập, lịch học.
 - **Styling (`src/styles/style.css`)**:
-  - Import Bootstrap 6 (`:root { color-scheme: light; }`), font `Inter` & `Fira Code`, helper layout (`.page-shell`, `.page-error`, `.code-editor`) và reset trong `@layer reboot`.
+  - Import Bootstrap 6 (`:root { color-scheme: light; }`), font `Inter` & `Fira Code`, luật `html[data-width="..."]`, topbar/sidebar responsive (`cs-topbar`, breakpoint `1199px`), helper layout (`.page-shell`, `.page-error`, `.code-editor`).
 
 ## Git workflow
 
 - **Ngôn ngữ**:
   - Tên branch, commit type/scope, tên biến/file: **English**
   - Nội dung issue, commit description, PR description: **Vietnamese**
+- **Nhánh chính**: `main` (default branch, có CI GitHub Actions).
+- **Quy tắc chung**:
+  - Mỗi việc một issue, một nhánh từ `main`, một PR.
+  - **Không dồn mọi thứ vào 1 commit**: tách thành các commit nhỏ theo Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`).
+  - Rebase lên `origin/main` trước khi push (`git push --force-with-lease` khi phải force sau rebase, không dùng `--force`).
+  - Không merge, push `main`, xóa nhánh khi chưa được người dùng duyệt.
+  - Chi tiết quy trình từng bước, mẫu kế hoạch, mẫu PR và backlog xem tại `.agents/skills/fix-loop/SKILL.md`.
 
-- **Các nhánh chính**:
-  - `main`: nhánh chính (default branch).
-  - `Restructure`: nhánh tích hợp cho giai đoạn tái cấu trúc (cũ đã bị xoá).
+## Lưu ý
 
-- **Lưu ý**: Trừ khi những thay đổi quá là nhỏ nhặt như là thêm vài folder vào .gitignore, sửa lỗi chính tả ... mới ghép lại thành 1 branch chung, thì luôn tạo branch riêng (có thể cả issue) cho một thay đổi có tính thống nhất
-
-### Quy trình từng bước
-
-1. **Tạo GitHub Issue (khuyến khích với task/bug cần theo dõi)**:
-   - Nếu cần theo dõi tiến độ hoặc phân công task, tạo issue trên GitHub (`gh issue create`) để lấy `<issue-number>`.
-   - Nội dung issue viết bằng tiếng Việt, gồm các mục:
-     - `## Nhiệm vụ:` — liệt kê các đầu việc cần thực hiện.
-     - `## Kết quả:` — tiêu chí hoàn thành (build/chạy bình thường, không lỗi logic).
-
-2. **Tạo Branch**:
-   - Cập nhật nhánh gốc mới nhất (`git checkout main && git pull origin main` hoặc một nhánh cận gốc khác nếu được bảo).
-   - Tạo nhánh mới theo convention chuẩn `<type>/<short-description>` (hoặc `<type>/<issue-number>-<short-description>` nếu có issue), ví dụ: `fix/index-navbar`, `refactor/28-profile`, `feat/75-sync-milestone2-ui`.
-
-3. **Code & Commit**:
-   - Tuân thủ Conventional Commits: `<type>[optional scope]: <description>`
-   - Các `<type>` thường dùng: `feat`, `refactor`, `fix`, `chore`, `docs`, `test`.
-   - `[scope]` (khuyến khích): tên trang/route hoặc module (ví dụ: `refactor(login): ...`, `fix(index): ...`).
-   - `<description>`: viết bằng tiếng Việt, mô tả rõ thay đổi (ví dụ: `refactor(register): Tách logic đăng ký vào src/pages/register.js`).
-   - Chạy kiểm tra (`npm run test`, `npm run build` hoặc `node --check`) trước khi push.
-
-4. **Đồng bộ (Rebase) & Push lên GitHub**:
-   - Đảm bảo đã commit hết thay đổi trước khi rebase (working tree sạch).
-   - Đồng bộ với nhánh đích để giữ lịch sử commit tuyến tính (linear history):
-     `git fetch origin && git rebase origin/main`
-   - Push nhánh lên remote:
-     `git push -u origin <branch-name>`
-   - _(Nếu push lại nhánh PR sau khi rebase, dùng `git push --force-with-lease`, không dùng `--force`.)_
-
-5. **Tạo Pull Request (PR)**:
-   - Mở PR trên GitHub (hoặc `gh pr create --base main) merge vào `main` ( hoặc mục tiêu khác nếu được chỉ định).
-   - Tiêu đề PR: viết theo chuẩn Conventional Commits, mô tả ngắn thay đổi chính kèm số issue nếu có (ví dụ: `fix(index): 2/Xóa thẻ header #navbar ẩn khỏi index.html`), không dùng tên branch làm tiêu đề.
-   - Mô tả PR theo mẫu:
-     ```markdown
-     ## Chức năng:
-
-     <Mô tả các thay đổi chính trong branch>
-
-     ## Kết quả đạt được:
-
-     <Kết quả kiểm tra thực tế sau khi thay đổi>
-
-     Closes #<issue-number> <!-- nếu có issue liên kết -->
-     ```
-6. **Xử lý conflict, Merge & Dọn nhánh**:
-   - Nếu `main` có cập nhật mới gây conflict trên PR, rebase lên `origin/main`, giải quyết conflict, chạy lại test/build rồi push bằng `git push --force-with-lease`.
-   - Sau khi PR được review, sạch conflict và pass kiểm tra, tiến hành merge vào nhánh đích và xóa nhánh đã merge (`git branch -d <branch-name>` và xóa nhánh remote).
-
-## Lưu ý:
-
-Mọi việc sửa hoặc thêm tính năng phải theo skill fix-loop.
+Mọi việc sửa hoặc thêm tính năng phải theo skill `fix-loop`.
