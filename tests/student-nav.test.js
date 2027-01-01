@@ -77,15 +77,15 @@ describe("Student top-bar navigation", () => {
     const css = readFileSync(resolve("src/styles/style.css"), "utf8");
     const navbarJs = readFileSync(resolve("src/components/navbar.js"), "utf8");
     expect(css).toContain("max-width: calc(100vw - 2rem)");
-    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*position:\s*fixed[\s\S]*flex-direction:\s*column[\s\S]*transform:\s*translateX\(-100%\)/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*position:\s*fixed[\s\S]*flex-direction:\s*column[\s\S]*transform:\s*translateX\(-100%\)/);
     expect(css).toContain(".cs-topbar.is-sidebar-open .cs-top-nav");
-    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-topbar\s*\{[^}]*backdrop-filter:\s*none/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*\.cs-topbar\s*\{[^}]*backdrop-filter:\s*none/);
     expect(css).toContain("height: 100dvh;");
     expect(navbarJs).toContain('id="student-sidebar-toggle"');
     expect(navbarJs).toContain('aria-controls="student-sidebar"');
     expect(navbarJs).toContain('id="student-sidebar-backdrop"');
     expect(navbarJs).toContain('<span class="cs-nav-section-label">Học tập</span>');
     expect(navbarJs).toContain('<span class="cs-nav-section-label">Khác</span>');
-    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-more\s*>\s*summary\s*\{\s*display:\s*none;/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*\.cs-more\s*>\s*summary\s*\{\s*display:\s*none;/);
   });
 });

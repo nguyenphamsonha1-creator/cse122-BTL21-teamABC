@@ -105,7 +105,7 @@ export function buildStudentSubnav(activeUrl = "") {
 }
 
 function closeStudentMenus(except) {
-  const isSidebarMode = window.matchMedia?.("(max-width: 991px)")?.matches;
+  const isSidebarMode = window.matchMedia?.("(max-width: 1199px)")?.matches;
   document.querySelectorAll("#navbar details.cs-more, #navbar details.cs-user").forEach((details) => {
     if (details === except) return;
     if (isSidebarMode && details.classList.contains("cs-more")) return;
@@ -204,7 +204,7 @@ function renderStudentTopbar(navbar, activeUrl) {
     });
   });
   const moreDetails = navbar.querySelector("details.cs-more");
-  const mobileQuery = window.matchMedia?.("(max-width: 991px)");
+  const mobileQuery = window.matchMedia?.("(max-width: 1199px)");
   if (moreDetails && mobileQuery) {
     const syncMoreOpen = () => {
       moreDetails.open = mobileQuery.matches;
