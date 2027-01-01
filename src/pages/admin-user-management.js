@@ -8,6 +8,7 @@ import {
   requireRole,
 } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 
 function renderUsersTable() {
   const tbody = document.getElementById("users-table-body");
@@ -78,6 +79,7 @@ function bindEvents() {
 
 function boot() {
   if (!requireRole(["admin"])) return;
+  initLayout();
   renderNavbar("admin", "admin-user-management.html");
   renderUsersTable();
   bindEvents();
