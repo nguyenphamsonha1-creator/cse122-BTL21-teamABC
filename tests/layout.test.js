@@ -48,8 +48,8 @@ describe("Shared layout (P3.1)", () => {
       expect(html, `${file}: thiếu cs-boot-hide trên body`).toMatch(
         /<body\b[^>]*\bcs-boot-hide\b/,
       );
-      expect(html, `${file}: font chưa dùng display=optional`).toMatch(
-        /fonts\.googleapis\.com\/css2\?[^"]*display=optional/,
+      expect(html, `${file}: font chưa dùng display=swap`).toMatch(
+        /fonts\.googleapis\.com\/css2\?[^"]*display=swap/,
       );
 
       const jsPath = resolve(ROOT, "src/pages", `${basename(file, ".html")}.js`);
@@ -62,5 +62,17 @@ describe("Shared layout (P3.1)", () => {
         /classList\.remove\(["']cs-boot-hide["']\)/,
       );
     }
+  });
+
+  it("shared layout and navbar preload destination page before navigating", () => {
+    const layoutJs = readFileSync(resolve(ROOT, "src/components/layout.js"), "utf8");
+    expect(layoutJs).toMatch(/export\s+async\s+function\s+preloadAndNavigate\b/);
+    expect(layoutJs).toMatch(/export\s+function\s+bindPreloadNavigation\b/);
+
+    const navbarJs = readFileSync(resolve(ROOT, "src/components/navbar.js"), "utf8");
+    expect(navbarJs).toMatch(
+      /import\s*\{[^}]*\bbindPreloadNavigation\b[^}]*\}\s*from\s*["']\.\/layout\.js["']/,
+    );
+    expect(navbarJs).toMatch(/\bbindPreloadNavigation\s*\(/);
   });
 });
