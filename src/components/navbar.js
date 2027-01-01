@@ -6,6 +6,7 @@ import {
   requireRole,
 } from "../lib/auth.js";
 import { db } from "../lib/db.js";
+import { escapeHtml } from "../lib/ui.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
 
@@ -54,6 +55,15 @@ function menuItemActive(item, activeUrl) {
 
 function studentUser() {
   return (db.users || []).find((user) => user.role === "student") || { name: "Sinh viên", streak: 0 };
+}
+
+/** Người dùng đầu tiên khớp với vai trò đang xem (dùng cho avatar trên topbar). */
+function userOfRole(role) {
+  const users = db.users || [];
+  return (
+    users.find((user) => user.role === role) ||
+    users[0] || { name: getRoleLabel(role), streak: 0 }
+  );
 }
 
 function initialsOf(name) {
@@ -128,10 +138,14 @@ function setStudentSidebarOpen(navbar, open) {
   if (backdrop) backdrop.hidden = !isOpen;
 }
 
-function renderStudentTopbar(navbar, activeUrl) {
-  const user = studentUser();
-  const unread = unreadNotificationsCount(user);
-  const moreActive = STUDENT_MORE_MENU.some((item) => item.href === activeUrl);
+function renderTopbar(navbar, role, activeUrl) {
+  const user = userOfRole(role);
+  const unread =
+    role === "student" ? unreadNotificationsCount(studentUser()) : 0;
+  const moreItems = moreMenuItemsFor(role, activeUrl, unread);
+  const moreActive = moreItems.includes(`href="${activeUrl}"`);
+  const mainLinks =
+    role === "student" ? buildStudentNav(activeUrl) : buildTopbarNav(role, activeUrl);
 
   navbar.className = "cs-topbar sticky-top top-0 cs-z-40";
   navbar.innerHTML = `
@@ -144,18 +158,20 @@ function renderStudentTopbar(navbar, activeUrl) {
         <span class="cs-brand-name">Codeskill</span>
       </a>
       <div id="student-sidebar-backdrop" class="cs-sidebar-backdrop" hidden></div>
-      <nav id="student-sidebar" class="cs-top-nav" aria-label="Điều hướng sinh viên">
+      <nav id="student-sidebar" class="cs-top-nav" aria-label="Điều hướng chính">
         <div class="cs-sidebar-head">
-          <span class="cs-brand-name">Menu sinh viên</span>
+          <span class="cs-brand-name">Menu ${escapeHtml(getRoleLabel(role).toLowerCase())}</span>
           <button id="student-sidebar-close" type="button" class="cs-menu-toggle" aria-label="Đóng menu điều hướng">
             <i data-lucide="x"></i>
           </button>
         </div>
-        <div class="cs-nav-group" role="group" aria-label="Học tập">
-          <span class="cs-nav-section-label">Học tập</span>
-          ${buildStudentNav(activeUrl)}
+        <div class="cs-nav-group" role="group" aria-label="Điều hướng chính">
+          ${role === "student" ? `<span class="cs-nav-section-label">Học tập</span>` : ""}
+          ${mainLinks}
         </div>
-        <details class="cs-more">
+        ${
+          moreItems
+            ? `<details class="cs-more">
           <summary class="cs-top-link${moreActive ? " is-active" : ""}">
             <i data-lucide="layout-grid"></i><span>Khác</span>
             ${unread > 0 ? `<span class="cs-badge">${unread}</span>` : ""}
@@ -163,19 +179,21 @@ function renderStudentTopbar(navbar, activeUrl) {
           </summary>
           <div class="cs-more-menu" role="menu" aria-label="Khác">
             <span class="cs-nav-section-label">Khác</span>
-            ${buildStudentMoreMenu(activeUrl, unread)}
+            ${moreItems}
           </div>
-        </details>
+        </details>`
+            : ""
+        }
       </nav>
       <div class="cs-top-right">
         ${
           isRealLogin()
-            ? `<span id="role-badge" class="cs-role-pill" aria-label="Vai trò hiện tại">${getRoleLabel("student")}</span>`
+            ? `<span id="role-badge" class="cs-role-pill" aria-label="Vai trò hiện tại">${escapeHtml(getRoleLabel(role))}</span>`
             : `<select id="role-switcher" title="Chuyển vai trò demo" class="cs-role-pill">
-          <option value="student" selected>Sinh viên</option>
-          <option value="lecturer">Giảng viên</option>
-          <option value="guest">Khách</option>
-          <option value="admin">Quản trị viên</option>
+          <option value="student"${role === "student" ? " selected" : ""}>Sinh viên</option>
+          <option value="lecturer"${role === "lecturer" ? " selected" : ""}>Giảng viên</option>
+          <option value="guest"${role === "guest" ? " selected" : ""}>Khách</option>
+          <option value="admin"${role === "admin" ? " selected" : ""}>Quản trị viên</option>
         </select>`
         }
         <details class="cs-user">
@@ -236,7 +254,50 @@ function renderStudentTopbar(navbar, activeUrl) {
       }
     });
   }
-  bindRoleAndLogoutEvents("student");
+  bindRoleAndLogoutEvents(role);
+}
+
+/**
+ * Link chính trên topbar cho vai trò không phải sinh viên (dùng NAV_ROUTES).
+ * Bỏ qua các trang dùng chung (đã nằm trong dropdown tài khoản hoặc menu user).
+ * @param {string} role
+ * @param {string} [activeUrl=""]
+ * @returns {string}
+ */
+const SHARED_PAGE_LINKS = ["profile.html", "notifications.html", "settings.html"];
+
+function buildTopbarNav(role, activeUrl = "") {
+  const routes = NAV_ROUTES[role] || NAV_ROUTES.student;
+  return routes
+    .filter(([href]) => !SHARED_PAGE_LINKS.includes(href))
+    .map(
+      ([href, label, icon]) =>
+        `<a href="${href}" class="cs-top-link${href === activeUrl ? " is-active" : ""}"${href === activeUrl ? ' aria-current="page"' : ""}><i data-lucide="${icon}"></i><span>${label}</span></a>`,
+    )
+    .join("");
+}
+
+/**
+ * Các mục dropdown "Khác" theo vai trò.
+ * Sinh viên dùng STUDENT_MORE_MENU; vai trò khác chỉ còn các trang dùng chung.
+ * @param {string} role
+ * @param {string} activeUrl
+ * @param {number} unread
+ * @returns {string}
+ */
+function moreMenuItemsFor(role, activeUrl = "", unread = 0) {
+  if (role === "student") return buildStudentMoreMenu(activeUrl, unread);
+  const common = [
+    { href: "profile.html", label: "Hồ sơ", icon: "user" },
+    ...(role === "guest" ? [] : [{ href: "notifications.html", label: "Thông báo", icon: "bell" }]),
+    { href: "settings.html", label: "Cài đặt", icon: "settings" },
+  ];
+  return common
+    .map(
+      (item) =>
+        `<a href="${item.href}" class="cs-more-item${item.href === activeUrl ? " is-active" : ""}"${item.href === activeUrl ? ' aria-current="page"' : ""} role="menuitem"><i data-lucide="${item.icon}"></i><span>${item.label}</span></a>`,
+    )
+    .join("");
 }
 
 export const NAV_ROUTES = {
@@ -275,13 +336,22 @@ export const NAV_ROUTES = {
  * @param {string} role
  * @param {string} [activeUrl=""]
  */
+/**
+ * Render the shared top-bar layout (same design for every role) into `#navbar`
+ * (or `#nav-links` if `#navbar` is absent).
+ * @param {string} role
+ * @param {string} [activeUrl=""]
+ */
 export function renderNavbar(role, activeUrl = "") {
   const navbar = document.getElementById("navbar");
-  if (role === "student" && navbar) {
-    renderStudentTopbar(navbar, activeUrl);
+  if (!navbar) {
+    renderLegacyNav(role, activeUrl);
     return;
   }
+  renderTopbar(navbar, role, activeUrl);
+}
 
+function renderLegacyNav(role, activeUrl) {
   const routes = NAV_ROUTES[role] || NAV_ROUTES.student;
   const linksHtml = routes
     .map(
@@ -292,43 +362,6 @@ export function renderNavbar(role, activeUrl = "") {
       `,
     )
     .join("");
-
-  const lecturer = role === "lecturer";
-  const selected = (value) => (role === value ? " selected" : "");
-
-  if (navbar) {
-    const headerLinksHtml =
-      role === "student"
-        ? ""
-        : `<nav id="nav-links" aria-label="${lecturer ? "Điều hướng giảng viên" : "Điều hướng chính"}" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 ${lecturer ? "cs-lecturer-nav" : "sm:gap-4"}">
-        ${linksHtml}
-      </nav>`;
-    navbar.className = "bg-body border-bottom border-subtle sticky-top top-0 cs-z-40";
-    navbar.innerHTML = `
-    <div class="cs-max-w-7xl mx-auto px-5 d-flex align-items-center justify-content-between ${lecturer ? "flex-wrap gap-2 py-2" : "cs-h-16 gap-5"}">
-      <a href="index.html" class="d-flex align-items-center gap-4 cs-fg-inherit text-decoration-none">
-        <span class="cs-w-9 cs-h-9 rounded bg-primary fg-white d-flex align-items-center justify-content-center fw-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="cs-fw-800 text-lg cs-tracking-tight">Codeskill</strong><small class="d-none sm:d-inline-block ms-3 text-xs px-3 py-1 rounded-pill bg-subtle-primary fg-emphasis-primary fw-medium">LMS Lập trình</small></span>
-      </a>
-      ${headerLinksHtml}
-      <div class="d-flex align-items-center gap-3">
-        ${
-          isRealLogin()
-            ? `<span id="role-badge" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2" aria-label="Vai trò hiện tại">${getRoleLabel(role)}</span>`
-            : `<select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
-          <option value="student"${selected("student")}>Vai trò: Sinh viên</option>
-          <option value="lecturer"${selected("lecturer")}>Vai trò: Giảng viên</option>
-          <option value="guest"${selected("guest")}>Vai trò: Khách</option>
-          <option value="admin"${selected("admin")}>Vai trò: Quản trị viên</option>
-        </select>`
-        }
-        <button id="logout-btn" type="button" class="text-xs px-4 py-2 rounded border border-subtle cs-hover-bg-gray-100 fg-3">Thoát</button>
-      </div>
-    </div>
-  `;
-    bindRoleAndLogoutEvents(role);
-    return;
-  }
 
   const nav = document.getElementById("nav-links");
   if (!nav) return;

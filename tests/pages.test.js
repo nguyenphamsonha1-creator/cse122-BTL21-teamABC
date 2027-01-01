@@ -47,7 +47,7 @@ describe("Page structure & Vite assets", () => {
     }
   });
 
-  it("lecturer pages link to each other and to shared screens before scripts run", () => {
+  it("lecturer routes follow NAV_ROUTES for shared top-bar layout", () => {
     const teacherPages = CORE_PAGES.filter((page) => page.startsWith("teacher-"));
     const routes = [
       ...teacherPages,
@@ -57,16 +57,11 @@ describe("Page structure & Vite assets", () => {
     ];
     expect(NAV_ROUTES.lecturer.map(([url]) => url)).toEqual(routes);
 
-    for (const page of teacherPages) {
+    // Topbar shared layout: teacher/admin pages chỉ cần header rỗng,
+    // navbar được render bằng JS (renderNavbar) theo cùng mẫu sinh viên.
+    for (const page of [...teacherPages, ...CORE_PAGES.filter((p) => p.startsWith("admin-"))]) {
       const html = readFileSync(resolve(ROOT, page), "utf8");
-      const nav = html.match(/<nav id="nav-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
-      const links = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
-      expect(links.map(([, url]) => url), page).toEqual(routes);
-      expect(
-        links.filter(([, , attributes]) => attributes.includes('aria-current="page"'))
-          .map(([, url]) => url),
-        page,
-      ).toEqual([page]);
+      expect(html, page).toMatch(/<header id="navbar"\s*>\s*<\/header>/);
     }
   });
 

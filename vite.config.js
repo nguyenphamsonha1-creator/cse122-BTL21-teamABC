@@ -10,6 +10,11 @@ const input = readdirSync(root)
 export default defineConfig({
   optimizeDeps: { exclude: ["browsercc"] },
   worker: { format: "es" },
+  test: {
+    // tests/e2e/*.test.mjs là test Playwright chạy độc lập (node tests/e2e/navbar.test.mjs),
+    // không nằm trong vitest.
+    exclude: ["**/node_modules/**", "**/dist/**", "tests/e2e/**"],
+  },
   server: {
     proxy: {
       "/api": {

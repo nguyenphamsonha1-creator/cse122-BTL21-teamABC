@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-width="wide">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,37 +13,10 @@
   <script type="module" src="src/pages/admin-dashboard.js"></script>
 </head>
 <body data-screen="admin-dashboard" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
-  <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40">
-    <div class="cs-max-w-7xl mx-auto px-5 d-flex align-items-center justify-content-between cs-h-16 gap-5">
-      <a href="index.html" class="d-flex align-items-center gap-4 cs-fg-inherit text-decoration-none">
-        <span class="cs-w-9 cs-h-9 rounded bg-primary fg-white d-flex align-items-center justify-content-center fw-bold text-lg">&lt;/&gt;</span>
-        <span><strong class="cs-fw-800 text-lg cs-tracking-tight">Codeskill</strong><small class="d-none sm:d-inline-block ms-3 text-xs px-3 py-1 rounded-pill bg-subtle-primary fg-emphasis-primary fw-medium">LMS Lập trình</small></span>
-      </a>
-      <nav id="nav-links" aria-label="Điều hướng chính" class="nav-links d-flex align-items-center gap-1 overflow-x-auto text-sm fg-3 sm:gap-4">
-        <a href="admin-dashboard.html" aria-current="page" class="px-4 py-5 d-flex align-items-center gap-2 text-nowrap cs-transition tab-active">
-          <i data-lucide="layout-dashboard" class="cs-w-4 cs-h-4"></i><span>Tổng quan</span>
-        </a>
-        <a href="admin-user-management.html" class="px-4 py-5 d-flex align-items-center gap-2 text-nowrap cs-transition cs-hover-fg-gray-900">
-          <i data-lucide="users" class="cs-w-4 cs-h-4"></i><span>Người dùng</span>
-        </a>
-        <a href="admin-problem-config.html" class="px-4 py-5 d-flex align-items-center gap-2 text-nowrap cs-transition cs-hover-fg-gray-900">
-          <i data-lucide="settings" class="cs-w-4 cs-h-4"></i><span>Cấu hình</span>
-        </a>
-      </nav>
-      <div class="d-flex align-items-center gap-3">
-        <select id="role-switcher" title="Chuyển vai trò demo" class="text-xs border cs-border-gray-300 rounded px-3 py-2 cs-bg-gray-050 fw-medium fg-2">
-          <option value="student">Vai trò: Sinh viên</option>
-          <option value="lecturer">Vai trò: Giảng viên</option>
-          <option value="guest">Vai trò: Khách</option>
-          <option value="admin" selected>Vai trò: Quản trị viên</option>
-        </select>
-        <button id="logout-btn" type="button" class="text-xs px-4 py-2 rounded border border-subtle cs-hover-bg-gray-100 fg-3">Thoát</button>
-      </div>
-    </div>
-  </header>
+  <header id="navbar"></header>
 
   <main id="app-root" class="flex-grow-1">
-    <div class="cs-max-w-7xl mx-auto px-5 py-7 cs-space-y-6">
+    <div class="page-shell mx-auto px-5 py-7 cs-space-y-6">
       <div class="bg-subtle-primary border cs-border-blue-200 rounded-7 p-5 d-flex flex-wrap align-items-center justify-content-between gap-4">
         <div class="d-flex align-items-center gap-4">
           <span id="site-announcement" class="text-sm fw-medium fg-emphasis-primary">📢 Tuần 6: Mở bài tập thực hành Vòng lặp &amp; Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.</span>
