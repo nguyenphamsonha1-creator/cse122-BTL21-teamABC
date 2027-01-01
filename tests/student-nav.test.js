@@ -73,9 +73,14 @@ describe("Student top-bar navigation", () => {
     }
   });
 
-  it("prevents student topbar and dropdown menus from clipping on narrow viewports", () => {
+  it("converts student topbar into a collapsible sidebar drawer on narrow viewports", () => {
     const css = readFileSync(resolve("src/styles/style.css"), "utf8");
+    const navbarJs = readFileSync(resolve("src/components/navbar.js"), "utf8");
     expect(css).toContain("max-width: calc(100vw - 2rem)");
-    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-top-nav[\s\S]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*position:\s*fixed[\s\S]*flex-direction:\s*column[\s\S]*transform:\s*translateX\(-100%\)/);
+    expect(css).toContain(".cs-topbar.is-sidebar-open .cs-top-nav");
+    expect(navbarJs).toContain('id="student-sidebar-toggle"');
+    expect(navbarJs).toContain('aria-controls="student-sidebar"');
+    expect(navbarJs).toContain('id="student-sidebar-backdrop"');
   });
 });

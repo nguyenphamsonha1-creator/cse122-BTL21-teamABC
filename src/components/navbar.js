@@ -110,6 +110,15 @@ function closeStudentMenus(except) {
   });
 }
 
+function setStudentSidebarOpen(navbar, open) {
+  const isOpen = Boolean(open);
+  navbar.classList.toggle("is-sidebar-open", isOpen);
+  const toggle = navbar.querySelector("#student-sidebar-toggle");
+  if (toggle) toggle.setAttribute("aria-expanded", String(isOpen));
+  const backdrop = navbar.querySelector("#student-sidebar-backdrop");
+  if (backdrop) backdrop.hidden = !isOpen;
+}
+
 function renderStudentTopbar(navbar, activeUrl) {
   const user = studentUser();
   const unread = unreadNotificationsCount(user);
@@ -118,11 +127,21 @@ function renderStudentTopbar(navbar, activeUrl) {
   navbar.className = "cs-topbar sticky-top top-0 cs-z-40";
   navbar.innerHTML = `
     <div class="cs-topbar-inner">
+      <button id="student-sidebar-toggle" type="button" class="cs-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="student-sidebar">
+        <i data-lucide="menu"></i>
+      </button>
       <a href="index.html" class="cs-brand" title="Về trang tổng quan">
         <span class="cs-brand-mark">&lt;/&gt;</span>
         <span class="cs-brand-name">Codeskill</span>
       </a>
-      <nav class="cs-top-nav" aria-label="Điều hướng sinh viên">
+      <div id="student-sidebar-backdrop" class="cs-sidebar-backdrop" hidden></div>
+      <nav id="student-sidebar" class="cs-top-nav" aria-label="Điều hướng sinh viên">
+        <div class="cs-sidebar-head">
+          <span class="cs-brand-name">Menu sinh viên</span>
+          <button id="student-sidebar-close" type="button" class="cs-menu-toggle" aria-label="Đóng menu điều hướng">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
         ${buildStudentNav(activeUrl)}
         <details class="cs-more">
           <summary class="cs-top-link${moreActive ? " is-active" : ""}">
@@ -158,6 +177,20 @@ function renderStudentTopbar(navbar, activeUrl) {
     </div>
   `;
 
+  navbar.querySelector("#student-sidebar-toggle")?.addEventListener("click", () => {
+    setStudentSidebarOpen(navbar, !navbar.classList.contains("is-sidebar-open"));
+  });
+  navbar.querySelector("#student-sidebar-close")?.addEventListener("click", () => {
+    setStudentSidebarOpen(navbar, false);
+  });
+  navbar.querySelector("#student-sidebar-backdrop")?.addEventListener("click", () => {
+    setStudentSidebarOpen(navbar, false);
+  });
+  navbar.querySelector("#student-sidebar")?.addEventListener("click", (event) => {
+    if (event.target.closest("a[href]")) {
+      setStudentSidebarOpen(navbar, false);
+    }
+  });
   navbar.querySelectorAll("details.cs-more, details.cs-user").forEach((details) => {
     details.addEventListener("toggle", () => {
       if (details.open) closeStudentMenus(details);
@@ -171,7 +204,10 @@ function renderStudentTopbar(navbar, activeUrl) {
       }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeStudentMenus(null);
+      if (event.key === "Escape") {
+        closeStudentMenus(null);
+        setStudentSidebarOpen(navbar, false);
+      }
     });
   }
   bindRoleAndLogoutEvents("student");
