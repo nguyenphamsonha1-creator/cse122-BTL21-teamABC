@@ -66,12 +66,12 @@ function addTestCase(e) {
   ass.testCases = ass.testCases || [];
   const inputEl = document.getElementById("tc-input");
   const expectedEl = document.getElementById("tc-expected");
-  const ruleEl = document.getElementById("tc-rule");
 
+  const rawInput = inputEl.value.trim();
   ass.testCases.push({
-    input: inputEl.value.trim(),
+    input: rawInput,
+    stdin: rawInput,
     expected: expectedEl.value.trim(),
-    rule: ruleEl.value.trim() || "custom",
   });
   inputEl.value = "";
   expectedEl.value = "";

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { runInSandbox, sandboxTestInput } from "../src/lib/code-sandbox.js";
 
 describe("IDE sandbox inputs", () => {
-  it("feeds legacy demo cases to stdin without rewriting custom cases", () => {
-    expect(sandboxTestInput({ input: "n = 17", rule: "prime_17" })).toBe("17");
-    expect(sandboxTestInput({ input: "[5, 9, -2, 7]", rule: "second_max" })).toBe("4\n5 9 -2 7");
+  it("passes stdin when present and otherwise uses input verbatim without rule rewriting", () => {
+    expect(sandboxTestInput({ input: "n = 17", rule: "prime_17" })).toBe("n = 17");
+    expect(sandboxTestInput({ input: "[5, 9, -2, 7]", rule: "second_max" })).toBe("[5, 9, -2, 7]");
     expect(sandboxTestInput({ input: "n = 17", rule: "custom" })).toBe("n = 17");
     expect(sandboxTestInput({ input: "Displayed", stdin: "", rule: "custom" })).toBe("");
     expect(sandboxTestInput({ input: "n = 17", stdin: "42", rule: "prime_17" })).toBe("42");
