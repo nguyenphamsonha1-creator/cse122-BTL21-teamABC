@@ -1,6 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   STUDENT_MENU,
+  STUDENT_MENU_END,
   STUDENT_MORE_MENU,
   buildStudentNav,
   buildStudentMoreMenu,
@@ -57,5 +60,32 @@ describe("Student top-bar navigation", () => {
       "student-code-editor.html",
       "student-test-result.html",
     ]);
+  });
+
+  it("ensures all student menu links point to existing HTML files", () => {
+    const allLinks = [
+      ...STUDENT_MENU.flatMap((item) => [item.href, ...(item.also || [])]),
+      ...STUDENT_MORE_MENU.map((item) => item.href),
+      ...STUDENT_MENU_END.map((item) => item.href),
+    ];
+    for (const href of allLinks) {
+      expect(existsSync(resolve(href)), `missing file for link ${href}`).toBe(true);
+    }
+  });
+
+  it("converts student topbar into a collapsible sidebar drawer on narrow viewports", () => {
+    const css = readFileSync(resolve("src/styles/style.css"), "utf8");
+    const navbarJs = readFileSync(resolve("src/components/navbar.js"), "utf8");
+    expect(css).toContain("max-width: calc(100vw - 2rem)");
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*position:\s*fixed[\s\S]*flex-direction:\s*column[\s\S]*transform:\s*translateX\(-100%\)/);
+    expect(css).toContain(".cs-topbar.is-sidebar-open .cs-top-nav");
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*\.cs-topbar\s*\{[^}]*backdrop-filter:\s*none/);
+    expect(css).toContain("height: 100dvh;");
+    expect(navbarJs).toContain('id="student-sidebar-toggle"');
+    expect(navbarJs).toContain('aria-controls="student-sidebar"');
+    expect(navbarJs).toContain('id="student-sidebar-backdrop"');
+    expect(navbarJs).toContain('<span class="cs-nav-section-label">Học tập</span>');
+    expect(navbarJs).toContain('<span class="cs-nav-section-label">Khác</span>');
+    expect(css).toMatch(/@media\s*\(max-width:\s*1199px\)[\s\S]*\.cs-more\s*>\s*summary\s*\{\s*display:\s*none;/);
   });
 });
