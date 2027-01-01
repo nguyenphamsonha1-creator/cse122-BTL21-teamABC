@@ -57,7 +57,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P1.4 Test case giảng viên nhập chạy đúng; bỏ danh sách `rule` viết cứng
 - [x] P1.5 Code khởi đầu không chứa đáp án
 - [x] P1.6 Menu sinh viên không còn link chết hay menu con bị cắt
-- [ ] P1.7 "Kiểm tra cú pháp" và thanh trạng thái không báo sai
+- [x] P1.7 "Kiểm tra cú pháp" và thanh trạng thái không báo sai
 
 ### Giai đoạn 2: đăng nhập và quyền (giả lập)
 - [ ] P2.1 Đăng nhập bằng email và mật khẩu, vai trò theo đúng domain
