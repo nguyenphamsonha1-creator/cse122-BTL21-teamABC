@@ -305,7 +305,7 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 .cs-sidebar-backdrop { display: none; }
 @media (max-width: 1199px) {
   .cs-topbar { backdrop-filter: none; background: #fff; }
-  .cs-topbar-inner { flex-wrap: nowrap; gap: .6rem .85rem; padding: 10px 14px; }
+  .cs-topbar-inner { flex-wrap: nowrap; min-height: 4rem; gap: .6rem .85rem; padding: 0 14px; }
   .cs-menu-toggle { display: inline-flex; }
   .cs-sidebar-head { display: flex; }
   .cs-sidebar-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; background: rgb(15 23 42 / .4); z-index: 65; }
