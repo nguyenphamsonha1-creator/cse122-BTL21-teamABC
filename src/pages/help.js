@@ -1,6 +1,6 @@
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
 const GUIDE_SECTIONS = [
   {
@@ -100,6 +100,7 @@ function bindEvents() {
 }
 
 function boot() {
+  if (!requireRole(["student"])) return;
   renderNavbar("student", "help.html");
   render();
   bindEvents();

@@ -2,7 +2,7 @@ import { db, DEFAULT_DB } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
 const READ_KEY = "codeskill_read_notifications_v1";
 
@@ -141,6 +141,7 @@ function bindEvents() {
 }
 
 function boot() {
+  if (!requireRole(["student"])) return;
   renderNavbar("student", "student-notifications.html");
   render();
   bindEvents();

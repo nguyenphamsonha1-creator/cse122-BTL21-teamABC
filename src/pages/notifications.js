@@ -1,7 +1,7 @@
 import { db } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
 function hydrateNotifications() {
   const announcement = document.getElementById("site-announcement");
@@ -30,7 +30,8 @@ function bindEvents(role) {
 }
 
 function boot() {
-  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
+  const role = requireRole(["student", "lecturer", "admin"]);
+  if (!role) return;
   renderNavbar(role, "notifications.html");
   hydrateNotifications();
   bindEvents(role);

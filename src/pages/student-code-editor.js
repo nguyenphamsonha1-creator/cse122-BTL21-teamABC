@@ -2,7 +2,7 @@ import { db, saveDB } from "../lib/db.js";
 import { loadMonaco } from "../lib/monaco.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import {
@@ -525,6 +525,7 @@ function bindEvents() {
 }
 
 async function boot() {
+  if (!requireRole(["student"])) return;
   renderNavbar("student", "student-code-editor.html");
   restoreSession();
   const editorStatus = document.getElementById("editor-status");

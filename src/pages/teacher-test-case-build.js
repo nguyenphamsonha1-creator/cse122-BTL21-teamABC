@@ -95,7 +95,7 @@ function bindEvents() {
 }
 
 function boot() {
-  initLecturerNavigation("teacher-test-case-build.html");
+  if (!initLecturerNavigation("teacher-test-case-build.html")) return;
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;

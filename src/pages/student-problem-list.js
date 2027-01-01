@@ -1,6 +1,6 @@
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
@@ -266,6 +266,7 @@ function bindEvents() {
 }
 
 function boot() {
+  if (!requireRole(["student"])) return;
   renderNavbar("student", "student-problem-list.html");
   restoreSession();
   renderProblems();

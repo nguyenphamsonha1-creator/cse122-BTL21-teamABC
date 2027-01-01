@@ -55,7 +55,7 @@ function hydrateAnalytics() {
 }
 
 function boot() {
-  initLecturerNavigation("teacher-analysis.html");
+  if (!initLecturerNavigation("teacher-analysis.html")) return;
   hydrateAnalytics();
   safeCreateIcons();
 }

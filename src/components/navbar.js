@@ -1,4 +1,4 @@
-import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents } from "../lib/auth.js";
+import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { db } from "../lib/db.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
@@ -322,7 +322,8 @@ export function renderNavbar(role, activeUrl = "") {
 }
 
 export function initLecturerNavigation(activeUrl) {
-  localStorage.setItem(ACTIVE_ROLE_KEY, "lecturer");
+  if (!requireRole(["lecturer"])) return false;
   renderNavbar("lecturer", activeUrl);
   bindRoleAndLogoutEvents("lecturer");
+  return true;
 }

@@ -93,7 +93,7 @@ function bindEvents() {
 }
 
 function boot() {
-  initLecturerNavigation("teacher-problem-manage.html");
+  if (!initLecturerNavigation("teacher-problem-manage.html")) return;
   renderAssignmentsTable();
   initLessonStudio();
   bindEvents();

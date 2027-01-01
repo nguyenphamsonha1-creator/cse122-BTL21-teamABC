@@ -59,7 +59,7 @@ function bindEvents() {
 }
 
 function boot() {
-  initLecturerNavigation("teacher-dashboard.html");
+  if (!initLecturerNavigation("teacher-dashboard.html")) return;
   hydrateTeacherDashboard();
   bindEvents();
   safeCreateIcons();

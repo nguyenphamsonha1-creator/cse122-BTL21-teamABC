@@ -51,7 +51,7 @@ function bindEvents() {
 }
 
 function boot() {
-  initLecturerNavigation("teacher-grading.html");
+  if (!initLecturerNavigation("teacher-grading.html")) return;
   renderGradingTable();
   bindEvents();
   safeCreateIcons();
