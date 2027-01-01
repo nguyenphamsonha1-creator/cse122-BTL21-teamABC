@@ -97,4 +97,14 @@ Chạy `npm ci` và `npm run dev`, rồi mở [trang IDE](http://localhost:5173/
 - Script riêng của từng trang: `src/pages/<tên-trang>.js`.
 - Kiểm tra cấu trúc trang với Vitest: `tests/pages.test.js` (`npm test`).
 
+### Xác thực (giả lập)
+
+Toàn bộ việc đăng nhập, phân quyền và kiểm tra tài khoản trong dự án này là **giả lập phía client, không có server xác thực thật**:
+
+- **Vai trò suy ra từ domain email** (`src/lib/auth.js`): `@sv.edu.vn` → sinh viên, `@gv.edu.vn` → giảng viên, `admin@edu.vn` → quản trị viên. other domain bị từ chối đăng nhập.
+- **Mật khẩu** được so khớp phía trình duyệt với danh sách người dùng mẫu trong `db.json` (đồng bộ vào `localStorage`, key `codeskill_db_v1`). Dữ liệu này nằm trọn trong trình duyệt, ai cũng có thể xem hoặc sửa bằng devtools.
+- **Tài khoản bị khóa** (cờ `disabled` trong danh sách người dùng) không đăng nhập được, nhưng cơ chế này chỉ là kiểm tra phía client.
+- **Không có phiên (session) thật, không có token, json-server không xác thực ai.** Vì vậy không được public json-server (hay bất kỳ backend nào) lên internet khi chưa có lớp xác thực phía trước.
+- Mọi thứ có thể bị reset hoặc làm giả bằng cách xóa `localStorage` của trình duyệt; đây là hành vi bình thường của bản demo.
+
 Đây là frontend demo; đăng nhập, chấm bài và CRUD sử dụng dữ liệu mẫu trong trình duyệt.
