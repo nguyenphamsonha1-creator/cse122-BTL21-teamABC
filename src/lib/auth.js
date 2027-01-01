@@ -1,4 +1,56 @@
+import { saveSession } from "./session.js";
+
 export const ACTIVE_ROLE_KEY = "codeskill_active_role";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Determine a user's role strictly from the school email domain.
+ * Never matches substrings (prevents spoofing like myadmin@gmail.com or ngv@sv.edu.vn).
+ * @param {string} email
+ * @returns {"student"|"lecturer"|"admin"|null}
+ */
+export function roleFromEmailDomain(email) {
+  const normalized = String(email || "").trim().toLowerCase();
+  if (!EMAIL_RE.test(normalized)) return null;
+  if (normalized === "admin@edu.vn") return "admin";
+  if (normalized.endsWith("@gv.edu.vn")) return "lecturer";
+  if (normalized.endsWith("@sv.edu.vn")) return "student";
+  return null;
+}
+
+/**
+ * Authenticate a user against the mock user list using exact email, valid domain, and password.
+ * @param {Array<Record<string, any>>} users
+ * @param {string} email
+ * @param {string} password
+ * @returns {{ ok: boolean, user?: Record<string, any>, error?: string }}
+ */
+export function authenticateUser(users = [], email = "", password = "") {
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const domainRole = roleFromEmailDomain(normalizedEmail);
+  if (!domainRole) {
+    return {
+      ok: false,
+      error: "Email phải thuộc domain trường (@sv.edu.vn, @gv.edu.vn) hoặc admin@edu.vn.",
+    };
+  }
+  if (!password || typeof password !== "string") {
+    return { ok: false, error: "Vui lòng nhập mật khẩu." };
+  }
+  const list = Array.isArray(users) ? users : [];
+  const user = list.find((u) => String(u.email || "").toLowerCase() === normalizedEmail);
+  if (!user) {
+    return { ok: false, error: "Email hoặc mật khẩu không đúng." };
+  }
+  if (user.password !== password) {
+    return { ok: false, error: "Email hoặc mật khẩu không đúng." };
+  }
+  if (user.role !== domainRole) {
+    return { ok: false, error: "Vai trò tài khoản không khớp domain email." };
+  }
+  return { ok: true, user };
+}
 
 export const DASHBOARD_ROUTES = {
   guest: "visitor-problem-overview.html",
@@ -33,6 +85,7 @@ export function quickSwitchRole(role) {
  */
 export function logout() {
   localStorage.removeItem(ACTIVE_ROLE_KEY);
+  saveSession({ activeUserId: "", activeUserEmail: "", currentUser: null });
   window.location.href = "login.html";
 }
 

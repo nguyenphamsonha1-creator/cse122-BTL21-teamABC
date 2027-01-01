@@ -17,6 +17,9 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 .page-error { max-width: 42rem; margin: 4rem auto; padding: 2rem; text-align: center; }
 .nav-links a { text-decoration: none; }
 .code-editor { tab-size: 4; }
+.cs-input-error { border-color: #ef4444; box-shadow: 0 0 0 3px rgb(239 68 68 / 0.12); }
+.cs-input-error:focus { border-color: #ef4444; outline: 2px solid transparent; }
+.cs-error-msg { color: #dc2626; font-size: 0.75rem; margin-top: 0.25rem; display: block; min-height: 1rem; }
 
 /* Base reset kept in Bootstrap's reboot layer so Bootstrap utilities still win. */
 @layer reboot {

@@ -1,54 +1,95 @@
-import { db, saveDB } from "../lib/db.js";
+import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
-import { ACTIVE_ROLE_KEY, DASHBOARD_ROUTES, quickSwitchRole, studentLandingRoute } from "../lib/auth.js";
+import { saveSession } from "../lib/session.js";
+import {
+  ACTIVE_ROLE_KEY,
+  DASHBOARD_ROUTES,
+  authenticateUser,
+  quickSwitchRole,
+  roleFromEmailDomain,
+  studentLandingRoute,
+} from "../lib/auth.js";
+
+function showInputError(inputId, errorId, message) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  if (input) {
+    input.classList.add("cs-input-error");
+    input.setAttribute("aria-invalid", "true");
+  }
+  if (error) error.textContent = message;
+}
+
+function clearInputError(inputId, errorId) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  if (input) {
+    input.classList.remove("cs-input-error");
+    input.removeAttribute("aria-invalid");
+  }
+  if (error) error.textContent = "";
+}
+
+function clearAllErrors() {
+  clearInputError("login-email", "email-error");
+  clearInputError("login-password", "password-error");
+}
+
+function persistUserSession(user) {
+  localStorage.setItem(ACTIVE_ROLE_KEY, user.role);
+  saveSession({
+    activeUserId: user.id,
+    activeUserEmail: user.email,
+    currentUser: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
 
 /**
- * Handle school email login and redirect to the matched role dashboard.
+ * Handle mock school email + password login and redirect to the matched role dashboard.
  */
 function handleEmailLogin(e) {
   e.preventDefault();
-  const email = document
-    .getElementById("login-email")
-    .value.trim()
-    .toLowerCase();
-  if (!email) return;
+  clearAllErrors();
 
-  let user = db.users.find((u) => u.email.toLowerCase() === email);
-  if (!user && email.includes("admin")) {
-    user = { id: "ad-custom", name: "Quản trị viên", email, role: "admin" };
-  } else if (!user && (email.endsWith("@gv.edu.vn") || email.includes("gv"))) {
-    user = {
-      id: "gv-new",
-      name: email.split("@")[0].toUpperCase(),
-      email,
-      department: "Khoa CNTT",
-      role: "lecturer",
-    };
-  } else if (!user && email.includes("@")) {
-    user = {
-      id: "sv-" + Date.now(),
-      name:
-        document.getElementById("login-name")?.value.trim() ||
-        email.split("@")[0],
-      email,
-      majorClass:
-        document.getElementById("login-class")?.value.trim() || "KTPM-K19A",
-      phone: document.getElementById("login-phone")?.value.trim() || "",
-      role: "student",
-      streak: 1,
-      xp: 100,
-    };
-    db.users.push(user);
-    saveDB();
+  const emailEl = document.getElementById("login-email");
+  const passwordEl = document.getElementById("login-password");
+  const email = emailEl?.value.trim().toLowerCase() || "";
+  const password = passwordEl?.value || "";
+
+  let hasFieldError = false;
+  if (!roleFromEmailDomain(email)) {
+    showInputError(
+      "login-email",
+      "email-error",
+      "Email phải thuộc @sv.edu.vn, @gv.edu.vn hoặc admin@edu.vn.",
+    );
+    hasFieldError = true;
   }
-
-  if (!user) {
-    showToast("Vui lòng nhập email hợp lệ.");
+  if (!password) {
+    showInputError("login-password", "password-error", "Vui lòng nhập mật khẩu.");
+    hasFieldError = true;
+  }
+  if (hasFieldError) {
+    showToast("Vui lòng kiểm tra lại email và mật khẩu.");
     return;
   }
 
-  localStorage.setItem(ACTIVE_ROLE_KEY, user.role);
+  const result = authenticateUser(db.users, email, password);
+  if (!result.ok) {
+    showInputError("login-email", "email-error", "");
+    showInputError("login-password", "password-error", result.error);
+    showToast(result.error);
+    return;
+  }
+
+  const { user } = result;
+  persistUserSession(user);
   window.location.href =
     user.role === "student"
       ? studentLandingRoute()
@@ -60,6 +101,7 @@ function handleEmailLogin(e) {
  */
 function loginAsGuest() {
   localStorage.setItem(ACTIVE_ROLE_KEY, "guest");
+  saveSession({ activeUserId: "", activeUserEmail: "", currentUser: null });
   window.location.href = DASHBOARD_ROUTES.guest;
 }
 
@@ -86,6 +128,13 @@ function bindEvents() {
   if (loginForm) {
     loginForm.addEventListener("submit", handleEmailLogin);
   }
+
+  document.getElementById("login-email")?.addEventListener("input", () => {
+    clearInputError("login-email", "email-error");
+  });
+  document.getElementById("login-password")?.addEventListener("input", () => {
+    clearInputError("login-password", "password-error");
+  });
 
   const guestBtn = document.getElementById("btn-guest-login");
   if (guestBtn) {
