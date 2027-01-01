@@ -268,7 +268,7 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 /* Student UI following the demo: pill subnav, course cards, quiz, attendance, game, streak tree. */
 /* Student topbar: main nav + "Khác" dropdown + user menu (reference UI layout). */
 .cs-topbar { position: sticky; top: 0; z-index: 40; background: rgb(255 255 255 / .95); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; box-shadow: 0 8px 24px -22px rgb(15 23 42 / .35); }
-.cs-topbar-inner { max-width: 80rem; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 1.25rem; }
+.cs-topbar-inner { max-width: 80rem; min-height: 4rem; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 1.25rem; }
 .cs-brand { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; text-decoration: none; color: inherit; }
 .cs-brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-family: 'Fira Code', monospace; font-size: 13px; font-weight: 700; box-shadow: 0 8px 18px -8px rgb(37 99 235 / .7); }
 .cs-brand-name { font-weight: 800; font-size: 16.5px; letter-spacing: -.02em; }
