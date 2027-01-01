@@ -276,7 +276,7 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 .cs-top-link { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem; border-radius: .65rem; color: #475569; font-size: .86rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; list-style: none; transition: background-color .15s, color .15s; }
 .cs-top-link:hover { background: #f1f5f9; color: #0f172a; }
 .cs-top-link.is-active { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
-.cs-top-link svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+.cs-top-link svg, .cs-top-link i[data-lucide] { width: 1rem; height: 1rem; flex: 0 0 auto; }
 .cs-more, .cs-user { position: relative; }
 .cs-more > summary, .cs-user > summary { list-style: none; }
 .cs-more > summary::-webkit-details-marker, .cs-user > summary::-webkit-details-marker { display: none; }
@@ -287,7 +287,7 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 .cs-user-menu { left: auto; right: 0; min-width: 12rem; }
 .cs-more-item { display: flex; align-items: center; gap: .65rem; width: 100%; padding: .55rem .7rem; border-radius: .55rem; color: #334155; font-size: .83rem; font-weight: 500; text-decoration: none; background: transparent; border: 0; text-align: left; white-space: nowrap; cursor: pointer; }
 .cs-more-item:hover, .cs-more-item.is-active { background: #f1f5f9; color: #0f172a; }
-.cs-more-item svg { width: 1rem; height: 1rem; color: #64748b; flex: 0 0 auto; }
+.cs-more-item svg, .cs-more-item i[data-lucide] { width: 1rem; height: 1rem; color: #64748b; flex: 0 0 auto; }
 .cs-more-item .cs-badge { margin-left: auto; }
 .cs-logout-item, .cs-logout-item svg { color: #b91c1c; }
 .cs-top-right { margin-left: auto; display: flex; align-items: center; gap: .65rem; flex: 0 0 auto; }
@@ -300,7 +300,7 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 .cs-nav-section-label { display: none; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #64748b; padding: .75rem .75rem .25rem; }
 .cs-menu-toggle { display: none; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: .6rem; border: 1px solid #e2e8f0; background: #fff; color: #0f172a; flex: 0 0 auto; cursor: pointer; }
 .cs-menu-toggle:hover { background: #f1f5f9; }
-.cs-menu-toggle svg { width: 1.15rem; height: 1.15rem; }
+.cs-menu-toggle svg, .cs-menu-toggle i[data-lucide] { width: 1.15rem; height: 1.15rem; }
 .cs-sidebar-head { display: none; align-items: center; justify-content: space-between; padding: .25rem .25rem .75rem; margin-bottom: .35rem; border-bottom: 1px solid #e2e8f0; }
 .cs-sidebar-backdrop { display: none; }
 @media (max-width: 1199px) {
@@ -488,6 +488,8 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 
 /* Giữ chỗ chiều cao thanh điều hướng trước khi JS vẽ xong để nội dung không nhảy. */
 #navbar { min-height: 4rem; }
+/* Ẩn nội dung trang cho tới khi JS khởi tạo xong để tránh nhấp nháy & nhảy bố cục. */
+.cs-boot-hide { visibility: hidden; }
 
 /* Chuyển trang mượt giữa các trang cùng gốc (View Transitions, Chrome/Edge/Safari mới). */
 @view-transition { navigation: auto; }
