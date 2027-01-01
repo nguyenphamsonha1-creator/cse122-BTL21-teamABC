@@ -275,6 +275,7 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 .cs-sidebar-head { display: none; align-items: center; justify-content: space-between; padding: .25rem .25rem .75rem; margin-bottom: .35rem; border-bottom: 1px solid #e2e8f0; }
 .cs-sidebar-backdrop { display: none; }
 @media (max-width: 991px) {
+  .cs-topbar { backdrop-filter: none; background: #fff; }
   .cs-topbar-inner { flex-wrap: nowrap; gap: .6rem .85rem; padding: 10px 14px; }
   .cs-menu-toggle { display: inline-flex; }
   .cs-sidebar-head { display: flex; }
@@ -285,6 +286,8 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
     left: 0;
     bottom: 0;
     width: min(18rem, 84vw);
+    height: 100vh;
+    height: 100dvh;
     padding: 1rem;
     flex-direction: column;
     align-items: stretch;

@@ -79,6 +79,8 @@ describe("Student top-bar navigation", () => {
     expect(css).toContain("max-width: calc(100vw - 2rem)");
     expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*position:\s*fixed[\s\S]*flex-direction:\s*column[\s\S]*transform:\s*translateX\(-100%\)/);
     expect(css).toContain(".cs-topbar.is-sidebar-open .cs-top-nav");
+    expect(css).toMatch(/@media\s*\(max-width:\s*991px\)[\s\S]*\.cs-topbar\s*\{[^}]*backdrop-filter:\s*none/);
+    expect(css).toContain("height: 100dvh;");
     expect(navbarJs).toContain('id="student-sidebar-toggle"');
     expect(navbarJs).toContain('aria-controls="student-sidebar"');
     expect(navbarJs).toContain('id="student-sidebar-backdrop"');
