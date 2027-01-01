@@ -43,6 +43,12 @@ export function authenticateUser(users = [], email = "", password = "") {
   if (!user) {
     return { ok: false, error: "Email hoặc mật khẩu không đúng." };
   }
+  if (user.disabled) {
+    return {
+      ok: false,
+      error: "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.",
+    };
+  }
   if (user.password !== password) {
     return { ok: false, error: "Email hoặc mật khẩu không đúng." };
   }
@@ -50,6 +56,53 @@ export function authenticateUser(users = [], email = "", password = "") {
     return { ok: false, error: "Vai trò tài khoản không khớp domain email." };
   }
   return { ok: true, user };
+}
+
+/**
+ * Validate and build a new user created by an administrator using a school email domain.
+ * @param {Array<Record<string, any>>} users
+ * @param {{ name?: string, email?: string, password?: string, role?: string }} payload
+ * @returns {{ ok: boolean, user?: Record<string, any>, error?: string }}
+ */
+export function createAccountByAdmin(users = [], payload = {}) {
+  const name = String(payload.name || "").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const password = String(payload.password || "");
+  if (!name) {
+    return { ok: false, error: "Vui lòng nhập họ tên." };
+  }
+  const domainRole = roleFromEmailDomain(email);
+  if (!domainRole) {
+    return {
+      ok: false,
+      error: "Email phải thuộc domain trường (@sv.edu.vn, @gv.edu.vn) hoặc admin@edu.vn.",
+    };
+  }
+  const requestedRole = payload.role || domainRole;
+  if (requestedRole !== domainRole) {
+    return {
+      ok: false,
+      error: "Vai trò phải khớp với domain email trường.",
+    };
+  }
+  if (!password.trim()) {
+    return { ok: false, error: "Vui lòng nhập mật khẩu." };
+  }
+  const list = Array.isArray(users) ? users : [];
+  if (list.some((u) => String(u.email || "").toLowerCase() === email)) {
+    return { ok: false, error: "Email đã tồn tại trong hệ thống." };
+  }
+  return {
+    ok: true,
+    user: {
+      id: "usr-" + Date.now(),
+      name,
+      email,
+      password,
+      role: domainRole,
+      disabled: false,
+    },
+  };
 }
 
 export const DASHBOARD_ROUTES = {

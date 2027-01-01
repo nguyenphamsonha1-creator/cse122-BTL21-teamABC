@@ -1,7 +1,12 @@
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
-import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
+import {
+  bindRoleAndLogoutEvents,
+  createAccountByAdmin,
+  getRoleLabel,
+  requireRole,
+} from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 
 function renderUsersTable() {
@@ -26,16 +31,22 @@ function addAdminUser(e) {
   e.preventDefault();
   const nameInput = document.getElementById("user-name");
   const emailInput = document.getElementById("user-email");
+  const passwordInput = document.getElementById("user-password");
   const roleSelect = document.getElementById("user-role");
-  db.users.push({
-    id: "usr-" + Date.now(),
-    name: nameInput.value.trim(),
-    email: emailInput.value.trim().toLowerCase(),
+  const result = createAccountByAdmin(db.users, {
+    name: nameInput.value,
+    email: emailInput.value,
+    password: passwordInput ? passwordInput.value : "",
     role: roleSelect.value,
-    disabled: false,
   });
+  if (!result.ok) {
+    showToast(result.error);
+    return;
+  }
+  db.users.push(result.user);
   nameInput.value = "";
   emailInput.value = "";
+  if (passwordInput) passwordInput.value = "";
   saveDB();
   showToast("Đã thêm người dùng.");
   renderUsersTable();

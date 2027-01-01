@@ -1,7 +1,7 @@
 # Bảng Kiểm Kê Màn Hình Hệ Thống CodeSkill
 
 - **Tổng số màn hình cốt lõi theo vai trò:** 16 màn hình (Khách: 3, Sinh viên: 5, Giảng viên: 5, Quản trị viên: 3).
-- **Màn hình dùng chung (xem xét trong quá trình tích hợp/điều hướng):** `index.html`, `login.html`, `register.html`, `forgot-password.html`, `profile.html`, `settings.html`, `notifications.html`, `403.html`, `404.html`.
+- **Màn hình dùng chung (xem xét trong quá trình tích hợp/điều hướng):** `index.html`, `login.html`, `forgot-password.html`, `profile.html`, `settings.html`, `notifications.html`, `403.html`, `404.html`.
 - **Trạng thái bao phủ bắt buộc mỗi màn hình:** Đang tải, Rỗng, Thành công, Lỗi (cùng các trạng thái nghiệp vụ phù hợp như Đang chờ, Bị từ chối, Hoàn thành, Vô hiệu hóa, Lưu trữ).
 
 ---
