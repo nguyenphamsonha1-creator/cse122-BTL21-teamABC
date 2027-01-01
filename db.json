@@ -244,18 +244,18 @@
       "testCases": [
         {
           "input": "n = 10",
-          "expected": "30",
-          "rule": "even_sum"
+          "stdin": "10",
+          "expected": "30"
         },
         {
           "input": "n = 5",
-          "expected": "6",
-          "rule": "even_sum_5"
+          "stdin": "5",
+          "expected": "6"
         },
         {
           "input": "n = 1",
-          "expected": "0",
-          "rule": "zero"
+          "stdin": "1",
+          "expected": "0"
         }
       ],
       "struggleRate": 18
@@ -272,18 +272,18 @@
       "testCases": [
         {
           "input": "n = 17",
-          "expected": "true",
-          "rule": "prime_17"
+          "stdin": "17",
+          "expected": "true"
         },
         {
           "input": "n = 1",
-          "expected": "false",
-          "rule": "prime_1"
+          "stdin": "1",
+          "expected": "false"
         },
         {
           "input": "n = 9",
-          "expected": "false",
-          "rule": "prime_9"
+          "stdin": "9",
+          "expected": "false"
         }
       ],
       "struggleRate": 46
@@ -300,13 +300,13 @@
       "testCases": [
         {
           "input": "[5, 9, 2, 9, 7]",
-          "expected": "7",
-          "rule": "second_max"
+          "stdin": "5\n5 9 2 9 7",
+          "expected": "7"
         },
         {
           "input": "[3, 3, 3]",
-          "expected": "-1",
-          "rule": "all_same"
+          "stdin": "3\n3 3 3",
+          "expected": "-1"
         }
       ],
       "struggleRate": 68

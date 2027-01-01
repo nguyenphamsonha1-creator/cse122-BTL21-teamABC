@@ -51,7 +51,7 @@ function createNewAssignment(e) {
       language === "python"
         ? "def solve():\n    # Code tại đây\n    pass"
         : "#include <iostream>\nusing namespace std;\nint main() {\n    return 0;\n}",
-    testCases: [{ input: tcIn, expected: tcOut, rule: "custom" }],
+    testCases: [{ input: tcIn, stdin: tcIn, expected: tcOut }],
     struggleRate: 15,
   });
   saveDB();

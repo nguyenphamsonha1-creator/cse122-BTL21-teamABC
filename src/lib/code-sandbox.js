@@ -6,16 +6,7 @@ const EXECUTION_TIMEOUT_MS = 4_000;
 const encoder = new TextEncoder();
 
 export function sandboxTestInput(testCase) {
-  const input = String(testCase.stdin ?? testCase.input ?? "");
-  if (testCase.stdin != null) return input;
-  if (["even_sum", "even_sum_5", "zero", "prime_17", "prime_1", "prime_9"].includes(testCase.rule)) {
-    return input.match(/^\s*n\s*=\s*(-?\d+)\s*$/)?.[1] ?? input;
-  }
-  if (["second_max", "all_same"].includes(testCase.rule) && /^\s*\[\s*-?\d+(?:\s*,\s*-?\d+)*\s*\]\s*$/.test(input)) {
-    const values = input.match(/-?\d+/g);
-    return `${values.length}\n${values.join(" ")}`;
-  }
-  return input;
+  return String(testCase.stdin ?? testCase.input ?? "");
 }
 
 export function runInSandbox(language, source, inputs, onProgress) {
