@@ -67,8 +67,9 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [ ] P2.5 README ghi rõ đây là xác thực giả lập
 
 ### Giai đoạn 3: layout chung
-- [ ] P3.1 Tạo `src/components/layout.js` (navbar, toast, 3 cỡ bề rộng)
-- [ ] P3.2 đến P3.5 Chuyển trang admin, giảng viên, sinh viên, khách (mỗi nhóm một PR)
+- [x] P3.1 Tạo `src/components/layout.js` (navbar, toast, 3 cỡ bề rộng)
+- [x] P3.2 Chuyển trang admin sang layout chung
+- [ ] P3.3 đến P3.5 Chuyển trang giảng viên, sinh viên, khách (mỗi nhóm một PR)
 
 ### Giai đoạn 4: dữ liệu qua json-server
 - [ ] P4.1 `src/lib/api.js` là nơi duy nhất gọi dữ liệu; địa chỉ lấy từ `VITE_API_URL`; script `npm run api`
