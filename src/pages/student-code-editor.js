@@ -16,6 +16,7 @@ import {
   dismissPasteBanner,
   shouldShowPasteBanner,
 } from "../lib/paste-warning.js";
+import { checkBrackets } from "../lib/bracket-check.js";
 
 import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
@@ -77,7 +78,20 @@ function getCurrentAssignment() {
 function updateEditorStats() {
   const model = codeEditor.getModel();
   const counter = document.getElementById("line-counter");
-  counter.textContent = `Dòng: ${model.getLineCount()} | Ký tự: ${model.getValueLength()}`;
+  if (counter) {
+    counter.textContent = `Dòng: ${model.getLineCount()} | Ký tự: ${model.getValueLength()}`;
+  }
+  const syntaxStatus = document.getElementById("syntax-status");
+  if (!syntaxStatus) return;
+  if (state.ideActiveFile !== "solution") {
+    syntaxStatus.textContent = "— Chỉ kiểm tra file code";
+    return;
+  }
+  const language = getCurrentAssignment()?.language || "python";
+  const result = checkBrackets(model.getValue(), language);
+  syntaxStatus.textContent = result.ok
+    ? "✓ Ngoặc khớp (chưa biên dịch)"
+    : `✗ Lỗi ngoặc (${result.errors.length})`;
 }
 
 function initEditor() {
@@ -274,31 +288,16 @@ function selectAssignment(id) {
 }
 
 function checkSyntaxBeforeRun() {
-  const code = state.ideCode;
-  const openBrackets = (code.match(/\{/g) || []).length;
-  const closeBrackets = (code.match(/\}/g) || []).length;
-  const openParens = (code.match(/\(/g) || []).length;
-  const closeParens = (code.match(/\)/g) || []).length;
+  const language = getCurrentAssignment()?.language || "python";
+  const { ok, errors } = checkBrackets(state.ideCode, language);
 
-  const errors = [];
-  if (openBrackets !== closeBrackets) {
-    errors.push(
-      `Lỗi dấu ngoặc nhọn: mở ${openBrackets} nhưng đóng ${closeBrackets}.`,
-    );
-  }
-  if (openParens !== closeParens) {
-    errors.push(
-      `Lỗi dấu ngoặc tròn: mở ${openParens} nhưng đóng ${closeParens}.`,
-    );
-  }
-
-  if (errors.length > 0) {
-    state.ideOutput = "❌ PHÁT HIỆN LỖI TRƯỚC KHI CHẠY:\n" + errors.join("\n");
-    showToast("Kiểm tra sơ bộ đã phát hiện dấu ngoặc không khớp.");
+  if (!ok) {
+    state.ideOutput = "✗ PHÁT HIỆN LỖI DẤU NGOẶC SƠ BỘ:\n" + errors.join("\n");
+    showToast(`Phát hiện ${errors.length} lỗi dấu ngoặc.`);
   } else {
     state.ideOutput =
-      "✅ Kiểm tra cú pháp hoàn tất: Không phát hiện dấu ngoặc không khớp.";
-    showToast("Cú pháp hợp lệ!");
+      "✓ Không phát hiện lỗi dấu ngoặc (chưa kiểm tra cú pháp đầy đủ — hãy bấm Chạy thử hoặc Chạy bộ test để biên dịch).";
+    showToast("Ngoặc khớp (chưa kiểm tra cú pháp đầy đủ).");
   }
   saveSession();
   renderEditorArea();
