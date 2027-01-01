@@ -73,6 +73,16 @@ export function getCurrentRole() {
 }
 
 /**
+ * Return true when the current session was established via real email/password login
+ * (as opposed to demo quick-switch or guest mode).
+ * @returns {boolean}
+ */
+export function isRealLogin() {
+  const session = loadSession();
+  return Boolean(session?.currentUser?.id && session?.currentUser?.role);
+}
+
+/**
  * Enforce that the active role is in `allowedRoles`; otherwise redirect to `403.html`.
  * @param {string[]} allowedRoles
  * @returns {string|null} The verified role, or `null` when redirected.

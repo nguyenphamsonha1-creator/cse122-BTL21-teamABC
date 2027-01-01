@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ACTIVE_ROLE_KEY,
   getCurrentRole,
+  isRealLogin,
   requireRole,
 } from "../src/lib/auth.js";
 import { SESSION_STORAGE_KEY } from "../src/lib/session.js";
@@ -63,6 +64,31 @@ describe("role guard (P2.2)", () => {
     localStorage.setItem(ACTIVE_ROLE_KEY, "student");
     expect(requireRole(["admin"])).toBeNull();
     expect(replaceSpy).toHaveBeenCalledWith("403.html");
+  });
+
+  it("isRealLogin chỉ trả true khi có session.currentUser.id và role", () => {
+    expect(isRealLogin()).toBe(false);
+
+    localStorage.setItem(ACTIVE_ROLE_KEY, "student");
+    expect(isRealLogin()).toBe(false);
+
+    localStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify({ currentUser: null }),
+    );
+    expect(isRealLogin()).toBe(false);
+
+    localStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify({ currentUser: { id: "sv01", role: "student" } }),
+    );
+    expect(isRealLogin()).toBe(true);
+  });
+
+  it("navbar ẩn dropdown role-switcher khi đăng nhập thật và giữ badge tĩnh", () => {
+    const source = readFileSync(resolve("src/components/navbar.js"), "utf8");
+    expect(source).toContain("isRealLogin()");
+    expect(source).toContain('id="role-badge"');
   });
 
   it("initLecturerNavigation không còn tự gán ACTIVE_ROLE_KEY = 'lecturer'", () => {
