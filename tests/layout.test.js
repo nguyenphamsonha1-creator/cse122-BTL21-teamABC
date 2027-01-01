@@ -39,6 +39,12 @@ describe("Shared layout (P3.1)", () => {
     for (const file of ADMIN_PAGES) {
       const html = readFileSync(resolve(ROOT, file), "utf8");
       expect(html, `${file}: vẫn còn #toast tĩnh`).not.toMatch(/id="toast"/);
+      expect(html, `${file}: thiếu link rel="expect" blocking="render"`).toMatch(
+        /<link\b[^>]*rel="expect"[^>]*href="#app-root"[^>]*blocking="render"/,
+      );
+      expect(html, `${file}: module script thiếu blocking="render"`).toMatch(
+        /<script\b[^>]*type="module"[^>]*blocking="render"/,
+      );
 
       const jsPath = resolve(ROOT, "src/pages", `${basename(file, ".html")}.js`);
       const js = readFileSync(jsPath, "utf8");
