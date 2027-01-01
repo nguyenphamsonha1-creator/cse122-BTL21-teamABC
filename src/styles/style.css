@@ -12,6 +12,25 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 .dark-scroll::-webkit-scrollbar-thumb { background: #475569; }
 
+/* P3.1 — Layout chung: 4 cỡ bề rộng nội trang, đặt trên <html data-width="...">.
+   narrow: form, medium: trang đọc, wide: dashboard/bảng, full: IDE/terminal. */
+html[data-width="narrow"] main .page-shell,
+html[data-width="narrow"] main [data-page-width] { max-width: 28rem; }
+html[data-width="medium"] main .page-shell,
+html[data-width="medium"] main [data-page-width] { max-width: 48rem; }
+html[data-width="wide"] main .page-shell,
+html[data-width="wide"] main [data-page-width] { max-width: 80rem; }
+html[data-width="full"] main .page-shell,
+html[data-width="full"] main [data-page-width] { max-width: none; }
+html[data-width] main .page-shell { width: 100%; }
+/* Nội dung dài (đoạn code) không được đẩy bề rộng trang trên mobile. */
+html[data-width] main { min-width: 0; }
+html[data-width] main pre { overflow-x: auto; max-width: 100%; }
+/* min-width:0 chống grid item phình vì nội dung dài; word-break để code/inline dài không tràn ngang. */
+html[data-width] main .d-grid > *,
+html[data-width] main [data-page-width] > * { min-width: 0; }
+html[data-width] main code { word-break: break-all; overflow-wrap: anywhere; }
+
 /* Shared layout helpers */
 .page-shell { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem; }
 .page-error { max-width: 42rem; margin: 4rem auto; padding: 2rem; text-align: center; }
@@ -239,6 +258,12 @@ code, pre, textarea.code-editor { font-family: 'Fira Code', monospace; }
 @media (min-width: 576px) { .cs-sm-text-3xl { font-size: 1.875rem !important; } }
 
 .cs-whitespace-pre-wrap { white-space: pre-wrap; }
+.cs-break-all { word-break: break-all; overflow-wrap: anywhere; }
+pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
+/* Bootstrap 6 alpha không generate được utility overflow-x-auto; định nghĩa tối thiểu tại đây. */
+.overflow-x-auto { overflow-x: auto; }
+/* Tương tự, class d-grid không tồn tại trong bản alpha này. */
+.d-grid { display: grid; }
 
 /* Student UI following the demo: pill subnav, course cards, quiz, attendance, game, streak tree. */
 /* Student topbar: main nav + "Khác" dropdown + user menu (reference UI layout). */

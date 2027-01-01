@@ -34,12 +34,12 @@ function hydrateStatements() {
       const examples = visibleTests
         .map(
           (tc, i) =>
-            `<li class="cs-bg-gray-050 rounded-3 p-3">#${i + 1}: ${escapeHtml(tc.input)} → <code>${escapeHtml(tc.expected)}</code></li>`,
+            `<li class="cs-bg-gray-050 rounded-3 p-3">#${i + 1}: ${escapeHtml(tc.input)} → <code class="cs-break-all">${escapeHtml(tc.expected)}</code></li>`,
         )
         .join("");
       const starter = a.starterCode
         ? `<h3 class="text-xs fw-bold mt-5">Code khởi đầu</h3>
-           <pre class="text-xs font-monospace p-3 rounded-3 cs-bg-gray-050 overflow-x-auto mt-3"><code>${escapeHtml(a.starterCode)}</code></pre>`
+           <pre class="text-xs font-monospace p-3 rounded-3 cs-bg-gray-050 cs-scroll-x mt-3"><code>${escapeHtml(a.starterCode)}</code></pre>`
         : "";
       const testList = examples
         ? `<h3 class="text-xs fw-bold mt-5">Test case mẫu</h3>
