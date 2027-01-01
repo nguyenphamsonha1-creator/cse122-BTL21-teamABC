@@ -29,4 +29,41 @@ describe("Shared layout (P3.1)", () => {
       }
     }
   });
+
+  it("all pages bundle lucide (no CDN script) and mark module script blocking=render", () => {
+    for (const file of HTML_PAGES) {
+      const html = readFileSync(resolve(ROOT, file), "utf8");
+      expect(html, `${file}: vẫn còn CDN unpkg lucide`).not.toMatch(
+        /unpkg\.com\/lucide/,
+      );
+      expect(html, `${file}: module script thiếu blocking="render"`).toMatch(
+        /<script\b[^>]*type="module"[^>]*blocking="render"/,
+      );
+    }
+  });
+
+  it("admin pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
+    const ADMIN_PAGES = [
+      "admin-dashboard.html",
+      "admin-problem-config.html",
+      "admin-user-management.html",
+    ];
+    for (const file of ADMIN_PAGES) {
+      const html = readFileSync(resolve(ROOT, file), "utf8");
+      expect(html, `${file}: vẫn còn #toast tĩnh`).not.toMatch(/id="toast"/);
+      expect(html, `${file}: thiếu link rel="expect" blocking="render"`).toMatch(
+        /<link\b[^>]*rel="expect"[^>]*href="#app-root"[^>]*blocking="render"/,
+      );
+      expect(html, `${file}: font chưa dùng display=swap`).toMatch(
+        /fonts\.googleapis\.com\/css2\?[^"]*display=swap/,
+      );
+
+      const jsPath = resolve(ROOT, "src/pages", `${basename(file, ".html")}.js`);
+      const js = readFileSync(jsPath, "utf8");
+      expect(js, `${file}: chưa import initLayout`).toMatch(
+        /import\s*\{[^}]*\binitLayout\b[^}]*\}\s*from\s*["']\.\.\/components\/layout\.js["']/,
+      );
+      expect(js, `${file}: chưa gọi initLayout()`).toMatch(/\binitLayout\s*\(/);
+    }
+  });
 });
