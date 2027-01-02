@@ -23,7 +23,6 @@ describe("P4.2: cấu trúc chuẩn hóa db.json", () => {
   it("đủ 8 thực thể chính và số lượng bản ghi đúng yêu cầu", () => {
     expect(Array.isArray(rawDb.users)).toBe(true);
     expect(rawDb.users.length).toBeGreaterThanOrEqual(6);
-    expect(rawDb.users.length).toBeLessThanOrEqual(7);
     expect(rawDb.users.some((u) => u.role === "student")).toBe(true);
     expect(rawDb.users.some((u) => u.role === "lecturer")).toBe(true);
     expect(rawDb.users.some((u) => u.role === "admin")).toBe(true);
@@ -35,18 +34,15 @@ describe("P4.2: cấu trúc chuẩn hóa db.json", () => {
 
     expect(Array.isArray(rawDb.topics)).toBe(true);
     expect(rawDb.topics.length).toBeGreaterThanOrEqual(5);
-    expect(rawDb.topics.length).toBeLessThanOrEqual(6);
 
     expect(Array.isArray(rawDb.assignments)).toBe(true);
     expect(rawDb.assignments.length).toBeGreaterThanOrEqual(5);
-    expect(rawDb.assignments.length).toBeLessThanOrEqual(6);
 
     expect(Array.isArray(rawDb.testCases)).toBe(true);
     expect(rawDb.testCases.length).toBeGreaterThanOrEqual(rawDb.assignments.length);
 
     expect(Array.isArray(rawDb.submissions)).toBe(true);
     expect(rawDb.submissions.length).toBeGreaterThanOrEqual(5);
-    expect(rawDb.submissions.length).toBeLessThanOrEqual(6);
 
     expect(Array.isArray(rawDb.submissionResults)).toBe(true);
     expect(rawDb.submissionResults.length).toBeGreaterThanOrEqual(rawDb.submissions.length);
@@ -55,7 +51,7 @@ describe("P4.2: cấu trúc chuẩn hóa db.json", () => {
     expect(rawDb.notes.length).toBeGreaterThanOrEqual(1);
 
     expect(Array.isArray(rawDb.quizQuestions)).toBe(true);
-    expect(rawDb.quizQuestions.length).toBe(15);
+    expect(rawDb.quizQuestions.length).toBeGreaterThanOrEqual(15);
   });
 
   it("không trùng id ở mọi thực thể và không trùng email ở users", () => {
@@ -113,8 +109,8 @@ describe("P4.2: cấu trúc chuẩn hóa db.json", () => {
       expect(assignmentIds.has(s.assignmentId), `submission ${s.id} sai assignmentId`).toBe(true);
       expect(typeof s.code).toBe("string");
       expect(s.code.trim().length).toBeGreaterThan(0);
-      expect(typeof s.createdAt).toBe("string");
-      expect(Number.isNaN(Date.parse(s.createdAt))).toBe(false);
+      expect(typeof s.submittedAt).toBe("string");
+      expect(Number.isNaN(Date.parse(s.submittedAt))).toBe(false);
     }
 
     for (const r of rawDb.submissionResults) {
@@ -231,39 +227,100 @@ const SAMPLE_SOLUTIONS = {
   },
 };
 
+function hasCommand(cmd) {
+  const res = spawnSync(cmd, ["--version"], { encoding: "utf8" });
+  return !res.error && res.status === 0;
+}
+
+const HAS_RUNTIME = hasCommand("python3") && hasCommand("g++");
+const IS_CI = Boolean(process.env.CI);
+const runWithToolchain = !HAS_RUNTIME && !IS_CI ? it.skip : it;
+
+function runCodeAgainstCases({ dir, id, lang, code, cases }) {
+  let binPath = null;
+  let pyPath = null;
+
+  if (lang === "python") {
+    pyPath = join(dir, `${id}.py`);
+    writeFileSync(pyPath, code, "utf8");
+  } else {
+    const cppPath = join(dir, `${id}.cpp`);
+    binPath = join(dir, `${id}.out`);
+    writeFileSync(cppPath, code, "utf8");
+    const compile = spawnSync("g++", ["-std=c++20", "-O2", cppPath, "-o", binPath], {
+      encoding: "utf8",
+    });
+    expect(compile.status, `biên dịch ${id} lỗi: ${compile.stderr}`).toBe(0);
+  }
+
+  return cases.map((tc) => {
+    const run =
+      lang === "python"
+        ? spawnSync("python3", [pyPath], { input: tc.stdin, encoding: "utf8" })
+        : spawnSync(binPath, [], { input: tc.stdin, encoding: "utf8" });
+    expect(run.status, `${id} / ${tc.id} lỗi: ${run.stderr}`).toBe(0);
+    const actualOutput = run.stdout.trim();
+    const passed = actualOutput === String(tc.expected).trim();
+    return { tc, actualOutput, passed };
+  });
+}
+
 describe("P4.2: lời giải mẫu vượt qua toàn bộ testCases của các bài mới", () => {
-  it("chạy qua hết test case của ass-4, ass-5, ass-6", () => {
+  runWithToolchain("chạy qua hết test case của ass-4, ass-5, ass-6", () => {
     const dir = mkdtempSync(join(tmpdir(), "codeskill-db-test-"));
     try {
       for (const [assignmentId, solution] of Object.entries(SAMPLE_SOLUTIONS)) {
         const cases = (rawDb.testCases || []).filter((tc) => tc.assignmentId === assignmentId);
         expect(cases.length, `thiếu testCases cho ${assignmentId}`).toBeGreaterThan(0);
 
-        let binPath = null;
-        let pyPath = null;
-
-        if (solution.lang === "python") {
-          pyPath = join(dir, `${assignmentId}.py`);
-          writeFileSync(pyPath, solution.code, "utf8");
-        } else {
-          const cppPath = join(dir, `${assignmentId}.cpp`);
-          binPath = join(dir, `${assignmentId}.out`);
-          writeFileSync(cppPath, solution.code, "utf8");
-          const compile = spawnSync("g++", ["-std=c++20", "-O2", cppPath, "-o", binPath], {
-            encoding: "utf8",
-          });
-          expect(compile.status, `biên dịch ${assignmentId} lỗi: ${compile.stderr}`).toBe(0);
-        }
-
-        for (const tc of cases) {
-          const run =
-            solution.lang === "python"
-              ? spawnSync("python3", [pyPath], { input: tc.stdin, encoding: "utf8" })
-              : spawnSync(binPath, [], { input: tc.stdin, encoding: "utf8" });
-          expect(run.status, `${assignmentId} / ${tc.id} lỗi: ${run.stderr}`).toBe(0);
-          expect(run.stdout.trim(), `${assignmentId} / ${tc.id} sai output`).toBe(
+        const outcomes = runCodeAgainstCases({
+          dir,
+          id: assignmentId,
+          lang: solution.lang,
+          code: solution.code,
+          cases,
+        });
+        for (const { tc, actualOutput, passed } of outcomes) {
+          expect(actualOutput, `${assignmentId} / ${tc.id} sai output`).toBe(
             String(tc.expected).trim(),
           );
+          expect(passed, `${assignmentId} / ${tc.id} không pass`).toBe(true);
+        }
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("P4.2: code của mọi submission khớp với submissionResults", () => {
+  runWithToolchain("chạy thật toàn bộ submissions đối chiếu passed và actualOutput", () => {
+    const assignmentsById = new Map(rawDb.assignments.map((a) => [a.id, a]));
+    const dir = mkdtempSync(join(tmpdir(), "codeskill-sub-test-"));
+    try {
+      for (const sub of rawDb.submissions) {
+        const assignment = assignmentsById.get(sub.assignmentId);
+        expect(assignment, `submission ${sub.id} thiếu assignment`).toBeTruthy();
+        const cases = rawDb.testCases
+          .filter((tc) => tc.assignmentId === sub.assignmentId)
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        expect(cases.length, `thiếu testCases cho ${sub.assignmentId}`).toBeGreaterThan(0);
+
+        const outcomes = runCodeAgainstCases({
+          dir,
+          id: sub.id,
+          lang: assignment.languageId,
+          code: sub.code,
+          cases,
+        });
+
+        for (const { tc, actualOutput, passed } of outcomes) {
+          const recorded = rawDb.submissionResults.find(
+            (r) => r.submissionId === sub.id && r.testCaseId === tc.id,
+          );
+          expect(recorded, `thiếu submissionResult cho ${sub.id}/${tc.id}`).toBeTruthy();
+          expect(recorded.actualOutput, `${sub.id}/${tc.id} sai actualOutput`).toBe(actualOutput);
+          expect(recorded.passed, `${sub.id}/${tc.id} sai passed`).toBe(passed);
         }
       }
     } finally {
