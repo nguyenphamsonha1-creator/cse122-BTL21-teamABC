@@ -62,7 +62,9 @@ describe("Page structure & Vite assets", () => {
     // navbar được render bằng JS (renderNavbar) theo cùng mẫu sinh viên.
     for (const page of [...teacherPages, ...CORE_PAGES.filter((p) => p.startsWith("admin-"))]) {
       const html = readFileSync(resolve(ROOT, page), "utf8");
-      expect(html, page).toMatch(/<header id="navbar"\s*>\s*<\/header>/);
+      expect(html, page).toMatch(
+        /<header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"><\/header>/,
+      );
     }
   });
 

@@ -3,6 +3,7 @@ import { initLessonSections } from "./lesson-sections.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
@@ -321,6 +322,7 @@ function boot() {
   const role = requireRole(["student", "guest"]);
   if (!role) return;
   renderNavbar(role, "student-code-explain.html");
+  initLayout();
   renderLessonSections = initLessonSections();
   restoreSession();
   hydrateLesson();

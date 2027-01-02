@@ -1,4 +1,5 @@
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
@@ -265,6 +266,7 @@ function bindEvents() {
 function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-quiz.html");
+  initLayout();
   const session = loadSession();
   const chapter =
     session.quizCourseId && session.quizChapterId
