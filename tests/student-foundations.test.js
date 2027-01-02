@@ -24,12 +24,11 @@ function jsonResponse(data) {
 import {
   buildGameQuestions,
   xpForRound,
-  getLeaderboard,
   getRankedLeaderboard,
 } from "../src/lib/practice-game.js";
 import {
   getActiveSessions,
-  checkIn,
+  validateCheckIn,
   getAttendanceStats,
   hasAttended,
 } from "../src/lib/student-attendance.js";
@@ -116,26 +115,45 @@ describe("Student foundation data and stores", () => {
     expect(new Set(round.map((item) => item.id)).size).toBe(5);
     expect(buildGameQuestions({ questions: [], limit: 5 })).toEqual([]);
     expect(xpForRound(3)).toBe(60);
-    expect(getLeaderboard().length).toBeGreaterThanOrEqual(3);
-    const ranked = getRankedLeaderboard({ name: "Sinh viên thử", xp: 99999 });
+    const ranked = getRankedLeaderboard(DEFAULT_DB.leaderboard, {
+      name: "Sinh viên thử",
+      xp: 99999,
+    });
     expect(ranked[0].isCurrent).toBe(true);
     expect(ranked[0].rank).toBe(1);
     for (let i = 1; i < ranked.length; i += 1) {
       expect(ranked[i - 1].xp).toBeGreaterThanOrEqual(ranked[i].xp);
     }
+    expect(getRankedLeaderboard([], {})).toEqual([]);
   });
 
   it("attendance accepts the open session code once", () => {
-    const active = getActiveSessions();
+    const sessions = DEFAULT_DB.attendanceSessions;
+    const records = DEFAULT_DB.attendanceRecords.slice();
+    const active = getActiveSessions(sessions);
     expect(active.length).toBeGreaterThanOrEqual(1);
     const session = active[0];
-    expect(checkIn("ZZZZZZ").ok).toBe(false);
-    expect(checkIn(session.code.toLowerCase()).ok).toBe(true);
-    expect(hasAttended(session.id, "sv01")).toBe(true);
-    const duplicate = checkIn(session.code);
+    expect(
+      validateCheckIn({ code: "ZZZZZZ", studentId: "sv01", sessions, records }).ok,
+    ).toBe(false);
+    const check = validateCheckIn({
+      code: session.code.toLowerCase(),
+      studentId: "sv01",
+      sessions,
+      records,
+    });
+    expect(check.ok).toBe(true);
+    records.push(check.record);
+    expect(hasAttended(records, session.id, "sv01")).toBe(true);
+    const duplicate = validateCheckIn({
+      code: session.code,
+      studentId: "sv01",
+      sessions,
+      records,
+    });
     expect(duplicate.ok).toBe(false);
     expect(duplicate.message).toContain("đã điểm danh");
-    const stats = getAttendanceStats("sv01");
+    const stats = getAttendanceStats(sessions, records, "sv01");
     expect(stats.attended).toBeGreaterThanOrEqual(1);
     expect(stats.total).toBeGreaterThanOrEqual(stats.attended);
   });
