@@ -30,11 +30,13 @@
       </div>
 
       <div class="bg-body rounded-9 border border-subtle p-7 cs-space-y-3">
-        <h2 class="fw-bold text-md fg-body">Sổ tay Ghi chú &amp; Đoạn mã đã lưu</h2>
-        <textarea id="profile-notes" rows="5" class="w-100 p-5 rounded-7 border cs-border-gray-300 font-monospace text-xs">Ghi chú cá nhân:
-- Nhớ kiểm tra điều kiện biên n &lt; 2 khi làm bài số nguyên tố.
-- C++ dùng i * i &lt;= n để tránh tràn số khi dùng sqrt(n).</textarea>
-        <p class="cs-fs-11 cs-fg-gray-400">Tự động đồng bộ với file <code>notes.md</code> bên trong VS Code Web IDE.</p>
+        <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+          <h2 class="fw-bold text-md fg-body">Sổ tay Ghi chú &amp; Đoạn mã đã lưu</h2>
+          <span id="profile-notes-status" class="cs-fs-11 cs-fg-gray-400" role="status" aria-live="polite"></span>
+        </div>
+        <div id="profile-notes-state" class="d-none"></div>
+        <textarea id="profile-notes" rows="5" class="w-100 p-5 rounded-7 border cs-border-gray-300 font-monospace text-xs" placeholder="Viết ghi chú cá nhân của bạn tại đây..." disabled></textarea>
+        <p class="cs-fs-11 cs-fg-gray-400">Tự động đồng bộ riêng theo tài khoản với file <code>notes.md</code> bên trong VS Code Web IDE.</p>
       </div>
     </div>
   </main>

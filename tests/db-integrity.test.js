@@ -157,12 +157,11 @@ describe("P4.2: hydrateDB và storage key v2", () => {
     expect(DB_STORAGE_KEY).toBe("codeskill_db_v2");
   });
 
-  it("hydrateDB ghép lại hình dạng cũ cho các trang không cần sửa", () => {
+  it("hydrateDB ghép lại hình dạng cũ cho các trang chưa chuyển sang API", () => {
     const hydrated = hydrateDB(rawDb);
 
-    // notes dạng chuỗi cho profile.js và student-code-editor.js
-    expect(typeof hydrated.notes).toBe("string");
-    expect(hydrated.notes.length).toBeGreaterThan(0);
+    // P4.4: notes không còn bị hydrateDB gộp thành 1 chuỗi chung; đọc riêng theo userId qua API
+    expect(Array.isArray(hydrated.notes)).toBe(true);
 
     // assignments có đủ topic, language, testCases đã ghép từ bảng con
     expect(hydrated.assignments.length).toBe(rawDb.assignments.length);

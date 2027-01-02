@@ -30,6 +30,13 @@ import { runInSandbox, sandboxTestInput } from "../lib/code-sandbox.js";
 import { buildCheck50Text, runCheck50 } from "../lib/check50.js";
 import { addXp, touchStreak } from "../lib/learning-progress.js";
 
+import {
+  formatApiError,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
+import { fetchNotesByUser, saveUserNote } from "../lib/data/notes.js";
+
 const EDITOR_THEMES = {
   dark: "vs-dark",
   monokai: "codeskill-monokai",
@@ -40,6 +47,17 @@ const editorModels = new Map();
 let monaco;
 let codeEditor;
 let isRunning = false;
+
+let userNoteState = {
+  loaded: false,
+  loading: false,
+  error: null,
+  noteId: "",
+  content: "",
+};
+let noteSaveTimer = null;
+let noteSaveSeq = 0;
+let isSyncingNoteModel = false;
 
 const README_CONTENT =
   "# HƯỚNG DẪN TỰ CÀI ĐẶT VS CODE TRÊN MÁY CÁ NHÂN\n\nSau khi hoàn thành khóa học, bạn có thể tự lập trình độc lập:\n1. Tải Visual Studio Code tại: https://code.visualstudio.com\n2. Mở tab Extensions (Ctrl+Shift+X), cài đặt:\n   - C/C++ (Microsoft) hoặc Python (Microsoft)\n   - Code Runner (Jun Han) để chạy nhanh bằng 1 nút bấm\n3. Cài đặt trình biên dịch MinGW-w64 (cho C++) hoặc Python 3.12.\n4. Mở Terminal (Ctrl+`) và gõ: g++ main.cpp -o main && ./main";
@@ -128,26 +146,131 @@ function initEditor() {
   });
 }
 
+function getNotesUserId() {
+  const active = resolveActiveUser(db.users, loadSession());
+  return active?.id || getCurrentUserDraftKey() || "";
+}
+
+function renderNotesStateBanner() {
+  const stateEl = document.getElementById("ide-notes-state");
+  if (!stateEl) return;
+  if (state.ideActiveFile !== "notes") {
+    stateEl.innerHTML = "";
+    stateEl.classList.add("d-none");
+    return;
+  }
+  if (userNoteState.loading) {
+    stateEl.innerHTML = renderLoadingState({
+      message: "Đang tải ghi chú cá nhân...",
+      compact: true,
+    });
+    stateEl.classList.remove("d-none");
+    return;
+  }
+  if (userNoteState.error) {
+    stateEl.innerHTML = renderErrorState({
+      title: "Không thể tải ghi chú cá nhân",
+      message: formatApiError(userNoteState.error),
+      retryLabel: "Thử lại",
+      compact: true,
+    });
+    stateEl.classList.remove("d-none");
+    return;
+  }
+  stateEl.innerHTML = "";
+  stateEl.classList.add("d-none");
+}
+
+async function loadUserNote() {
+  const userId = getNotesUserId();
+  if (!userId) {
+    userNoteState = {
+      loaded: false,
+      loading: false,
+      error: new Error("Không xác định được người dùng hiện tại."),
+      noteId: "",
+      content: "",
+    };
+    renderNotesStateBanner();
+    if (state.ideActiveFile === "notes" && codeEditor) showEditorFile();
+    return;
+  }
+
+  userNoteState.loading = true;
+  userNoteState.error = null;
+  renderNotesStateBanner();
+  if (state.ideActiveFile === "notes" && codeEditor) showEditorFile();
+
+  try {
+    const notes = await fetchNotesByUser(userId);
+    const primary = notes[0] || null;
+    userNoteState = {
+      loaded: true,
+      loading: false,
+      error: null,
+      noteId: primary?.id || "",
+      content: primary?.content || "",
+    };
+  } catch (error) {
+    userNoteState = {
+      loaded: false,
+      loading: false,
+      error,
+      noteId: "",
+      content: "",
+    };
+  }
+
+  renderNotesStateBanner();
+  if (state.ideActiveFile === "notes" && codeEditor) showEditorFile();
+}
+
+async function persistUserNote(content) {
+  const userId = getNotesUserId();
+  if (!userId || !userNoteState.loaded) return;
+  const seq = ++noteSaveSeq;
+  try {
+    const saved = await saveUserNote(userId, content, {
+      existingId: userNoteState.noteId,
+    });
+    if (seq !== noteSaveSeq) return;
+    if (saved?.id) userNoteState.noteId = saved.id;
+  } catch (error) {
+    if (seq !== noteSaveSeq) return;
+    showToast(`⚠️ Không lưu được ghi chú: ${formatApiError(error)}`);
+  }
+}
+
 function showEditorFile() {
   const file = state.ideActiveFile;
   const isSolution = file === "solution";
-  const readOnly = file === "readme";
+  const isNotes = file === "notes";
+  const readOnly = file === "readme" || (isNotes && (!userNoteState.loaded || userNoteState.loading));
   const assignment = getCurrentAssignment();
   const language = isSolution ? (assignment?.language || "plaintext") : "markdown";
   const key = isSolution ? assignment?.id : file;
-  const content = isSolution ? state.ideCode : readOnly ? README_CONTENT : (db.notes || "");
+  const content = isSolution
+    ? state.ideCode
+    : file === "readme"
+      ? README_CONTENT
+      : userNoteState.content;
   const previous = editorModels.get(file);
   const model = previous && previous.key === key
     ? previous.model
     : monaco.createModel(content, language);
 
   if (previous?.model !== model) editorModels.set(file, { key, model });
-  if (model.getValue() !== content) model.setValue(content);
+  if (model.getValue() !== content) {
+    isSyncingNoteModel = isNotes;
+    model.setValue(content);
+    isSyncingNoteModel = false;
+  }
   if (codeEditor.getModel() !== model) codeEditor.setModel(model);
   if (previous && previous.model !== model) previous.model.dispose();
 
   monaco.setTheme(EDITOR_THEMES[state.ideTheme] || EDITOR_THEMES.dark);
   codeEditor.updateOptions({ readOnly });
+  renderNotesStateBanner();
 }
 
 function renderAssignmentList() {
@@ -490,14 +613,28 @@ function bindEvents() {
     });
   });
 
+  const notesStateEl = document.getElementById("ide-notes-state");
+  if (notesStateEl) {
+    notesStateEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadUserNote();
+      }
+    });
+  }
+
   codeEditor.onDidChangeModelContent(() => {
+    if (isSyncingNoteModel) return;
     const content = codeEditor.getValue();
     if (state.ideActiveFile === "solution") {
       state.ideCode = content;
       saveCodeDraft(getCurrentUserDraftKey(), state.selectedAssignmentId, content);
     } else if (state.ideActiveFile === "notes") {
-      db.notes = content;
-      saveDB();
+      if (!userNoteState.loaded) return;
+      userNoteState.content = content;
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(() => {
+        persistUserNote(content);
+      }, 450);
     }
     saveSession();
     updateEditorStats();
@@ -554,6 +691,7 @@ async function boot() {
   initEditor();
   hydrateAll();
   bindEvents();
+  loadUserNote();
   safeCreateIcons();
 }
 

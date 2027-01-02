@@ -9,7 +9,7 @@ function cloneData(value) {
 /**
  * Hydrate normalized db.json entities into the legacy shape expected by pages
  * (embedded assignment testCases, topic/language strings, submission display
- * fields/results, and string notes for profile.js / student-code-editor.js).
+ * fields/results). Notes are loaded per user via src/lib/data/notes.js (P4.4).
  */
 export function hydrateDB(raw) {
   const data = cloneData(raw || DEFAULT_DB);
@@ -66,15 +66,6 @@ export function hydrateDB(raw) {
       results: results.map((r) => ({ ...r })),
     };
   });
-
-  if (Array.isArray(data.notes)) {
-    data.notes = data.notes
-      .map((n) => (typeof n === "string" ? n : n?.content || ""))
-      .filter(Boolean)
-      .join("\n\n");
-  } else if (typeof data.notes !== "string") {
-    data.notes = "";
-  }
 
   return data;
 }
