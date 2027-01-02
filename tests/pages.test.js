@@ -103,7 +103,6 @@ describe("Page structure & Vite assets", () => {
   it("shared styles, lib modules, components, and page scripts exist and are non-empty", () => {
     const requiredFiles = [
       "src/styles/style.css",
-      "src/lib/db.js",
       "src/lib/ui.js",
       "src/lib/auth.js",
       "src/lib/session.js",

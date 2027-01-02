@@ -3,7 +3,6 @@ import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DB_STORAGE_KEY, hydrateDB } from "../src/lib/db.js";
 
 const rawDb = JSON.parse(readFileSync(resolve("db.json"), "utf8"));
 
@@ -148,38 +147,6 @@ describe("P4.2: cấu trúc chuẩn hóa db.json", () => {
       expect(sub.status, `submission ${sub.id} status không khớp submissionResults`).toBe(
         expectedStatus,
       );
-    }
-  });
-});
-
-describe("P4.2: hydrateDB và storage key v2", () => {
-  it("đổi DB_STORAGE_KEY sang codeskill_db_v2", () => {
-    expect(DB_STORAGE_KEY).toBe("codeskill_db_v2");
-  });
-
-  it("hydrateDB ghép lại hình dạng cũ cho các trang chưa chuyển sang API", () => {
-    const hydrated = hydrateDB(rawDb);
-
-    // P4.4: notes không còn bị hydrateDB gộp thành 1 chuỗi chung; đọc riêng theo userId qua API
-    expect(Array.isArray(hydrated.notes)).toBe(true);
-
-    // assignments có đủ topic, language, testCases đã ghép từ bảng con
-    expect(hydrated.assignments.length).toBe(rawDb.assignments.length);
-    for (const a of hydrated.assignments) {
-      expect(typeof a.topic).toBe("string");
-      expect(a.topic.length).toBeGreaterThan(0);
-      expect(["python", "cpp"]).toContain(a.language);
-      expect(Array.isArray(a.testCases)).toBe(true);
-      expect(a.testCases.length).toBeGreaterThan(0);
-    }
-
-    // submissions có studentName, studentEmail, assignmentTitle, results
-    for (const s of hydrated.submissions) {
-      expect(typeof s.studentName).toBe("string");
-      expect(typeof s.studentEmail).toBe("string");
-      expect(typeof s.assignmentTitle).toBe("string");
-      expect(Array.isArray(s.results)).toBe(true);
-      expect(s.results.length).toBeGreaterThan(0);
     }
   });
 });

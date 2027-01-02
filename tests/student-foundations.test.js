@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { DEFAULT_DB, db } from "../src/lib/db.js";
+import DEFAULT_DB from "../db.json" with { type: "json" };
 import {
   ensureCoursesData,
   getCourses,
@@ -176,6 +176,6 @@ describe("Student foundation data and stores", () => {
 
     touchStreak();
     expect(getStreak()).toBe(1);
-    expect(Array.isArray(db.assignments)).toBe(true);
+    expect(Array.isArray(DEFAULT_DB.assignments)).toBe(true);
   });
 });
