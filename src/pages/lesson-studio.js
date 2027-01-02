@@ -1,20 +1,53 @@
-import { db, saveDB } from "../lib/db.js";
+import { createLesson, fetchLessons } from "../lib/data/lessons.js";
+import { resetCoursesCache } from "../lib/course-store.js";
 import { lessonCourseName } from "../lib/lessons.js";
 import { illustrationUrl, LESSON_SECTIONS, orderedLessonSections, readIllustration } from "../lib/lesson-media.js";
 import { showToast } from "../components/toast.js";
 import { escapeHtml } from "../lib/ui.js";
 
-function renderPublishedLessons() {
-  const list = document.getElementById("published-lessons");
-  list.innerHTML = db.lessons.slice().reverse().map((lesson) => `
+function renderLessonListState(list, message, withRetry = false) {
+  list.innerHTML = `<li class="d-flex flex-wrap align-items-center justify-content-between gap-3 text-sm ${withRetry ? "fg-danger" : "fg-3"}">
+    <span>${escapeHtml(message)}</span>
+    ${withRetry ? '<button type="button" data-retry-lessons class="rounded border border-subtle bg-body px-4 py-2 text-xs fw-medium fg-body cs-hover-bg-gray-100">Thử lại</button>' : ""}
+  </li>`;
+}
+
+function renderLessonsItems(list, lessons) {
+  if (!lessons.length) {
+    renderLessonListState(list, "Chưa có bài giảng.");
+    return;
+  }
+  list.innerHTML = lessons
+    .slice()
+    .reverse()
+    .map(
+      (lesson) => `
     <li class="d-flex flex-wrap align-items-center justify-content-between gap-3 rounded-7 border border-subtle cs-bg-gray-050 p-5">
       <div>
         <p class="fw-semibold fg-body">${escapeHtml(lesson.title)}</p>
-        <p class="mt-2 text-xs fg-3">${escapeHtml([lessonCourseName(lesson.course), lesson.chapter || lesson.topic].filter(Boolean).join(" · "))}</p>
+        <p class="mt-2 text-xs fg-3">${escapeHtml([lessonCourseName(lesson.course || lesson.courseId), lesson.chapter || lesson.topic].filter(Boolean).join(" · "))}</p>
       </div>
       <span class="text-xs fw-medium fg-3">${lesson.isPublic ? "Khách xem được" : "Chỉ trong lớp"}</span>
     </li>
-  `).join("") || '<li class="text-sm fg-3">Chưa có bài giảng.</li>';
+  `,
+    )
+    .join("");
+}
+
+async function loadAndRenderPublishedLessons() {
+  const list = document.getElementById("published-lessons");
+  if (!list) return;
+  renderLessonListState(list, "Đang tải danh sách bài giảng...");
+  try {
+    const lessons = await fetchLessons();
+    renderLessonsItems(list, lessons);
+  } catch (err) {
+    renderLessonListState(
+      list,
+      err?.message || "Không tải được danh sách bài giảng từ API.",
+      true,
+    );
+  }
 }
 
 export function initLessonStudio() {
@@ -133,7 +166,14 @@ export function initLessonStudio() {
     orderStatus.textContent = LESSON_SECTIONS[section] + " ở phần " + (activeOrder().indexOf(section) + 1);
   });
 
-  form.addEventListener("submit", (event) => {
+  const list = document.getElementById("published-lessons");
+  list?.addEventListener("click", (event) => {
+    if (event.target.closest("[data-retry-lessons]")) {
+      loadAndRenderPublishedLessons();
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const reject = (message) => {
       error.textContent = message;
@@ -155,24 +195,28 @@ export function initLessonStudio() {
       lab = { title: value("labTitle"), goal: value("labGoal"), steps };
     }
 
-    db.lessons.push({
-      id: "les-" + crypto.randomUUID(),
-      course: value("course"),
-      chapter,
-      title,
-      topic: value("topic"),
-      theory,
-      theme: value("theme"),
-      isPublic: field("public").checked,
-      summary: theory.length > 150 ? theory.slice(0, 147) + "…" : theory,
-      exampleCode: value("code"),
-      sectionOrder: activeOrder(),
-      illustration,
-      lab,
-    });
-    if (!saveDB()) {
-      db.lessons.pop();
-      return reject("Không lưu được bài giảng. Hãy kiểm tra dung lượng lưu trữ của trình duyệt.");
+    const prevDisabled = submit.disabled;
+    submit.disabled = true;
+    try {
+      await createLesson({
+        id: "les-" + crypto.randomUUID(),
+        course: value("course"),
+        chapter,
+        title,
+        topic: value("topic") || chapter,
+        theory,
+        theme: value("theme"),
+        isPublic: field("public").checked,
+        summary: theory.length > 150 ? theory.slice(0, 147) + "…" : theory,
+        exampleCode: value("code"),
+        sectionOrder: activeOrder(),
+        illustration,
+        lab,
+      });
+      resetCoursesCache();
+    } catch (err) {
+      submit.disabled = prevDisabled;
+      return reject(err?.message || "Không lưu được bài giảng qua API. Hãy thử lại.");
     }
     error.hidden = true;
     imageError.hidden = true;
@@ -182,11 +226,11 @@ export function initLessonStudio() {
     order = Object.keys(LESSON_SECTIONS);
     syncSections();
     renderPreview();
-    renderPublishedLessons();
+    await loadAndRenderPublishedLessons();
     showToast("Đã xuất bản bài giảng.");
   });
 
   syncSections();
   renderPreview();
-  renderPublishedLessons();
+  loadAndRenderPublishedLessons();
 }

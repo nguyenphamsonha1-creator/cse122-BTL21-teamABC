@@ -19,6 +19,7 @@ describe("P4.9: trang không đọc bảng phụ từ db.js nữa", () => {
     "student-lesson.js",
     "student-today.js",
     "student-code-explain.js",
+    "lesson-studio.js",
     "login.js",
     "notifications.js",
   ];
