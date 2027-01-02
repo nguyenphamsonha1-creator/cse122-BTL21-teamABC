@@ -4,8 +4,8 @@
 
 - **Build & Test**: Vite (`^8.4.2`), Vitest (`^5.1.2`), Playwright (`^1.66.1`, E2E headless Chromium)
 - **CI**: GitHub Actions (`.github/workflows/ci.yml` — chạy `npm ci`, `npm test`, `npm run build` trên `main` và PR vào `main`)
-- **Backend (mock)**: JSON-Server (Vite dev server proxy `/api` -> `http://localhost:3000`)
-- **Database**: `localStorage` (`codeskill_db_v1`, `codeskill_session_v1`, `codeskill_active_role`, draft theo user/bài) + `db.json`
+- **Backend (mock)**: JSON-Server (`npm run api` phục vụ `db.local.json` ở port `3000`; Vite dev server proxy `/api` -> `http://localhost:3000`)
+- **Database**: `json-server` (`db.json` -> `db.local.json`, gọi qua `src/lib/api.js` và `src/lib/data/*`). `localStorage` chỉ lưu phiên làm việc (`codeskill_session_v1`), vai trò đang chọn (`codeskill_active_role`), bản nháp code theo user/bài và trạng thái thông báo đã đọc.
 - **IDE & Code Sandbox**: Monaco Editor (`^0.58.0`), `browsercc` (`0.1.1`) + `@bjorn3/browser_wasi_shim` (`0.4.2`) / MicroPython WASI (`src/assets/micropython-wasi/`)
 - **Style**: Bootstrap CSS (`^6.0.0-alpha.2`, CDN trong `src/styles/style.css`), custom utilities, Google Fonts (`Inter`, `Fira Code`), Lucide Icons (CDN)
 - **JS**: Vanilla JS (ES Modules, `"type": "module"`)
@@ -23,22 +23,26 @@ docs/                         # Tài liệu đề xuất, danh sách màn hình,
 src/
   assets/                     # Tài nguyên tĩnh (ảnh bài giảng, micropython-wasi)
   components/                 # Component dùng chung:
-                              #   layout.js, navbar.js, toast.js, dashboard-cards.js, streak-tree.js
+                              #   async-state.js, layout.js, navbar.js, toast.js, dashboard-cards.js, streak-tree.js
   lib/                        # Tiện ích cốt lõi:
-                              #   auth.js, db.js, session.js, ui.js,
+                              #   api.js, auth.js, session.js, ui.js,
                               #   code-drafts.js, code-sandbox.js, code-sandbox.worker.js,
                               #   bracket-check.js, paste-warning.js, submission.js,
                               #   monaco.js, monaco-vite.js, check50.js,
                               #   lessons.js, lesson-media.js, course-store.js,
                               #   learning-progress.js, practice-game.js, quiz-bank.js,
                               #   student-attendance.js
+  lib/data/                   # 17 module đọc/ghi dữ liệu qua api.js (assignments, attendance,
+                              #   courses, feedbacks, languages, leaderboard, lessons, notes,
+                              #   notifications, questions, quiz, schedules, site-config,
+                              #   submissions, test-cases, topics, users)
   pages/                      # 35 file JS (33 script tương ứng 33 trang HTML + lesson-sections.js, lesson-studio.js)
   styles/
     style.css                 # Bootstrap 6 (CDN) + fonts + data-width + topbar/sidebar + helpers
 tests/
   e2e/
     navbar.test.mjs           # Playwright E2E (topbar chung, 4 cỡ data-width, mobile 375px, guard 403)
-  *.test.js                   # 14 file Vitest kiểm tra cấu trúc trang, layout, auth, IDE, sandbox, bài nộp...
+  *.test.js                   # 35 file Vitest kiểm tra cấu trúc trang, layout, API/data, auth, IDE, sandbox, bài nộp...
 *.html                        # 33 trang HTML ở thư mục gốc (đã gỡ register.html ở P2.3)
 db.json                       # Dữ liệu mẫu mặc định (starterCode không chứa đáp án)
 vite.config.js                # Cấu hình multi-page input & proxy /api -> localhost:3000
@@ -51,15 +55,17 @@ README.md                     # Hướng dẫn chạy nhanh (ghi rõ xác thực
 
 ```bash
 npm install      # Cài đặt dependencies
+npm run api      # Chạy json-server với db.local.json tại http://localhost:3000
+npm run api:reset # Khôi phục db.local.json từ db.json
 npm run dev      # Chạy Vite dev server (proxy /api -> http://localhost:3000)
-npm test         # Chạy Vitest (14 file unit/structure test trong tests/)
+npm test         # Chạy Vitest (35 file unit/structure test trong tests/)
 npm run build    # Build multi-page production ra dist/
 npm run test:e2e # Chạy Playwright E2E (cần chạy `npm run build` trước)
 npm run preview  # Xem trước bản build production
 ```
 
 - `vite.config.js` tự động gom toàn bộ file `*.html` ở thư mục gốc làm entry points cho `build.rolldownOptions.input`.
-- `npm test` chạy `vitest run` cho toàn bộ 14 file test trong `tests/` (layout, pages, auth, submission, code-drafts, code-sandbox, paste-warning, bracket-check, starter-code, student-nav, student-foundations, lesson-media...).
+- `npm test` chạy `vitest run` cho toàn bộ 35 file test trong `tests/` (layout, pages, api, data-*, db-integrity, auth, submission, code-drafts, code-sandbox, paste-warning, bracket-check, starter-code, student-nav, student-foundations, lesson-media...).
 - `npm run test:e2e` chạy `node tests/e2e/navbar.test.mjs` trên bản build `dist/` bằng Playwright Chromium.
 
 ## Pages design
@@ -99,7 +105,9 @@ Hiện có **33 trang HTML** ở thư mục gốc (đã gỡ `register.html` ở
   - `starterCode` trong `db.json` không chứa đáp án mẫu.
   - Kiểm tra cú pháp ngoặc (`src/lib/bracket-check.js`) kiểm tra thật, không báo sai.
 - **Module dùng chung (`src/lib/` & `src/components/`)**:
-  - `src/lib/db.js`: Khởi tạo dữ liệu từ `db.json`, đồng bộ với `localStorage` qua `DB_STORAGE_KEY` (`codeskill_db_v1`), export `db`, `DEFAULT_DB`, `saveDB()`.
+  - `src/lib/api.js`: Nơi duy nhất gọi `fetch()` tới `json-server`, đọc địa chỉ gốc từ `VITE_API_URL` (mặc định `/api`). Trang và component không import `api.js` trực tiếp mà gọi qua các module trong `src/lib/data/` (`src/lib/db.js` và `hydrateDB()` đã được gỡ ở P4.10).
+  - `src/lib/data/*`: 17 module thực thể đọc/ghi dữ liệu qua `api.js`, không fallback về dữ liệu cũ khi API lỗi.
+  - `src/components/async-state.js`: Khung trạng thái tải / rỗng / lỗi (kèm nút thử lại) dùng chung cho các màn hình gọi API.
   - `src/lib/auth.js`: `ACTIVE_ROLE_KEY`, `DASHBOARD_ROUTES`, `roleFromEmailDomain()`, `authenticateUser()`, `createAccountByAdmin()`, `getCurrentRole()`, `isRealLogin()`, `requireRole()`, `studentLandingRoute()`, `quickSwitchRole()`, `logout()`, `bindRoleAndLogoutEvents()`, `getRoleLabel()`.
   - `src/lib/session.js`: Lưu/đọc phiên làm việc `SESSION_STORAGE_KEY` (`codeskill_session_v1`), `loadSession()`, `saveSession()`.
   - `src/lib/ui.js`: `escapeHtml()` chống XSS, `safeCreateIcons()` và `initIconsOnReady()` cho Lucide icons.
