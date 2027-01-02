@@ -1,5 +1,6 @@
 import { initLessonStudio } from "./lesson-studio.js";
 import { initLecturerNavigation } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -94,6 +95,7 @@ function bindEvents() {
 
 function boot() {
   if (!initLecturerNavigation("teacher-problem-manage.html")) return;
+  initLayout();
   renderAssignmentsTable();
   initLessonStudio();
   bindEvents();

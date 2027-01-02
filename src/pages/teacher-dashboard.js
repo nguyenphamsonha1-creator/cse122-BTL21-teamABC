@@ -1,4 +1,5 @@
 import { initLecturerNavigation } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
@@ -60,6 +61,7 @@ function bindEvents() {
 
 function boot() {
   if (!initLecturerNavigation("teacher-dashboard.html")) return;
+  initLayout();
   hydrateTeacherDashboard();
   bindEvents();
   safeCreateIcons();

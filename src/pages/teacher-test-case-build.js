@@ -1,4 +1,5 @@
 import { initLecturerNavigation } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { db, saveDB } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -96,6 +97,7 @@ function bindEvents() {
 
 function boot() {
   if (!initLecturerNavigation("teacher-test-case-build.html")) return;
+  initLayout();
   const session = loadSession();
   if (session.selectedAssignmentId) {
     selectedAssignmentId = session.selectedAssignmentId;

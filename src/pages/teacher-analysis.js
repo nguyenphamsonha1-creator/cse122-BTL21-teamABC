@@ -1,4 +1,5 @@
 import { initLecturerNavigation } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 
@@ -56,6 +57,7 @@ function hydrateAnalytics() {
 
 function boot() {
   if (!initLecturerNavigation("teacher-analysis.html")) return;
+  initLayout();
   hydrateAnalytics();
   safeCreateIcons();
 }
