@@ -1,5 +1,6 @@
 import { db } from "../lib/db.js";
-import { resolveActiveUser, getSubmissionsForUser } from "../lib/submission.js";
+import { resolveActiveUser } from "../lib/submission.js";
+import { fetchSubmissionsByStudent } from "../lib/data/submissions.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
@@ -14,6 +15,26 @@ import {
 } from "../components/async-state.js";
 
 let selectedSubmissionId = null;
+
+const submissionsState = { status: "loading", list: [], errorMessage: "" };
+
+async function loadSubmissionsForUser() {
+  submissionsState.status = "loading";
+  submissionsState.errorMessage = "";
+  try {
+    const user = resolveActiveUser(db.users, loadSession(), "student");
+    const list = await fetchSubmissionsByStudent(String(user?.id || ""));
+    list.sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
+    submissionsState.list = list;
+    submissionsState.status = "ready";
+  } catch (error) {
+    submissionsState.list = [];
+    submissionsState.status = "error";
+    submissionsState.errorMessage = formatApiError(error);
+  }
+  renderSubmissions();
+  safeCreateIcons();
+}
 
 function parseScore(status) {
   const match = String(status || "").match(/\((\d+)\s*\/\s*(\d+)\)/);
@@ -143,13 +164,27 @@ function renderSubmissions() {
   const count = document.getElementById("submission-count");
   if (!list || !detail) return;
 
-  const session = loadSession();
-  const user = resolveActiveUser(db.users, session, "student");
-  const submissions = getSubmissionsForUser(
-    Array.isArray(db.submissions) ? db.submissions : [],
-    user
-  );
+  const submissions = submissionsState.list;
   if (count) count.textContent = `${submissions.length} lần nộp`;
+  if (submissionsState.status === "loading") {
+    list.innerHTML = `<div class="p-4">${renderLoadingState({
+      message: "Đang tải lịch sử nộp bài...",
+      compact: true,
+    })}</div>`;
+    detail.innerHTML = "";
+    return;
+  }
+  if (submissionsState.status === "error") {
+    if (count) count.textContent = "—";
+    list.innerHTML = `<div class="p-4">${renderErrorState({
+      title: "Không thể tải lịch sử nộp bài",
+      message: submissionsState.errorMessage,
+      retryAttr: "data-submissions-retry",
+      compact: true,
+    })}</div>`;
+    detail.innerHTML = "";
+    return;
+  }
   if (!submissions.length) {
     list.innerHTML = '<p class="text-sm fg-4">Chưa có bài nộp nào.</p>';
     detail.innerHTML = "";
@@ -203,6 +238,10 @@ function bindEvents() {
   const history = document.getElementById("submission-history");
   if (history) {
     history.addEventListener("click", (e) => {
+      if (e.target.closest("[data-submissions-retry]")) {
+        loadSubmissionsForUser();
+        return;
+      }
       const btn = e.target.closest("[data-submission-id]");
       if (!btn) return;
       selectedSubmissionId = btn.dataset.submissionId;
@@ -216,7 +255,7 @@ function boot() {
   renderNavbar("student");
   initLayout();
   hydrateTestResult();
-  renderSubmissions();
+  loadSubmissionsForUser();
   bindEvents();
   safeCreateIcons();
 }
