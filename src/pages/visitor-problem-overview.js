@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -8,6 +7,7 @@ import { initLayout } from "../components/layout.js";
 import { saveSession } from "../lib/session.js";
 import { fetchTopics } from "../lib/data/topics.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
+import { fetchPublicLessons } from "../lib/data/lessons.js";
 import {
   formatApiError,
   renderEmptyState,
@@ -16,6 +16,7 @@ import {
 } from "../components/async-state.js";
 
 let loadedAssignments = [];
+let loadedPublicLessons = [];
 
 function openLesson(id) {
   saveSession({ selectedLessonId: id, activeDebugStep: 0 });
@@ -90,12 +91,10 @@ function renderOverviewStats() {
   const topicCount = new Set(
     loadedAssignments.map((a) => a.topic).filter(Boolean),
   ).size;
-  const feedbackCount = Array.isArray(db.feedbacks) ? db.feedbacks.length : 0;
   const stats = [
     { value: pythonCount, label: "Bài Python công khai" },
-    { value: db.lessons.length, label: "Bài giảng" },
+    { value: loadedPublicLessons.length, label: "Bài giảng" },
     { value: topicCount, label: "Chủ đề nền tảng" },
-    { value: feedbackCount, label: "Góp ý chủ đề" },
   ];
   statsEl.innerHTML = stats
     .map(
@@ -159,36 +158,73 @@ async function renderTopicCatalog() {
   }
 }
 
-function hydrateVisitorOverview() {
-  const visibleLessons = db.lessons.filter((l) => l.isPublic);
+async function hydrateVisitorOverview() {
+  const { fetchSiteConfig } = await import("../lib/data/site-config.js");
+  const { fetchSchedules } = await import("../lib/data/schedules.js");
 
   const announcement = document.getElementById("site-announcement");
-  if (announcement && db.siteConfig?.announcement) {
-    announcement.textContent = db.siteConfig.announcement;
-  }
-
   const heroTitle = document.getElementById("hero-title");
-  if (heroTitle && db.siteConfig?.heroTitle) {
-    heroTitle.textContent = db.siteConfig.heroTitle;
-  }
-
   const heroSubtitle = document.getElementById("hero-subtitle");
-  if (heroSubtitle && db.siteConfig?.heroSubtitle) {
-    heroSubtitle.textContent = db.siteConfig.heroSubtitle;
-  }
-
   const lessonsCount = document.getElementById("lessons-count");
-  if (lessonsCount) lessonsCount.textContent = String(visibleLessons.length);
-
   const lessonsGrid = document.getElementById("lessons-grid");
-  if (lessonsGrid) {
-    lessonsGrid.innerHTML = visibleLessons.map(renderLessonCard).join("");
-  }
-
   const schedulesList = document.getElementById("schedules-list");
-  if (schedulesList && Array.isArray(db.schedules)) {
-    schedulesList.innerHTML = db.schedules.map(renderScheduleItem).join("");
+
+  // siteConfig (hero + announcement) — lỗi thì giữ nguyên nội dung tĩnh.
+  fetchSiteConfig()
+    .then((config) => {
+      if (config?.heroTitle && heroTitle) heroTitle.textContent = config.heroTitle;
+      if (config?.heroSubtitle && heroSubtitle) heroSubtitle.textContent = config.heroSubtitle;
+      if (config?.announcement && announcement) announcement.textContent = config.announcement;
+    })
+    .catch(() => {});
+
+  if (lessonsGrid) {
+    lessonsGrid.innerHTML = renderLoadingState({ message: "Đang tải bài giảng công khai...", compact: true });
   }
+  fetchPublicLessons()
+    .then((lessons) => {
+      loadedPublicLessons = lessons;
+      if (lessonsCount) lessonsCount.textContent = String(lessons.length);
+      if (lessonsGrid) {
+        lessonsGrid.innerHTML = lessons.length
+          ? lessons.map(renderLessonCard).join("")
+          : renderEmptyState({ title: "Chưa có bài giảng công khai", compact: true });
+      }
+    })
+    .catch((error) => {
+      loadedPublicLessons = [];
+      if (lessonsCount) lessonsCount.textContent = "—";
+      if (lessonsGrid) {
+        lessonsGrid.innerHTML = renderErrorState({
+          title: "Không thể tải bài giảng",
+          message: formatApiError(error),
+          retryAttr: "data-lessons-retry",
+          compact: true,
+        });
+      }
+    });
+
+  if (schedulesList) {
+    schedulesList.innerHTML = renderLoadingState({ message: "Đang tải lịch học...", compact: true });
+  }
+  fetchSchedules()
+    .then((schedules) => {
+      if (schedulesList) {
+        schedulesList.innerHTML = schedules.length
+          ? schedules.map(renderScheduleItem).join("")
+          : renderEmptyState({ title: "Chưa có lịch học", compact: true });
+      }
+    })
+    .catch((error) => {
+      if (schedulesList) {
+        schedulesList.innerHTML = renderErrorState({
+          title: "Không thể tải lịch học",
+          message: formatApiError(error),
+          retryAttr: "data-schedules-retry",
+          compact: true,
+        });
+      }
+    });
 }
 
 function bindEvents() {
@@ -205,14 +241,6 @@ function bindEvents() {
   if (ideBtn) {
     ideBtn.addEventListener("click", () => {
       window.location.href = "visitor-problem-statements.html";
-    });
-  }
-
-  const lessonsGrid = document.getElementById("lessons-grid");
-  if (lessonsGrid) {
-    lessonsGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-lesson-id]");
-      if (btn) openLesson(btn.dataset.lessonId);
     });
   }
 

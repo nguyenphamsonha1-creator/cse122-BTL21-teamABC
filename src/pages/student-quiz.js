@@ -4,7 +4,11 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { loadSession, saveSession } from "../lib/session.js";
-import { getCourse, getSelectedCourse } from "../lib/course-store.js";
+import {
+  ensureCoursesData,
+  getCourse,
+  getSelectedCourse,
+} from "../lib/course-store.js";
 import {
   renderLoadingState,
   renderEmptyState,
@@ -295,6 +299,12 @@ async function loadQuizData() {
   }
   render();
   safeCreateIcons();
+  try {
+    // Khóa học dùng để lọc/nhãn thẻ cần có trong cache (P4.9).
+    await ensureCoursesData();
+  } catch {
+    // Không bắt buộc: trang vẫn hiện được danh sách chương theo dữ liệu trắc nghiệm.
+  }
 }
 
 function bindEvents() {

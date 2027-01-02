@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { saveSession } from "../lib/session.js";
@@ -10,6 +9,7 @@ import {
   studentLandingRoute,
 } from "../lib/auth.js";
 import { loginWithEmailPassword } from "../lib/data/users.js";
+import { fetchSiteConfig } from "../lib/data/site-config.js";
 
 function showInputError(inputId, errorId, message) {
   const input = document.getElementById(inputId);
@@ -123,18 +123,18 @@ function loginAsGuest() {
 }
 
 /**
- * Sync hero copy from siteConfig.
+ * Sync hero copy from the siteConfig API (P4.9). Lỗi thì giữ nguyên nội dung
+ * tĩnh trong HTML, không quay về dữ liệu localStorage cũ.
  */
 function hydratePortal() {
   const heroTitle = document.getElementById("hero-title");
-  if (heroTitle && db.siteConfig?.heroTitle) {
-    heroTitle.textContent = db.siteConfig.heroTitle;
-  }
-
   const heroSubtitle = document.getElementById("hero-subtitle");
-  if (heroSubtitle && db.siteConfig?.heroSubtitle) {
-    heroSubtitle.textContent = db.siteConfig.heroSubtitle;
-  }
+  fetchSiteConfig()
+    .then((config) => {
+      if (config?.heroTitle && heroTitle) heroTitle.textContent = config.heroTitle;
+      if (config?.heroSubtitle && heroSubtitle) heroSubtitle.textContent = config.heroSubtitle;
+    })
+    .catch(() => {});
 }
 
 /**

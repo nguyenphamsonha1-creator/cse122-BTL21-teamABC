@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { DEFAULT_DB, db } from "../src/lib/db.js";
 import {
+  ensureCoursesData,
   getCourses,
   getCourse,
   lessonsForCourse,
@@ -13,6 +14,13 @@ import {
   filterQuestionsForChapter,
   gradeQuiz,
 } from "../src/lib/quiz-bank.js";
+
+function jsonResponse(data) {
+  return new Response(JSON.stringify(data), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
+}
 import {
   buildGameQuestions,
   xpForRound,
@@ -63,7 +71,15 @@ describe("Student foundation data and stores", () => {
     expect(DEFAULT_DB.notifications.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("course store groups lessons and assignments by course", () => {
+  it("course store groups lessons and assignments by course", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+      const text = String(url);
+      if (text.includes("/courses")) return jsonResponse(DEFAULT_DB.courses);
+      if (text.includes("/lessons")) return jsonResponse(DEFAULT_DB.lessons);
+      if (text.includes("/assignments")) return jsonResponse(DEFAULT_DB.assignments);
+      return jsonResponse([]);
+    });
+    await ensureCoursesData();
     expect(getCourses().length).toBeGreaterThanOrEqual(4);
     expect(getCourse("py-basic")?.title).toBe("Python cơ bản");
     expect(lessonsForCourse("py-basic").length).toBeGreaterThanOrEqual(2);

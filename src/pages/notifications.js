@@ -1,7 +1,5 @@
-import { db, DEFAULT_DB } from "../lib/db.js";
 import {
   getSubmissionsForUser,
-  resolveActiveUser,
 } from "../lib/submission.js";
 import {
   formatApiError,
@@ -9,6 +7,9 @@ import {
   renderLoadingState,
 } from "../components/async-state.js";
 import { fetchSubmissions } from "../lib/data/submissions.js";
+import { fetchNotifications } from "../lib/data/notifications.js";
+import { fetchSiteConfig } from "../lib/data/site-config.js";
+import { fetchUsers } from "../lib/data/users.js";
 import { loadSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
@@ -20,26 +21,60 @@ const READ_KEY = "codeskill_read_notifications_v1";
 
 const storage = () => (typeof localStorage !== "undefined" ? localStorage : null);
 
+/** Danh sách người dùng lấy từ API (/users) — dùng lọc thông báo theo lớp. */
+let apiUsers = [];
+let activeStudent = {};
+
+let notificationsState = { status: "loading", list: [], errorMessage: "" };
+
 function currentStudent() {
-  return (
-    resolveActiveUser(db.users, loadSession(), "student") ||
-    db.users.find((user) => user.role === "student") ||
-    db.users[0] ||
-    {}
-  );
+  return activeStudent;
 }
 
-function getNotifications() {
-  if (Array.isArray(db.notifications) && db.notifications.length) {
-    return db.notifications;
+function resolveActiveStudent() {
+  const session = loadSession();
+  if (session?.currentUser && typeof session.currentUser === "object") {
+    const matched = apiUsers.find(
+      (u) =>
+        (session.currentUser.id && u.id === session.currentUser.id) ||
+        (session.currentUser.email && u.email === session.currentUser.email),
+    );
+    return matched || session.currentUser;
   }
-  return Array.isArray(DEFAULT_DB.notifications) ? DEFAULT_DB.notifications : [];
+  if (session?.activeUserId) {
+    const byId = apiUsers.find((u) => u.id === session.activeUserId);
+    if (byId) return byId;
+  }
+  if (session?.activeUserEmail) {
+    const byEmail = apiUsers.find((u) => u.email === session.activeUserEmail);
+    if (byEmail) return byEmail;
+  }
+  return apiUsers.find((user) => user.role === "student") || apiUsers[0] || {};
+}
+
+async function loadNotificationsData() {
+  notificationsState = { status: "loading", list: [], errorMessage: "" };
+  try {
+    const [notifications, users] = await Promise.all([
+      fetchNotifications(),
+      fetchUsers().catch(() => []),
+    ]);
+    apiUsers = Array.isArray(users) ? users : [];
+    activeStudent = resolveActiveStudent();
+    notificationsState = { status: "ready", list: notifications, errorMessage: "" };
+  } catch (error) {
+    notificationsState = {
+      status: "error",
+      list: [],
+      errorMessage: formatApiError(error),
+    };
+  }
 }
 
 function getVisibleNotifications() {
-  const student = currentStudent();
+  const student = resolveActiveStudent();
   const majorClass = student.majorClass || "";
-  return getNotifications()
+  return notificationsState.list
     .filter(
       (item) =>
         !item.audience ||
@@ -79,6 +114,18 @@ function formatTime(value) {
 }
 
 function renderStudentNotifications(root) {
+  if (notificationsState.status === "loading") {
+    root.innerHTML = renderLoadingState({ message: "Đang tải thông báo..." });
+    return;
+  }
+  if (notificationsState.status === "error") {
+    root.innerHTML = renderErrorState({
+      title: "Không thể tải thông báo",
+      message: notificationsState.errorMessage,
+      retryAttr: "data-notifications-retry",
+    });
+    return;
+  }
   const items = getVisibleNotifications();
   const readIds = getReadIds();
   const unread = items.filter((item) => !readIds.includes(item.id)).length;
@@ -150,8 +197,10 @@ async function loadStaffSubmissions() {
   }
 }
 
+let siteAnnouncement = "";
+
 function renderStaffNotifications(root) {
-  const announcement = db.siteConfig?.announcement || "Chưa có thông báo toàn trường.";
+  const announcement = siteAnnouncement || "Chưa có thông báo toàn trường.";
   const submissions = ownSubmissions().slice(0, 5);
 
   root.innerHTML = `
@@ -202,23 +251,29 @@ function render(role) {
 
 function bindEvents(role) {
   const root = document.getElementById("page-root");
-  if (root && role === "student") {
+  if (root) {
     root.addEventListener("click", (event) => {
-      const markBtn = event.target.closest("[data-read-notification]");
-      if (markBtn) {
-        const ids = getReadIds();
-        const id = markBtn.dataset.readNotification;
-        if (!ids.includes(id)) ids.push(id);
-        setReadIds(ids);
-        render(role);
-        safeCreateIcons();
+      if (event.target.closest("[data-notifications-retry]")) {
+        loadNotificationsData().then(() => render(role));
         return;
       }
-      if (event.target.closest("#btn-read-all")) {
-        setReadIds(getVisibleNotifications().map((item) => item.id));
-        showToast("Đã đánh dấu tất cả thông báo là đã đọc.");
-        render(role);
-        safeCreateIcons();
+      if (role === "student") {
+        const markBtn = event.target.closest("[data-read-notification]");
+        if (markBtn) {
+          const ids = getReadIds();
+          const id = markBtn.dataset.readNotification;
+          if (!ids.includes(id)) ids.push(id);
+          setReadIds(ids);
+          render(role);
+          safeCreateIcons();
+          return;
+        }
+        if (event.target.closest("#btn-read-all")) {
+          setReadIds(getVisibleNotifications().map((item) => item.id));
+          showToast("Đã đánh dấu tất cả thông báo là đã đọc.");
+          render(role);
+          safeCreateIcons();
+        }
       }
     });
   }
@@ -233,6 +288,19 @@ function boot() {
   render(role);
   bindEvents(role);
   safeCreateIcons();
+  // Thông báo + thông báo toàn trường lấy từ API (P4.9), hiển thị sau khi tải.
+  loadNotificationsData().then(() => {
+    render(role);
+    safeCreateIcons();
+  });
+  fetchSiteConfig()
+    .then((config) => {
+      if (config?.announcement) {
+        siteAnnouncement = config.announcement;
+        render(role);
+      }
+    })
+    .catch(() => {});
 }
 
 if (document.readyState === "loading") {

@@ -1,10 +1,13 @@
 {
-  "siteConfig": {
-    "heroTitle": "Làm chủ Tư duy Lập trình ngay trên Trình duyệt",
-    "heroSubtitle": "Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.",
-    "announcement": "📢 Tuần 6: Mở bài tập thực hành Vòng lặp & Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.",
-    "primaryColor": "#2563eb"
-  },
+  "siteConfig": [
+    {
+      "id": "site-main",
+      "heroTitle": "Làm chủ Tư duy Lập trình ngay trên Trình duyệt",
+      "heroSubtitle": "Nền tảng LMS chuyên biệt cho sinh viên và giảng viên Khoa Công nghệ Thông tin: Bài giảng tương tác, IDE chuẩn VS Code và Chấm bài tự động.",
+      "announcement": "📢 Tuần 6: Mở bài tập thực hành Vòng lặp & Mảng 1 chiều. Hạn nộp: 23:59 Chủ Nhật.",
+      "primaryColor": "#2563eb"
+    }
+  ],
   "languages": [
     {
       "id": "python",

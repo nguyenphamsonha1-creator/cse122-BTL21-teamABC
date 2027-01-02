@@ -81,7 +81,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P4.5 `topics`, `languages` (bảng tham chiếu)
 - [x] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
 - [ ] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
-- [ ] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
+- [x] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
 - [ ] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo... (chia 2–3 PR)
 - [ ] P4.10 Xóa `hydrateDB()` và `db.js` (chỉ làm khi không còn ai import)
 

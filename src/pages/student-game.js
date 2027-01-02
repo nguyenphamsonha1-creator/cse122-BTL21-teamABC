@@ -1,10 +1,13 @@
-import { db } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
-import { getSelectedCourse } from "../lib/course-store.js";
+import {
+  ensureCoursesData,
+  getSelectedCourse,
+  resolveActiveStudentFromApi,
+} from "../lib/course-store.js";
 import {
   renderLoadingState,
   renderEmptyState,
@@ -39,8 +42,18 @@ const state = {
   xpEarned: 0,
 };
 
+let activeStudent = {};
+
 function currentStudent() {
-  return db.users.find((user) => user.role === "student") || db.users[0] || {};
+  return activeStudent;
+}
+
+async function loadActiveStudent() {
+  try {
+    activeStudent = await resolveActiveStudentFromApi();
+  } catch {
+    activeStudent = {};
+  }
 }
 
 function leaderboardHtml() {
@@ -279,6 +292,13 @@ async function boot() {
   renderNavbar("student", "student-game.html");
   initLayout();
   bindEvents();
+  await loadActiveStudent();
+  try {
+    // Khóa học đã chọn dùng để lọc câu hỏi theo lớp (P4.9 — qua API).
+    await ensureCoursesData();
+  } catch {
+    // Không bắt buộc: trang vẫn chơi được với tất cả câu hỏi.
+  }
   await loadGameQuestions();
 }
 

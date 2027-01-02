@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
 import {
   getSubmissionsForUser,
@@ -13,11 +12,15 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderStreakTree, shakeTree } from "../components/streak-tree.js";
 import {
+  ensureAssignmentsData,
+  ensureCoursesData,
+  getLessons,
   getCourses,
   getSelectedCourse,
   selectCourse,
   assignmentsForCourse,
   lessonsForCourse,
+  resolveActiveStudentFromApi,
 } from "../lib/course-store.js";
 import {
   renderLoadingState,
@@ -53,8 +56,18 @@ const submissionsState = {
   errorMessage: "",
 };
 
+let activeStudent = {};
+
 function currentStudent() {
-  return resolveActiveUser(db.users, loadSession(), "student") || {};
+  return activeStudent;
+}
+
+async function loadActiveStudent() {
+  try {
+    activeStudent = await resolveActiveStudentFromApi();
+  } catch {
+    activeStudent = {};
+  }
 }
 
 function todayLabel() {
@@ -82,7 +95,7 @@ function pendingAssignments(student, course) {
 }
 
 function pendingLessons(course) {
-  const list = course ? lessonsForCourse(course.id) : db.lessons;
+  const list = course ? lessonsForCourse(course.id) : getLessons();
   return list.filter((lesson) => !isLessonRead(lesson.id));
 }
 
@@ -391,6 +404,15 @@ async function boot() {
   render();
   bindEvents();
   safeCreateIcons();
+  await loadActiveStudent();
+  render();
+  // Khóa học/bài giảng tải từ API (P4.9); loadAssignments dùng cache này.
+  try {
+    await ensureAssignmentsData();
+    await ensureCoursesData();
+  } catch {
+    // Trang hiển thị trạng thái lỗi riêng cho từng khối dữ liệu.
+  }
   loadAssignments();
   loadQuizChapters();
   loadSubmissions();
