@@ -20,6 +20,10 @@ import {
   resolveActiveUser,
 } from "../lib/submission.js";
 import {
+  createSubmission,
+  fetchSubmissionsByStudent,
+} from "../lib/data/submissions.js";
+import {
   applyPasteWarning,
   dismissPasteBanner,
   shouldShowPasteBanner,
@@ -403,15 +407,6 @@ function renderEditorArea() {
 }
 
 function hydrateAll() {
-  const submissionCount = document.getElementById("ide-submission-count");
-  if (submissionCount) {
-    const own = getSubmissionsForUser(
-      Array.isArray(db.submissions) ? db.submissions : [],
-      resolveActiveUser(db.users, loadSession(), "student") || {},
-    );
-    const count = own.length;
-    submissionCount.textContent = `Đã nộp ${count} bài`;
-  }
   const searchInput = document.getElementById("ide-search");
   if (searchInput) searchInput.value = state.searchQuery || "";
 
@@ -493,7 +488,7 @@ function formatRunResult(result) {
   return output.join("\n") || "(Không có output)";
 }
 
-function recordTestSubmission(ass, results, passed, total) {
+async function recordTestSubmission(ass, results, passed, total) {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role === "guest") return;
 
@@ -508,8 +503,35 @@ function recordTestSubmission(ass, results, passed, total) {
     session: loadSession(),
     role,
   });
-  db.submissions.unshift(submission);
-  saveDB();
+  try {
+    const created = await createSubmission(submission);
+    if (created && created.id) submission.id = created.id;
+    return true;
+  } catch (error) {
+    showToast(`Không lưu được bài nộp: ${formatApiError(error)}`);
+    return false;
+  }
+}
+
+/**
+ * Hiển thị số bài nộp của user hiện tại, lấy từ API (/submissions),
+ * không đọc db.submissions trong localStorage (P4.8).
+ */
+async function refreshSubmissionCount() {
+  const submissionCount = document.getElementById("ide-submission-count");
+  if (!submissionCount) return;
+  const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
+  if (role === "guest") {
+    submissionCount.textContent = "Đã nộp 0 bài";
+    return;
+  }
+  const user = resolveActiveUser(db.users, loadSession(), "student") || {};
+  try {
+    const own = await fetchSubmissionsByStudent(String(user.id || ""));
+    submissionCount.textContent = `Đã nộp ${getSubmissionsForUser(own, user).length} bài`;
+  } catch {
+    submissionCount.textContent = "Đã nộp — (không tải được)";
+  }
 }
 
 async function executeCode(withTests, submit = false) {
@@ -570,7 +592,13 @@ async function executeCode(withTests, submit = false) {
       state.ideTestOutput = summary;
       state.ideTestAssignmentId = assignment.id;
       if (submit) {
-        recordTestSubmission(assignment, state.ideTestResults, passed, testCases.length);
+        const saved = await recordTestSubmission(
+          assignment,
+          state.ideTestResults,
+          passed,
+          testCases.length,
+        );
+        if (!saved) return;
         if (passed === testCases.length) addXp(10);
         touchStreak();
         saveSession();
@@ -742,6 +770,7 @@ async function boot() {
   editorStatus.hidden = true;
   initEditor();
   hydrateAll();
+  refreshSubmissionCount();
   bindEvents();
   loadUserNote();
   safeCreateIcons();

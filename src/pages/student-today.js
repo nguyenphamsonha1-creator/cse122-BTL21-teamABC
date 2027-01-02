@@ -4,6 +4,7 @@ import {
   getSubmissionsForUser,
   resolveActiveUser,
 } from "../lib/submission.js";
+import { fetchSubmissionsByStudent } from "../lib/data/submissions.js";
 import { loadSession, saveSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
@@ -46,6 +47,12 @@ const assignmentsState = {
   errorMessage: "",
 };
 
+const submissionsState = {
+  status: "loading",
+  list: [],
+  errorMessage: "",
+};
+
 function currentStudent() {
   return resolveActiveUser(db.users, loadSession(), "student") || {};
 }
@@ -61,10 +68,7 @@ function todayLabel() {
 
 function hasSubmitted(studentName, assignmentTitle) {
   const student = currentStudent();
-  return getSubmissionsForUser(
-    Array.isArray(db.submissions) ? db.submissions : [],
-    student,
-  ).some(
+  return getSubmissionsForUser(submissionsState.list, student).some(
     (item) =>
       item.studentName === studentName && item.assignmentTitle === assignmentTitle,
   );
@@ -303,6 +307,22 @@ async function loadQuizChapters() {
   safeCreateIcons();
 }
 
+async function loadSubmissions() {
+  submissionsState.status = "loading";
+  submissionsState.errorMessage = "";
+  try {
+    const user = currentStudent();
+    submissionsState.list = await fetchSubmissionsByStudent(String(user.id || ""));
+    submissionsState.status = "ready";
+  } catch (error) {
+    submissionsState.list = [];
+    submissionsState.status = "error";
+    submissionsState.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
@@ -310,6 +330,8 @@ function bindEvents() {
     if (event.target.closest("[data-async-retry]")) {
       if (assignmentsState.status === "error") {
         loadAssignments();
+      } else if (submissionsState.status === "error") {
+        loadSubmissions();
       } else {
         loadQuizChapters();
       }
@@ -371,6 +393,7 @@ async function boot() {
   safeCreateIcons();
   loadAssignments();
   loadQuizChapters();
+  loadSubmissions();
 }
 
 if (document.readyState === "loading") {

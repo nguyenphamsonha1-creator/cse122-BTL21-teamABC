@@ -4,6 +4,9 @@ import {
   getSubmissionsForUser,
   resolveActiveUser,
 } from "../lib/submission.js";
+import {
+  fetchSubmissionsByStudent,
+} from "../lib/data/submissions.js";
 import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
@@ -127,14 +130,34 @@ function currentStudent() {
 }
 
 /**
+ * Trạng thái bài nộp tải từ API (/submissions) — không đọc db.submissions
+ * trong localStorage (P4.8).
+ */
+let submissionsState = { status: "loading", list: [], errorMessage: "" };
+
+async function loadSubmissionsForStudent() {
+  submissionsState = { status: "loading", list: [], errorMessage: "" };
+  try {
+    const user = currentStudent();
+    const list = await fetchSubmissionsByStudent(String(user.id || ""));
+    submissionsState = { status: "ready", list, errorMessage: "" };
+  } catch (error) {
+    submissionsState = {
+      status: "error",
+      list: [],
+      errorMessage: formatApiError(error),
+    };
+  }
+  renderProblems();
+  safeCreateIcons();
+}
+
+/**
  * Bài nộp chỉ thuộc về user hiện hành, không tính bài của sinh viên khác.
  * @returns {Array<Record<string, any>>}
  */
 function ownSubmissions() {
-  return getSubmissionsForUser(
-    Array.isArray(db.submissions) ? db.submissions : [],
-    currentStudent(),
-  );
+  return getSubmissionsForUser(submissionsState.list, currentStudent());
 }
 
 function submissionFor(student, assignment) {
@@ -146,6 +169,26 @@ function submissionFor(student, assignment) {
 function renderProblems() {
   const grid = document.getElementById("problem-list-grid");
   if (!grid) return;
+
+  if (submissionsState.status === "error") {
+    const banner = document.getElementById("submissions-banner");
+    if (banner) {
+      banner.innerHTML = `<div class="p-4">${renderErrorState({
+        title: "Không thể tải danh sách bài nộp",
+        message: submissionsState.errorMessage,
+        retryAttr: "data-submissions-retry",
+        compact: true,
+      })}</div>`;
+    }
+  } else if (submissionsState.status === "loading") {
+    const banner = document.getElementById("submissions-banner");
+    if (banner) {
+      banner.innerHTML = `<p class="text-sm fg-4">Đang tải thông tin bài nộp...</p>`;
+    }
+  } else {
+    const banner = document.getElementById("submissions-banner");
+    if (banner) banner.innerHTML = "";
+  }
 
   const q = state.searchQuery.trim().toLowerCase();
   const langFilter = languageKey(state.languageFilter);
@@ -315,6 +358,15 @@ function bindEvents() {
       if (btn) openAssignmentInIDE(btn.dataset.assignmentId);
     });
   }
+
+  const banner = document.getElementById("submissions-banner");
+  if (banner) {
+    banner.addEventListener("click", (e) => {
+      if (e.target.closest("[data-submissions-retry]")) {
+        loadSubmissionsForStudent();
+      }
+    });
+  }
 }
 
 function boot() {
@@ -324,6 +376,7 @@ function boot() {
   restoreSession();
   bindEvents();
   loadAssignments();
+  loadSubmissionsForStudent();
   safeCreateIcons();
 }
 
