@@ -1,5 +1,7 @@
-import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
+import { fetchLessons } from "../lib/data/lessons.js";
+import { fetchSchedules } from "../lib/data/schedules.js";
+import { fetchSiteConfig } from "../lib/data/site-config.js";
 import { findUserById } from "../lib/data/users.js";
 import { showToast } from "../components/toast.js";
 import {
@@ -98,39 +100,71 @@ async function loadWelcomeBadge() {
 }
 
 function hydrateAdminDashboard() {
-  const announcement = document.getElementById("site-announcement");
-  if (announcement && db.siteConfig?.announcement) {
-    announcement.textContent = db.siteConfig.announcement;
-  }
-
   loadWelcomeBadge();
 
+  const announcement = document.getElementById("site-announcement");
   const heroTitle = document.getElementById("hero-title");
-  if (heroTitle && db.siteConfig?.heroTitle) {
-    heroTitle.textContent = db.siteConfig.heroTitle;
-  }
-
   const heroSubtitle = document.getElementById("hero-subtitle");
-  if (heroSubtitle && db.siteConfig?.heroSubtitle) {
-    heroSubtitle.textContent = db.siteConfig.heroSubtitle;
-  }
-
   const lessonsCount = document.getElementById("lessons-count");
-  if (lessonsCount) {
-    lessonsCount.textContent = String(db.lessons.length);
-  }
-
   const lessonsGrid = document.getElementById("lessons-grid");
-  if (lessonsGrid) {
-    lessonsGrid.innerHTML = db.lessons.map(renderLessonCard).join("");
-  }
+  const schedulesList = document.getElementById("schedules-list");
+
+  // siteConfig (hero + announcement) — lỗi thì giữ nguyên nội dung tĩnh.
+  fetchSiteConfig()
+    .then((config) => {
+      if (config?.heroTitle && heroTitle) heroTitle.textContent = config.heroTitle;
+      if (config?.heroSubtitle && heroSubtitle) heroSubtitle.textContent = config.heroSubtitle;
+      if (config?.announcement && announcement) announcement.textContent = config.announcement;
+    })
+    .catch(() => {});
 
   loadAssignmentsSection();
 
-  const schedulesList = document.getElementById("schedules-list");
-  if (schedulesList && Array.isArray(db.schedules)) {
-    schedulesList.innerHTML = db.schedules.map(renderScheduleItem).join("");
+  if (lessonsGrid) {
+    lessonsGrid.innerHTML = renderLoadingState({ message: "Đang tải bài giảng...", compact: true });
   }
+  fetchLessons()
+    .then((lessons) => {
+      if (lessonsCount) lessonsCount.textContent = String(lessons.length);
+      if (lessonsGrid) {
+        lessonsGrid.innerHTML = lessons.length
+          ? lessons.map(renderLessonCard).join("")
+          : renderEmptyState({ title: "Chưa có bài giảng nào", compact: true });
+      }
+    })
+    .catch((error) => {
+      if (lessonsCount) lessonsCount.textContent = "—";
+      if (lessonsGrid) {
+        lessonsGrid.innerHTML = renderErrorState({
+          title: "Không thể tải bài giảng",
+          message: formatApiError(error),
+          retryAttr: "data-lessons-retry",
+          compact: true,
+        });
+      }
+    });
+
+  if (schedulesList) {
+    schedulesList.innerHTML = renderLoadingState({ message: "Đang tải lịch học...", compact: true });
+  }
+  fetchSchedules()
+    .then((schedules) => {
+      if (schedulesList) {
+        schedulesList.innerHTML = schedules.length
+          ? schedules.map(renderScheduleItem).join("")
+          : renderEmptyState({ title: "Chưa có lịch học", compact: true });
+      }
+    })
+    .catch((error) => {
+      if (schedulesList) {
+        schedulesList.innerHTML = renderErrorState({
+          title: "Không thể tải lịch học",
+          message: formatApiError(error),
+          retryAttr: "data-schedules-retry",
+          compact: true,
+        });
+      }
+    });
 }
 
 function bindEvents() {
@@ -153,8 +187,21 @@ function bindEvents() {
   const lessonsGrid = document.getElementById("lessons-grid");
   if (lessonsGrid) {
     lessonsGrid.addEventListener("click", (e) => {
+      if (e.target.closest("[data-lessons-retry]")) {
+        hydrateAdminDashboard();
+        return;
+      }
       const btn = e.target.closest("[data-lesson-id]");
       if (btn) openLesson(btn.dataset.lessonId);
+    });
+  }
+
+  const schedulesList = document.getElementById("schedules-list");
+  if (schedulesList) {
+    schedulesList.addEventListener("click", (e) => {
+      if (e.target.closest("[data-schedules-retry]")) {
+        hydrateAdminDashboard();
+      }
     });
   }
 
