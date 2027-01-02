@@ -66,17 +66,17 @@ function userOfRole(role) {
 
 /**
  * Người dùng thật của vai trò đang xem, lấy từ API (/users) theo session
- * đăng nhập (P4.9). Lỗi/chưa có session thì trả về nhãn tạm userOfRole(role).
+ * đăng nhập (P4.9). Lỗi/chưa có dữ liệu thì trả về null để giữ nhãn tạm.
  * @param {string} role
- * @returns {Promise<Record<string, any>>}
+ * @returns {Promise<Record<string, any> | null>}
  */
 async function fetchUserForRole(role) {
-  if (role === "guest") return userOfRole(role);
+  if (role === "guest") return null;
   try {
     const users = await fetchUsers();
-    return resolveActiveUser(users, loadSession(), role) || userOfRole(role);
+    return resolveActiveUser(users, loadSession(), role) || null;
   } catch {
-    return userOfRole(role);
+    return null;
   }
 }
 
@@ -175,24 +175,16 @@ function setStudentSidebarOpen(navbar, open) {
   if (backdrop) backdrop.hidden = !isOpen;
 }
 
-function renderTopbar(navbar, role, activeUrl) {
-  const user = userOfRole(role);
-  let unread = 0;
-  if (role === "student") {
-    // Đếm chưa đọc từ API (P4.9); render lại dropdown khi có kết quả.
-    unreadNotificationsCount(user).then((count) => {
-      unread = count;
-      if (count > 0 && navbar.isConnected) renderTopbar(navbar, role, activeUrl);
-    });
-  }
-  // Nâng cấp nhãn avatar từ "Vai trò" lên tên thật khi API (/users) có kết quả.
-  if (role !== "guest") {
-    fetchUserForRole(role).then((apiUser) => {
-      if (apiUser && apiUser !== user && navbar.isConnected) {
-        renderTopbar(navbar, role, activeUrl);
-      }
-    });
-  }
+let topbarRenderToken = 0;
+let mobileQueryCleanup = null;
+
+function renderTopbar(
+  navbar,
+  role,
+  activeUrl,
+  { user: providedUser = null, unread = 0, fetchRemote = true } = {},
+) {
+  const user = providedUser || userOfRole(role);
   const moreItems = moreMenuItemsFor(role, activeUrl, unread);
   const moreActive = moreItems.includes(`href="${activeUrl}"`);
   const mainLinks =
@@ -290,6 +282,10 @@ function renderTopbar(navbar, role, activeUrl) {
       if (details.open) closeStudentMenus(details);
     });
   });
+  if (mobileQueryCleanup) {
+    mobileQueryCleanup();
+    mobileQueryCleanup = null;
+  }
   const moreDetails = navbar.querySelector("details.cs-more");
   const mobileQuery = window.matchMedia?.("(max-width: 1199px)");
   if (moreDetails && mobileQuery) {
@@ -298,6 +294,7 @@ function renderTopbar(navbar, role, activeUrl) {
     };
     syncMoreOpen();
     mobileQuery.addEventListener?.("change", syncMoreOpen);
+    mobileQueryCleanup = () => mobileQuery.removeEventListener?.("change", syncMoreOpen);
   }
   if (!navbar.dataset.menuBound) {
     navbar.dataset.menuBound = "1";
@@ -314,6 +311,27 @@ function renderTopbar(navbar, role, activeUrl) {
     });
   }
   bindRoleAndLogoutEvents(role);
+
+  if (fetchRemote && role !== "guest") {
+    const token = ++topbarRenderToken;
+    hydrateTopbarFromApi(navbar, role, activeUrl, user, token);
+  }
+}
+
+async function hydrateTopbarFromApi(navbar, role, activeUrl, fallbackUser, token) {
+  const apiUser = await fetchUserForRole(role);
+  if (token !== topbarRenderToken || !navbar.isConnected) return;
+
+  const activeUser = apiUser || fallbackUser;
+  const unread = role === "student" ? await unreadNotificationsCount(activeUser) : 0;
+  if (token !== topbarRenderToken || !navbar.isConnected) return;
+
+  if (!apiUser && unread === 0) return;
+  renderTopbar(navbar, role, activeUrl, {
+    user: activeUser,
+    unread,
+    fetchRemote: false,
+  });
 }
 
 /**
