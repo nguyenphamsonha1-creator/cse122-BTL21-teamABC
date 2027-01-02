@@ -5,6 +5,13 @@ import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { loadSession } from "../lib/session.js";
+import { fetchAssignmentById, fetchAssignments } from "../lib/data/assignments.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 
 let selectedSubmissionId = null;
 
@@ -24,21 +31,54 @@ function statusClass(status) {
   return "cs-bg-gray-100 fg-3";
 }
 
-function hydrateTestResult() {
+async function hydrateTestResult() {
   const session = loadSession();
-  const ass =
-    db.assignments.find((a) => a.id === session.selectedAssignmentId) ||
-    db.assignments[0];
 
   const titleEl = document.getElementById("result-title");
   const outEl = document.getElementById("result-output");
   const tbody = document.getElementById("result-table-body");
   const summaryEl = document.getElementById("result-summary");
 
+  if (tbody) {
+    tbody.innerHTML = `<tr><td colspan="5" class="p-4">${renderLoadingState({
+      message: "Đang tải bài tập và bộ test...",
+      compact: true,
+    })}</td></tr>`;
+  }
+
+  let ass = null;
+  try {
+    if (session.selectedAssignmentId) {
+      ass = await fetchAssignmentById(session.selectedAssignmentId);
+    } else {
+      const assignments = await fetchAssignments();
+      ass = assignments[0] || null;
+    }
+  } catch (error) {
+    ass = null;
+    if (titleEl) titleEl.textContent = "Không thể tải bài tập";
+    if (outEl) outEl.textContent = formatApiError(error);
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-4">${renderErrorState({
+        title: "Không thể tải kết quả",
+        message: formatApiError(error),
+        compact: true,
+      })}</td></tr>`;
+    }
+    if (summaryEl) summaryEl.innerHTML = "";
+    return;
+  }
+
   if (!ass) {
     if (titleEl) titleEl.textContent = "Chưa có bài tập";
     if (outEl) outEl.textContent = "Không tìm thấy bài tập để hiển thị kết quả.";
-    if (tbody) tbody.innerHTML = "";
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-4">${renderEmptyState({
+        title: "Chưa có bài tập",
+        message: "Hệ thống chưa có bài tập trên API.",
+        compact: true,
+      })}</td></tr>`;
+    }
     if (summaryEl) summaryEl.innerHTML = "";
     return;
   }

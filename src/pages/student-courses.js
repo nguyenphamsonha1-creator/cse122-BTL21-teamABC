@@ -14,8 +14,10 @@ import {
   selectCourse,
   languageLabel,
 } from "../lib/course-store.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 
 let showPicker = false;
+let loadedAssignments = [];
 
 function instructorName(course) {
   const user = (db.users || []).find(
@@ -27,7 +29,7 @@ function instructorName(course) {
 function renderSelectedClass(course) {
   const chapters = chaptersForCourse(course.id);
   const lessonCount = lessonsForCourse(course.id).length;
-  const assignmentCount = assignmentsForCourse(course.id).length;
+  const assignmentCount = assignmentsForCourse(course.id, loadedAssignments).length;
 
   return `
     <section class="bg-subtle-primary border cs-border-blue-200 rounded-9 p-7 d-flex flex-wrap align-items-center justify-content-between gap-4">
@@ -145,6 +147,17 @@ function boot() {
   render();
   bindEvents();
   safeCreateIcons();
+  fetchAssignments({ includeTestCases: false })
+    .then((assignments) => {
+      loadedAssignments = assignments;
+      render();
+      safeCreateIcons();
+    })
+    .catch(() => {
+      loadedAssignments = [];
+      render();
+      safeCreateIcons();
+    });
 }
 
 if (document.readyState === "loading") {
