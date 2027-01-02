@@ -1,5 +1,6 @@
 import { db, saveDB } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
 
@@ -62,6 +63,7 @@ function bindEvents(role) {
 function boot() {
   const role = requireRole(["student", "lecturer", "admin"]);
   if (!role) return;
+  initLayout();
   renderNavbar(role, "profile.html");
   hydrateProfile(role);
   bindEvents(role);

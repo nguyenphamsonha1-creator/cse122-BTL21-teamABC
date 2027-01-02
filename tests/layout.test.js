@@ -42,7 +42,7 @@ describe("Shared layout (P3.1)", () => {
     }
   });
 
-  it("admin, teacher, student, and visitor pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
+  it("admin, teacher, student, visitor, and shared nav pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
     const SHARED_LAYOUT_PAGES = [
       "admin-dashboard.html",
       "admin-problem-config.html",
@@ -60,7 +60,6 @@ describe("Shared layout (P3.1)", () => {
       "student-game.html",
       "student-learning-path.html",
       "student-lesson.html",
-      "student-notifications.html",
       "student-problem-list.html",
       "student-quiz.html",
       "student-test-result.html",
@@ -69,6 +68,10 @@ describe("Shared layout (P3.1)", () => {
       "visitor-problem-overview.html",
       "visitor-problem-statements.html",
       "visitor-topic-feedback.html",
+      "help.html",
+      "notifications.html",
+      "profile.html",
+      "settings.html",
     ];
     for (const file of SHARED_LAYOUT_PAGES) {
       const html = readFileSync(resolve(ROOT, file), "utf8");
