@@ -1,4 +1,5 @@
 import { db } from "../lib/db.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 import {
   getSubmissionsForUser,
   resolveActiveUser,
@@ -9,6 +10,14 @@ import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
+
+let loadedAssignments = [];
 
 const LANGUAGE_LABELS = {
   python: "Python",
@@ -78,7 +87,7 @@ function populateCourseFilter() {
 }
 
 function openAssignmentInIDE(id) {
-  const ass = db.assignments.find((a) => a.id === id);
+  const ass = loadedAssignments.find((a) => a.id === id);
   if (ass) {
     saveSession({
       selectedAssignmentId: ass.id,
@@ -94,7 +103,7 @@ function populateLanguageFilter() {
   const select = document.getElementById("problem-lang-filter");
   if (!select) return;
   const langs = [];
-  db.assignments.forEach((a) => {
+  loadedAssignments.forEach((a) => {
     const key = languageKey(a.language);
     if (key && !langs.includes(key)) langs.push(key);
   });
@@ -143,7 +152,7 @@ function renderProblems() {
   const courseFilter = state.courseFilter;
   const selectedCourse =
     courseFilter !== "Tất cả" ? getCourse(courseFilter) : null;
-  const filtered = db.assignments.filter((a) => {
+  const filtered = loadedAssignments.filter((a) => {
     const okQuery =
       !q ||
       [a.title, a.topic, languageLabel(a.language)]
@@ -228,10 +237,33 @@ function renderProblems() {
   safeCreateIcons();
 }
 
+async function loadAssignments() {
+  const grid = document.getElementById("problem-list-grid");
+  if (!grid) return;
+
+  grid.innerHTML = `<div class="p-4">${renderLoadingState({
+    message: "Đang tải danh sách bài tập...",
+    compact: true,
+  })}</div>`;
+
+  try {
+    loadedAssignments = await fetchAssignments({ includeTestCases: false });
+    populateLanguageFilter();
+    renderProblems();
+  } catch (error) {
+    loadedAssignments = [];
+    grid.innerHTML = `<div class="p-4">${renderErrorState({
+      title: "Không thể tải danh sách bài tập",
+      message: formatApiError(error),
+      compact: true,
+    })}</div>`;
+  }
+  safeCreateIcons();
+}
+
 function bindEvents() {
   bindRoleAndLogoutEvents();
 
-  populateLanguageFilter();
   populateCourseFilter();
 
   const searchInput = document.getElementById("problem-search");
@@ -275,6 +307,10 @@ function bindEvents() {
   const grid = document.getElementById("problem-list-grid");
   if (grid) {
     grid.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadAssignments();
+        return;
+      }
       const btn = e.target.closest("[data-assignment-id]");
       if (btn) openAssignmentInIDE(btn.dataset.assignmentId);
     });
@@ -286,8 +322,8 @@ function boot() {
   renderNavbar("student", "student-problem-list.html");
   initLayout();
   restoreSession();
-  renderProblems();
   bindEvents();
+  loadAssignments();
   safeCreateIcons();
 }
 

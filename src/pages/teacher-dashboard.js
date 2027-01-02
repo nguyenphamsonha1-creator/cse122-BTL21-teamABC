@@ -1,11 +1,55 @@
 import { initLecturerNavigation } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { db } from "../lib/db.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 import { showToast } from "../components/toast.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../components/dashboard-cards.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { saveSession } from "../lib/session.js";
 
+async function loadAssignmentsSection() {
+  const countEl = document.getElementById("assignments-count");
+  const listEl = document.getElementById("assignments-list");
+  if (listEl) {
+    listEl.innerHTML = renderLoadingState({
+      message: "Đang tải danh sách bài tập...",
+      compact: true,
+    });
+  }
+  try {
+    const assignments = await fetchAssignments();
+    if (countEl) countEl.textContent = String(assignments.length);
+    if (listEl) {
+      listEl.innerHTML = assignments.length
+        ? assignments
+            .map((assignment) =>
+              renderAssignmentRow({ ...assignment, actionLabel: "Cấu hình bộ test" }),
+            )
+            .join("")
+        : renderEmptyState({
+            title: "Chưa có bài tập",
+            message: "Hãy thêm bài tập mới trong mục Quản lý bài tập.",
+            compact: true,
+          });
+    }
+  } catch (error) {
+    if (countEl) countEl.textContent = "—";
+    if (listEl) {
+      listEl.innerHTML = renderErrorState({
+        title: "Không thể tải bài tập",
+        message: formatApiError(error),
+        compact: true,
+      });
+    }
+  }
+  safeCreateIcons();
+}
 
 function hydrateTeacherDashboard() {
   const user = db.users?.find((u) => u.role === "lecturer");
@@ -20,7 +64,6 @@ function hydrateTeacherDashboard() {
   const submissions = db.submissions || [];
   const passed = submissions.filter((submission) => String(submission.status).startsWith("PASS")).length;
   document.getElementById("lessons-count").textContent = db.lessons.length;
-  document.getElementById("assignments-count").textContent = db.assignments.length;
   document.getElementById("submissions-count").textContent = submissions.length;
   document.getElementById("pass-rate").textContent = submissions.length
     ? `${Math.round((passed / submissions.length) * 100)}%`
@@ -30,13 +73,11 @@ function hydrateTeacherDashboard() {
     .map((lesson) => renderLessonCard({ ...lesson, actionLabel: "Đến trang soạn bài" }))
     .join("") || '<p class="text-sm fg-3">Chưa có bài giảng.</p>';
 
-  document.getElementById("assignments-list").innerHTML = db.assignments
-    .map((assignment) => renderAssignmentRow({ ...assignment, actionLabel: "Cấu hình bộ test" }))
-    .join("") || '<p class="p-6 text-sm fg-3">Chưa có bài tập.</p>';
-
   document.getElementById("schedules-list").innerHTML = (db.schedules || [])
     .map(renderScheduleItem)
     .join("") || '<p class="text-sm fg-3">Chưa có lịch học.</p>';
+
+  loadAssignmentsSection();
 }
 
 function bindEvents() {
@@ -48,6 +89,10 @@ function bindEvents() {
   });
 
   document.getElementById("assignments-list").addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadAssignmentsSection();
+      return;
+    }
     const button = event.target.closest("[data-assignment-id]");
     if (!button) return;
     saveSession({ selectedAssignmentId: button.dataset.assignmentId });

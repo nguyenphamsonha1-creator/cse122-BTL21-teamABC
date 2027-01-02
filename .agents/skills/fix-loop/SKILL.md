@@ -79,7 +79,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P4.3 Khung trạng thái tải/rỗng/lỗi dùng chung + `quizQuestions` (qua `src/lib/data/quiz.js`, không fallback dữ liệu cũ)
 - [x] P4.4 `notes` (lọc theo `userId`, sửa lỗi thấy ghi chú của nhau)
 - [x] P4.5 `topics`, `languages` (bảng tham chiếu)
-- [ ] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
+- [x] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
 - [ ] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
 - [ ] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
 - [ ] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo... (chia 2–3 PR)

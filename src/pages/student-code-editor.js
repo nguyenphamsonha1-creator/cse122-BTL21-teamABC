@@ -32,10 +32,12 @@ import { addXp, touchStreak } from "../lib/learning-progress.js";
 
 import {
   formatApiError,
+  renderEmptyState,
   renderErrorState,
   renderLoadingState,
 } from "../components/async-state.js";
 import { fetchNotesByUser, saveUserNote } from "../lib/data/notes.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 
 const EDITOR_THEMES = {
   dark: "vs-dark",
@@ -47,6 +49,9 @@ const editorModels = new Map();
 let monaco;
 let codeEditor;
 let isRunning = false;
+
+let loadedAssignments = [];
+let assignmentsLoadError = null;
 
 let userNoteState = {
   loaded: false,
@@ -63,10 +68,10 @@ const README_CONTENT =
   "# HƯỚNG DẪN TỰ CÀI ĐẶT VS CODE TRÊN MÁY CÁ NHÂN\n\nSau khi hoàn thành khóa học, bạn có thể tự lập trình độc lập:\n1. Tải Visual Studio Code tại: https://code.visualstudio.com\n2. Mở tab Extensions (Ctrl+Shift+X), cài đặt:\n   - C/C++ (Microsoft) hoặc Python (Microsoft)\n   - Code Runner (Jun Han) để chạy nhanh bằng 1 nút bấm\n3. Cài đặt trình biên dịch MinGW-w64 (cho C++) hoặc Python 3.12.\n4. Mở Terminal (Ctrl+`) và gõ: g++ main.cpp -o main && ./main";
 
 let state = {
-  selectedAssignmentId: db.assignments[0]?.id || "ass-1",
+  selectedAssignmentId: "",
   ideTheme: "dark",
   ideActiveFile: "solution",
-  ideCode: db.assignments[0]?.starterCode || "",
+  ideCode: "",
   ideOutput: "Sẵn sàng. Dùng Chạy thử để xem output hoặc Chạy bộ test để kiểm tra bài.",
   ideTestResults: [],
   idePasteWarning: false,
@@ -82,21 +87,21 @@ function saveSession(patch = {}) {
 function restoreSession() {
   const saved = loadSession();
   Object.assign(state, saved);
-  const assignment =
-    db.assignments.find((a) => a.id === state.selectedAssignmentId) ||
-    db.assignments[0];
-  if (assignment) {
-    const userKey = getCurrentUserDraftKey();
-    state.selectedAssignmentId = assignment.id;
-    state.ideCode = loadCodeDraft(userKey, assignment.id, assignment.starterCode || "");
+  if (!state.selectedAssignmentId && loadedAssignments[0]) {
+    state.selectedAssignmentId = loadedAssignments[0].id;
+    state.ideCode = loadCodeDraft(
+      getCurrentUserDraftKey(),
+      state.selectedAssignmentId,
+      loadedAssignments[0].starterCode || "",
+    );
   }
 }
 
 
 function getCurrentAssignment() {
   return (
-    db.assignments.find((a) => a.id === state.selectedAssignmentId) ||
-    db.assignments[0] ||
+    loadedAssignments.find((a) => a.id === state.selectedAssignmentId) ||
+    loadedAssignments[0] ||
     null
   );
 }
@@ -277,10 +282,31 @@ function renderAssignmentList() {
   const listEl = document.getElementById("ide-assignment-list");
   const countEl = document.getElementById("ide-assignment-count");
   const currentAss = getCurrentAssignment();
-  const filtered = db.assignments.filter((a) => {
+
+  if (listEl && assignmentsLoadError) {
+    listEl.innerHTML = `<div class="p-3">${renderErrorState({
+      title: "Không thể tải danh sách bài tập",
+      message: formatApiError(assignmentsLoadError),
+      compact: true,
+    })}</div>`;
+    if (countEl) countEl.textContent = "—";
+    return;
+  }
+  if (listEl && !loadedAssignments.length) {
+    listEl.innerHTML = `<div class="p-3">${renderEmptyState({
+      title: "Chưa có bài tập nào",
+      message: "Hệ thống chưa có bài tập trên API.",
+      compact: true,
+    })}</div>`;
+    if (countEl) countEl.textContent = "0";
+    return;
+  }
+
+  const filtered = loadedAssignments.filter((a) => {
     const q = state.searchQuery.toLowerCase();
     const matchSearch =
-      a.title.toLowerCase().includes(q) || a.topic.toLowerCase().includes(q);
+      a.title.toLowerCase().includes(q) ||
+      String(a.topic || "").toLowerCase().includes(q);
     const matchDiff =
       state.difficultyFilter === "Tất cả" ||
       a.difficulty === state.difficultyFilter;
@@ -308,7 +334,7 @@ function renderAssignmentDetails() {
   if (!currentAss) return;
 
   const topicEl = document.getElementById("ass-topic");
-  if (topicEl) topicEl.textContent = currentAss.topic;
+  if (topicEl) topicEl.textContent = currentAss.topic || "";
 
   const langEl = document.getElementById("ass-lang");
   if (langEl) langEl.textContent = `Ngôn ngữ: ${currentAss.language}`;
@@ -403,7 +429,7 @@ function hydrateAll() {
 
 function selectAssignment(id) {
   if (isRunning) return;
-  const ass = db.assignments.find((a) => a.id === id);
+  const ass = loadedAssignments.find((a) => a.id === id);
   if (!ass) return;
   const userKey = getCurrentUserDraftKey();
   if (state.selectedAssignmentId) {
@@ -567,6 +593,26 @@ async function executeCode(withTests, submit = false) {
 }
 
 
+async function loadAssignmentsForIDE() {
+  assignmentsLoadError = null;
+  try {
+    loadedAssignments = await fetchAssignments();
+  } catch (error) {
+    loadedAssignments = [];
+    assignmentsLoadError = error;
+  }
+  restoreSession();
+  if (loadedAssignments.length && !state.selectedAssignmentId) {
+    state.selectedAssignmentId = loadedAssignments[0].id;
+    state.ideCode = loadCodeDraft(
+      getCurrentUserDraftKey(),
+      state.selectedAssignmentId,
+      loadedAssignments[0].starterCode || "",
+    );
+    saveSession();
+  }
+}
+
 function bindEvents() {
   bindRoleAndLogoutEvents();
 
@@ -600,6 +646,12 @@ function bindEvents() {
   const listEl = document.getElementById("ide-assignment-list");
   if (listEl) {
     listEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadAssignmentsForIDE().then(() => {
+          hydrateAll();
+        });
+        return;
+      }
       const btn = e.target.closest("[data-assignment-id]");
       if (btn) selectAssignment(btn.dataset.assignmentId);
     });
@@ -677,7 +729,7 @@ async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-code-editor.html");
   initLayout();
-  restoreSession();
+  await loadAssignmentsForIDE();
   const editorStatus = document.getElementById("editor-status");
   try {
     monaco = await loadMonaco();

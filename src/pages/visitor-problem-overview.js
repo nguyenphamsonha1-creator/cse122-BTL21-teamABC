@@ -7,6 +7,7 @@ import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { saveSession } from "../lib/session.js";
 import { fetchTopics } from "../lib/data/topics.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 import {
   formatApiError,
   renderEmptyState,
@@ -14,13 +15,15 @@ import {
   renderLoadingState,
 } from "../components/async-state.js";
 
+let loadedAssignments = [];
+
 function openLesson(id) {
   saveSession({ selectedLessonId: id, activeDebugStep: 0 });
   window.location.href = "visitor-problem-statements.html";
 }
 
 function openAssignmentInIDE(id) {
-  const ass = db.assignments.find((a) => a.id === id);
+  const ass = loadedAssignments.find((a) => a.id === id);
   if (ass) {
     saveSession({
       selectedAssignmentId: ass.id,
@@ -35,15 +38,57 @@ function openAssignmentInIDE(id) {
 
 
 
+async function loadAssignmentsSection() {
+  const assignmentsCount = document.getElementById("assignments-count");
+  const assignmentsList = document.getElementById("assignments-list");
+  if (!assignmentsList && !assignmentsCount) return;
+
+  if (assignmentsList) {
+    assignmentsList.innerHTML = renderLoadingState({
+      message: "Đang tải danh sách bài tập công khai...",
+      compact: true,
+    });
+  }
+
+  try {
+    const assignments = await fetchAssignments({ includeTestCases: false });
+    loadedAssignments = assignments.filter((a) => a.isPublic);
+    if (assignmentsCount) {
+      assignmentsCount.textContent = String(loadedAssignments.length);
+    }
+    if (assignmentsList) {
+      assignmentsList.innerHTML = loadedAssignments.length
+        ? loadedAssignments.map(renderAssignmentRow).join("")
+        : renderEmptyState({
+            title: "Chưa có bài tập công khai",
+            message: "Hệ thống chưa có bài tập trên API.",
+            compact: true,
+          });
+    }
+  } catch (error) {
+    loadedAssignments = [];
+    if (assignmentsCount) assignmentsCount.textContent = "—";
+    if (assignmentsList) {
+      assignmentsList.innerHTML = renderErrorState({
+        title: "Không thể tải bài tập",
+        message: formatApiError(error),
+        compact: true,
+      });
+    }
+  }
+  safeCreateIcons();
+  renderOverviewStats();
+}
+
 function renderOverviewStats() {
   const statsEl = document.getElementById("overview-stats");
   if (!statsEl) return;
-  const publicAssignments = db.assignments.filter((a) => a.isPublic);
+  const publicAssignments = loadedAssignments.filter((a) => a.isPublic);
   const pythonCount = publicAssignments.filter(
     (a) => String(a.language || "").toLowerCase() === "python",
   ).length;
   const topicCount = new Set(
-    db.assignments.map((a) => a.topic).filter(Boolean),
+    loadedAssignments.map((a) => a.topic).filter(Boolean),
   ).size;
   const feedbackCount = Array.isArray(db.feedbacks) ? db.feedbacks.length : 0;
   const stats = [
@@ -84,7 +129,7 @@ async function renderTopicCatalog() {
     }
     grid.innerHTML = topics
       .map((topic) => {
-        const count = db.assignments.filter(
+        const count = loadedAssignments.filter(
           (a) => a.isPublic && (a.topicId === topic.id || a.topic === topic.name),
         ).length;
         const desc = topic.description
@@ -116,7 +161,6 @@ async function renderTopicCatalog() {
 
 function hydrateVisitorOverview() {
   const visibleLessons = db.lessons.filter((l) => l.isPublic);
-  const visibleAssignments = db.assignments.filter((a) => a.isPublic);
 
   const announcement = document.getElementById("site-announcement");
   if (announcement && db.siteConfig?.announcement) {
@@ -139,18 +183,6 @@ function hydrateVisitorOverview() {
   const lessonsGrid = document.getElementById("lessons-grid");
   if (lessonsGrid) {
     lessonsGrid.innerHTML = visibleLessons.map(renderLessonCard).join("");
-  }
-
-  const assignmentsCount = document.getElementById("assignments-count");
-  if (assignmentsCount) {
-    assignmentsCount.textContent = String(visibleAssignments.length);
-  }
-
-  const assignmentsList = document.getElementById("assignments-list");
-  if (assignmentsList) {
-    assignmentsList.innerHTML = visibleAssignments
-      .map(renderAssignmentRow)
-      .join("");
   }
 
   const schedulesList = document.getElementById("schedules-list");
@@ -187,6 +219,10 @@ function bindEvents() {
   const assignmentsList = document.getElementById("assignments-list");
   if (assignmentsList) {
     assignmentsList.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadAssignmentsSection();
+        return;
+      }
       const btn = e.target.closest("[data-assignment-id]");
       if (btn) openAssignmentInIDE(btn.dataset.assignmentId);
     });
@@ -204,7 +240,7 @@ function boot() {
   initLayout();
   renderNavbar("guest", "visitor-problem-overview.html");
   hydrateVisitorOverview();
-  renderOverviewStats();
+  loadAssignmentsSection();
   renderTopicCatalog();
   bindEvents();
   safeCreateIcons();

@@ -1,4 +1,5 @@
 import { db } from "../lib/db.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
 import {
   getSubmissionsForUser,
   resolveActiveUser,
@@ -39,6 +40,12 @@ const quizState = {
   errorMessage: "",
 };
 
+const assignmentsState = {
+  status: "loading",
+  list: [],
+  errorMessage: "",
+};
+
 function currentStudent() {
   return resolveActiveUser(db.users, loadSession(), "student") || {};
 }
@@ -64,7 +71,9 @@ function hasSubmitted(studentName, assignmentTitle) {
 }
 
 function pendingAssignments(student, course) {
-  const list = course ? assignmentsForCourse(course.id) : db.assignments;
+  const list = course
+    ? assignmentsForCourse(course.id, assignmentsState.list)
+    : assignmentsState.list;
   return list.filter((item) => !hasSubmitted(student.name, item.title));
 }
 
@@ -92,6 +101,16 @@ function todayButton(attr, title) {
 }
 
 function renderAssignments(student, course) {
+  if (assignmentsState.status === "loading") {
+    return renderLoadingState({ message: "Đang tải bài tập...", compact: true });
+  }
+  if (assignmentsState.status === "error") {
+    return renderErrorState({
+      title: "Không tải được bài tập",
+      message: assignmentsState.errorMessage,
+      compact: true,
+    });
+  }
   const list = pendingAssignments(student, course);
   if (!list.length) return emptyState("✓ Đã xong — không còn bài tập nào.");
   return list
@@ -149,7 +168,7 @@ function renderCoursePicker() {
           ${courses
             .map((course) => {
               const lessonCount = lessonsForCourse(course.id).length;
-              const assignmentCount = assignmentsForCourse(course.id).length;
+              const assignmentCount = assignmentsForCourse(course.id, assignmentsState.list).length;
               return `
                 <button type="button" class="cs-chapter-row" data-pick-course="${escapeHtml(course.id)}">
                   <span class="cs-chapter-row-title">${escapeHtml(course.icon || "📘")} ${escapeHtml(course.title)}<span class="cs-chapter-row-sub">${escapeHtml(course.description || "")} · ${lessonCount} bài giảng · ${assignmentCount} bài tập</span></span>
@@ -239,7 +258,7 @@ function render() {
 }
 
 function openAssignment(id) {
-  const assignment = db.assignments.find((item) => item.id === id);
+  const assignment = assignmentsState.list.find((item) => item.id === id);
   if (assignment) {
     saveSession({
       selectedAssignmentId: assignment.id,
@@ -249,6 +268,22 @@ function openAssignment(id) {
     });
   }
   window.location.href = "student-code-editor.html";
+}
+
+async function loadAssignments() {
+  assignmentsState.status = "loading";
+  assignmentsState.errorMessage = "";
+  render();
+  try {
+    assignmentsState.list = await fetchAssignments({ includeTestCases: false });
+    assignmentsState.status = "ready";
+  } catch (error) {
+    assignmentsState.list = [];
+    assignmentsState.status = "error";
+    assignmentsState.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
 }
 
 async function loadQuizChapters() {
@@ -273,7 +308,11 @@ function bindEvents() {
   if (!root) return;
   root.addEventListener("click", (event) => {
     if (event.target.closest("[data-async-retry]")) {
-      loadQuizChapters();
+      if (assignmentsState.status === "error") {
+        loadAssignments();
+      } else {
+        loadQuizChapters();
+      }
       return;
     }
     const pickCourseBtn = event.target.closest("[data-pick-course]");
@@ -330,7 +369,8 @@ async function boot() {
   render();
   bindEvents();
   safeCreateIcons();
-  await loadQuizChapters();
+  loadAssignments();
+  loadQuizChapters();
 }
 
 if (document.readyState === "loading") {

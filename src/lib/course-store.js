@@ -97,10 +97,15 @@ export function chaptersForCourse(courseId) {
 /**
  * Assignments that match the language of a course.
  * @param {string} courseId
+ * @param {Array<Record<string, any>>} [assignmentsList]
  */
-export function assignmentsForCourse(courseId) {
+export function assignmentsForCourse(courseId, assignmentsList) {
   const course = getCourse(courseId);
-  const assignments = Array.isArray(db.assignments) ? db.assignments : [];
+  const assignments = Array.isArray(assignmentsList)
+    ? assignmentsList
+    : Array.isArray(db.assignments)
+      ? db.assignments
+      : [];
   if (!course) return assignments;
   const language = String(course.language || "").toLowerCase();
   return assignments.filter(
