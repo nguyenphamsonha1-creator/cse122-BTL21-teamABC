@@ -1,5 +1,4 @@
 import { db, DEFAULT_DB } from "./db.js";
-import { getQuizQuestions } from "./quiz-bank.js";
 
 const FALLBACK_LEADERBOARD = [
   { name: "Nguyễn Minh Khoa", xp: 1450 },
@@ -20,11 +19,13 @@ export function shuffleArray(items) {
 }
 
 /**
- * Build a random set of game questions, preferring the selected course.
- * @param {{ courseId?: string, limit?: number }} options
+ * Build a random set of game questions from a pre-fetched list,
+ * preferring the selected course.
+ * @param {{ questions?: Array<Record<string, any>>, courseId?: string, limit?: number }} options
  */
-export function buildGameQuestions({ courseId = "", limit = 5 } = {}) {
-  const all = getQuizQuestions();
+export function buildGameQuestions({ questions = [], courseId = "", limit = 5 } = {}) {
+  const all = Array.isArray(questions) ? questions : [];
+  if (!all.length) return [];
   const preferred = courseId
     ? all.filter((question) => (question.courseId || "py-basic") === courseId)
     : [];

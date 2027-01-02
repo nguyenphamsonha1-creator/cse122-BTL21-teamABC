@@ -11,7 +11,12 @@ import {
   chaptersForCourse,
   getCourse,
 } from "../lib/course-store.js";
-import { getQuizChapters } from "../lib/quiz-bank.js";
+import {
+  renderLoadingState,
+  renderErrorState,
+  formatApiError,
+} from "../components/async-state.js";
+import { fetchQuizChapters } from "../lib/data/quiz.js";
 import {
   isLessonRead,
   markLessonRead,
@@ -21,6 +26,12 @@ import {
   addXp,
   touchStreak,
 } from "../lib/learning-progress.js";
+
+const quizState = {
+  status: "loading",
+  chapters: [],
+  errorMessage: "",
+};
 
 let currentLessonId = "";
 let debugStep = 0;
@@ -43,7 +54,7 @@ function getQuizChapterForLesson(lesson) {
   const courseId = lessonCourseId(lesson);
   const chapterId = lesson.chapterId || "chuong-1";
   return (
-    getQuizChapters().find(
+    quizState.chapters.find(
       (chapter) => chapter.courseId === courseId && chapter.chapterId === chapterId,
     ) || null
   );
@@ -295,9 +306,13 @@ function render() {
             <div class="cs-progress-track mt-1"><div id="lesson-scroll-fill-side" class="cs-progress-fill" style="width: 0%"></div></div>
           </div>
           ${
-            quiz
-              ? `<button type="button" id="btn-open-quiz" data-course="${escapeHtml(quiz.courseId)}" data-chapter="${escapeHtml(quiz.chapterId)}" class="cs-outline-btn w-100 justify-content-center">Trắc nghiệm chương (${quiz.count} câu)</button>`
-              : ""
+            quizState.status === "loading"
+              ? renderLoadingState({ message: "Đang tải trắc nghiệm...", compact: true })
+              : quizState.status === "error"
+                ? renderErrorState({ title: "Không tải được trắc nghiệm", message: quizState.errorMessage, compact: true })
+                : quiz
+                  ? `<button type="button" id="btn-open-quiz" data-course="${escapeHtml(quiz.courseId)}" data-chapter="${escapeHtml(quiz.chapterId)}" class="cs-outline-btn w-100 justify-content-center">Trắc nghiệm chương (${quiz.count} câu)</button>`
+                  : ""
           }
         </div>
         <div class="cs-reader-card">
@@ -324,10 +339,31 @@ function selectLesson(id) {
   safeCreateIcons();
 }
 
+async function loadQuizChapters() {
+  quizState.status = "loading";
+  quizState.errorMessage = "";
+  render();
+  safeCreateIcons();
+  try {
+    quizState.chapters = await fetchQuizChapters();
+    quizState.status = "ready";
+  } catch (error) {
+    quizState.chapters = [];
+    quizState.status = "error";
+    quizState.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadQuizChapters();
+      return;
+    }
     const lessonBtn = event.target.closest("[data-lesson-id]");
     if (lessonBtn) {
       selectLesson(lessonBtn.dataset.lessonId);
@@ -395,7 +431,7 @@ function bindEvents() {
   window.addEventListener("resize", updateScrollProgress);
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-lesson.html");
   initLayout();
@@ -412,6 +448,7 @@ function boot() {
   bindEvents();
   startTimer();
   safeCreateIcons();
+  await loadQuizChapters();
 }
 
 if (document.readyState === "loading") {

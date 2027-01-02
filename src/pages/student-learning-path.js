@@ -8,11 +8,22 @@ import {
   chaptersForCourse,
   lessonsForCourse,
 } from "../lib/course-store.js";
-import { getQuizChapters } from "../lib/quiz-bank.js";
+import {
+  renderLoadingState,
+  renderErrorState,
+  formatApiError,
+} from "../components/async-state.js";
+import { fetchQuizChapters } from "../lib/data/quiz.js";
 import { isLessonRead } from "../lib/learning-progress.js";
 
+const quizState = {
+  status: "loading",
+  chapters: [],
+  errorMessage: "",
+};
+
 function findQuizChapter(courseId, chapterId) {
-  return getQuizChapters().find(
+  return quizState.chapters.find(
     (quiz) => quiz.courseId === courseId && quiz.chapterId === chapterId,
   );
 }
@@ -92,9 +103,13 @@ function render() {
                     <div class="cs-chapter-body">
                       ${rows}
                       ${
-                        quiz
-                          ? `<div class="cs-chapter-quiz-row"><button type="button" class="cs-outline-btn" data-open-quiz data-course="${escapeHtml(course.id)}" data-chapter="${escapeHtml(chapter.chapterId)}"><i data-lucide="clipboard-check"></i><span>Trắc nghiệm chương (${quiz.count} câu)</span></button></div>`
-                          : ""
+                        quizState.status === "loading"
+                          ? `<div class="cs-chapter-quiz-row">${renderLoadingState({ message: "Đang tải trắc nghiệm...", compact: true })}</div>`
+                          : quizState.status === "error"
+                            ? `<div class="cs-chapter-quiz-row">${renderErrorState({ title: "Không tải được trắc nghiệm", message: quizState.errorMessage, compact: true })}</div>`
+                            : quiz
+                              ? `<div class="cs-chapter-quiz-row"><button type="button" class="cs-outline-btn" data-open-quiz data-course="${escapeHtml(course.id)}" data-chapter="${escapeHtml(chapter.chapterId)}"><i data-lucide="clipboard-check"></i><span>Trắc nghiệm chương (${quiz.count} câu)</span></button></div>`
+                              : ""
                       }
                     </div>
                   </details>
@@ -107,10 +122,31 @@ function render() {
   `;
 }
 
+async function loadQuizChapters() {
+  quizState.status = "loading";
+  quizState.errorMessage = "";
+  render();
+  safeCreateIcons();
+  try {
+    quizState.chapters = await fetchQuizChapters();
+    quizState.status = "ready";
+  } catch (error) {
+    quizState.chapters = [];
+    quizState.status = "error";
+    quizState.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadQuizChapters();
+      return;
+    }
     const lessonBtn = event.target.closest("[data-open-lesson]");
     if (lessonBtn) {
       saveSession({ selectedLessonId: lessonBtn.dataset.openLesson, activeDebugStep: 0 });
@@ -129,13 +165,14 @@ function bindEvents() {
   bindRoleAndLogoutEvents("student");
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-learning-path.html");
   initLayout();
   render();
   bindEvents();
   safeCreateIcons();
+  await loadQuizChapters();
 }
 
 if (document.readyState === "loading") {
