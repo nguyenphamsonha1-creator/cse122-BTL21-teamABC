@@ -1,15 +1,18 @@
-import { DB_STORAGE_KEY } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { quickSwitchRole, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
+const LEGACY_DB_KEYS = ["codeskill_db_v2", "codeskill_db_v1"];
+
 function resetDemoData() {
   try {
-    localStorage.removeItem(DB_STORAGE_KEY);
+    for (const key of LEGACY_DB_KEYS) {
+      localStorage.removeItem(key);
+    }
   } catch (e) {}
-  showToast("Đã khôi phục dữ liệu mặc định!");
+  showToast("Đã xóa dữ liệu cục bộ cũ. Dữ liệu chính nằm ở json-server (db.json).");
 }
 
 function bindEvents(role) {
