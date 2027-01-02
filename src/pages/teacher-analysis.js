@@ -1,34 +1,63 @@
 import { initLecturerNavigation } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { db } from "../lib/db.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 
-function hydrateAnalytics() {
+async function loadStruggleList() {
   const struggleList = document.getElementById("struggle-list");
-  if (struggleList) {
-    struggleList.innerHTML = db.assignments
-      .map((a) => {
-        const rate = Number(a.struggleRate) || 0;
-        const barColor =
-          rate > 50
-            ? "bg-danger"
-            : rate > 30
-              ? "cs-bg-amber-500"
-              : "bg-success";
-        return `
-          <div>
-            <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
-              <span>${escapeHtml(a.title)} (${escapeHtml(a.topic)})</span>
-              <span class="${rate > 50 ? "fg-danger" : "fg-3"}">${rate}% sinh viên cần hỗ trợ</span>
-            </div>
-            <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
-              <div class="h-100 ${barColor}" style="width: ${rate}%"></div>
-            </div>
-          </div>
-        `;
-      })
-      .join("") || '<p class="text-sm fg-3">Chưa có bài tập để phân tích.</p>';
+  if (!struggleList) return;
+  struggleList.innerHTML = renderLoadingState({
+    message: "Đang tải phân tích bài tập...",
+    compact: true,
+  });
+  try {
+    const assignments = await fetchAssignments({ includeTestCases: false });
+    struggleList.innerHTML = assignments.length
+      ? assignments
+          .map((a) => {
+            const rate = Number(a.struggleRate) || 0;
+            const barColor =
+              rate > 50
+                ? "bg-danger"
+                : rate > 30
+                  ? "cs-bg-amber-500"
+                  : "bg-success";
+            return `
+              <div>
+                <div class="mb-2 d-flex flex-wrap justify-content-between column-gap-5 text-xs fw-semibold">
+                  <span>${escapeHtml(a.title)} (${escapeHtml(a.topic)})</span>
+                  <span class="${rate > 50 ? "fg-danger" : "fg-3"}">${rate}% sinh viên cần hỗ trợ</span>
+                </div>
+                <div class="w-100 cs-bg-gray-100 cs-h-2-5 rounded-pill overflow-hidden">
+                  <div class="h-100 ${barColor}" style="width: ${rate}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : renderEmptyState({
+          title: "Chưa có bài tập để phân tích",
+          compact: true,
+        });
+  } catch (error) {
+    struggleList.innerHTML = renderErrorState({
+      title: "Không thể tải dữ liệu phân tích",
+      message: formatApiError(error),
+      compact: true,
+    });
   }
+  safeCreateIcons();
+}
+
+function hydrateAnalytics() {
+  loadStruggleList();
 
   const tbody = document.getElementById("submissions-log-body");
   if (tbody) {
@@ -55,9 +84,21 @@ function hydrateAnalytics() {
   }
 }
 
+function bindEvents() {
+  const struggleList = document.getElementById("struggle-list");
+  if (struggleList) {
+    struggleList.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadStruggleList();
+      }
+    });
+  }
+}
+
 function boot() {
   if (!initLecturerNavigation("teacher-analysis.html")) return;
   initLayout();
+  bindEvents();
   hydrateAnalytics();
   safeCreateIcons();
 }
