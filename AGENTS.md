@@ -88,7 +88,7 @@ Hiện có **33 trang HTML** ở thư mục gốc (đã gỡ `register.html` ở
   - Đăng nhập bằng email + mật khẩu; vai trò suy ra theo domain (`@sv.edu.vn`, `@gv.edu.vn`, `admin@edu.vn`).
   - Không có trang tự đăng ký (`register.html` đã gỡ); chỉ admin tạo tài khoản bằng email trường qua `createAccountByAdmin()`. Tài khoản bị khóa (`disabled`) không đăng nhập được.
   - Chặn trang theo vai trò bằng `requireRole([...])` — sai quyền chuyển hướng sang `403.html`, không tự gán vai trò.
-  - Khi đăng nhập thật (`isRealLogin()`), topbar chỉ hiện nhãn vai trò tĩnh (`#role-badge`) thay vì `#role-switcher`.
+  - Khi đăng nhập thật (`isRealLogin()`) hoặc xem ở vai trò khách (`role === "guest"`), topbar chỉ hiện nhãn vai trò tĩnh (`#role-badge`) thay vì `#role-switcher`.
   - Sinh viên chỉ thấy bài nộp của chính mình (`getSubmissionsForUser()`).
   - Xác thực hoàn toàn giả lập phía client (đã ghi rõ trong `README.md`).
 - **IDE, bài nộp & kiểm tra code (P1.1–P1.7)**:
