@@ -76,7 +76,21 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 ### Giai đoạn 4: dữ liệu qua json-server
 - [x] P4.1 `src/lib/api.js` là nơi duy nhất gọi dữ liệu; địa chỉ lấy từ `VITE_API_URL`; script `npm run api`
 - [x] P4.2 Chuẩn hóa `db.json`: 8 thực thể, mỗi thực thể 5–8 bản ghi, liên kết bằng id
-- [ ] P4.3 trở đi: chuyển từng thực thể sang API, mỗi thực thể một PR, có trạng thái tải, rỗng, lỗi
+- [x] P4.3 Khung trạng thái tải/rỗng/lỗi dùng chung + `quizQuestions` (qua `src/lib/data/quiz.js`, không fallback dữ liệu cũ)
+- [ ] P4.4 `notes` (lọc theo `userId`, sửa lỗi thấy ghi chú của nhau)
+- [ ] P4.5 `topics`, `languages` (bảng tham chiếu)
+- [ ] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
+- [ ] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
+- [ ] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
+- [ ] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo... (chia 2–3 PR)
+- [ ] P4.10 Xóa `hydrateDB()` và `db.js` (chỉ làm khi không còn ai import)
+
+Luật chung cho P4.3–P4.10:
+- Một PR chuyển **toàn bộ** chỗ đọc và ghi của một thực thể.
+- Trang không gọi `api.js` trực tiếp mà qua module riêng trong `src/lib/data/`.
+- Mỗi màn hình có đủ trạng thái tải, rỗng, lỗi (kèm nút thử lại); khi API lỗi không âm thầm quay về dữ liệu cũ.
+- Session và code đang viết dở vẫn nằm ở `localStorage`.
+- Luôn thử cú pháp lọc/xóa trực tiếp trên `json-server` bản đang cài trước khi viết code.
 
 ### Giai đoạn 5: hoàn thiện MVP (mục 11 của đề xuất)
 - [ ] P5.1 CRUD đủ 8 thực thể, xóa thì lưu trữ và có xác nhận
