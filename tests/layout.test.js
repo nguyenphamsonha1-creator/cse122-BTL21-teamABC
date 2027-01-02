@@ -42,13 +42,18 @@ describe("Shared layout (P3.1)", () => {
     }
   });
 
-  it("admin pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
-    const ADMIN_PAGES = [
+  it("admin and teacher pages use initLayout(), rel=expect, and have no hardcoded #toast", () => {
+    const SHARED_LAYOUT_PAGES = [
       "admin-dashboard.html",
       "admin-problem-config.html",
       "admin-user-management.html",
+      "teacher-dashboard.html",
+      "teacher-analysis.html",
+      "teacher-grading.html",
+      "teacher-problem-manage.html",
+      "teacher-test-case-build.html",
     ];
-    for (const file of ADMIN_PAGES) {
+    for (const file of SHARED_LAYOUT_PAGES) {
       const html = readFileSync(resolve(ROOT, file), "utf8");
       expect(html, `${file}: vẫn còn #toast tĩnh`).not.toMatch(/id="toast"/);
       expect(html, `${file}: thiếu link rel="expect" blocking="render"`).toMatch(
