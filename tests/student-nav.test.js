@@ -142,10 +142,34 @@ describe("Shared topbar layout across roles", () => {
       expect(html, role).toContain("cs-brand-mark");
       expect(html, role).toContain("cs-avatar");
       expect(html, role).toContain("cs-user-summary");
-      expect(html, role).toContain('id="role-switcher"');
+      if (role === "guest") {
+        expect(html, role).toContain('id="role-badge"');
+        expect(html, role).not.toContain('id="role-switcher"');
+      } else {
+        expect(html, role).toContain('id="role-switcher"');
+      }
       expect(html, role).toContain('id="logout-btn"');
       expect(html, role).toMatch(/<nav id="student-sidebar" class="cs-top-nav"/);
     }
+  });
+
+  it("ẩn dropdown role-switcher và hiện role-badge khi đăng nhập thật hoặc xem khách", async () => {
+    const guestHtml = await renderFor("guest", "visitor-dashboard.html");
+    expect(guestHtml).toContain('id="role-badge"');
+    expect(guestHtml).toContain("Khách tham quan");
+    expect(guestHtml).not.toContain('id="role-switcher"');
+
+    const demoStudentHtml = await renderFor("student", "student-today.html");
+    expect(demoStudentHtml).toContain('id="role-switcher"');
+    expect(demoStudentHtml).not.toContain('id="role-badge"');
+
+    localStorage.setItem(
+      "codeskill_session_v1",
+      JSON.stringify({ currentUser: { id: "sv01", role: "student" } }),
+    );
+    const loggedInHtml = await renderFor("student", "student-today.html");
+    expect(loggedInHtml).toContain('id="role-badge"');
+    expect(loggedInHtml).not.toContain('id="role-switcher"');
   });
 
   it("nav chính của giảng viên/admin lấy từ NAV_ROUTES, bỏ link trang dùng chung", async () => {

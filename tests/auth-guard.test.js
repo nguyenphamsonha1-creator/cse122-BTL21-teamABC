@@ -85,9 +85,9 @@ describe("role guard (P2.2)", () => {
     expect(isRealLogin()).toBe(true);
   });
 
-  it("navbar ẩn dropdown role-switcher khi đăng nhập thật và giữ badge tĩnh", () => {
+  it("navbar ẩn dropdown role-switcher khi đăng nhập thật hoặc xem khách và giữ badge tĩnh", () => {
     const source = readFileSync(resolve("src/components/navbar.js"), "utf8");
-    expect(source).toContain("isRealLogin()");
+    expect(source).toContain('isRealLogin() || role === "guest"');
     expect(source).toContain('id="role-badge"');
   });
 
