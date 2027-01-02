@@ -1,5 +1,6 @@
 import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
+import { findUserById } from "../lib/data/users.js";
 import { showToast } from "../components/toast.js";
 import {
   formatApiError,
@@ -12,7 +13,7 @@ import { safeCreateIcons } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
-import { saveSession } from "../lib/session.js";
+import { loadSession, saveSession } from "../lib/session.js";
 
 let loadedAssignments = [];
 
@@ -77,18 +78,32 @@ async function loadAssignmentsSection() {
 
 
 
-function hydrateAdminDashboard() {
-  const user = db.users.find((u) => u.role === "admin") || db.users[0];
+async function loadWelcomeBadge() {
+  const welcomeBadge = document.getElementById("welcome-badge");
+  if (!welcomeBadge) return;
+  const sessionUser = loadSession()?.currentUser;
+  if (sessionUser?.id) {
+    try {
+      const user = await findUserById(sessionUser.id);
+      const name = user?.name || sessionUser.name;
+      if (name) {
+        welcomeBadge.textContent = `Xin chào, ${name} (Quản trị viên)`;
+        return;
+      }
+    } catch {
+      // API lỗi: giữ nguyên nhãn mặc định, không fall back dữ liệu cũ
+    }
+  }
+  welcomeBadge.textContent = "Xin chào, Quản trị viên";
+}
 
+function hydrateAdminDashboard() {
   const announcement = document.getElementById("site-announcement");
   if (announcement && db.siteConfig?.announcement) {
     announcement.textContent = db.siteConfig.announcement;
   }
 
-  const welcomeBadge = document.getElementById("welcome-badge");
-  if (welcomeBadge && user) {
-    welcomeBadge.textContent = `Xin chào, ${user.name} (Quản trị viên)`;
-  }
+  loadWelcomeBadge();
 
   const heroTitle = document.getElementById("hero-title");
   if (heroTitle && db.siteConfig?.heroTitle) {

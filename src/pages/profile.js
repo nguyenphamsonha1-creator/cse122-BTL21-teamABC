@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import {
@@ -11,6 +10,7 @@ import { safeCreateIcons } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
 import { loadSession } from "../lib/session.js";
 import { fetchNotesByUser, saveUserNote } from "../lib/data/notes.js";
+import { findUserById } from "../lib/data/users.js";
 
 let activeUser = null;
 let activeNoteId = "";
@@ -18,20 +18,49 @@ let notesLoaded = false;
 let notesSavingTimer = null;
 let latestSaveSeq = 0;
 
-function resolveUser(role) {
-  if (role === "guest") {
-    return {
-      id: "guest",
-      name: "Khách tham quan",
-      email: "guest@public",
-      role: "guest",
-    };
-  }
+function resolveGuestUser() {
+  return {
+    id: "guest",
+    name: "Khách tham quan",
+    email: "guest@public",
+    role: "guest",
+  };
+}
+
+function showProfileState(html) {
+  const stateEl = document.getElementById("profile-state");
+  if (!stateEl) return;
+  stateEl.innerHTML = html;
+}
+
+async function loadProfileUser(role) {
   const sessionUser = loadSession()?.currentUser;
-  if (sessionUser?.id && (!sessionUser.role || sessionUser.role === role)) {
-    return db.users.find((u) => u.id === sessionUser.id) || sessionUser;
+  if (sessionUser?.id) {
+    try {
+      const user = await findUserById(sessionUser.id);
+      if (user) return user;
+    } catch (error) {
+      showProfileState(
+        renderErrorState({
+          title: "Không thể tải thông tin cá nhân",
+          message: formatApiError(error),
+          retryLabel: "Thử lại",
+          compact: true,
+        }),
+      );
+      return null;
+    }
   }
-  return db.users.find((u) => u.role === role) || db.users[0] || null;
+  showProfileState(
+    renderEmptyState({
+      title: "Chưa có thông tin cá nhân",
+      message: "Hãy đăng nhập bằng tài khoản trường để xem hồ sơ.",
+      actionLabel: "Đăng nhập",
+      actionHref: "login.html",
+      compact: true,
+    }),
+  );
+  return null;
 }
 
 function setNotesStatus(text, isError = false) {
@@ -170,14 +199,20 @@ function bindEvents(role) {
   }
 }
 
-function boot() {
+async function boot() {
   const role = requireRole(["student", "lecturer", "admin"]);
   if (!role) return;
   initLayout();
   renderNavbar(role, "profile.html");
-  activeUser = resolveUser(role);
-  hydrateProfile(activeUser);
   bindEvents(role);
+
+  const profileCard = document.getElementById("profile-header");
+  if (profileCard) profileCard.classList.add("d-none");
+  activeUser = await loadProfileUser(role);
+  if (activeUser) {
+    if (profileCard) profileCard.classList.remove("d-none");
+    hydrateProfile(activeUser);
+  }
   loadUserNotes();
   safeCreateIcons();
 }
