@@ -15,6 +15,7 @@ import {
   formatApiError,
 } from "../components/async-state.js";
 import { fetchQuizQuestions } from "../lib/data/quiz.js";
+import { fetchLeaderboard } from "../lib/data/leaderboard.js";
 import {
   buildGameQuestions,
   xpForRound,
@@ -31,6 +32,9 @@ import {
 const state = {
   quizStatus: "loading",
   quizError: "",
+  leaderboardStatus: "loading",
+  leaderboardError: "",
+  leaderboard: [],
   allQuestions: [],
   started: false,
   questions: [],
@@ -57,11 +61,29 @@ async function loadActiveStudent() {
 }
 
 function leaderboardHtml() {
+  if (state.leaderboardStatus === "loading") {
+    return renderLoadingState({ message: "Đang tải bảng xếp hạng...", compact: true });
+  }
+  if (state.leaderboardStatus === "error") {
+    return renderErrorState({
+      title: "Không thể tải bảng xếp hạng",
+      message: state.leaderboardError,
+      retryAttr: "data-leaderboard-retry",
+      compact: true,
+    });
+  }
   const student = currentStudent();
-  const rows = getRankedLeaderboard({
+  const rows = getRankedLeaderboard(state.leaderboard, {
     name: student.name,
     xp: (Number(student.xp) || 0) + getXp(),
   });
+  if (!rows.length) {
+    return renderEmptyState({
+      title: "Chưa có dữ liệu xếp hạng",
+      message: "Bảng xếp hạng hiện đang trống.",
+      compact: true,
+    });
+  }
   return rows
     .map(
       (row) => `
@@ -204,6 +226,23 @@ function render() {
   `;
 }
 
+async function loadLeaderboard() {
+  state.leaderboardStatus = "loading";
+  state.leaderboardError = "";
+  render();
+  safeCreateIcons();
+  try {
+    state.leaderboard = await fetchLeaderboard();
+    state.leaderboardStatus = "ready";
+  } catch (error) {
+    state.leaderboard = [];
+    state.leaderboardStatus = "error";
+    state.leaderboardError = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 async function loadGameQuestions() {
   state.quizStatus = "loading";
   state.quizError = "";
@@ -247,6 +286,10 @@ function bindEvents() {
   root.addEventListener("click", (event) => {
     if (event.target.closest("[data-async-retry]")) {
       loadGameQuestions();
+      return;
+    }
+    if (event.target.closest("[data-leaderboard-retry]")) {
+      loadLeaderboard();
       return;
     }
     if (event.target.closest("#btn-start-game")) {
@@ -299,7 +342,7 @@ async function boot() {
   } catch {
     // Không bắt buộc: trang vẫn chơi được với tất cả câu hỏi.
   }
-  await loadGameQuestions();
+  await Promise.all([loadGameQuestions(), loadLeaderboard()]);
 }
 
 if (document.readyState === "loading") {

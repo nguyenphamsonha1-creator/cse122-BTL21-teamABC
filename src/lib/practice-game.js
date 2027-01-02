@@ -1,10 +1,7 @@
-import { db, DEFAULT_DB } from "./db.js";
-
-const FALLBACK_LEADERBOARD = [
-  { name: "Nguyễn Minh Khoa", xp: 1450 },
-  { name: "Lê Thu Hà", xp: 1320 },
-  { name: "Phạm Quốc Anh", xp: 1180 },
-];
+/**
+ * Hàm thuần cho trò chơi ôn luyện và bảng xếp hạng.
+ * Không đọc localStorage/db.js và không chứa dữ liệu fallback cứng.
+ */
 
 /**
  * Shuffle a copy of an array.
@@ -52,24 +49,13 @@ export function xpForRound(correct) {
 }
 
 /**
- * Leaderboard from db.json (with fallback when stored data is older).
- */
-export function getLeaderboard() {
-  if (Array.isArray(db.leaderboard) && db.leaderboard.length) {
-    return db.leaderboard;
-  }
-  if (Array.isArray(DEFAULT_DB.leaderboard) && DEFAULT_DB.leaderboard.length) {
-    return DEFAULT_DB.leaderboard;
-  }
-  return FALLBACK_LEADERBOARD;
-}
-
-/**
  * Leaderboard sorted by XP plus the current student's live XP.
- * @param {{ name?: string, xp?: number }} current
+ * @param {Array<Record<string, any>>} leaderboard
+ * @param {{ name?: string, xp?: number }} [current]
  */
-export function getRankedLeaderboard(current = {}) {
-  const entries = getLeaderboard().map((item) => ({
+export function getRankedLeaderboard(leaderboard = [], current = {}) {
+  const list = Array.isArray(leaderboard) ? leaderboard : [];
+  const entries = list.map((item) => ({
     name: item.name,
     xp: Number(item.xp) || 0,
   }));
