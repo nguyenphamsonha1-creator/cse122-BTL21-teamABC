@@ -6,6 +6,13 @@ import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { saveSession } from "../lib/session.js";
+import { fetchTopics } from "../lib/data/topics.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 
 function openLesson(id) {
   saveSession({ selectedLessonId: id, activeDebugStep: 0 });
@@ -57,30 +64,54 @@ function renderOverviewStats() {
     .join("");
 }
 
-function renderTopicCatalog() {
+async function renderTopicCatalog() {
   const grid = document.getElementById("topics-grid");
   if (!grid) return;
-  const topics = [];
-  db.assignments.forEach((a) => {
-    if (a.topic && !topics.includes(a.topic)) topics.push(a.topic);
+
+  grid.innerHTML = renderLoadingState({
+    message: "Đang tải danh mục chủ đề...",
+    compact: true,
   });
-  if (!topics.length) {
-    grid.innerHTML = '<p class="text-sm fg-4">Chưa có chủ đề nào.</p>';
-    return;
+
+  try {
+    const topics = await fetchTopics();
+    if (!topics.length) {
+      grid.innerHTML = renderEmptyState({
+        title: "Chưa có chủ đề nào",
+        compact: true,
+      });
+      return;
+    }
+    grid.innerHTML = topics
+      .map((topic) => {
+        const count = db.assignments.filter(
+          (a) => a.isPublic && (a.topicId === topic.id || a.topic === topic.name),
+        ).length;
+        const desc = topic.description
+          ? `<p class="text-xs fg-4 mt-1">${escapeHtml(topic.description)}</p>`
+          : "";
+        return `
+          <div class="bg-body rounded-7 border border-subtle p-5">
+            <strong class="text-sm fg-body">${escapeHtml(topic.name)}</strong>
+            ${desc}
+            <p class="text-xs fg-4 mt-1">${count} bài tập công khai</p>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (error) {
+    grid.innerHTML = renderErrorState({
+      title: "Không thể tải chủ đề",
+      message: formatApiError(error),
+      retryAttr: 'data-retry="topics-grid"',
+      compact: true,
+    });
+    grid
+      .querySelector('[data-retry="topics-grid"]')
+      ?.addEventListener("click", () => {
+        renderTopicCatalog();
+      });
   }
-  grid.innerHTML = topics
-    .map((topic) => {
-      const count = db.assignments.filter(
-        (a) => a.topic === topic && a.isPublic,
-      ).length;
-      return `
-        <div class="bg-body rounded-7 border border-subtle p-5">
-          <strong class="text-sm fg-body">${escapeHtml(topic)}</strong>
-          <p class="text-xs fg-4 mt-1">${count} bài tập công khai</p>
-        </div>
-      `;
-    })
-    .join("");
 }
 
 function hydrateVisitorOverview() {
