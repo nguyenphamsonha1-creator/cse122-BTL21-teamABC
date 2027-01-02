@@ -12,6 +12,7 @@
     "test:e2e": "node tests/e2e/navbar.test.mjs",
     "dev": "vite",
     "api": "node -e \"const fs=require('node:fs');if(!fs.existsSync('db.local.json'))fs.copyFileSync('db.json','db.local.json')\" && json-server db.local.json --port 3000",
+    "api:reset": "node -e \"require('node:fs').copyFileSync('db.json','db.local.json')\"",
     "build": "vite build",
     "preview": "vite preview"
   },
