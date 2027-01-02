@@ -1,6 +1,7 @@
 import { DB_STORAGE_KEY } from "../lib/db.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { quickSwitchRole, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 
@@ -31,6 +32,7 @@ function bindEvents(role) {
 function boot() {
   const role = requireRole(["student", "lecturer", "admin"]);
   if (!role) return;
+  initLayout();
   renderNavbar(role, "settings.html");
   bindEvents(role);
   safeCreateIcons();
