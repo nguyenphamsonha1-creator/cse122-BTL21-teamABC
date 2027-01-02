@@ -2,6 +2,7 @@ import { db } from "../lib/db.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 
 const LANGUAGE_LABELS = {
   python: "Python",
@@ -69,6 +70,7 @@ function bindEvents() {
 }
 
 function boot() {
+  initLayout();
   renderNavbar("guest", "visitor-problem-statements.html");
   hydrateStatements();
   bindEvents();

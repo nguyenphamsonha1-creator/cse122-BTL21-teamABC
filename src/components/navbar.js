@@ -59,12 +59,18 @@ function studentUser() {
 
 /** Người dùng đầu tiên khớp với vai trò đang xem (dùng cho avatar trên topbar). */
 function userOfRole(role) {
+  if (role === "guest") {
+    return { name: "Khách", isGuest: true, streak: 0 };
+  }
   const users = db.users || [];
   return (
     users.find((user) => user.role === role) ||
     users[0] || { name: getRoleLabel(role), streak: 0 }
   );
 }
+
+const GUEST_AVATAR_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12.2a4.4 4.4 0 1 0-4.4-4.4 4.4 4.4 0 0 0 4.4 4.4Zm0 2.2c-4.42 0-8 2.02-8 4.5v1.1h16v-1.1c0-2.48-3.58-4.5-8-4.5Z"/></svg>';
 
 function initialsOf(name) {
   const words = String(name || "").trim().split(/\s+/).filter(Boolean);
@@ -198,13 +204,21 @@ function renderTopbar(navbar, role, activeUrl) {
         }
         <details class="cs-user">
           <summary class="cs-user-summary">
-            <span class="cs-avatar">${initialsOf(user.name)}</span>
-            <span class="cs-user-name">${user.name}</span>
+            ${
+              user.isGuest
+                ? `<span class="cs-avatar cs-avatar--guest" aria-hidden="true">${GUEST_AVATAR_SVG}</span>`
+                : `<span class="cs-avatar">${initialsOf(user.name)}</span>`
+            }
+            <span class="cs-user-name">${escapeHtml(user.name)}</span>
             <i data-lucide="chevron-down" class="cs-chevron"></i>
           </summary>
           <div class="cs-user-menu" role="menu" aria-label="Tài khoản">
-            <a href="profile.html" class="cs-more-item" role="menuitem"><i data-lucide="user"></i><span>Hồ sơ</span></a>
-            <a href="settings.html" class="cs-more-item" role="menuitem"><i data-lucide="settings"></i><span>Cài đặt</span></a>
+            ${
+              user.isGuest
+                ? ""
+                : `<a href="profile.html" class="cs-more-item" role="menuitem"><i data-lucide="user"></i><span>Hồ sơ</span></a>
+            <a href="settings.html" class="cs-more-item" role="menuitem"><i data-lucide="settings"></i><span>Cài đặt</span></a>`
+            }
             <button id="logout-btn" type="button" class="cs-more-item cs-logout-item" role="menuitem"><i data-lucide="log-out"></i><span>Thoát</span></button>
           </div>
         </details>
@@ -287,9 +301,10 @@ function buildTopbarNav(role, activeUrl = "") {
  */
 function moreMenuItemsFor(role, activeUrl = "", unread = 0) {
   if (role === "student") return buildStudentMoreMenu(activeUrl, unread);
+  if (role === "guest") return "";
   const common = [
     { href: "profile.html", label: "Hồ sơ", icon: "user" },
-    ...(role === "guest" ? [] : [{ href: "notifications.html", label: "Thông báo", icon: "bell" }]),
+    { href: "notifications.html", label: "Thông báo", icon: "bell" },
     { href: "settings.html", label: "Cài đặt", icon: "settings" },
   ];
   return common

@@ -187,20 +187,26 @@ describe("Shared topbar layout across roles", () => {
     expect(adminHtml).toMatch(/href="admin-user-management\.html" class="cs-top-link is-active"/);
   });
 
-  it("dropdown Khác có Hồ sơ/Cài đặt; giảng viên có Thông báo, khách không có", async () => {
-    for (const [role, expectNotifications] of [
-      ["lecturer", true],
-      ["admin", true],
-      ["guest", false],
-    ]) {
+  it("dropdown Khác của giảng viên/admin có Hồ sơ/Thông báo/Cài đặt; khách không có Hồ sơ/Cài đặt/tài khoản mặc định", async () => {
+    for (const role of ["lecturer", "admin"]) {
       const html = await renderFor(role, "settings.html");
       const moreMenu = html.match(/<div class="cs-more-menu"[^>]*>([\s\S]*?)<\/div>/)[1];
       expect(moreMenu, role).toContain('href="profile.html"');
       expect(moreMenu, role).toContain('href="settings.html"');
-      expect(moreMenu.includes('href="notifications.html"'), role).toBe(
-        expectNotifications,
-      );
+      expect(moreMenu, role).toContain('href="notifications.html"');
       expect(moreMenu, role).toMatch(/href="settings\.html" class="cs-more-item is-active"/);
     }
+
+    const guestHtml = await renderFor("guest", "visitor-dashboard.html");
+    expect(guestHtml).not.toContain('class="cs-more-menu"');
+    expect(guestHtml).not.toContain('href="profile.html"');
+    expect(guestHtml).not.toContain('href="settings.html"');
+    expect(guestHtml).not.toContain("Nguyễn Minh Khoa");
+    expect(guestHtml).toContain("cs-avatar--guest");
+    expect(guestHtml).toMatch(/<span class="cs-user-name">Khách<\/span>/);
+    const guestUserMenu = guestHtml.match(/<div class="cs-user-menu"[^>]*>([\s\S]*?)<\/div>/)[1];
+    expect(guestUserMenu).not.toContain('href="profile.html"');
+    expect(guestUserMenu).not.toContain('href="settings.html"');
+    expect(guestUserMenu).toContain('id="logout-btn"');
   });
 });

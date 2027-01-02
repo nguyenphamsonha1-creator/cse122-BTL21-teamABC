@@ -4,6 +4,7 @@ import { renderLessonCard, renderAssignmentRow, renderScheduleItem } from "../co
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { saveSession } from "../lib/session.js";
 
 function openLesson(id) {
@@ -169,6 +170,7 @@ function bindEvents() {
 }
 
 function boot() {
+  initLayout();
   renderNavbar("guest", "visitor-dashboard.html");
   hydrateVisitorOverview();
   renderOverviewStats();
