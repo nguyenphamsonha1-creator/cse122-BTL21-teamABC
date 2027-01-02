@@ -18,19 +18,11 @@ let notesLoaded = false;
 let notesSavingTimer = null;
 let latestSaveSeq = 0;
 
-function resolveGuestUser() {
-  return {
-    id: "guest",
-    name: "Khách tham quan",
-    email: "guest@public",
-    role: "guest",
-  };
-}
-
 function showProfileState(html) {
   const stateEl = document.getElementById("profile-state");
   if (!stateEl) return;
   stateEl.innerHTML = html;
+  stateEl.classList.toggle("d-none", !html);
 }
 
 async function loadProfileUser(role) {
@@ -84,6 +76,24 @@ function showNotesState(html) {
 
 function hydrateProfile(user) {
   if (!user) return;
+
+  const details = {
+    name: user.name,
+    email: user.email,
+    role: user.role ? getRoleLabel(user.role) : "",
+    phone: user.phone,
+    class: user.majorClass,
+    department: user.department,
+    bio: user.bio,
+  };
+  for (const [key, value] of Object.entries(details)) {
+    const field = document.getElementById(`profile-detail-${key}`);
+    if (field) field.textContent = String(value || "").trim() || "Chưa cập nhật";
+  }
+  document.getElementById("profile-detail-class-row")?.classList.toggle("d-none", user.role !== "student");
+  document.getElementById("profile-detail-department-row")?.classList.toggle("d-none", user.role !== "lecturer");
+  document.getElementById("profile-detail-bio-row")?.classList.toggle("d-none", user.role !== "lecturer");
+  document.getElementById("profile-details")?.classList.remove("d-none");
 
   const avatar = document.getElementById("profile-avatar");
   if (avatar) avatar.textContent = String(user.name || "?").charAt(0);
@@ -208,6 +218,26 @@ async function boot() {
 
   const profileCard = document.getElementById("profile-header");
   if (profileCard) profileCard.classList.add("d-none");
+  const sessionUser = loadSession()?.currentUser;
+  if (!sessionUser?.id) {
+    showProfileState(renderEmptyState({
+      title: "Chế độ xem thử",
+      message: "Đăng nhập nhanh chỉ chọn vai trò. Đăng nhập bằng tài khoản để xem thông tin và ghi chú cá nhân.",
+      actionLabel: "Đăng nhập",
+      actionHref: "login.html",
+      compact: true,
+    }));
+    if (profileCard) profileCard.classList.remove("d-none");
+    hydrateProfile({ name: "Hồ sơ xem thử", email: "Chưa cập nhật", role });
+    setNotesStatus("Cần đăng nhập");
+    showNotesState(renderEmptyState({
+      title: "Ghi chú cá nhân đang khóa",
+      message: "Đăng nhập bằng tài khoản để xem và lưu ghi chú.",
+      compact: true,
+    }));
+    safeCreateIcons();
+    return;
+  }
   activeUser = await loadProfileUser(role);
   if (activeUser) {
     if (profileCard) profileCard.classList.remove("d-none");
