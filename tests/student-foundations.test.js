@@ -9,9 +9,8 @@ import {
   languageLabel,
 } from "../src/lib/course-store.js";
 import {
-  getQuizQuestions,
-  getQuizChapters,
-  getQuestionsForChapter,
+  groupQuizChapters,
+  filterQuestionsForChapter,
   gradeQuiz,
 } from "../src/lib/quiz-bank.js";
 import {
@@ -74,12 +73,16 @@ describe("Student foundation data and stores", () => {
   });
 
   it("quiz bank groups chapters and grades answers", () => {
-    const questions = getQuizQuestions();
+    const questions = DEFAULT_DB.quizQuestions;
     expect(questions.length).toBeGreaterThanOrEqual(10);
-    const chapters = getQuizChapters();
+    const chapters = groupQuizChapters(questions);
     expect(chapters.length).toBeGreaterThanOrEqual(3);
     const chapter = chapters[0];
-    const chapterQuestions = getQuestionsForChapter(chapter.courseId, chapter.chapterId);
+    const chapterQuestions = filterQuestionsForChapter(
+      questions,
+      chapter.courseId,
+      chapter.chapterId,
+    );
     expect(chapterQuestions.length).toBe(chapter.count);
     const answers = chapterQuestions.map((q) => q.correctAnswer);
     const graded = gradeQuiz(chapterQuestions, answers);
@@ -88,12 +91,14 @@ describe("Student foundation data and stores", () => {
     const wrong = gradeQuiz(chapterQuestions, chapterQuestions.map(() => null));
     expect(wrong.correct).toBe(0);
     expect(wrong.score).toBe(0);
+    expect(groupQuizChapters([])).toEqual([]);
   });
 
   it("practice game builds a round and ranks the leaderboard", () => {
-    const round = buildGameQuestions({ limit: 5 });
+    const round = buildGameQuestions({ questions: DEFAULT_DB.quizQuestions, limit: 5 });
     expect(round.length).toBe(5);
     expect(new Set(round.map((item) => item.id)).size).toBe(5);
+    expect(buildGameQuestions({ questions: [], limit: 5 })).toEqual([]);
     expect(xpForRound(3)).toBe(60);
     expect(getLeaderboard().length).toBeGreaterThanOrEqual(3);
     const ranked = getRankedLeaderboard({ name: "Sinh viên thử", xp: 99999 });
