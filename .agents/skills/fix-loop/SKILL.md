@@ -83,7 +83,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
 - [x] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
 - [x] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo, góp ý, bảng xếp hạng, câu hỏi (PR1+PR2 #309, PR3)
-- [ ] P4.10 Xóa `hydrateDB()` và `db.js` (chỉ làm khi không còn ai import)
+- [x] P4.10 Xóa `hydrateDB()` và `db.js` (chỉ làm khi không còn ai import)
 
 Luật chung cho P4.3–P4.10:
 - Một PR chuyển **toàn bộ** chỗ đọc và ghi của một thực thể.
