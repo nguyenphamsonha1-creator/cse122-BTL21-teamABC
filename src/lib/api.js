@@ -28,24 +28,43 @@ function buildUrl(path, baseUrl) {
   return `${normalizedBase}${normalizedPath}`;
 }
 
-async function parseResponseBody(response) {
-  if (response.status === 204 || response.status === 205) return null;
-  const text = await response.text();
-  if (!text.trim()) return null;
+function toTransportError(cause, { timedOut, aborted, timeoutMs }) {
+  if (timedOut) {
+    return new ApiError(`Yêu cầu vượt quá thời gian chờ (${timeoutMs} ms).`, {
+      status: null,
+      code: "TIMEOUT",
+      cause,
+    });
+  }
+  if (aborted) {
+    return new ApiError("Yêu cầu API đã bị hủy.", {
+      status: null,
+      code: "ABORTED",
+      cause,
+    });
+  }
+  return new ApiError("Không thể kết nối tới máy chủ API.", {
+    status: null,
+    code: "NETWORK_ERROR",
+    cause,
+  });
+}
 
+function parseJsonBody(text, status) {
+  if (!text.trim()) return null;
   try {
     return JSON.parse(text);
   } catch (cause) {
     throw new ApiError(
-      `Phản hồi từ server không phải JSON hợp lệ (HTTP ${response.status}).`,
-      { status: response.status, code: "INVALID_JSON", data: text, cause },
+      `Phản hồi từ server không phải JSON hợp lệ (HTTP ${status}).`,
+      { status, code: "INVALID_JSON", data: text, cause },
     );
   }
 }
 
 /**
  * Gửi request tới API backend qua fetch, ném ApiError cho lỗi HTTP, lỗi mạng,
- * timeout và phản hồi không phải JSON hợp lệ.
+ * timeout, tự hủy và phản hồi không phải JSON hợp lệ.
  */
 export async function apiRequest(
   path,
@@ -89,36 +108,46 @@ export async function apiRequest(
         }, timeoutMs)
       : null;
 
-  let response;
   try {
-    response = await fetch(url, {
-      method,
-      headers: requestHeaders,
-      body: serializedBody,
-      signal: controller.signal,
-    });
-  } catch (cause) {
-    if (timedOut) {
-      throw new ApiError(`Yêu cầu vượt quá thời gian chờ (${timeoutMs} ms).`, {
-        status: null,
-        code: "TIMEOUT",
-        cause,
+    let response;
+    try {
+      response = await fetch(url, {
+        method,
+        headers: requestHeaders,
+        body: serializedBody,
+        signal: controller.signal,
+      });
+    } catch (cause) {
+      throw toTransportError(cause, {
+        timedOut,
+        aborted: controller.signal.aborted,
+        timeoutMs,
       });
     }
-    throw new ApiError("Không thể kết nối tới máy chủ API.", {
-      status: null,
-      code: "NETWORK_ERROR",
-      cause,
-    });
-  } finally {
-    if (timer !== null) clearTimeout(timer);
-    if (signal) signal.removeEventListener("abort", onExternalAbort);
-  }
 
-  if (!response.ok) {
-    let errorData = null;
+    if (response.status === 204 || response.status === 205) {
+      if (!response.ok) {
+        throw new ApiError(
+          `Yêu cầu API thất bại (HTTP ${response.status} ${response.statusText || ""})`.trim(),
+          { status: response.status, code: "HTTP_ERROR", data: null },
+        );
+      }
+      return null;
+    }
+
+    let text;
     try {
-      const text = await response.text();
+      text = await response.text();
+    } catch (cause) {
+      throw toTransportError(cause, {
+        timedOut,
+        aborted: controller.signal.aborted,
+        timeoutMs,
+      });
+    }
+
+    if (!response.ok) {
+      let errorData = null;
       if (text.trim()) {
         try {
           errorData = JSON.parse(text);
@@ -126,22 +155,23 @@ export async function apiRequest(
           errorData = text;
         }
       }
-    } catch {
-      errorData = null;
+
+      const message =
+        (errorData && typeof errorData === "object" && errorData.message) ||
+        `Yêu cầu API thất bại (HTTP ${response.status} ${response.statusText || ""})`.trim();
+
+      throw new ApiError(message, {
+        status: response.status,
+        code: "HTTP_ERROR",
+        data: errorData,
+      });
     }
 
-    const message =
-      (errorData && typeof errorData === "object" && errorData.message) ||
-      `Yêu cầu API thất bại (HTTP ${response.status} ${response.statusText || ""})`.trim();
-
-    throw new ApiError(message, {
-      status: response.status,
-      code: "HTTP_ERROR",
-      data: errorData,
-    });
+    return parseJsonBody(text, response.status);
+  } finally {
+    if (timer !== null) clearTimeout(timer);
+    if (signal) signal.removeEventListener("abort", onExternalAbort);
   }
-
-  return parseResponseBody(response);
 }
 
 export function apiGet(path, options) {
