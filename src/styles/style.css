@@ -301,7 +301,9 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
 .cs-role-pill { padding: 5px 10px; border-radius: 999px; border: 1px solid #bbf7d0; background: #f0fdf4; color: #15803d; font-size: .72rem; font-weight: 600; cursor: pointer; }
 .cs-role-pill:focus { outline: none; box-shadow: 0 0 0 3px rgb(34 197 94 / .15); }
 .cs-user-summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
-.cs-avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e3a8a; color: #fff; display: grid; place-items: center; font-size: .72rem; font-weight: 700; flex: 0 0 auto; }
+.cs-avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e3a8a; color: #fff; display: grid; place-items: center; font-size: .72rem; font-weight: 700; flex: 0 0 auto; overflow: hidden; }
+.cs-avatar--guest { background: #e4e6eb; color: #65676b; }
+.cs-avatar--guest svg { width: 22px; height: 22px; display: block; transform: translateY(3px); }
 .cs-user-name { font-size: .78rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #0f172a; white-space: nowrap; }
 .cs-nav-group { display: contents; }
 .cs-nav-section-label { display: none; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #64748b; padding: .75rem .75rem .25rem; }
@@ -345,6 +347,9 @@ pre.cs-scroll-x, .cs-scroll-x { overflow-x: auto; max-width: 100%; }
   .cs-more-item { white-space: normal; }
 }
 @media (max-width: 640px) {
+  .cs-topbar-inner { gap: .5rem; padding: 0 10px; }
+  .cs-top-right { gap: .4rem; }
+  .cs-role-pill { padding: 4px 8px; font-size: .68rem; }
   .cs-user-name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
