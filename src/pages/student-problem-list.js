@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
 import {
   getSubmissionsForUser,
@@ -12,7 +11,14 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
-import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
+import {
+  ensureAssignmentsData,
+  ensureCoursesData,
+  getCourses,
+  getCourse,
+  getSelectedCourse,
+  resolveActiveStudentFromApi,
+} from "../lib/course-store.js";
 import {
   formatApiError,
   renderEmptyState,
@@ -125,8 +131,18 @@ function populateLanguageFilter() {
   select.value = savedLang === "tất cả" ? "Tất cả" : savedLang;
 }
 
+let activeStudent = {};
+
 function currentStudent() {
-  return resolveActiveUser(db.users, loadSession(), "student") || {};
+  return activeStudent;
+}
+
+async function loadActiveStudent() {
+  try {
+    activeStudent = await resolveActiveStudentFromApi();
+  } catch {
+    activeStudent = {};
+  }
 }
 
 /**
@@ -290,6 +306,9 @@ async function loadAssignments() {
   })}</div>`;
 
   try {
+    // Khóa học + bài tập đi qua API (P4.9): lọc theo ngôn ngữ của khóa học.
+    await ensureAssignmentsData();
+    await ensureCoursesData();
     loadedAssignments = await fetchAssignments({ includeTestCases: false });
     populateLanguageFilter();
     renderProblems();
@@ -298,6 +317,7 @@ async function loadAssignments() {
     grid.innerHTML = `<div class="p-4">${renderErrorState({
       title: "Không thể tải danh sách bài tập",
       message: formatApiError(error),
+      retryAttr: "data-assignments-retry",
       compact: true,
     })}</div>`;
   }
@@ -369,12 +389,13 @@ function bindEvents() {
   }
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-problem-list.html");
   initLayout();
   restoreSession();
   bindEvents();
+  await loadActiveStudent();
   loadAssignments();
   loadSubmissionsForStudent();
   safeCreateIcons();

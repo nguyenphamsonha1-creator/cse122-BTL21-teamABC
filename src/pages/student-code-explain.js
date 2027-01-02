@@ -1,6 +1,6 @@
 import { lessonCourseName } from "../lib/lessons.js";
 import { initLessonSections } from "./lesson-sections.js";
-import { db, saveDB } from "../lib/db.js";
+import { ensureCoursesData, getLessons, resolveActiveStudentFromApi } from "../lib/course-store.js";
 import { showToast } from "../components/toast.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
@@ -16,9 +16,10 @@ import {
 } from "../lib/learning-progress.js";
 
 let renderLessonSections;
+let activeStudent = {};
 
 let state = {
-  selectedLessonId: db.lessons[0]?.id || "les-1",
+  selectedLessonId: "",
   activeDebugStep: 0,
 };
 
@@ -35,9 +36,10 @@ function restoreSession() {
 }
 
 function getVisibleLessons() {
+  const lessons = getLessons();
   return localStorage.getItem(ACTIVE_ROLE_KEY) === "guest"
-    ? db.lessons.filter((lesson) => lesson.isPublic)
-    : db.lessons;
+    ? lessons.filter((lesson) => lesson.isPublic)
+    : lessons;
 }
 
 function getCurrentLesson() {
@@ -104,10 +106,16 @@ function renderDebugSteps(lesson) {
   }
 }
 
+let localQuestions = [];
+
+function getQuestions() {
+  return localQuestions;
+}
+
 function renderQuestions() {
   const list = document.getElementById("questions-list");
   if (!list) return;
-  list.innerHTML = (db.questions || [])
+  list.innerHTML = (getQuestions() || [])
     .map(
       (q) => `
         <div class="p-4 rounded cs-bg-gray-050 text-xs cs-space-y-1">
@@ -301,30 +309,47 @@ function bindEvents() {
       const input = document.getElementById("new-question-input");
       const text = input?.value.trim();
       if (!text) return;
-      const user =
-        db.users.find((u) => u.role === "student") || db.users[0] || {};
-      db.questions.push({
-        id: "q-" + Date.now(),
-        author: user.name || "Sinh viên",
-        lesson: getCurrentLesson()?.title || "Bài giảng hiện tại",
-        text,
-        reply: "",
-      });
+      const user = activeStudent;
+      localQuestions = [
+        ...getQuestions(),
+        {
+          id: "q-" + Date.now(),
+          author: user.name || "Sinh viên",
+          lesson: getCurrentLesson()?.title || "Bài giảng hiện tại",
+          text,
+          reply: "",
+        },
+      ];
       input.value = "";
-      saveDB();
       showToast("Đã gửi câu hỏi tới giảng viên!");
       renderQuestions();
     });
   }
 }
 
-function boot() {
+async function boot() {
   const role = requireRole(["student", "guest"]);
   if (!role) return;
   renderNavbar(role, "student-code-explain.html");
   initLayout();
   renderLessonSections = initLessonSections();
   restoreSession();
+  try {
+    // Bài giảng tải từ API (P4.9); cache lessons theo order của từng bài.
+    await ensureCoursesData();
+    const lessons = getLessons();
+    if (!state.selectedLessonId && lessons[0]?.id) {
+      state.selectedLessonId = lessons[0].id;
+    }
+    try {
+      activeStudent = await resolveActiveStudentFromApi();
+    } catch {
+      activeStudent = {};
+    }
+  } catch {
+    // API lỗi: trang hiển thị trạng thái rỗng ("Chưa có bài giảng"),
+    // không quay về dữ liệu localStorage cũ.
+  }
   hydrateLesson();
   bindEvents();
   safeCreateIcons();

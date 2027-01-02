@@ -4,6 +4,7 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { saveSession } from "../lib/session.js";
 import {
+  ensureCoursesData,
   getSelectedCourse,
   chaptersForCourse,
   lessonsForCourse,
@@ -169,6 +170,13 @@ async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-learning-path.html");
   initLayout();
+  try {
+    // Khóa học + bài giảng cần có trong cache để trang hiện đúng giáo trình (P4.9).
+    await ensureCoursesData();
+  } catch {
+    // Trang vẫn render được; nếu API lỗi, phần bài giảng trống và người dùng
+    // có thể chọn lớp khác để thử lại.
+  }
   render();
   bindEvents();
   safeCreateIcons();

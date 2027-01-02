@@ -1,4 +1,3 @@
-import { db } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { showToast } from "../components/toast.js";
@@ -6,8 +5,9 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { loadSession, saveSession } from "../lib/session.js";
 import {
+  ensureCoursesData,
+  getLessons,
   lessonCourseId,
-  lessonsForCourse,
   chaptersForCourse,
   getCourse,
 } from "../lib/course-store.js";
@@ -45,7 +45,7 @@ function formatDuration(seconds) {
 }
 
 function getLesson() {
-  const lessons = db.lessons || [];
+  const lessons = getLessons();
   return lessons.find((lesson) => lesson.id === currentLessonId) || lessons[0] || null;
 }
 
@@ -437,7 +437,13 @@ async function boot() {
   initLayout();
   const params = new URLSearchParams(window.location.search);
   const session = loadSession();
-  const lessons = db.lessons || [];
+  let lessons = [];
+  try {
+    // Bài giảng tải từ API (P4.9); cache lessons được sắp theo order.
+    lessons = (await ensureCoursesData()).lessons;
+  } catch {
+    lessons = [];
+  }
   const wanted =
     params.get("lessonId") || session.selectedLessonId || lessons[0]?.id || "";
   currentLessonId = lessons.some((lesson) => lesson.id === wanted)
