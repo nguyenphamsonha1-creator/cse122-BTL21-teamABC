@@ -7,6 +7,7 @@ import { NAV_ROUTES } from "../src/components/navbar.js";
 const ROOT = resolve(import.meta.dirname, "..");
 
 const CORE_PAGES = [
+  "visitor-dashboard.html",
   "visitor-problem-overview.html",
   "visitor-problem-statements.html",
   "visitor-topic-feedback.html",

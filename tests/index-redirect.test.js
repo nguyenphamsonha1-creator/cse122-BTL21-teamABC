@@ -62,7 +62,7 @@ describe("index.html entry redirect (#279)", () => {
       ["student", "student-today.html"],
       ["lecturer", "teacher-dashboard.html"],
       ["admin", "admin-dashboard.html"],
-      ["guest", "visitor-problem-overview.html"],
+      ["guest", "visitor-dashboard.html"],
     ];
 
     for (const [role, expected] of cases) {
