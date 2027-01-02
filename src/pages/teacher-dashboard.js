@@ -2,6 +2,7 @@ import { initLecturerNavigation } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
 import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
+import { fetchSubmissions } from "../lib/data/submissions.js";
 import { showToast } from "../components/toast.js";
 import {
   formatApiError,
@@ -51,6 +52,32 @@ async function loadAssignmentsSection() {
   safeCreateIcons();
 }
 
+function hydrateSubmissionStats(submissions) {
+  const passed = submissions.filter(
+    (submission) => String(submission.status).startsWith("PASS"),
+  ).length;
+  const submissionsCountEl = document.getElementById("submissions-count");
+  const passRateEl = document.getElementById("pass-rate");
+  if (submissionsCountEl) submissionsCountEl.textContent = String(submissions.length);
+  if (passRateEl) {
+    passRateEl.textContent = submissions.length
+      ? `${Math.round((passed / submissions.length) * 100)}%`
+      : "—";
+  }
+}
+
+async function loadSubmissionStats() {
+  try {
+    const submissions = await fetchSubmissions();
+    hydrateSubmissionStats(submissions);
+  } catch (error) {
+    const submissionsCountEl = document.getElementById("submissions-count");
+    const passRateEl = document.getElementById("pass-rate");
+    if (submissionsCountEl) submissionsCountEl.textContent = "—";
+    if (passRateEl) passRateEl.textContent = "—";
+  }
+}
+
 function hydrateTeacherDashboard() {
   const user = db.users?.find((u) => u.role === "lecturer");
   if (user) {
@@ -61,13 +88,8 @@ function hydrateTeacherDashboard() {
     document.getElementById("site-announcement").textContent = db.siteConfig.announcement;
   }
 
-  const submissions = db.submissions || [];
-  const passed = submissions.filter((submission) => String(submission.status).startsWith("PASS")).length;
-  document.getElementById("lessons-count").textContent = db.lessons.length;
-  document.getElementById("submissions-count").textContent = submissions.length;
-  document.getElementById("pass-rate").textContent = submissions.length
-    ? `${Math.round((passed / submissions.length) * 100)}%`
-    : "—";
+  hydrateSubmissionStats([]);
+  loadSubmissionStats();
 
   document.getElementById("lessons-grid").innerHTML = db.lessons
     .map((lesson) => renderLessonCard({ ...lesson, actionLabel: "Đến trang soạn bài" }))

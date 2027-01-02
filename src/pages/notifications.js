@@ -3,6 +3,12 @@ import {
   getSubmissionsForUser,
   resolveActiveUser,
 } from "../lib/submission.js";
+import {
+  formatApiError,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
+import { fetchSubmissions } from "../lib/data/submissions.js";
 import { loadSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
@@ -126,10 +132,22 @@ function renderStudentNotifications(root) {
 }
 
 function ownSubmissions() {
-  return getSubmissionsForUser(
-    Array.isArray(db.submissions) ? db.submissions : [],
-    currentStudent(),
-  );
+  return getSubmissionsForUser(submissionsState.list, currentStudent());
+}
+
+const submissionsState = { status: "loading", list: [], errorMessage: "" };
+
+async function loadStaffSubmissions() {
+  submissionsState.status = "loading";
+  submissionsState.errorMessage = "";
+  try {
+    submissionsState.list = await fetchSubmissions();
+    submissionsState.status = "ready";
+  } catch (error) {
+    submissionsState.list = [];
+    submissionsState.status = "error";
+    submissionsState.errorMessage = formatApiError(error);
+  }
 }
 
 function renderStaffNotifications(root) {
@@ -145,18 +163,27 @@ function renderStaffNotifications(root) {
       </article>
       <div id="notifications-list" class="cs-space-y-4">
         ${
-          submissions.length
-            ? submissions
-                .map(
-                  (s) => `
-                    <article class="bg-body border rounded-7 p-5 text-sm">
-                      <strong>${escapeHtml(s.assignmentTitle)}</strong>
-                      <p class="fg-3 mt-1">${escapeHtml(s.studentName)} · ${escapeHtml(s.status)} · ${escapeHtml(s.time)}</p>
-                    </article>
-                  `,
-                )
-                .join("")
-            : `<div class="bg-body border border-subtle rounded-7 p-6 text-sm fg-3">Chưa có hoạt động nộp bài mới.</div>`
+          submissionsState.status === "loading"
+            ? renderLoadingState({ message: "Đang tải hoạt động nộp bài...", compact: true })
+            : submissionsState.status === "error"
+              ? renderErrorState({
+                  title: "Không thể tải hoạt động nộp bài",
+                  message: submissionsState.errorMessage,
+                  retryAttr: "data-submissions-retry",
+                  compact: true,
+                })
+              : submissions.length
+                ? submissions
+                    .map(
+                      (s) => `
+                        <article class="bg-body border rounded-7 p-5 text-sm">
+                          <strong>${escapeHtml(s.assignmentTitle)}</strong>
+                          <p class="fg-3 mt-1">${escapeHtml(s.studentName)} · ${escapeHtml(s.status)} · ${escapeHtml(s.time)}</p>
+                        </article>
+                      `,
+                    )
+                    .join("")
+                : `<div class="bg-body border border-subtle rounded-7 p-6 text-sm fg-3">Chưa có hoạt động nộp bài mới.</div>`
         }
       </div>
     </section>

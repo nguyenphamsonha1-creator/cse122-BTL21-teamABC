@@ -1,7 +1,7 @@
 import { initLecturerNavigation } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
-import { db } from "../lib/db.js";
 import { fetchAssignments } from "../lib/data/assignments.js";
+import { fetchSubmissions } from "../lib/data/submissions.js";
 import {
   formatApiError,
   renderEmptyState,
@@ -56,12 +56,16 @@ async function loadStruggleList() {
   safeCreateIcons();
 }
 
-function hydrateAnalytics() {
-  loadStruggleList();
-
+async function loadSubmissionsLog() {
   const tbody = document.getElementById("submissions-log-body");
-  if (tbody) {
-    tbody.innerHTML = (db.submissions || [])
+  if (!tbody) return;
+  tbody.innerHTML = `<tr><td colspan="6" class="p-6">${renderLoadingState({
+    message: "Đang tải lịch sử nộp bài...",
+    compact: true,
+  })}</td></tr>`;
+  try {
+    const submissions = await fetchSubmissions();
+    tbody.innerHTML = submissions
       .map(
         (s) => `
           <tr>
@@ -81,7 +85,19 @@ function hydrateAnalytics() {
         `,
       )
       .join("") || '<tr><td colspan="6" class="p-6 text-sm fg-3">Chưa có bài nộp.</td></tr>';
+  } catch (error) {
+    tbody.innerHTML = `<tr><td colspan="6" class="p-6">${renderErrorState({
+      title: "Không thể tải lịch sử nộp bài",
+      message: formatApiError(error),
+      retryAttr: "data-async-retry",
+      compact: true,
+    })}</td></tr>`;
   }
+}
+
+function hydrateAnalytics() {
+  loadStruggleList();
+  loadSubmissionsLog();
 }
 
 function bindEvents() {
@@ -90,6 +106,14 @@ function bindEvents() {
     struggleList.addEventListener("click", (e) => {
       if (e.target.closest("[data-async-retry]")) {
         loadStruggleList();
+      }
+    });
+  }
+  const logBody = document.getElementById("submissions-log-body");
+  if (logBody) {
+    logBody.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadSubmissionsLog();
       }
     });
   }
