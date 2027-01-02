@@ -24,28 +24,31 @@
       <div class="d-grid md:grid-cols-2 gap-5">
         <section class="bg-body border rounded-7 p-6">
           <h2 class="fw-bold mb-4">Chủ đề</h2>
-          <form data-config-form="topics" class="d-flex gap-3">
-            <input id="config-topics" required class="min-w-0 flex-grow-1 border rounded p-3" placeholder="Thêm chủ đề">
-            <button type="submit" class="bg-primary fg-white px-4 rounded">Thêm</button>
+          <form data-config-form="topics" class="cs-space-y-3">
+            <div class="d-flex gap-3">
+              <input id="config-topics" required class="min-w-0 flex-grow-1 border rounded p-3" placeholder="Thêm chủ đề" aria-label="Tên chủ đề">
+              <button type="submit" class="bg-primary fg-white px-4 rounded">Thêm</button>
+            </div>
+            <input id="config-topics-description" class="w-100 border rounded p-3 text-sm" placeholder="Mô tả ngắn (không bắt buộc)" aria-label="Mô tả chủ đề">
           </form>
-          <ul id="list-topics" class="mt-4 d-flex flex-wrap gap-3">
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">Biến</li>
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">Vòng lặp</li>
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">Hàm</li>
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">Mảng 1 chiều</li>
-          </ul>
+          <div id="topics-state" class="mt-4"></div>
+          <ul id="list-topics" class="mt-4 d-flex flex-wrap gap-3"></ul>
         </section>
 
         <section class="bg-body border rounded-7 p-6">
           <h2 class="fw-bold mb-4">Ngôn ngữ</h2>
-          <form data-config-form="languages" class="d-flex gap-3">
-            <input id="config-languages" required class="min-w-0 flex-grow-1 border rounded p-3" placeholder="Thêm ngôn ngữ">
-            <button type="submit" class="bg-primary fg-white px-4 rounded">Thêm</button>
+          <form data-config-form="languages" class="cs-space-y-3">
+            <div class="d-flex gap-3">
+              <input id="config-languages" required class="min-w-0 flex-grow-1 border rounded p-3" placeholder="Tên ngôn ngữ (VD: Rust)" aria-label="Tên ngôn ngữ">
+              <button type="submit" class="bg-primary fg-white px-4 rounded">Thêm</button>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              <input id="config-languages-version" required class="min-w-0 flex-grow-1 border rounded p-3 text-sm" placeholder="Phiên bản (VD: 1.80)" aria-label="Phiên bản ngôn ngữ">
+              <input id="config-languages-ext" required class="min-w-0 flex-grow-1 border rounded p-3 text-sm" placeholder="Đuôi tệp (VD: rs)" aria-label="Phần mở rộng tệp">
+            </div>
           </form>
-          <ul id="list-languages" class="mt-4 d-flex flex-wrap gap-3">
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">C++</li>
-            <li class="cs-bg-gray-100 rounded-pill px-4 py-1 text-sm">Python</li>
-          </ul>
+          <div id="languages-state" class="mt-4"></div>
+          <ul id="list-languages" class="mt-4 d-flex flex-wrap gap-3"></ul>
         </section>
       </div>
       <div class="bg-body border rounded-7 p-6">
