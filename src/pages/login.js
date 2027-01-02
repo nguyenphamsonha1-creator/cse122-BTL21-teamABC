@@ -5,11 +5,11 @@ import { saveSession } from "../lib/session.js";
 import {
   ACTIVE_ROLE_KEY,
   DASHBOARD_ROUTES,
-  authenticateUser,
   quickSwitchRole,
   roleFromEmailDomain,
   studentLandingRoute,
 } from "../lib/auth.js";
+import { loginWithEmailPassword } from "../lib/data/users.js";
 
 function showInputError(inputId, errorId, message) {
   const input = document.getElementById(inputId);
@@ -51,14 +51,16 @@ function persistUserSession(user) {
 }
 
 /**
- * Handle mock school email + password login and redirect to the matched role dashboard.
+ * Handle mock school email + password login against the users API and
+ * redirect to the matched role dashboard.
  */
-function handleEmailLogin(e) {
+async function handleEmailLogin(e) {
   e.preventDefault();
   clearAllErrors();
 
   const emailEl = document.getElementById("login-email");
   const passwordEl = document.getElementById("login-password");
+  const submitBtn = document.getElementById("login-btn");
   const email = emailEl?.value.trim().toLowerCase() || "";
   const password = passwordEl?.value || "";
 
@@ -80,7 +82,22 @@ function handleEmailLogin(e) {
     return;
   }
 
-  const result = authenticateUser(db.users, email, password);
+  if (submitBtn) submitBtn.disabled = true;
+  let result;
+  try {
+    result = await loginWithEmailPassword(email, password);
+  } catch (error) {
+    const message =
+      error?.name === "ApiError"
+        ? "Không thể kết nối tới máy chủ API. Hãy kiểm tra json-server (`npm run api`) rồi thử lại."
+        : "Đăng nhập thất bại. Vui lòng thử lại.";
+    showInputError("login-password", "password-error", message);
+    showToast(message);
+    return;
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+
   if (!result.ok) {
     showInputError("login-email", "email-error", "");
     showInputError("login-password", "password-error", result.error);
