@@ -198,6 +198,120 @@ describe("apiRequest và các helper HTTP", () => {
       status: 200,
     });
   });
+
+  it("áp dụng timeout cả lúc đang đọc body và chỉ clearTimeout sau khi đọc xong", async () => {
+    vi.useFakeTimers();
+    const clearTimeoutSpy = vi.spyOn(globalThis, "clearTimeout");
+
+    const fetchMock = vi.fn().mockImplementation((_url, { signal }) =>
+      Promise.resolve({
+        ok: true,
+        status: 200,
+        statusText: "OK",
+        text: () =>
+          new Promise((_resolve, reject) => {
+            signal.addEventListener("abort", () => {
+              const abortErr = new Error("Aborted during body");
+              abortErr.name = "AbortError";
+              reject(abortErr);
+            });
+          }),
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const promise = apiRequest("/slow-body", { timeoutMs: 50 });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(clearTimeoutSpy).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(60);
+
+    await expect(promise).rejects.toMatchObject({
+      name: "ApiError",
+      code: "TIMEOUT",
+      status: null,
+    });
+    expect(clearTimeoutSpy).toHaveBeenCalledTimes(1);
+    clearTimeoutSpy.mockRestore();
+  });
+
+  it("ném ApiError code NETWORK_ERROR khi lỗi đọc body", async () => {
+    const readErr = new TypeError("stream terminated");
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      text: () => Promise.reject(readErr),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    let caught;
+    try {
+      await apiGet("/broken-body");
+    } catch (err) {
+      caught = err;
+    }
+    expect(caught).toBeInstanceOf(ApiError);
+    expect(caught.code).toBe("NETWORK_ERROR");
+    expect(caught.status).toBeNull();
+    expect(caught.cause).toBe(readErr);
+  });
+
+  it("ném ApiError code ABORTED khi người gọi tự hủy qua signal", async () => {
+    const controller = new AbortController();
+    const fetchMock = vi.fn(
+      (_url, { signal }) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener("abort", () => {
+            const abortErr = new Error("User aborted");
+            abortErr.name = "AbortError";
+            reject(abortErr);
+          });
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const promise = apiRequest("/cancel-me", { signal: controller.signal });
+    controller.abort();
+
+    await expect(promise).rejects.toMatchObject({
+      name: "ApiError",
+      code: "ABORTED",
+      status: null,
+    });
+  });
+
+  it("ném ApiError code ABORTED khi người gọi tự hủy trong lúc đọc body", async () => {
+    const controller = new AbortController();
+    const fetchMock = vi.fn().mockImplementation((_url, { signal }) =>
+      Promise.resolve({
+        ok: true,
+        status: 200,
+        statusText: "OK",
+        text: () =>
+          new Promise((_resolve, reject) => {
+            signal.addEventListener("abort", () => {
+              const abortErr = new Error("User aborted body");
+              abortErr.name = "AbortError";
+              reject(abortErr);
+            });
+          }),
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const promise = apiRequest("/cancel-body", { signal: controller.signal });
+    await Promise.resolve();
+    await Promise.resolve();
+    controller.abort();
+
+    await expect(promise).rejects.toMatchObject({
+      name: "ApiError",
+      code: "ABORTED",
+      status: null,
+    });
+  });
 });
 
 describe("quy ước tập trung gọi API", () => {
