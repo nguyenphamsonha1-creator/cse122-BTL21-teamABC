@@ -78,7 +78,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P4.2 Chuẩn hóa `db.json`: 8 thực thể, mỗi thực thể 5–8 bản ghi, liên kết bằng id
 - [x] P4.3 Khung trạng thái tải/rỗng/lỗi dùng chung + `quizQuestions` (qua `src/lib/data/quiz.js`, không fallback dữ liệu cũ)
 - [x] P4.4 `notes` (lọc theo `userId`, sửa lỗi thấy ghi chú của nhau)
-- [ ] P4.5 `topics`, `languages` (bảng tham chiếu)
+- [x] P4.5 `topics`, `languages` (bảng tham chiếu)
 - [ ] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
 - [ ] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
 - [ ] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
