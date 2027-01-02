@@ -15,6 +15,14 @@ npm run dev
 
 Mở http://localhost:5173 trong trình duyệt.
 
+Chạy mock API (`json-server@1.0.0-beta.15`, chỉ dùng cục bộ):
+
+```bash
+npm run api
+```
+
+Lệnh này tự tạo `db.local.json` từ `db.json` (nếu chưa có; `db.local.json` nằm trong `.gitignore`) và phục vụ tại `http://localhost:3000`. Khi chạy `npm run dev`, Vite proxy chuyển `/api/*` sang `http://localhost:3000/*`. Module [`src/lib/api.js`](src/lib/api.js) là nơi duy nhất gọi dữ liệu qua API và đọc địa chỉ từ biến môi trường `VITE_API_URL` (mặc định `/api`).
+
 Kiểm tra cấu trúc trang, build và chạy bản production:
 
 ```bash
