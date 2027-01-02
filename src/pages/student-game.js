@@ -6,6 +6,13 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { getSelectedCourse } from "../lib/course-store.js";
 import {
+  renderLoadingState,
+  renderEmptyState,
+  renderErrorState,
+  formatApiError,
+} from "../components/async-state.js";
+import { fetchQuizQuestions } from "../lib/data/quiz.js";
+import {
   buildGameQuestions,
   xpForRound,
   getRankedLeaderboard,
@@ -19,6 +26,9 @@ import {
 } from "../lib/learning-progress.js";
 
 const state = {
+  quizStatus: "loading",
+  quizError: "",
+  allQuestions: [],
   started: false,
   questions: [],
   index: 0,
@@ -57,17 +67,37 @@ function leaderboardHtml() {
 function renderIntro() {
   const course = getSelectedCourse();
   const plays = getGamePlays().length;
+  let statusHtml = "";
+  if (state.quizStatus === "loading") {
+    statusHtml = renderLoadingState({ message: "Đang tải câu hỏi trò chơi...", compact: true });
+  } else if (state.quizStatus === "error") {
+    statusHtml = renderErrorState({
+      title: "Không thể tải câu hỏi",
+      message: state.quizError,
+      compact: true,
+    });
+  } else if (!state.allQuestions.length) {
+    statusHtml = renderEmptyState({
+      title: "Chưa có câu hỏi để chơi",
+      message: "Ngân hàng câu hỏi hiện đang trống.",
+      compact: true,
+    });
+  }
+  const canStart = state.quizStatus === "ready" && state.allQuestions.length > 0;
   return `
-    <section class="bg-subtle-primary border cs-border-blue-200 rounded-9 p-7 d-flex flex-wrap align-items-center justify-content-between gap-4">
-      <div class="cs-max-w-2xl">
-        <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Trò chơi ôn luyện${course ? ` · ${escapeHtml(course.title)}` : ""}</p>
-        <h1 class="text-2xl cs-fw-800 fg-body mt-2">Đấu trí nhanh cùng CodeSkill</h1>
-        <p class="text-sm fg-3 mt-2">Mỗi vòng gồm 5 câu hỏi ngẫu nhiên. Trả lời đúng mỗi câu nhận +${XP_PER_CORRECT} XP. Bạn đã chơi ${plays} vòng.</p>
+    <section class="bg-subtle-primary border cs-border-blue-200 rounded-9 p-7 cs-space-y-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+        <div class="cs-max-w-2xl">
+          <p class="text-xs fw-bold fg-primary text-uppercase cs-tracking-wider">Trò chơi ôn luyện${course ? ` · ${escapeHtml(course.title)}` : ""}</p>
+          <h1 class="text-2xl cs-fw-800 fg-body mt-2">Đấu trí nhanh cùng CodeSkill</h1>
+          <p class="text-sm fg-3 mt-2">Mỗi vòng gồm 5 câu hỏi ngẫu nhiên. Trả lời đúng mỗi câu nhận +${XP_PER_CORRECT} XP. Bạn đã chơi ${plays} vòng.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <button type="button" id="btn-start-game" class="px-6 py-3 rounded bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold cs-disabled-opacity" ${canStart ? "" : "disabled"}>Bắt đầu</button>
+          <a href="student-learning-path.html" class="px-6 py-3 rounded border cs-border-gray-300 bg-body text-sm fw-medium cs-hover-bg-gray-050">Ôn lý thuyết trước</a>
+        </div>
       </div>
-      <div class="d-flex flex-wrap gap-3">
-        <button type="button" id="btn-start-game" class="px-6 py-3 rounded bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold">Bắt đầu</button>
-        <a href="student-learning-path.html" class="px-6 py-3 rounded border cs-border-gray-300 bg-body text-sm fw-medium cs-hover-bg-gray-050">Ôn lý thuyết trước</a>
-      </div>
+      ${statusHtml}
     </section>
   `;
 }
@@ -161,13 +191,34 @@ function render() {
   `;
 }
 
+async function loadGameQuestions() {
+  state.quizStatus = "loading";
+  state.quizError = "";
+  render();
+  safeCreateIcons();
+  try {
+    state.allQuestions = await fetchQuizQuestions();
+    state.quizStatus = "ready";
+  } catch (error) {
+    state.allQuestions = [];
+    state.quizStatus = "error";
+    state.quizError = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 function startGame() {
-  state.started = true;
-  state.finished = false;
-  state.questions = buildGameQuestions({
+  if (state.quizStatus !== "ready" || !state.allQuestions.length) return;
+  const questions = buildGameQuestions({
+    questions: state.allQuestions,
     courseId: getSelectedCourse()?.id || "",
     limit: 5,
   });
+  if (!questions.length) return;
+  state.started = true;
+  state.finished = false;
+  state.questions = questions;
   state.index = 0;
   state.correct = 0;
   state.chosen = null;
@@ -181,6 +232,10 @@ function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadGameQuestions();
+      return;
+    }
     if (event.target.closest("#btn-start-game")) {
       startGame();
       return;
@@ -219,13 +274,12 @@ function bindEvents() {
   bindRoleAndLogoutEvents("student");
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-game.html");
   initLayout();
-  render();
   bindEvents();
-  safeCreateIcons();
+  await loadGameQuestions();
 }
 
 if (document.readyState === "loading") {

@@ -17,7 +17,13 @@ import {
   assignmentsForCourse,
   lessonsForCourse,
 } from "../lib/course-store.js";
-import { getQuizChapters } from "../lib/quiz-bank.js";
+import {
+  renderLoadingState,
+  renderEmptyState,
+  renderErrorState,
+  formatApiError,
+} from "../components/async-state.js";
+import { fetchQuizChapters } from "../lib/data/quiz.js";
 import {
   isLessonRead,
   touchStreak,
@@ -26,6 +32,12 @@ import {
   addXp,
   getLatestQuizResult,
 } from "../lib/learning-progress.js";
+
+const quizState = {
+  status: "loading",
+  chapters: [],
+  errorMessage: "",
+};
 
 function currentStudent() {
   return resolveActiveUser(db.users, loadSession(), "student") || {};
@@ -62,7 +74,7 @@ function pendingLessons(course) {
 }
 
 function pendingQuizzes(course) {
-  return getQuizChapters()
+  return quizState.chapters
     .filter((chapter) => !course || chapter.courseId === course.id)
     .filter((chapter) => !getLatestQuizResult(chapter.courseId, chapter.chapterId));
 }
@@ -96,6 +108,23 @@ function renderLessons(course) {
 }
 
 function renderQuizzes(course) {
+  if (quizState.status === "loading") {
+    return renderLoadingState({ message: "Đang tải bài kiểm tra...", compact: true });
+  }
+  if (quizState.status === "error") {
+    return renderErrorState({
+      title: "Không tải được trắc nghiệm",
+      message: quizState.errorMessage,
+      compact: true,
+    });
+  }
+  const available = quizState.chapters.filter((chapter) => !course || chapter.courseId === course.id);
+  if (!available.length) {
+    return renderEmptyState({
+      title: "Chưa có bài kiểm tra",
+      compact: true,
+    });
+  }
   const list = pendingQuizzes(course);
   if (!list.length) return emptyState("✓ Đã xong — không còn bài kiểm tra nào.");
   return list
@@ -147,8 +176,11 @@ function render() {
   const streak = Math.max(getStreak(), 1);
   const xp = getXp() + (Number(student.xp) || 0);
 
-  const quizTotal = getQuizChapters().filter((c) => !course || c.courseId === course.id).length;
-  const quizPending = pendingQuizzes(course).length;
+  const quizTotal =
+    quizState.status === "ready"
+      ? quizState.chapters.filter((c) => !course || c.courseId === course.id).length
+      : 0;
+  const quizPending = quizState.status === "ready" ? pendingQuizzes(course).length : 0;
 
   root.innerHTML = `
     <section class="cs-today-card">
@@ -181,10 +213,10 @@ function render() {
           <div class="cs-today-col">
             <div class="cs-today-head">
               <h2 class="fw-bold fg-body">📝 Trắc nghiệm phải làm</h2>
-              <span class="cs-pill is-warn">${quizPending}</span>
+              <span class="cs-pill is-warn">${quizState.status === "ready" ? quizPending : "—"}</span>
             </div>
             <div class="cs-today-list">${renderQuizzes(course)}</div>
-            <p class="text-xs fg-4 mt-auto">${quizTotal ? `Đã làm ${Math.max(quizTotal - quizPending, 0)}/${quizTotal} chương` : "Chưa có bài kiểm tra"}</p>
+            <p class="text-xs fg-4 mt-auto">${quizState.status === "loading" ? "Đang đồng bộ..." : quizState.status === "error" ? "Lỗi kết nối API" : quizTotal ? `Đã làm ${Math.max(quizTotal - quizPending, 0)}/${quizTotal} chương` : "Chưa có bài kiểm tra"}</p>
           </div>
         </div>
 
@@ -219,10 +251,31 @@ function openAssignment(id) {
   window.location.href = "student-code-editor.html";
 }
 
+async function loadQuizChapters() {
+  quizState.status = "loading";
+  quizState.errorMessage = "";
+  render();
+  safeCreateIcons();
+  try {
+    quizState.chapters = await fetchQuizChapters();
+    quizState.status = "ready";
+  } catch (error) {
+    quizState.chapters = [];
+    quizState.status = "error";
+    quizState.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
+}
+
 function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadQuizChapters();
+      return;
+    }
     const pickCourseBtn = event.target.closest("[data-pick-course]");
     if (pickCourseBtn) {
       const courseId = pickCourseBtn.dataset.pickCourse;
@@ -270,13 +323,14 @@ function bindEvents() {
   bindRoleAndLogoutEvents("student");
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-today.html");
   initLayout();
   render();
   bindEvents();
   safeCreateIcons();
+  await loadQuizChapters();
 }
 
 if (document.readyState === "loading") {

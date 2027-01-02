@@ -6,8 +6,15 @@ import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { loadSession, saveSession } from "../lib/session.js";
 import { getCourse, getSelectedCourse } from "../lib/course-store.js";
 import {
-  getQuizChapters,
-  getQuestionsForChapter,
+  renderLoadingState,
+  renderEmptyState,
+  renderErrorState,
+  formatApiError,
+} from "../components/async-state.js";
+import { fetchQuizQuestions } from "../lib/data/quiz.js";
+import {
+  groupQuizChapters,
+  filterQuestionsForChapter,
   gradeQuiz,
 } from "../lib/quiz-bank.js";
 import {
@@ -18,6 +25,10 @@ import {
 } from "../lib/learning-progress.js";
 
 const state = {
+  status: "loading",
+  errorMessage: "",
+  allQuestions: [],
+  chapters: [],
   chapter: null,
   questions: [],
   index: 0,
@@ -27,14 +38,18 @@ const state = {
 };
 
 function findChapter(courseId, chapterId) {
-  return getQuizChapters().find(
+  return state.chapters.find(
     (chapter) => chapter.courseId === courseId && chapter.chapterId === chapterId,
   );
 }
 
 function startChapter(chapter) {
   state.chapter = chapter;
-  state.questions = getQuestionsForChapter(chapter.courseId, chapter.chapterId);
+  state.questions = filterQuestionsForChapter(
+    state.allQuestions,
+    chapter.courseId,
+    chapter.chapterId,
+  );
   state.index = 0;
   state.selected = null;
   state.answers = [];
@@ -56,10 +71,42 @@ function renderChapterList() {
   const root = document.getElementById("page-root");
   if (!root) return;
   const course = getSelectedCourse();
-  const chapters = getQuizChapters().filter(
+  const chapters = state.chapters.filter(
     (chapter) => !course || chapter.courseId === course.id,
   );
-  const shown = chapters.length ? chapters : getQuizChapters();
+  const shown = chapters.length ? chapters : state.chapters;
+  const bodyHtml = shown.length
+    ? `<section class="cs-grid-2">
+        ${shown
+          .map((chapter) => {
+            const chapterCourse = getCourse(chapter.courseId);
+            const latest = getLatestQuizResult(chapter.courseId, chapter.chapterId);
+            return `
+              <article class="cs-course-card">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <span class="cs-course-icon">${escapeHtml(chapterCourse?.icon || "📝")}</span>
+                  <span class="cs-pill ${latest ? "is-ok" : "is-warn"}">${latest ? `Lần trước: ${latest.score} điểm` : "Chưa làm"}</span>
+                </div>
+                <div>
+                  <div class="text-xs fg-4">${escapeHtml(chapterCourse?.title || chapter.courseId)}</div>
+                  <h2 class="text-lg fw-bold fg-body mt-1">${escapeHtml(chapter.chapter)}</h2>
+                  <p class="text-sm fg-3 mt-2">${chapter.count} câu hỏi trắc nghiệm</p>
+                </div>
+                <div class="d-flex justify-content-end mt-auto pt-2">
+                  <button type="button" data-start-quiz data-course="${escapeHtml(chapter.courseId)}" data-chapter="${escapeHtml(chapter.chapterId)}" class="px-5 py-3 rounded bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold">Bắt đầu</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("")}
+      </section>`
+    : renderEmptyState({
+        title: "Chưa có bài kiểm tra nào",
+        message: "Ngân hàng câu hỏi trắc nghiệm hiện đang trống. Hãy quay lại sau hoặc ôn bài học trước.",
+        actionLabel: "Ôn bài trước",
+        actionHref: "student-learning-path.html",
+      });
+
   root.innerHTML = `
     <section class="bg-body border border-subtle rounded-9 p-7 d-flex flex-wrap align-items-center justify-content-between gap-4">
       <div>
@@ -69,30 +116,7 @@ function renderChapterList() {
       </div>
       <a href="student-learning-path.html" class="px-4 py-3 rounded border cs-border-gray-300 text-sm fw-medium cs-hover-bg-gray-050">📖 Ôn bài trước</a>
     </section>
-    <section class="cs-grid-2">
-      ${shown
-        .map((chapter) => {
-          const chapterCourse = getCourse(chapter.courseId);
-          const latest = getLatestQuizResult(chapter.courseId, chapter.chapterId);
-          return `
-            <article class="cs-course-card">
-              <div class="d-flex align-items-start justify-content-between gap-3">
-                <span class="cs-course-icon">${escapeHtml(chapterCourse?.icon || "📝")}</span>
-                <span class="cs-pill ${latest ? "is-ok" : "is-warn"}">${latest ? `Lần trước: ${latest.score} điểm` : "Chưa làm"}</span>
-              </div>
-              <div>
-                <div class="text-xs fg-4">${escapeHtml(chapterCourse?.title || chapter.courseId)}</div>
-                <h2 class="text-lg fw-bold fg-body mt-1">${escapeHtml(chapter.chapter)}</h2>
-                <p class="text-sm fg-3 mt-2">${chapter.count} câu hỏi trắc nghiệm</p>
-              </div>
-              <div class="d-flex justify-content-end mt-auto pt-2">
-                <button type="button" data-start-quiz data-course="${escapeHtml(chapter.courseId)}" data-chapter="${escapeHtml(chapter.chapterId)}" class="px-5 py-3 rounded bg-primary cs-hover-bg-blue-700 fg-white text-sm fw-semibold">Bắt đầu</button>
-              </div>
-            </article>
-          `;
-        })
-        .join("")}
-    </section>
+    ${bodyHtml}
   `;
 }
 
@@ -216,15 +240,71 @@ function renderResult() {
 }
 
 function render() {
+  const root = document.getElementById("page-root");
+  if (!root) return;
+  if (state.status === "loading") {
+    root.innerHTML = renderLoadingState({ message: "Đang tải câu hỏi trắc nghiệm..." });
+    return;
+  }
+  if (state.status === "error") {
+    root.innerHTML = renderErrorState({
+      title: "Không thể tải bài kiểm tra trắc nghiệm",
+      message: state.errorMessage,
+    });
+    return;
+  }
   if (!state.chapter) renderChapterList();
   else if (state.result) renderResult();
   else renderQuestion();
+}
+
+async function loadQuizData() {
+  state.status = "loading";
+  state.errorMessage = "";
+  render();
+  safeCreateIcons();
+  try {
+    const questions = await fetchQuizQuestions();
+    state.allQuestions = questions;
+    state.chapters = groupQuizChapters(questions);
+    state.status = "ready";
+
+    const session = loadSession();
+    const chapter =
+      session.quizCourseId && session.quizChapterId
+        ? findChapter(session.quizCourseId, session.quizChapterId)
+        : null;
+    if (chapter) {
+      state.chapter = chapter;
+      state.questions = filterQuestionsForChapter(
+        state.allQuestions,
+        chapter.courseId,
+        chapter.chapterId,
+      );
+    } else {
+      state.chapter = null;
+      state.questions = [];
+    }
+  } catch (error) {
+    state.status = "error";
+    state.allQuestions = [];
+    state.chapters = [];
+    state.chapter = null;
+    state.questions = [];
+    state.errorMessage = formatApiError(error);
+  }
+  render();
+  safeCreateIcons();
 }
 
 function bindEvents() {
   const root = document.getElementById("page-root");
   if (!root) return;
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-async-retry]")) {
+      loadQuizData();
+      return;
+    }
     const startBtn = event.target.closest("[data-start-quiz]");
     if (startBtn) {
       const chapter = findChapter(startBtn.dataset.course, startBtn.dataset.chapter);
@@ -263,22 +343,12 @@ function bindEvents() {
   bindRoleAndLogoutEvents("student");
 }
 
-function boot() {
+async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-quiz.html");
   initLayout();
-  const session = loadSession();
-  const chapter =
-    session.quizCourseId && session.quizChapterId
-      ? findChapter(session.quizCourseId, session.quizChapterId)
-      : null;
-  if (chapter) {
-    state.chapter = chapter;
-    state.questions = getQuestionsForChapter(chapter.courseId, chapter.chapterId);
-  }
-  render();
   bindEvents();
-  safeCreateIcons();
+  await loadQuizData();
 }
 
 if (document.readyState === "loading") {
