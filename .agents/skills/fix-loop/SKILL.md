@@ -80,9 +80,9 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 - [x] P4.4 `notes` (lọc theo `userId`, sửa lỗi thấy ghi chú của nhau)
 - [x] P4.5 `topics`, `languages` (bảng tham chiếu)
 - [x] P4.6 `assignments` + `testCases` (PR lớn nhất, hai bảng phải đi cùng)
-- [ ] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
+- [x] P4.7 `users` và đăng nhập (thử lại cả chặn quyền và tài khoản khóa)
 - [x] P4.8 `submissions` + `submissionResults` (lưu dở dang thì phải báo lỗi)
-- [ ] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo... (chia 2–3 PR)
+- [ ] P4.9 Các bảng phụ: bài giảng, khóa học, điểm danh, thông báo... (chia 2–3 PR) — PR1+PR2 đã mở (#309); còn questions/feedbacks/attendance/leaderboard (PR3)
 - [ ] P4.10 Xóa `hydrateDB()` và `db.js` (chỉ làm khi không còn ai import)
 
 Luật chung cho P4.3–P4.10:
