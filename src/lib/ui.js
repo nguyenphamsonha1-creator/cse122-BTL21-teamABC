@@ -2,7 +2,9 @@ import { createIcons, icons } from "lucide";
 
 /** Lucide được đóng gói cùng trang nên icon được vẽ ngay, không chờ CDN. */
 export function safeCreateIcons() {
-  if (typeof document !== "undefined") createIcons({ icons });
+  if (typeof document !== "undefined" && typeof document.querySelectorAll === "function") {
+    createIcons({ icons });
+  }
 }
 
 /**

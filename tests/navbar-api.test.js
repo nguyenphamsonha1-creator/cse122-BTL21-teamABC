@@ -114,6 +114,34 @@ describe("renderNavbar API fetch behavior (no infinite loop)", () => {
     expect(navbar.innerHTML).toContain('<span class="cs-badge">2</span>');
   });
 
+  it("gọi lại lucide createIcons sau khi re-render navbar từ API để không mất icon", async () => {
+    const createIconsMock = vi.fn();
+    vi.doMock("lucide", () => ({
+      createIcons: createIconsMock,
+      icons: {},
+    }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        if (String(url).includes("/users")) {
+          return new Response(
+            JSON.stringify([{ id: "gv01", name: "Thầy An", role: "lecturer" }]),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          );
+        }
+        return new Response("[]", { status: 200 });
+      }),
+    );
+
+    const { renderNavbar } = await import("../src/components/navbar.js");
+    renderNavbar("lecturer", "teacher-dashboard.html");
+    await flushAsyncTurns();
+
+    expect(navbar.innerHTML).toContain("Thầy An");
+    expect(createIconsMock).toHaveBeenCalledTimes(1);
+    vi.doUnmock("lucide");
+  });
+
   it("chỉ gọi API đúng 1 lần khi API lỗi và giữ nhãn fallback mà không lặp", async () => {
     const calls = { users: 0, notifications: 0 };
     vi.stubGlobal(

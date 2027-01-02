@@ -9,7 +9,7 @@ import { resolveActiveUser } from "../lib/submission.js";
 import { loadSession } from "../lib/session.js";
 import { fetchUsers } from "../lib/data/users.js";
 import { fetchNotifications } from "../lib/data/notifications.js";
-import { escapeHtml } from "../lib/ui.js";
+import { escapeHtml, safeCreateIcons } from "../lib/ui.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
 
@@ -332,6 +332,7 @@ async function hydrateTopbarFromApi(navbar, role, activeUrl, fallbackUser, token
     unread,
     fetchRemote: false,
   });
+  safeCreateIcons();
 }
 
 /**
