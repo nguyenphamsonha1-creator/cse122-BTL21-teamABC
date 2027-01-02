@@ -3,6 +3,13 @@ import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
+import { fetchAssignments } from "../lib/data/assignments.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 
 const LANGUAGE_LABELS = {
   python: "Python",
@@ -19,13 +26,35 @@ function languageLabel(lang) {
   return LANGUAGE_LABELS[key] || key.toUpperCase() || "Khác";
 }
 
-function hydrateStatements() {
+async function hydrateStatements() {
   const grid = document.getElementById("statements-grid");
   if (!grid) return;
-  const items = db.assignments.filter((a) => a.isPublic);
+  grid.innerHTML = renderLoadingState({
+    message: "Đang tải đề bài công khai...",
+    compact: true,
+  });
+
+  let items = [];
+  try {
+    const assignments = await fetchAssignments({ includeTestCases: false });
+    items = assignments.filter((a) => a.isPublic);
+  } catch (error) {
+    grid.innerHTML = renderErrorState({
+      title: "Không thể tải đề bài",
+      message: formatApiError(error),
+      compact: true,
+    });
+    grid
+      .querySelector("[data-async-retry]")
+      ?.addEventListener("click", hydrateStatements);
+    return;
+  }
+
   if (!items.length) {
-    grid.innerHTML =
-      '<p class="text-sm fg-4">Chưa có đề bài công khai.</p>';
+    grid.innerHTML = renderEmptyState({
+      title: "Chưa có đề bài công khai",
+      compact: true,
+    });
     return;
   }
   grid.innerHTML = items
