@@ -7,38 +7,69 @@
   <title>Hồ sơ — CodeSkill</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="src/styles/style.css">
+  <link rel="stylesheet" href="src/styles/profile.css">
   <link rel="expect" href="#app-root" blocking="render">
   <script type="module" blocking="render" src="src/pages/profile.js"></script>
 </head>
 <body data-screen="profile" class="cs-bg-gray-050 fg-body min-vh-100 d-flex flex-column">
   <header id="navbar" class="bg-body border-bottom border-subtle sticky-top top-0 cs-z-40"></header>
   <main id="app-root" class="flex-grow-1">
-    <div class="page-shell mx-auto cs-space-y-6">
-      <div id="profile-state" class="d-none"></div>
-      <div id="profile-header" class="bg-body rounded-9 border border-subtle p-7 d-none">
-        <div class="d-flex align-items-center flex-wrap gap-4">
-          <div id="profile-avatar" aria-hidden="true" class="p-4 rounded-7 bg-primary fg-white fw-bold text-xl">
-            N
-          </div>
-          <div>
-            <h1 id="profile-name" class="text-xl cs-fw-800 fg-body">Nguyễn Minh Khoa</h1>
-            <p id="profile-meta" class="text-xs fg-4">khoa.nm24@sv.edu.vn • Sinh viên</p>
-            <p id="profile-extra" class="text-xs fg-primary fw-medium mt-1">Lớp chuyên ngành: KTPM-K19A • SĐT: 0912345678</p>
-          </div>
-        </div>
+    <div class="page-shell profile-page mx-auto">
+      <div class="profile-page-heading">
+        <p class="profile-eyebrow">TÀI KHOẢN CỦA BẠN</p>
+        <h1>Hồ sơ cá nhân</h1>
+        <p>Thông tin tài khoản và ghi chú của bạn tại CodeSkill.</p>
       </div>
 
-      <div class="bg-body rounded-9 border border-subtle p-7 cs-space-y-3">
-        <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
-          <h2 class="fw-bold text-md fg-body">Sổ tay Ghi chú &amp; Đoạn mã đã lưu</h2>
+      <div id="profile-state" class="d-none"></div>
+      <section id="profile-header" class="profile-card profile-identity d-none" aria-labelledby="profile-name">
+        <div class="profile-identity-accent" aria-hidden="true"></div>
+        <div class="profile-identity-content">
+          <div id="profile-avatar" class="profile-avatar" aria-hidden="true">?</div>
+          <div class="profile-identity-details">
+            <p class="profile-section-label">THÔNG TIN CÁ NHÂN</p>
+            <h2 id="profile-name"></h2>
+            <p id="profile-meta" class="profile-meta"></p>
+            <p id="profile-extra" class="profile-extra"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile-details" class="profile-card profile-details-card d-none" aria-labelledby="profile-details-heading">
+        <div class="profile-details-heading">
+          <div class="profile-section-icon" aria-hidden="true"><i data-lucide="contact-round"></i></div>
+          <div class="profile-notes-intro">
+            <h2 id="profile-details-heading">Thông tin cá nhân</h2>
+            <p>Thông tin được liên kết với tài khoản CodeSkill của bạn.</p>
+          </div>
+        </div>
+        <dl class="profile-details-grid">
+          <div><dt>Họ và tên</dt><dd id="profile-detail-name">Chưa cập nhật</dd></div>
+          <div><dt>Email</dt><dd id="profile-detail-email">Chưa cập nhật</dd></div>
+          <div><dt>Vai trò</dt><dd id="profile-detail-role">Chưa cập nhật</dd></div>
+          <div><dt>Số điện thoại</dt><dd id="profile-detail-phone">Chưa cập nhật</dd></div>
+          <div id="profile-detail-class-row" class="d-none"><dt>Lớp chuyên ngành</dt><dd id="profile-detail-class">Chưa cập nhật</dd></div>
+          <div id="profile-detail-department-row" class="d-none"><dt>Khoa / Bộ môn</dt><dd id="profile-detail-department">Chưa cập nhật</dd></div>
+          <div id="profile-detail-bio-row" class="profile-detail-wide d-none"><dt>Giới thiệu</dt><dd id="profile-detail-bio">Chưa cập nhật</dd></div>
+        </dl>
+      </section>
+
+      <section class="profile-card profile-notes-card" aria-labelledby="profile-notes-heading">
+        <div class="profile-notes-heading">
+          <div class="profile-section-icon" aria-hidden="true"><i data-lucide="notebook-pen"></i></div>
+          <div class="profile-notes-intro">
+            <h2 id="profile-notes-heading">Ghi chú cá nhân</h2>
+            <p>Lưu lại ý tưởng, kiến thức và các đoạn mã cần ghi nhớ.</p>
+          </div>
           <span id="profile-notes-status" class="cs-fs-11 cs-fg-gray-400" role="status" aria-live="polite"></span>
         </div>
         <div id="profile-notes-state" class="d-none"></div>
-        <textarea id="profile-notes" rows="5" class="w-100 p-5 rounded-7 border cs-border-gray-300 font-monospace text-xs" placeholder="Viết ghi chú cá nhân của bạn tại đây..." disabled></textarea>
-        <p class="cs-fs-11 cs-fg-gray-400">Tự động đồng bộ riêng theo tài khoản với file <code>notes.md</code> bên trong VS Code Web IDE.</p>
-      </div>
+        <label class="profile-notes-label" for="profile-notes">Sổ tay của bạn</label>
+        <textarea id="profile-notes" rows="8" class="profile-notes-input" placeholder="Viết ghi chú cá nhân của bạn tại đây..." disabled></textarea>
+        <p class="profile-notes-hint">Ghi chú được tự động lưu riêng theo tài khoản.</p>
+      </section>
     </div>
   </main>
 </body>
