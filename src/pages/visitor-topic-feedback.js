@@ -3,6 +3,7 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 
 const STATUS_CLASSES = {
   "Đã lên kế hoạch": "bg-subtle-success fg-emphasis-success",
@@ -86,6 +87,7 @@ function bindEvents() {
 }
 
 function boot() {
+  initLayout();
   renderNavbar("guest", "visitor-topic-feedback.html");
   renderFeedbackList();
   bindEvents();
