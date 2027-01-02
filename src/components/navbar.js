@@ -187,7 +187,7 @@ function renderTopbar(navbar, role, activeUrl) {
       </nav>
       <div class="cs-top-right">
         ${
-          isRealLogin()
+          isRealLogin() || role === "guest"
             ? `<span id="role-badge" class="cs-role-pill" aria-label="Vai trò hiện tại">${escapeHtml(getRoleLabel(role))}</span>`
             : `<select id="role-switcher" title="Chuyển vai trò demo" class="cs-role-pill">
           <option value="student"${role === "student" ? " selected" : ""}>Sinh viên</option>
