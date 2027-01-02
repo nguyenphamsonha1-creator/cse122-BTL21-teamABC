@@ -3,7 +3,7 @@ import { initLayout } from "../components/layout.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
-import { db } from "../lib/db.js";
+import { fetchUsers } from "../lib/data/users.js";
 import {
   getCourses,
   getCourse,
@@ -18,9 +18,10 @@ import { fetchAssignments } from "../lib/data/assignments.js";
 
 let showPicker = false;
 let loadedAssignments = [];
+let loadedUsers = [];
 
 function instructorName(course) {
-  const user = (db.users || []).find(
+  const user = loadedUsers.find(
     (item) => item.email && item.email.toLowerCase() === String(course.instructorEmail || "").toLowerCase(),
   );
   return user ? user.name : "Giảng viên phụ trách";
@@ -147,17 +148,16 @@ function boot() {
   render();
   bindEvents();
   safeCreateIcons();
-  fetchAssignments({ includeTestCases: false })
-    .then((assignments) => {
-      loadedAssignments = assignments;
-      render();
-      safeCreateIcons();
-    })
-    .catch(() => {
-      loadedAssignments = [];
-      render();
-      safeCreateIcons();
-    });
+  Promise.allSettled([
+    fetchAssignments({ includeTestCases: false }),
+    fetchUsers(),
+  ]).then(([assignmentsRes, usersRes]) => {
+    loadedAssignments =
+      assignmentsRes.status === "fulfilled" ? assignmentsRes.value : [];
+    loadedUsers = usersRes.status === "fulfilled" ? usersRes.value : [];
+    render();
+    safeCreateIcons();
+  });
 }
 
 if (document.readyState === "loading") {
