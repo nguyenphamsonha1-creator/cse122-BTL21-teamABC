@@ -5,7 +5,10 @@ import {
   isRealLogin,
   requireRole,
 } from "../lib/auth.js";
-import { db } from "../lib/db.js";
+import { resolveActiveUser } from "../lib/submission.js";
+import { loadSession } from "../lib/session.js";
+import { fetchUsers } from "../lib/data/users.js";
+import { fetchNotifications } from "../lib/data/notifications.js";
 import { escapeHtml } from "../lib/ui.js";
 
 const READ_NOTIFICATIONS_KEY = "codeskill_read_notifications_v1";
@@ -53,20 +56,61 @@ function menuItemActive(item, activeUrl) {
   return (item.children || []).some((child) => child.href === activeUrl);
 }
 
-function studentUser() {
-  return (db.users || []).find((user) => user.role === "student") || { name: "Sinh viên", streak: 0 };
-}
-
-/** Người dùng đầu tiên khớp với vai trò đang xem (dùng cho avatar trên topbar). */
+/** Nhãn tạm cho avatar (chỉ dùng khi API chưa tải xong hoặc lỗi). */
 function userOfRole(role) {
   if (role === "guest") {
     return { name: "Khách", isGuest: true, streak: 0 };
   }
-  const users = db.users || [];
-  return (
-    users.find((user) => user.role === role) ||
-    users[0] || { name: getRoleLabel(role), streak: 0 }
-  );
+  return { name: getRoleLabel(role), streak: 0 };
+}
+
+/**
+ * Người dùng thật của vai trò đang xem, lấy từ API (/users) theo session
+ * đăng nhập (P4.9). Lỗi/chưa có session thì trả về nhãn tạm userOfRole(role).
+ * @param {string} role
+ * @returns {Promise<Record<string, any>>}
+ */
+async function fetchUserForRole(role) {
+  if (role === "guest") return userOfRole(role);
+  try {
+    const users = await fetchUsers();
+    return resolveActiveUser(users, loadSession(), role) || userOfRole(role);
+  } catch {
+    return userOfRole(role);
+  }
+}
+
+/**
+ * Đếm thông báo chưa đọc từ API (P4.9): lọc theo audience phía client,
+ * so với id đã đọc lưu ở localStorage. Lỗi thì coi như 0.
+ * @param {Record<string, any>} user
+ */
+async function unreadNotificationsCount(user) {
+  try {
+    const notifications = await fetchNotifications();
+    const readIds = getReadNotificationIds();
+    return countUnreadNotifications(notifications, user, readIds);
+  } catch {
+    return 0;
+  }
+}
+
+function getReadNotificationIds() {
+  try {
+    const parsed = JSON.parse(
+      (typeof localStorage !== "undefined" ? localStorage.getItem(READ_NOTIFICATIONS_KEY) : null) || "[]",
+    );
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function countUnreadNotifications(notifications, user, readIds) {
+  return (Array.isArray(notifications) ? notifications : []).filter((item) => {
+    const forUser = !item.audience || item.audience === "all" || item.audience === user?.majorClass;
+    return forUser && !readIds.includes(item.id);
+  }).length;
 }
 
 const GUEST_AVATAR_SVG =
@@ -79,19 +123,6 @@ function initialsOf(name) {
     .map((word) => word[0])
     .join("")
     .toUpperCase();
-}
-
-function unreadNotificationsCount(user) {
-  let readIds = [];
-  try {
-    readIds = JSON.parse(localStorage.getItem(READ_NOTIFICATIONS_KEY) || "[]");
-  } catch (e) {
-    readIds = [];
-  }
-  return (db.notifications || []).filter((item) => {
-    const forStudent = item.audience === "all" || item.audience === user.majorClass;
-    return forStudent && !readIds.includes(item.id);
-  }).length;
 }
 
 /**
@@ -146,8 +177,22 @@ function setStudentSidebarOpen(navbar, open) {
 
 function renderTopbar(navbar, role, activeUrl) {
   const user = userOfRole(role);
-  const unread =
-    role === "student" ? unreadNotificationsCount(studentUser()) : 0;
+  let unread = 0;
+  if (role === "student") {
+    // Đếm chưa đọc từ API (P4.9); render lại dropdown khi có kết quả.
+    unreadNotificationsCount(user).then((count) => {
+      unread = count;
+      if (count > 0 && navbar.isConnected) renderTopbar(navbar, role, activeUrl);
+    });
+  }
+  // Nâng cấp nhãn avatar từ "Vai trò" lên tên thật khi API (/users) có kết quả.
+  if (role !== "guest") {
+    fetchUserForRole(role).then((apiUser) => {
+      if (apiUser && apiUser !== user && navbar.isConnected) {
+        renderTopbar(navbar, role, activeUrl);
+      }
+    });
+  }
   const moreItems = moreMenuItemsFor(role, activeUrl, unread);
   const moreActive = moreItems.includes(`href="${activeUrl}"`);
   const mainLinks =
