@@ -44,7 +44,7 @@ describe("Student top-bar navigation", () => {
       ["student-quiz.html", "Trắc nghiệm"],
       ["student-game.html", "Trò chơi ôn luyện"],
       ["student-attendance.html", "Điểm danh"],
-      ["student-notifications.html", "Thông báo"],
+      ["notifications.html", "Thông báo"],
       ["help.html", "Hướng dẫn sử dụng"],
     ]) {
       expect(html, `missing ${label}`).toContain(`href="${href}"`);
@@ -194,6 +194,7 @@ describe("Shared topbar layout across roles", () => {
       expect(moreMenu, role).toContain('href="profile.html"');
       expect(moreMenu, role).toContain('href="settings.html"');
       expect(moreMenu, role).toContain('href="notifications.html"');
+      expect(moreMenu, role).toContain('href="help.html"');
       expect(moreMenu, role).toMatch(/href="settings\.html" class="cs-more-item is-active"/);
     }
 
@@ -201,6 +202,7 @@ describe("Shared topbar layout across roles", () => {
     expect(guestHtml).not.toContain('class="cs-more-menu"');
     expect(guestHtml).not.toContain('href="profile.html"');
     expect(guestHtml).not.toContain('href="settings.html"');
+    expect(guestHtml).toContain('href="help.html"');
     expect(guestHtml).not.toContain("Nguyễn Minh Khoa");
     expect(guestHtml).toContain("cs-avatar--guest");
     expect(guestHtml).toMatch(/<span class="cs-user-name">Khách<\/span>/);
