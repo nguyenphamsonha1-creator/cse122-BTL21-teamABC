@@ -1,4 +1,4 @@
-import { db, saveDB } from "../lib/db.js";
+import { fetchUsers } from "../lib/data/users.js";
 import { loadMonaco } from "../lib/monaco.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -155,8 +155,27 @@ function initEditor() {
   });
 }
 
+let cachedUsers = [];
+let usersPromise = null;
+
+async function ensureUsersLoaded() {
+  if (cachedUsers.length) return cachedUsers;
+  if (!usersPromise) {
+    usersPromise = fetchUsers()
+      .then((users) => {
+        cachedUsers = users;
+        return users;
+      })
+      .catch(() => [])
+      .finally(() => {
+        usersPromise = null;
+      });
+  }
+  return usersPromise;
+}
+
 function getNotesUserId() {
-  const active = resolveActiveUser(db.users, loadSession());
+  const active = resolveActiveUser(cachedUsers, loadSession());
   return active?.id || getCurrentUserDraftKey() || "";
 }
 
@@ -492,6 +511,7 @@ async function recordTestSubmission(ass, results, passed, total) {
   const role = localStorage.getItem(ACTIVE_ROLE_KEY) || "student";
   if (role === "guest") return;
 
+  const users = await ensureUsersLoaded();
   const submission = createSubmissionRecord({
     assignment: ass,
     code: state.ideCode,
@@ -499,7 +519,7 @@ async function recordTestSubmission(ass, results, passed, total) {
     passed,
     total,
     pasteAlert: state.idePasteWarning,
-    users: db.users,
+    users,
     session: loadSession(),
     role,
   });
@@ -525,7 +545,8 @@ async function refreshSubmissionCount() {
     submissionCount.textContent = "Đã nộp 0 bài";
     return;
   }
-  const user = resolveActiveUser(db.users, loadSession(), "student") || {};
+  const users = await ensureUsersLoaded();
+  const user = resolveActiveUser(users, loadSession(), "student") || {};
   try {
     const own = await fetchSubmissionsByStudent(String(user.id || ""));
     submissionCount.textContent = `Đã nộp ${getSubmissionsForUser(own, user).length} bài`;
@@ -757,6 +778,7 @@ async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-code-editor.html");
   initLayout();
+  await ensureUsersLoaded();
   await loadAssignmentsForIDE();
   const editorStatus = document.getElementById("editor-status");
   try {

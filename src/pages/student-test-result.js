@@ -1,4 +1,4 @@
-import { db } from "../lib/db.js";
+import { fetchUsers } from "../lib/data/users.js";
 import { resolveActiveUser } from "../lib/submission.js";
 import { fetchSubmissionsByStudent } from "../lib/data/submissions.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
@@ -22,7 +22,8 @@ async function loadSubmissionsForUser() {
   submissionsState.status = "loading";
   submissionsState.errorMessage = "";
   try {
-    const user = resolveActiveUser(db.users, loadSession(), "student");
+    const users = await fetchUsers();
+    const user = resolveActiveUser(users, loadSession(), "student");
     const list = await fetchSubmissionsByStudent(String(user?.id || ""));
     list.sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
     submissionsState.list = list;
