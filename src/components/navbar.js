@@ -302,7 +302,7 @@ function moreMenuItemsFor(role, activeUrl = "", unread = 0) {
 
 export const NAV_ROUTES = {
   guest: [
-    ["visitor-problem-overview.html", "Tổng quan", "layout-dashboard"],
+    ["visitor-dashboard.html", "Tổng quan", "layout-dashboard"],
     ["visitor-problem-statements.html", "Đề bài mẫu", "book-open"],
     ["visitor-topic-feedback.html", "Góp ý", "message-square"],
   ],

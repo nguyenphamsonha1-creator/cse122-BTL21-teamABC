@@ -135,7 +135,7 @@ describe("Shared topbar layout across roles", () => {
       ["student", "student-today.html"],
       ["lecturer", "teacher-dashboard.html"],
       ["admin", "admin-dashboard.html"],
-      ["guest", "visitor-problem-overview.html"],
+      ["guest", "visitor-dashboard.html"],
     ]) {
       const html = await renderFor(role, active);
       expect(html, role).toContain("cs-topbar-inner");

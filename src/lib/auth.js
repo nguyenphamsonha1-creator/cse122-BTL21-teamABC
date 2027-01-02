@@ -106,7 +106,7 @@ export function createAccountByAdmin(users = [], payload = {}) {
 }
 
 export const DASHBOARD_ROUTES = {
-  guest: "visitor-problem-overview.html",
+  guest: "visitor-dashboard.html",
   student: "student-dashboard.html",
   lecturer: "teacher-dashboard.html",
   admin: "admin-dashboard.html",
