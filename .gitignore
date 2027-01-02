@@ -4,6 +4,7 @@ __pycache__/
 # Reproduciable
 node_modules/
 dist/
+db.local.json
 
 # secrets
 .env*
