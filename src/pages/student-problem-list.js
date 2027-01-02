@@ -7,6 +7,7 @@ import { loadSession, saveSession as persistSession } from "../lib/session.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { getCourses, getCourse, getSelectedCourse } from "../lib/course-store.js";
 
 const LANGUAGE_LABELS = {
@@ -283,6 +284,7 @@ function bindEvents() {
 function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-problem-list.html");
+  initLayout();
   restoreSession();
   renderProblems();
   bindEvents();

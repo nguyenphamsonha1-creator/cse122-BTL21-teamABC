@@ -3,6 +3,7 @@ import { resolveActiveUser, getSubmissionsForUser } from "../lib/submission.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { loadSession } from "../lib/session.js";
 
 let selectedSubmissionId = null;
@@ -173,6 +174,7 @@ function bindEvents() {
 function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student");
+  initLayout();
   hydrateTestResult();
   renderSubmissions();
   bindEvents();

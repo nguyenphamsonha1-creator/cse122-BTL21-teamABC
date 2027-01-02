@@ -4,6 +4,7 @@ import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { ACTIVE_ROLE_KEY, bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import {
   loadSession,
   saveSession as persistSession,
@@ -538,6 +539,7 @@ function bindEvents() {
 async function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-code-editor.html");
+  initLayout();
   restoreSession();
   const editorStatus = document.getElementById("editor-status");
   try {

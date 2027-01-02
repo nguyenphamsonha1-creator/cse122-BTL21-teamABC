@@ -5,6 +5,7 @@ import {
 } from "../lib/submission.js";
 import { loadSession, saveSession } from "../lib/session.js";
 import { renderNavbar } from "../components/navbar.js";
+import { initLayout } from "../components/layout.js";
 import { showToast } from "../components/toast.js";
 import { safeCreateIcons, escapeHtml } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, requireRole } from "../lib/auth.js";
@@ -272,6 +273,7 @@ function bindEvents() {
 function boot() {
   if (!requireRole(["student"])) return;
   renderNavbar("student", "student-today.html");
+  initLayout();
   render();
   bindEvents();
   safeCreateIcons();
