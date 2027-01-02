@@ -1,8 +1,22 @@
-import { db, saveDB } from "../lib/db.js";
+import { db } from "../lib/db.js";
 import { renderNavbar } from "../components/navbar.js";
 import { initLayout } from "../components/layout.js";
+import {
+  formatApiError,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingState,
+} from "../components/async-state.js";
 import { safeCreateIcons } from "../lib/ui.js";
 import { bindRoleAndLogoutEvents, getRoleLabel, requireRole } from "../lib/auth.js";
+import { loadSession } from "../lib/session.js";
+import { fetchNotesByUser, saveUserNote } from "../lib/data/notes.js";
+
+let activeUser = null;
+let activeNoteId = "";
+let notesLoaded = false;
+let notesSavingTimer = null;
+let latestSaveSeq = 0;
 
 function resolveUser(role) {
   if (role === "guest") {
@@ -13,49 +27,145 @@ function resolveUser(role) {
       role: "guest",
     };
   }
-  return db.users.find((u) => u.role === role) || db.users[0];
+  const sessionUser = loadSession()?.currentUser;
+  if (sessionUser?.id && (!sessionUser.role || sessionUser.role === role)) {
+    return db.users.find((u) => u.id === sessionUser.id) || sessionUser;
+  }
+  return db.users.find((u) => u.role === role) || db.users[0] || null;
 }
 
-function hydrateProfile(role) {
-  const u = resolveUser(role);
-  if (!u) return;
+function setNotesStatus(text, isError = false) {
+  const statusEl = document.getElementById("profile-notes-status");
+  if (!statusEl) return;
+  statusEl.textContent = text;
+  statusEl.className = isError ? "cs-fs-11 text-danger fw-medium" : "cs-fs-11 cs-fg-gray-400";
+}
+
+function showNotesState(html) {
+  const stateEl = document.getElementById("profile-notes-state");
+  if (!stateEl) return;
+  if (!html) {
+    stateEl.innerHTML = "";
+    stateEl.classList.add("d-none");
+    return;
+  }
+  stateEl.innerHTML = html;
+  stateEl.classList.remove("d-none");
+}
+
+function hydrateProfile(user) {
+  if (!user) return;
 
   const avatar = document.getElementById("profile-avatar");
-  if (avatar) avatar.textContent = String(u.name || "?").charAt(0);
+  if (avatar) avatar.textContent = String(user.name || "?").charAt(0);
 
   const nameEl = document.getElementById("profile-name");
-  if (nameEl) nameEl.textContent = u.name;
+  if (nameEl) nameEl.textContent = user.name;
 
   const metaEl = document.getElementById("profile-meta");
-  if (metaEl) metaEl.textContent = `${u.email} • ${getRoleLabel(u.role)}`;
+  if (metaEl) metaEl.textContent = `${user.email} • ${getRoleLabel(user.role)}`;
 
   const extraEl = document.getElementById("profile-extra");
   if (extraEl) {
-    if (u.majorClass) {
+    if (user.majorClass) {
       extraEl.className = "text-xs fg-primary fw-medium mt-1";
-      extraEl.textContent = `Lớp chuyên ngành: ${u.majorClass}${u.phone ? " • SĐT: " + u.phone : ""}`;
-    } else if (u.department) {
+      extraEl.textContent = `Lớp chuyên ngành: ${user.majorClass}${user.phone ? " • SĐT: " + user.phone : ""}`;
+    } else if (user.department) {
       extraEl.className = "text-xs cs-fg-purple-600 fw-medium mt-1";
-      extraEl.textContent = u.department;
+      extraEl.textContent = user.department;
     } else {
       extraEl.textContent = "";
     }
   }
+}
 
+async function loadUserNotes() {
   const notesEl = document.getElementById("profile-notes");
-  if (notesEl) {
-    notesEl.value = db.notes || "";
+  if (!notesEl || !activeUser?.id) return;
+
+  notesLoaded = false;
+  notesEl.disabled = true;
+  setNotesStatus("Đang tải...");
+  showNotesState(renderLoadingState({ message: "Đang tải ghi chú cá nhân...", compact: true }));
+
+  try {
+    const notes = await fetchNotesByUser(activeUser.id);
+    const primary = notes[0] || null;
+    activeNoteId = primary?.id || "";
+    notesEl.value = primary?.content || "";
+    notesEl.disabled = false;
+    notesLoaded = true;
+
+    if (!primary) {
+      showNotesState(
+        renderEmptyState({
+          title: "Bạn chưa có ghi chú nào",
+          message: "Hãy nhập nội dung vào ô bên dưới để tự động tạo ghi chú riêng.",
+          compact: true,
+        }),
+      );
+      setNotesStatus("Chưa có ghi chú");
+    } else {
+      showNotesState("");
+      setNotesStatus("Đã tải từ API");
+    }
+  } catch (error) {
+    activeNoteId = "";
+    notesEl.value = "";
+    notesEl.disabled = true;
+    setNotesStatus("Lỗi tải ghi chú", true);
+    showNotesState(
+      renderErrorState({
+        title: "Không thể tải ghi chú cá nhân",
+        message: formatApiError(error),
+        retryLabel: "Thử lại",
+        compact: true,
+      }),
+    );
+  }
+}
+
+async function persistNotes(content) {
+  if (!activeUser?.id || !notesLoaded) return;
+  const seq = ++latestSaveSeq;
+  setNotesStatus("Đang lưu...");
+
+  try {
+    const saved = await saveUserNote(activeUser.id, content, {
+      existingId: activeNoteId,
+    });
+    if (seq !== latestSaveSeq) return;
+    if (saved?.id) activeNoteId = saved.id;
+    showNotesState("");
+    setNotesStatus("Đã lưu");
+  } catch (error) {
+    if (seq !== latestSaveSeq) return;
+    setNotesStatus(`Lưu thất bại: ${formatApiError(error)}`, true);
   }
 }
 
 function bindEvents(role) {
   bindRoleAndLogoutEvents(role);
 
+  const stateEl = document.getElementById("profile-notes-state");
+  if (stateEl) {
+    stateEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-async-retry]")) {
+        loadUserNotes();
+      }
+    });
+  }
+
   const notesEl = document.getElementById("profile-notes");
   if (notesEl) {
     notesEl.addEventListener("input", (e) => {
-      db.notes = e.target.value;
-      saveDB();
+      if (!notesLoaded) return;
+      const value = e.target.value;
+      clearTimeout(notesSavingTimer);
+      setNotesStatus("Đang chờ lưu...");
+      notesSavingTimer = setTimeout(() => {
+        persistNotes(value);
+      }, 450);
     });
   }
 }
@@ -65,8 +175,10 @@ function boot() {
   if (!role) return;
   initLayout();
   renderNavbar(role, "profile.html");
-  hydrateProfile(role);
+  activeUser = resolveUser(role);
+  hydrateProfile(activeUser);
   bindEvents(role);
+  loadUserNotes();
   safeCreateIcons();
 }
 
