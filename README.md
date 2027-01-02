@@ -101,7 +101,7 @@ Chạy `npm ci` và `npm run dev`, rồi mở [trang IDE](http://localhost:5173/
 
 - Các trang theo vai trò nằm ở thư mục gốc, dùng đúng tên trong `docs/screen-list.md`.
 - CSS dùng chung: `src/styles/style.css`.
-- Dữ liệu demo LocalStorage và lưu trữ: `src/lib/db.js` (cùng các module dùng chung trong `src/lib/` và `src/components/`).
+- Dữ liệu & API giả lập: `src/lib/api.js` (nơi duy nhất gọi `fetch()` tới `json-server`), các module thực thể trong `src/lib/data/`, và component dùng chung trong `src/components/`.
 - Script riêng của từng trang: `src/pages/<tên-trang>.js`.
 - Kiểm tra cấu trúc trang với Vitest: `tests/pages.test.js` (`npm test`).
 
@@ -110,10 +110,10 @@ Chạy `npm ci` và `npm run dev`, rồi mở [trang IDE](http://localhost:5173/
 Toàn bộ việc đăng nhập, phân quyền và kiểm tra tài khoản trong dự án này là **giả lập phía client, không có server xác thực thật**:
 
 - **Vai trò suy ra từ domain email** (`src/lib/auth.js`): `@sv.edu.vn` → sinh viên, `@gv.edu.vn` → giảng viên, `admin@edu.vn` → quản trị viên. other domain bị từ chối đăng nhập.
-- **Mật khẩu** được so khớp phía trình duyệt với danh sách người dùng mẫu trong `db.json` (đồng bộ vào `localStorage`, key `codeskill_db_v2`). Dữ liệu này nằm trọn trong trình duyệt, ai cũng có thể xem hoặc sửa bằng devtools.
-- Dữ liệu mẫu `db.json` được chuẩn hóa theo 8 thực thể liên kết bằng `id` (`users`, `languages`, `topics`, `assignments`, `testCases`, `submissions`, `submissionResults`, `notes`), cùng các bảng phụ phục vụ học tập (`lessons`, `courses`, `quizQuestions`, `attendanceSessions`, `attendanceRecords`, `leaderboard`, `notifications`, ...). **Ngoại lệ**: thực thể `languages` có đúng 2 bản ghi (`python`, `cpp`). Hàm `hydrateDB()` trong `src/lib/db.js` ghép lại hình dạng cũ để các trang hiện tại dùng không cần sửa.
+- **Mật khẩu** được so khớp phía trình duyệt với danh sách người dùng mẫu lấy từ `json-server` (`db.local.json`, khởi tạo từ `db.json`). Dữ liệu này do mock API trả về, ai cũng có thể xem hoặc sửa trực tiếp.
+- Dữ liệu mẫu `db.json` được chuẩn hóa theo 8 thực thể liên kết bằng `id` (`users`, `languages`, `topics`, `assignments`, `testCases`, `submissions`, `submissionResults`, `notes`), cùng các bảng phụ phục vụ học tập (`lessons`, `courses`, `quizQuestions`, `attendanceSessions`, `attendanceRecords`, `leaderboard`, `notifications`, `questions`, `schedules`, `feedbacks`, `siteConfig`). **Ngoại lệ**: thực thể `languages` có đúng 2 bản ghi (`python`, `cpp`). Toàn bộ thao tác đọc/ghi dữ liệu đi qua `src/lib/api.js` và các module riêng trong `src/lib/data/` (`src/lib/db.js` và `hydrateDB()` đã được gỡ ở P4.10).
 - **Tài khoản bị khóa** (cờ `disabled` trong danh sách người dùng) không đăng nhập được, nhưng cơ chế này chỉ là kiểm tra phía client.
 - **Không có phiên (session) thật, không có token, json-server không xác thực ai.** Vì vậy không được public json-server (hay bất kỳ backend nào) lên internet khi chưa có lớp xác thực phía trước.
-- Mọi thứ có thể bị reset hoặc làm giả bằng cách xóa `localStorage` của trình duyệt; đây là hành vi bình thường của bản demo.
+- Phiên đăng nhập (`codeskill_session_v1`), vai trò đang chọn (`codeskill_active_role`), bản nháp code và trạng thái đã đọc thông báo vẫn lưu trong `localStorage`; muốn khôi phục dữ liệu mẫu `db.local.json` từ `db.json`, chạy `npm run api:reset`.
 
 Đây là frontend demo; đăng nhập, chấm bài và CRUD sử dụng dữ liệu mẫu trong trình duyệt.
