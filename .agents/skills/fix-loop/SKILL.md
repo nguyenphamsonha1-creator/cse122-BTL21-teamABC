@@ -75,7 +75,7 @@ Cũng gửi kế hoạch và chờ duyệt. Không áp dụng "một nhánh từ
 
 ### Giai đoạn 4: dữ liệu qua json-server
 - [x] P4.1 `src/lib/api.js` là nơi duy nhất gọi dữ liệu; địa chỉ lấy từ `VITE_API_URL`; script `npm run api`
-- [ ] P4.2 Chuẩn hóa `db.json`: 8 thực thể, mỗi thực thể 5–8 bản ghi, liên kết bằng id
+- [x] P4.2 Chuẩn hóa `db.json`: 8 thực thể, mỗi thực thể 5–8 bản ghi, liên kết bằng id
 - [ ] P4.3 trở đi: chuyển từng thực thể sang API, mỗi thực thể một PR, có trạng thái tải, rỗng, lỗi
 
 ### Giai đoạn 5: hoàn thiện MVP (mục 11 của đề xuất)
