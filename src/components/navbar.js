@@ -35,7 +35,7 @@ export const STUDENT_MORE_MENU = [
   { href: "student-quiz.html", label: "Trắc nghiệm", icon: "clipboard-check" },
   { href: "student-game.html", label: "Trò chơi ôn luyện", icon: "gamepad-2" },
   { href: "student-attendance.html", label: "Điểm danh", icon: "calendar-check" },
-  { href: "student-notifications.html", label: "Thông báo", icon: "bell", badge: "unread" },
+  { href: "notifications.html", label: "Thông báo", icon: "bell", badge: "unread" },
   { href: "help.html", label: "Hướng dẫn sử dụng", icon: "circle-help" },
 ];
 
@@ -306,6 +306,7 @@ function moreMenuItemsFor(role, activeUrl = "", unread = 0) {
     { href: "profile.html", label: "Hồ sơ", icon: "user" },
     { href: "notifications.html", label: "Thông báo", icon: "bell" },
     { href: "settings.html", label: "Cài đặt", icon: "settings" },
+    { href: "help.html", label: "Hướng dẫn", icon: "circle-help" },
   ];
   return common
     .map(
@@ -320,6 +321,7 @@ export const NAV_ROUTES = {
     ["visitor-dashboard.html", "Tổng quan", "layout-dashboard"],
     ["visitor-problem-statements.html", "Đề bài mẫu", "book-open"],
     ["visitor-topic-feedback.html", "Góp ý", "message-square"],
+    ["help.html", "Hướng dẫn", "circle-help"],
   ],
   student: [
     ["student-dashboard.html", "Tổng quan", "layout-dashboard"],
